@@ -1,0 +1,65 @@
+{
+    "average_score": 8.066666666666666,
+    "detailed_scores": [
+        {
+            "product_id": 10,
+            "score": 8
+        },
+        {
+            "product_id": 11,
+            "score": 8
+        },
+        {
+            "product_id": 17,
+            "score": 8
+        },
+        {
+            "product_id": 21,
+            "score": 8
+        },
+        {
+            "product_id": 100,
+            "score": 7
+        },
+        {
+            "product_id": 101,
+            "score": 8
+        },
+        {
+            "product_id": 103,
+            "score": 8
+        },
+        {
+            "product_id": 106,
+            "score": 9
+        },
+        {
+            "product_id": 107,
+            "score": 9
+        },
+        {
+            "product_id": 110,
+            "score": 9
+        },
+        {
+            "product_id": 113,
+            "score": 8
+        },
+        {
+            "product_id": 117,
+            "score": 8
+        },
+        {
+            "product_id": 122,
+            "score": 9
+        },
+        {
+            "product_id": 148,
+            "score": 8
+        },
+        {
+            "product_id": 220,
+            "score": 6
+        }
+    ]
+}

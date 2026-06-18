@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE - Product Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Promotional Banner */
+        .promo-banner {
+            background: linear-gradient(135deg, #E91E8C, #7B2D8E);
+            text-align: center;
+            padding: 12px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .promo-banner p {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            z-index: 1000;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #7B2D8E;
+            letter-spacing: 3px;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .header-nav a {
+            font-family: 'Source Sans Pro', sans-serif;
+            color: #6B6B6B;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .header-nav a:hover {
+            color: #E91E8C;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-bar {
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            outline: none;
+            width: 180px;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar:focus {
+            border-color: #E91E8C;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            padding: 5px;
+            color: #6B6B6B;
+            transition: color 0.3s;
+        }
+
+        .icon-btn:hover {
+            color: #E91E8C;
+        }
+
+        .icon-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -2px;
+            right: -5px;
+            background: #E91E8C;
+            color: #fff;
+            font-size: 0.65rem;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Product Hero */
+        .product-hero {
+            display: flex;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 40px;
+            gap: 40px;
+        }
+
+        .product-image-col {
+            width: 55%;
+        }
+
+        .product-image-col img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-details-col {
+            width: 45%;
+        }
+
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: #6B6B6B;
+            margin-bottom: 15px;
+        }
+
+        .breadcrumb a {
+            color: #6B6B6B;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #E91E8C;
+        }
+
+        .product-title {
+            font-size: 2rem;
+            color: #2D2D2D;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        .sale-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #E91E8C;
+        }
+
+        .star-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #FFB800;
+            font-size: 1.1rem;
+        }
+
+        .review-count {
+            color: #6B6B6B;
+            font-size: 0.9rem;
+        }
+
+        .review-count a {
+            color: #7B2D8E;
+        }
+
+        .promo-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #E91E8C, #7B2D8E);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .product-description {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .option-group {
+            margin-bottom: 20px;
+        }
+
+        .option-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .color-swatches {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .color-swatch {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: border-color 0.3s, transform 0.2s;
+        }
+
+        .color-swatch:hover, .color-swatch.active {
+            border-color: #7B2D8E;
+            transform: scale(1.1);
+        }
+
+        .color-swatch.pink { background: #E91E8C; }
+        .color-swatch.purple { background: #7B2D8E; }
+        .color-swatch.gray { background: #6B6B6B; }
+        .color-swatch.beige { background: #D4B896; }
+
+        .color-labels {
+            display: flex;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .color-label {
+            width: 32px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #6B6B6B;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .size-btn {
+            padding: 8px 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .size-btn:hover {
+            border-color: #7B2D8E;
+        }
+
+        .size-btn.active {
+            background: #7B2D8E;
+            color: #fff;
+            border-color: #7B2D8E;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            width: fit-content;
+        }
+
+        .qty-btn {
+            padding: 10px 16px;
+            background: #f5f5f5;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: background 0.3s;
+        }
+
+        .qty-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .qty-value {
+            padding: 10px 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            border-left: 2px solid #ddd;
+            border-right: 2px solid #ddd;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .btn-add-cart {
+            padding: 14px 30px;
+            border: 2px solid #7B2D8E;
+            border-radius: 8px;
+            background: transparent;
+            color: #7B2D8E;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-add-cart:hover {
+            background: #7B2D8E;
+            color: #fff;
+        }
+
+        .btn-buy-now {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #E91E8C, #7B2D8E);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+
+        .btn-buy-now:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(233, 30, 140, 0.3);
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .action-icon-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #6B6B6B;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .action-icon-btn:hover {
+            color: #E91E8C;
+        }
+
+        .action-icon-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Accordion */
+        .accordion {
+            border-top: 1px solid #eee;
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid #eee;
+        }
+
+        .accordion-header {
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #333;
+            transition: color 0.3s;
+        }
+
+        .accordion-header:hover {
+            color: #E91E8C;
+        }
+
+        .accordion-header .arrow {
+            transition: transform 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .accordion-content {
+            padding: 0 0 15px 0;
+            color: #6B6B6B;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .accordion-item.open .accordion-content {
+            display: block;
+        }
+
+        .accordion-item.open .arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Product Gallery */
+        .gallery-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 40px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #2D2D2D;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Features Section */
+        .features-section {
+            background: #f9f5fb;
+            padding: 80px 40px;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #E91E8C, #7B2D8E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .feature-icon svg {
+            width: 36px;
+            height: 36px;
+            fill: #fff;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            color: #2D2D2D;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #6B6B6B;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 40px;
+        }
+
+        .reviews-summary {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f9f5fb;
+            border-radius: 12px;
+        }
+
+        .overall-rating {
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .overall-rating .big-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #2D2D2D;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .overall-rating .stars {
+            font-size: 1.3rem;
+            margin: 5px 0;
+        }
+
+        .overall-rating .total-reviews {
+            color: #6B6B6B;
+            font-size: 0.9rem;
+        }
+
+        .rating-bars {
+            flex: 1;
+        }
+
+        .rating-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .rating-bar-row .label {
+            font-size: 0.85rem;
+            color: #6B6B6B;
+            min-width: 50px;
+        }
+
+        .rating-bar-track {
+            flex: 1;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .rating-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #E91E8C, #7B2D8E);
+            border-radius: 4px;
+        }
+
+        .rating-bar-row .count {
+            font-size: 0.85rem;
+            color: #6B6B6B;
+            min-width: 30px;
+        }
+
+        .review-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .review-card {
+            padding: 25px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            transition: box-shadow 0.3s;
+        }
+
+        .review-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .reviewer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            color: #2D2D2D;
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .review-stars {
+            color: #FFB800;
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            color: #555;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .write-review-btn {
+            display: block;
+            margin: 0 auto;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #E91E8C, #7B2D8E);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+
+        .write-review-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(233, 30, 140, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: #2D2D2D;
+            color: #ccc;
+            padding: 60px 40px 0;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .footer-about {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: #E91E8C;
+        }
+
+        .social-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: #fff;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #E91E8C;
+        }
+
+        .newsletter-input {
+            display: flex;
+            gap: 0;
+            margin-top: 10px;
+        }
+
+        .newsletter-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #555;
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+            background: #3a3a3a;
+            color: #fff;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .newsletter-input input::placeholder {
+            color: #888;
+        }
+
+        .newsletter-input button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #E91E8C, #7B2D8E);
+            color: #fff;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .newsletter-input button:hover {
+            opacity: 0.9;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid #444;
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .payment-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .payment-icon {
+            width: 40px;
+            height: 26px;
+            background: #444;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            color: #ccc;
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .product-hero {
+                flex-direction: column;
+            }
+            .product-image-col, .product-details-col {
+                width: 100%;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .review-cards {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .header-nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .reviews-summary {
+                flex-direction: column;
+            }
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Promotional Banner -->
+    <div class="promo-banner">
+        <p>Save 33% today!</p>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-logo">LUXE</div>
+        <nav class="header-nav">
+            <a href="#">New Arrivals</a>
+            <a href="#">Dresses</a>
+            <a href="#">Accessories</a>
+            <a href="#">Sale</a>
+        </nav>
+        <div class="header-actions">
+            <input type="text" class="search-bar" placeholder="Search...">
+            <button class="icon-btn" aria-label="Account">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </button>
+            <button class="icon-btn" aria-label="Wishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <button class="icon-btn" aria-label="Cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <span class="cart-badge">3</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Product Hero Section -->
+    <section class="product-hero">
+        <div class="product-image-col">
+            <img src="source_images/101.jpg" alt="Elegant silk evening dress in deep plum color with flowing silhouette, featuring delicate draping and a flattering A-line cut, displayed on a minimalist background">
+        </div>
+        <div class="product-details-col">
+            <div class="breadcrumb">
+                <a href="#">Home</a> &gt; <a href="#">Dresses</a> &gt; Silk Evening Gown
+            </div>
+            <h1 class="product-title">Silk Evening Gown</h1>
+            <div class="product-price">
+                <span class="original-price">$299.00</span>
+                <span class="sale-price">$199.00</span>
+            </div>
+            <div class="star-rating">
+                <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+                <span class="review-count"><a href="#">4.5 (128 reviews)</a></span>
+            </div>
+            <div class="promo-badge">Save 33% today!</div>
+            <p class="product-description">
+                Crafted from the finest mulberry silk, this evening gown features a flattering A-line silhouette with delicate draping that moves beautifully with every step. The deep plum hue adds a touch of sophistication, while the carefully constructed bodice provides both comfort and support for all-night wear. Perfect for galas, weddings, and special occasions.
+            </p>
+
+            <div class="option-group">
+                <div class="option-label">Color</div>
+                <div class="color-swatches">
+                    <div class="color-swatch pink active" title="Pink"></div>
+                    <div class="color-swatch purple" title="Purple"></div>
+                    <div class="color-swatch gray" title="Gray"></div>
+                    <div class="color-swatch beige" title="Beige"></div>
+                </div>
+                <div class="color-labels">
+                    <span class="color-label">Pink</span>
+                    <span class="color-label">Purple</span>
+                    <span class="color-label">Gray</span>
+                    <span class="color-label">Beige</span>
+                </div>
+            </div>
+
+            <div class="option-group">
+                <div class="option-label">Size</div>
+                <div class="size-options">
+                    <button class="size-btn">XS</button>
+                    <button class="size-btn">S</button>
+                    <button class="size-btn active">M</button>
+                    <button class="size-btn">L</button>
+                    <button class="size-btn">XL</button>
+                </div>
+            </div>
+
+            <div class="option-group">
+                <div class="option-label">Quantity</div>
+                <div class="quantity-selector">
+                    <button class="qty-btn">−</button>
+                    <span class="qty-value">1</span>
+                    <button class="qty-btn">+</button>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <button class="btn-add-cart">Add to Cart</button>
+                <button class="btn-buy-now">Buy Now</button>
+            </div>
+
+            <div class="action-icons">
+                <button class="action-icon-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    Wishlist
+                </button>
+                <button class="action-icon-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    Share
+                </button>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-item open">
+                    <div class="accordion-header">
+                        <span>Shipping Info</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        Free standard shipping on all orders over $100. Express delivery available within 2-3 business days. International shipping to over 50 countries with tracking provided.
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>Returns</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        30-day hassle-free return policy. Items must be in original condition with tags attached. Free return shipping label provided for domestic orders.
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>Product Care</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        Dry clean only. Store on a padded hanger in a cool, dry place. Avoid direct sunlight to preserve color. Use a steamer instead of an iron for best results.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Gallery Section -->
+    <section class="gallery-section">
+        <h2 class="section-title">Product Showcase</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="assets/product_showcase_1.png" alt="Front view of the silk evening gown showing the elegant draping and flattering neckline detail">
+            </div>
+            <div class="gallery-item">
+                <img src="assets/product_showcase_2.png" alt="Side profile of the gown displaying the flowing silhouette and delicate fabric movement">
+            </div>
+            <div class="gallery-item">
+                <img src="assets/product_showcase_3.png" alt="Close-up detail of the silk fabric texture and the carefully constructed bodice stitching">
+            </div>
+            <div class="gallery-item">
+                <img src="assets/product_showcase_4.png" alt="Back view of the evening gown featuring the open back design and trailing hem">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <h3>Premium Quality</h3>
+                <p>Every piece is crafted with meticulous attention to detail using only the finest materials sourced from trusted suppliers worldwide.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10h-4a6 6 0 0 1-6 6v4zm0 0C6.477 22 2 17.523 2 12h4a6 6 0 0 0 6 6v4zM12 2C6.477 2 2 6.477 2 12h4a6 6 0 0 1 6-6V2zm0 0c5.523 0 10 4.477 10 10h-4a6 6 0 0 0-6-6V2z"/></svg>
+                </div>
+                <h3>Sustainable Materials</h3>
+                <p>We are committed to eco-friendly practices. Our fabrics are sustainably sourced and our production minimizes environmental impact.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                </div>
+                <h3>Free Shipping</h3>
+                <p>Enjoy complimentary standard shipping on all orders over $100. Fast and reliable delivery straight to your doorstep.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+        <h2 class="section-title">Customer Reviews</h2>
+        <div class="reviews-summary">
+            <div class="overall-rating">
+                <div class="big-number">4.5</div>
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                <div class="total-reviews">128 reviews</div>
+            </div>
+            <div class="rating-bars">
+                <div class="rating-bar-row">
+                    <span class="label">5 stars</span>
+                    <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 70%"></div></div>
+                    <span class="count">89</span>
+                </div>
+                <div class="rating-bar-row">
+                    <span class="label">4 stars</span>
+                    <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 20%"></div></div>
+                    <span class="count">26</span>
+                </div>
+                <div class="rating-bar-row">
+                    <span class="label">3 stars</span>
+                    <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 6%"></div></div>
+                    <span class="count">8</span>
+                </div>
+                <div class="rating-bar-row">
+                    <span class="label">2 stars</span>
+                    <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 3%"></div></div>
+                    <span class="count">3</span>
+                </div>
+                <div class="rating-bar-row">
+                    <span class="label">1 star</span>
+                    <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 2%"></div></div>
+                    <span class="count">2</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-cards">
+            <div class="review-card">
+                <div class="reviewer-info">
+                    <span class="reviewer-name">Sarah M.</span>
+                    <span class="review-date">Dec 15, 2024</span>
+                </div>
+                <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-text">Absolutely stunning dress! The silk quality is incredible and the fit is perfect. I wore it to a gala and received so many compliments. Worth every penny!</p>
+            </div>
+            <div class="review-card">
+                <div class="reviewer-info">
+                    <span class="reviewer-name">Emily R.</span>
+                    <span class="review-date">Nov 28, 2024</span>
+                </div>
+                <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                <p class="review-text">Beautiful gown with gorgeous draping. The color is exactly as shown in photos. Only giving 4 stars because shipping took a bit longer than expected, but the product itself is flawless.</p>
+            </div>
+            <div class="review-card">
+                <div class="reviewer-info">
+                    <span class="reviewer-name">Jessica L.</span>
+                    <span class="review-date">Nov 10, 2024</span>
+                </div>
+                <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-text">This is my third purchase from LUXE and they never disappoint. The craftsmanship is outstanding and the attention to detail is remarkable. Highly recommend!</p>
+            </div>
+        </div>
+
+        <button class="write-review-btn">Write a Review</button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-brand">LUXE</div>
+                <p class="footer-about">Elevating everyday elegance with premium fashion crafted for the modern woman. Quality, sustainability, and style in every piece.</p>
+                <div class="social-icons">
+                    <div class="social-icon">
+                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </div>
+                    <div class="social-icon">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </div>
+                    <div class="social-icon">
+                        <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                    </div>
+                    <div class="social-icon">
+                        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul class="footer-links">
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Dresses</a></li>
+                    <li><a href="#">Accessories</a></li>
+                    <li><a href="#">Sale</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Help</h4>
+                <ul class="footer-links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p class="footer-about">Subscribe to get special offers, free giveaways, and exclusive deals.</p>
+                <div class="newsletter-input">
+                    <input type="email" placeholder="Your email">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span class="copyright">&copy; 2024 LUXE. All rights reserved.</span>
+            <div class="payment-icons">
+                <div class="payment-icon">VISA</div>
+                <div class="payment-icon">MC</div>
+                <div class="payment-icon">AMEX</div>
+                <div class="payment-icon">PP</div>
+                <div class="payment-icon">APay</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Accordion functionality
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                const wasOpen = item.classList.contains('open');
+                document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+                if (!wasOpen) item.classList.add('open');
+            });
+        });
+
+        // Size button selection
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // Color swatch selection
+        document.querySelectorAll('.color-swatch').forEach(swatch => {
+            swatch.addEventListener('click', () => {
+                document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+                swatch.classList.add('active');
+            });
+        });
+
+        // Quantity selector
+        const qtyValue = document.querySelector('.qty-value');
+        document.querySelector('.qty-btn:first-child').addEventListener('click', () => {
+            let val = parseInt(qtyValue.textContent);
+            if (val > 1) qtyValue.textContent = val - 1;
+        });
+        document.querySelectorAll('.qty-btn')[1].addEventListener('click', () => {
+            let val = parseInt(qtyValue.textContent);
+            qtyValue.textContent = val + 1;
+        });
+    </script>
+</body>
+</html>

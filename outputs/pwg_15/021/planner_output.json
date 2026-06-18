@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Create a single-file HTML product showcase page for the 'GuardianGrip™ Elite Tablet Case'. The page uses a navy blue (#1B2A4A) and gold (#C9A84C) color palette with Futura for headings and Lato for body text (imported via Google Fonts). The page must contain EXACTLY five <img> tags total — no more, no less.\n\nSTRUCTURE:\n\n1. **Navigation Bar**: Fixed top nav with brand logo text 'GuardianGrip™' in gold, nav links (Home, Products, Reviews, Contact) in white, and a cart icon. Navy blue background.\n\n2. **Hero / Main Product Section**: A two-column layout. Left column: the main product image using the source image (path: source_images/21.jpg, width: 100%, max-width: 550px). Right column: Product title 'GuardianGrip™ Elite Tablet Case' in large Futura heading, price '$79.99' in gold, stock status 'In Stock — Only 12 left!' with a green dot indicator, a detailed product description paragraph, color selector (Navy, Black, Forest Green) as clickable circles, size selector (10-inch, 11-inch, 12.9-inch) as clickable pills, and two CTA buttons — 'Add to Cart' (gold background, navy text) and 'Buy Now' (outlined gold).\n\n3. **Features Section**: A row of 4 feature cards with gold icon placeholders (use CSS-styled divs, NOT img tags), each with a title and short description: 'Military-Grade Drop Protection', 'Ergonomic Grip Band', '360° Rotating Stand', 'Precise Cutouts'. Navy blue card backgrounds with gold accents.\n\n4. **Image Gallery Section**: Section title 'Product Gallery' in Futura. A CSS grid layout — 2 columns on larger screens, 1 column on mobile. Contains exactly four <img> tags for additional product showcase images:\n   - Image 1 (path: assets/gallery_closeup.png, width: 100%, height: auto)\n   - Image 2 (path: assets/gallery_grip.png, width: 100%, height: auto)\n   - Image 3 (path: assets/gallery_tablet.png, width: 100%, height: auto)\n   - Image 4 (path: assets/gallery_lifestyle.png, width: 100%, height: auto)\n   Each image is wrapped in a container div with position:relative, and a CSS pseudo-element or overlay div places an identical solid white circle (40px diameter, opacity 0.9) in the top-right corner of every image. The source image in the hero section also gets this same white circle overlay.\n\n5. **Review Section**: A card with navy background, gold border. Reviewer name 'Jessica L.' with 5 gold star icons (CSS), review text: 'This case is an absolute lifesaver! The grip band makes it so easy to hold my tablet for long reading sessions, and the drop protection gives me total peace of mind. Worth every penny!', date 'Verified Purchase — March 2025'.\n\n6. **Footer**: Navy background, gold and white text, copyright, social links (CSS only, no img tags).\n\nCRITICAL CONSTRAINTS:\n- EXACTLY 5 <img> tags across the entire page. The first is source_images/21.jpg, the other four are the gallery images listed above.\n- Every <img> tag MUST have an exceptionally detailed alt attribute describing the product appearance, texture, color, angle, context, and surrounding elements.\n- The white circular icon overlay must be applied to ALL five images via CSS (position: absolute, top: 12px, right: 12px, width: 40px, height: 40px, border-radius: 50%, background: white, opacity: 0.9).\n- No other <img> tags anywhere on the page. All icons must be CSS or Unicode characters.\n- Responsive design with media queries."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/gallery_closeup.png",
+            "context": {
+                "section": "Image Gallery",
+                "role": "Product detail showcase",
+                "page_style": "Premium product page, navy blue and gold palette, clean and modern"
+            },
+            "compiled_attributes": {
+                "visual_style": "Photorealistic product photography",
+                "color_tone": "Rich navy blue with gold accents, warm studio tones",
+                "composition": "Extreme close-up macro shot, centered on texture detail, shallow depth of field",
+                "lighting": "Soft studio lighting with subtle gold rim light"
+            },
+            "prompt": "Extreme close-up macro photograph of a premium navy blue tablet case surface texture. The material is a high-quality matte polyurethane with a subtle pebbled leather-like grain. Gold stitching is visible along the edge seam. The surface shows fine micro-texture detail. Shot at a slight angle to reveal the depth of the material. Clean dark navy background with soft gradient. Professional product photography style, sharp focus on the texture, bokeh background.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_grip.png",
+            "context": {
+                "section": "Image Gallery",
+                "role": "Feature highlight — ergonomic grip band",
+                "page_style": "Premium product page, navy blue and gold palette, clean and modern"
+            },
+            "compiled_attributes": {
+                "visual_style": "Photorealistic product photography",
+                "color_tone": "Navy blue dominant with gold elastic band accent",
+                "composition": "Three-quarter angle view focusing on the side grip band, product centered with negative space",
+                "lighting": "Even studio lighting, soft shadows, slight golden highlight on the grip band"
+            },
+            "prompt": "Professional product photograph of a navy blue premium tablet case shown from a three-quarter side angle, prominently displaying an elastic gold grip band stretched across the back. The grip band is made of woven elastic material with a subtle metallic gold sheen. The case has rounded corners and precise cutouts visible. A hand is partially visible holding the case through the grip band, demonstrating the ergonomic hold. Dark gradient background. Clean, modern product photography with soft shadows.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_tablet.png",
+            "context": {
+                "section": "Image Gallery",
+                "role": "Product in use — tablet inserted in case",
+                "page_style": "Premium product page, navy blue and gold palette, clean and modern"
+            },
+            "compiled_attributes": {
+                "visual_style": "Photorealistic product photography",
+                "color_tone": "Navy blue case with silver/white tablet screen, gold accents",
+                "composition": "Slightly elevated front-angle view, tablet centered, showing screen and case edges",
+                "lighting": "Bright soft studio lighting, screen glow, clean highlights"
+            },
+            "prompt": "Professional product photograph of a tablet computer inserted into a navy blue GuardianGrip Elite protective case. The tablet screen is on, displaying a colorful abstract wallpaper. The case wraps snugly around the tablet with precise cutouts for the camera, buttons, and ports visible. The gold grip band is visible on the back edge. The case has a built-in kickstand partially extended at the back, shown at a slight angle. Clean white/light gray seamless background. Top-down slightly angled perspective showing the full front face and a bit of the back stand mechanism.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_lifestyle.png",
+            "context": {
+                "section": "Image Gallery",
+                "role": "Lifestyle context — product in real-world usage",
+                "page_style": "Premium product page, navy blue and gold palette, clean and modern"
+            },
+            "compiled_attributes": {
+                "visual_style": "Photorealistic lifestyle photography",
+                "color_tone": "Warm ambient tones, navy blue case prominent, cozy environment",
+                "composition": "Over-the-shoulder lifestyle shot, tablet case held in one hand on a cozy setting, environmental context",
+                "lighting": "Warm natural window light mixed with soft ambient indoor lighting"
+            },
+            "prompt": "Lifestyle photograph of a person's hand holding a navy blue premium tablet case with a gold grip band, in a cozy modern cafe setting. The tablet inside the case shows a reading app with text. The background is softly blurred showing a wooden table, a coffee cup, and warm ambient lighting. The person is seated comfortably, holding the tablet at a relaxed reading angle using the ergonomic grip band. Warm, inviting atmosphere with bokeh background lights. The navy blue case stands out against the warm environment.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/21.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, an identical solid white circular icon is consistently placed in the top-right corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage includes navy blue and gold, with fonts Futura for headings and Lato for body text. The main product showcase section presents the GuardianGrip™ Elite Tablet Case, highlighting its price and stock availability. The image gallery section utilizes a grid layout, arranging images in a two-column format for larger screens. The review from Jessica L. states, \"This case is an absolute lifesaver!\\ Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

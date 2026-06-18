@@ -1,0 +1,15 @@
+{
+  "run_id": "20260617_064950",
+  "file_id": "101",
+  "project_dir": "outputs/pwg_15/101",
+  "user_prompt": "[Source product image: source_images/101.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. In every image, the product is consistently presented on the exact same light beige upholstered sofa with a light-grained wooden frame, with a large, vibrant green tropical plant in a natural wooden planter box positioned immediately to its left. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage includes pink, purple, and gray, with the font family 'Source Sans Pro' for body text and 'Playfair Display' for headings. The header region includes a logo, navigation links for sections like New Arrivals and Dresses, and a search bar with icons for account, wishlist, and cart. The footer is organized in a grid layout with responsive columns for different informational sections. The promotional text highlights \"Save 33% today!\". Output only the complete HTML code (no extra explanation or comments outside the HTML).",
+  "planning": {
+    "status": "ok"
+  },
+  "tasks": {
+    "total": 5,
+    "success": 5,
+    "failed": 0,
+    "failed_tasks": []
+  }
+}

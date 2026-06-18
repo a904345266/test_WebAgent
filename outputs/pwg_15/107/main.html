@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZenFlow™ Linen Tai Chi Pants for Women — Ultimate Comfort & Style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: 'Open Sans', sans-serif; color: #4A4A4A; line-height: 1.6; background: #FFFFFF; }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: #4A4A4A; line-height: 1.25; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* Header */
+  .header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E8DFF5;
+    padding: 18px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700; color: #6B4C9A;
+    letter-spacing: 0.5px;
+  }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    font-size: 14px; font-weight: 500; color: #4A4A4A;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #6B4C9A; }
+  .cart-icon {
+    width: 22px; height: 22px; display: inline-flex;
+    align-items: center; justify-content: center; color: #6B4C9A;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    margin-top: 80px;
+    padding: 18px 40px;
+    font-size: 13px; color: #7A7A7A;
+    background: #FFFFFF;
+  }
+  .breadcrumb span { margin: 0 8px; color: #D1D1D1; }
+  .breadcrumb a:hover { color: #6B4C9A; }
+
+  /* Main Product */
+  .main-product {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; padding: 20px 60px 60px;
+    max-width: 1400px; margin: 0 auto;
+  }
+  .gallery .main-image {
+    width: 100%; height: 750px; object-fit: cover;
+    border-radius: 4px; background: #F9F7FC;
+  }
+  .thumbnails {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px; margin-top: 16px;
+  }
+  .thumbnails img {
+    width: 100%; height: 175px; object-fit: cover;
+    border: 1px solid #E8DFF5; border-radius: 3px;
+    cursor: pointer; transition: border-color 0.2s;
+  }
+  .thumbnails img:hover { border-color: #6B4C9A; }
+
+  .product-info h1 {
+    font-size: 32px; color: #6B4C9A; font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .price-row { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .price { font-size: 28px; font-weight: 700; color: #4A4A4A; }
+  .price-old { font-size: 18px; color: #7A7A7A; text-decoration: line-through; }
+  .rating { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; font-size: 14px; color: #7A7A7A; }
+  .stars { color: #8B6DB0; letter-spacing: 2px; }
+
+  .option-group { margin-bottom: 22px; }
+  .option-label { font-size: 13px; font-weight: 600; color: #4A4A4A; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .swatches { display: flex; gap: 12px; }
+  .swatch {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 2px solid #D1D1D1; cursor: pointer;
+    position: relative; transition: border-color 0.2s;
+  }
+  .swatch.active { border-color: #6B4C9A; }
+  .swatch.linen { background: #E8DFF5; }
+  .swatch.lavender { background: #8B6DB0; }
+  .swatch.charcoal { background: #4A4A4A; }
+
+  .sizes { display: flex; gap: 10px; flex-wrap: wrap; }
+  .size-btn {
+    min-width: 52px; padding: 10px 14px;
+    border: 1px solid #D1D1D1; background: #FFFFFF;
+    font-family: 'Open Sans', sans-serif; font-size: 14px; font-weight: 500;
+    color: #4A4A4A; cursor: pointer; border-radius: 3px;
+    transition: all 0.2s;
+  }
+  .size-btn:hover { border-color: #6B4C9A; color: #6B4C9A; }
+  .size-btn.active { background: #6B4C9A; color: #FFFFFF; border-color: #6B4C9A; }
+
+  .quantity { display: inline-flex; align-items: center; border: 1px solid #D1D1D1; border-radius: 3px; }
+  .qty-btn {
+    width: 40px; height: 42px; border: none; background: #FFFFFF;
+    font-size: 18px; color: #6B4C9A; cursor: pointer;
+  }
+  .qty-val { width: 50px; text-align: center; font-size: 15px; font-weight: 600; }
+
+  .cta-row { display: flex; gap: 14px; margin: 24px 0; }
+  .btn {
+    flex: 1; padding: 15px 24px; border-radius: 3px;
+    font-family: 'Open Sans', sans-serif; font-size: 14px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1px; cursor: pointer;
+    transition: all 0.2s; border: 2px solid #6B4C9A;
+  }
+  .btn-primary { background: #6B4C9A; color: #FFFFFF; }
+  .btn-primary:hover { background: #8B6DB0; border-color: #8B6DB0; }
+  .btn-outline { background: #FFFFFF; color: #6B4C9A; }
+  .btn-outline:hover { background: #F9F7FC; }
+
+  .features-list { list-style: none; margin: 20px 0; }
+  .features-list li {
+    padding: 6px 0; font-size: 14px; color: #4A4A4A;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .check {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #E8DFF5; color: #6B4C9A;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+  }
+  .shipping-info {
+    border-top: 1px solid #E8DFF5; padding-top: 18px;
+    font-size: 13px; color: #7A7A7A;
+  }
+  .shipping-info p { margin: 4px 0; }
+
+  /* Description Section */
+  .description-section {
+    background: #F9F7FC; padding: 80px 60px;
+  }
+  .description-inner { max-width: 1100px; margin: 0 auto; }
+  .description-section h2 {
+    font-size: 30px; color: #6B4C9A; text-align: center;
+    margin-bottom: 36px; font-weight: 600;
+  }
+  .description-section p {
+    font-size: 16px; color: #4A4A4A; margin-bottom: 20px;
+    text-align: justify;
+  }
+
+  /* Details Section */
+  .details-section { padding: 80px 60px; background: #FFFFFF; }
+  .details-inner { max-width: 1200px; margin: 0 auto; }
+  .details-section h2 {
+    font-size: 28px; color: #6B4C9A; text-align: center;
+    margin-bottom: 48px;
+  }
+  .details-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .detail-card {
+    background: #F9F7FC; padding: 30px; border-radius: 4px;
+    border-top: 3px solid #8B6DB0;
+  }
+  .detail-card h3 {
+    font-size: 18px; color: #6B4C9A; margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .detail-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #E8DFF5; color: #6B4C9A;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px; font-size: 20px;
+  }
+  .detail-card p, .detail-card ul { font-size: 14px; color: #4A4A4A; margin-bottom: 10px; }
+  .detail-card ul { padding-left: 18px; }
+  .detail-card li { margin-bottom: 6px; }
+
+  /* Features Section */
+  .features-section {
+    background: #F9F7FC; padding: 80px 60px;
+  }
+  .features-inner { max-width: 1200px; margin: 0 auto; }
+  .features-section h2 {
+    font-size: 28px; color: #6B4C9A; text-align: center;
+    margin-bottom: 48px;
+  }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .feature-card {
+    background: #FFFFFF; padding: 32px 24px; border-radius: 4px;
+    text-align: center; border-bottom: 3px solid #E8DFF5;
+    transition: all 0.3s;
+  }
+  .feature-card:hover { border-bottom-color: #6B4C9A; transform: translateY(-4px); }
+  .feature-icon {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #E8DFF5; color: #6B4C9A;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px; font-size: 26px;
+  }
+  .feature-card h4 {
+    font-size: 17px; color: #6B4C9A; margin-bottom: 10px;
+  }
+  .feature-card p { font-size: 14px; color: #7A7A7A; }
+
+  /* Reviews Section */
+  .reviews-section { padding: 80px 60px; background: #FFFFFF; }
+  .reviews-inner { max-width: 1200px; margin: 0 auto; }
+  .reviews-section h2 {
+    font-size: 28px; color: #6B4C9A; text-align: center;
+    margin-bottom: 48px;
+  }
+  .reviews-summary {
+    display: grid; grid-template-columns: 1fr 2fr;
+    gap: 40px; margin-bottom: 48px;
+    padding: 30px; background: #F9F7FC; border-radius: 4px;
+  }
+  .avg-rating { text-align: center; }
+  .avg-number { font-family: 'Playfair Display', serif; font-size: 56px; color: #6B4C9A; font-weight: 700; }
+  .avg-stars { color: #8B6DB0; font-size: 20px; letter-spacing: 3px; margin: 6px 0; }
+  .avg-count { font-size: 13px; color: #7A7A7A; }
+  .rating-bars .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font-size: 13px; }
+  .bar-row span:first-child { width: 50px; color: #7A7A7A; }
+  .bar-track { flex: 1; height: 8px; background: #E8DFF5; border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; background: #8B6DB0; }
+  .bar-row span:last-child { width: 30px; text-align: right; color: #7A7A7A; }
+
+  .review-card {
+    border-bottom: 1px solid #E8DFF5; padding: 24px 0;
+  }
+  .review-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .reviewer-name { font-weight: 600; color: #4A4A4A; font-size: 15px; }
+  .review-date { font-size: 13px; color: #7A7A7A; }
+  .review-stars { color: #8B6DB0; margin-bottom: 10px; letter-spacing: 2px; }
+  .review-text { font-size: 14px; color: #4A4A4A; }
+
+  /* Footer */
+  .footer {
+    background: #4A4A4A; color: #D1D1D1;
+    padding: 60px 60px 30px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+    gap: 40px;
+  }
+  .footer h4 {
+    color: #FFFFFF; font-size: 15px; margin-bottom: 18px;
+    letter-spacing: 1px; text-transform: uppercase;
+    font-family: 'Open Sans', sans-serif; font-weight: 600;
+  }
+  .footer p, .footer a { font-size: 14px; color: #D1D1D1; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 10px; }
+  .footer a:hover { color: #E8DFF5; }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; color: #FFFFFF; margin-bottom: 14px;
+  }
+  .newsletter-form { display: flex; margin-top: 10px; }
+  .newsletter-form input {
+    flex: 1; padding: 10px 12px; border: none; border-radius: 3px 0 0 3px;
+    font-family: 'Open Sans', sans-serif; font-size: 13px;
+  }
+  .newsletter-form button {
+    padding: 10px 16px; background: #6B4C9A; color: #FFFFFF;
+    border: none; border-radius: 0 3px 3px 0; cursor: pointer;
+    font-size: 13px; font-weight: 600;
+  }
+  .social-links { display: flex; gap: 12px; margin-top: 14px; }
+  .social-links a {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: #7A7A7A; color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .social-links a:hover { background: #6B4C9A; }
+  .footer-bottom {
+    border-top: 1px solid #7A7A7A; margin-top: 40px; padding-top: 20px;
+    text-align: center; font-size: 13px; color: #7A7A7A;
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .main-product { grid-template-columns: 1fr; gap: 30px; padding: 20px 30px 40px; }
+    .gallery .main-image { height: auto; aspect-ratio: 4/5; }
+    .details-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .reviews-summary { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .header { padding: 14px 20px; }
+    .nav-links { gap: 18px; }
+    .nav-links a { font-size: 13px; }
+    .breadcrumb { padding: 14px 20px; }
+    .main-product { padding: 10px 20px 30px; }
+    .product-info h1 { font-size: 24px; }
+    .description-section, .details-section, .features-section, .reviews-section { padding: 50px 20px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .footer { padding: 40px 20px 20px; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .cta-row { flex-direction: column; }
+    .thumbnails { grid-template-columns: repeat(4, 1fr); }
+    .thumbnails img { height: auto; aspect-ratio: 4/5; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="logo">ZenFlow™</div>
+  <nav class="nav-links">
+    <a href="#">Shop</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+    <a href="#" class="cart-icon" aria-label="Cart">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    </a>
+  </nav>
+</header>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="#">Home</a><span>›</span>
+  <a href="#">Women</a><span>›</span>
+  <a href="#">Pants</a><span>›</span>
+  <span>Tai Chi Pants</span>
+</div>
+
+<!-- Main Product Section -->
+<section class="main-product">
+  <div class="gallery">
+    <img class="main-image" src="source_images/107.jpg" alt="ZenFlow Linen Tai Chi Pants for women displayed on a rustic dark-stained wooden hanger against a weathered gray barn wood backdrop. The pants are crafted from natural undyed linen with a soft, breathable weave showing subtle slubby texture and a gentle oatmeal-ivory tone. Wide relaxed legs flow downward from a gathered elastic waistband tied with a slender self-fabric drawstring. The fabric drapes loosely with graceful movement, catching soft natural light that reveals the hand-finished seams, delicate topstitching along the inseam, and faint natural linen fibers. The composition is a straight-on full-length front view capturing the pants from waistband to ankle, emphasizing the airy silhouette, fluid drape, and tranquil minimalist aesthetic inspired by traditional martial arts attire.">
+
+    <div class="thumbnails">
+      <img src="assets/product_side.png" alt="Side profile view of ZenFlow Linen Tai Chi Pants hanging on a rustic dark wooden hanger in front of a weathered gray barn wood backdrop. The image reveals the relaxed side silhouette, showing the gentle curve of the wide-leg cut from the elastic waistband down to the ankle cuff. Soft natural linen fabric in a warm oatmeal-ivory hue displays its characteristic slubby weave and breathable texture. The side drawstring knot is visible at the waist, and the flowing drape of the pant leg highlights the fluid, unstructured movement of the garment against the aged wooden planks.">
+
+      <img src="assets/product_back.png" alt="Rear view of ZenFlow Linen Tai Chi Pants displayed on a rustic dark-stained wooden hanger against a weathered gray barn wood backdrop. The back angle showcases the full coverage of the relaxed wide-leg silhouette, the centered back seam of the elastic waistband, and the smooth fall of the natural linen fabric in a soft oatmeal-ivory tone. The hand-finished stitching and subtle linen texture are visible under gentle natural light, emphasizing the minimalist construction and tranquil martial arts-inspired tailoring.">
+
+      <img src="assets/product_detail.png" alt="Close-up detail shot of ZenFlow Linen Tai Chi Pants focusing on the elastic waistband and hand-tied self-fabric drawstring against a weathered gray barn wood backdrop. The macro view reveals the intricate slubby weave of the premium natural linen in a warm oatmeal-ivory shade, individual linen fibers, delicate topstitching, and the softly gathered pleats where the fabric meets the waistband. A rustic dark wooden hanger peeks into the upper frame, adding warmth and artisanal context to the finely crafted garment detail.">
+
+      <img src="assets/product_styled.png" alt="Artistic styled composition of ZenFlow Linen Tai Chi Pants hanging on a rustic dark wooden hanger against a weathered gray barn wood backdrop, photographed with soft diffused natural window light. The pants are presented at a gentle three-quarter angle, their wide relaxed legs cascading downward in graceful folds. The natural oatmeal-ivory linen displays its breathable slubby texture, subtle tonal variations, and fluid drape. Surrounding elements include a faint shadow play on the aged wooden planks, evoking a serene, meditative atmosphere that reflects the tranquil philosophy of the ZenFlow collection.">
+    </div>
+  </div>
+
+  <div class="product-info">
+    <h1>"ZenFlow™ Linen Tai Chi Pants for Women: Ultimate Comfort &amp; Style"</h1>
+
+    <div class="price-row">
+      <span class="price">$89.99</span>
+      <span class="price-old">$119.99</span>
+    </div>
+
+    <div class="rating">
+      <span class="stars">★★★★★</span>
+      <span>4.9 · 248 Reviews</span>
+    </div>
+
+    <div class="option-group">
+      <div class="option-label">Color: <span style="text-transform:none;font-weight:400;color:#7A7A7A;">Natural Linen</span></div>
+      <div class="swatches">
+        <div class="swatch linen active" title="Natural Linen"></div>
+        <div class="swatch lavender" title="Soft Lavender"></div>
+        <div class="swatch charcoal" title="Charcoal Gray"></div>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <div class="option-label">Size</div>
+      <div class="sizes">
+        <button class="size-btn">XS</button>
+        <button class="size-btn">S</button>
+        <button class="size-btn active">M</button>
+        <button class="size-btn">L</button>
+        <button class="size-btn">XL</button>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <div class="option-label">Quantity</div>
+      <div class="quantity">
+        <button class="qty-btn">−</button>
+        <span class="qty-val">1</span>
+        <button class="qty-btn">+</button>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-outline">Buy Now</button>
+    </div>
+
+    <ul class="features-list">
+      <li><span class="check">✓</span> Premium breathable linen blend</li>
+      <li><span class="check">✓</span> Elastic waistband with adjustable drawstring</li>
+      <li><span class="check">✓</span> Relaxed wide-leg silhouette for effortless movement</li>
+      <li><span class="check">✓</span> Sustainably crafted, ethically produced</li>
+    </ul>
+
+    <div class="shipping-info">
+      <p>🚚 Free standard shipping on orders over $75</p>
+      <p>↩ 30-day hassle-free returns &amp; exchanges</p>
+    </div>
+  </div>
+</section>
+
+<!-- Description Section -->
+<section class="description-section">
+  <div class="description-inner">
+    <h2>"ZenFlow™ Linen Tai Chi Pants for Women: Ultimate Comfort &amp; Style"</h2>
+    <p>Step into a world where ancient tradition meets modern elegance with the ZenFlow™ Linen Tai Chi Pants for Women. Designed for those who seek harmony between movement and stillness, these pants are more than a garment — they are an invitation to slow down, breathe deeply, and reconnect with your body's natural rhythm. Crafted from a premium linen blend that softens beautifully with every wear, they offer the perfect balance of structure and fluidity for meditation, yoga, martial arts practice, or simply a quiet morning with tea.</p>
+    <p>Rooted in the philosophy of mindful living, the ZenFlow™ collection celebrates the art of effortless dressing. Each pair is thoughtfully constructed with a relaxed wide-leg silhouette that honors the traditional tai chi uniform while embracing a contemporary feminine aesthetic. The elastic waistband, finished with a delicate self-fabric drawstring, sits gently at the natural waist — secure yet never restrictive — allowing the body to move freely through every pose, flow, and pause of the day.</p>
+    <p>Every stitch reflects our dedication to slow craftsmanship. The pants are cut and sewn in small batches by skilled artisans who share our commitment to quality and sustainability. The natural linen fibers are sourced from certified European flax fields, woven into a breathable fabric that regulates temperature, wicks moisture, and develops a uniquely personal patina over time. Whether you're flowing through a sunrise practice, wandering through a weekend market, or simply resting in stillness, these pants move with you — quietly, gracefully, and with intention.</p>
+  </div>
+</section>
+
+<!-- Details Section -->
+<section class="details-section">
+  <div class="details-inner">
+    <h2>Product Details</h2>
+    <div class="details-grid">
+      <div class="detail-card">
+        <div class="detail-icon">📐</div>
+        <h3>SIZE &amp; FIT</h3>
+        <p>True to size with a relaxed, flowing silhouette.</p>
+        <ul>
+          <li>Rise: Mid-rise, sits at natural waist</li>
+          <li>Inseam: 29" (XS–S), 31" (M–L), 32" (XL)</li>
+          <li>Leg opening: 24" circumference</li>
+          <li>Model is 5'8" wearing size S</li>
+          <li>Designed for a loose, comfortable fit</li>
+        </ul>
+      </div>
+
+      <div class="detail-card">
+        <div class="detail-icon">🌿</div>
+        <h3>MATERIAL &amp; COMPOSITION</h3>
+        <p>Crafted from premium European flax linen.</p>
+        <ul>
+          <li>55% linen, 45% organic cotton blend</li>
+          <li>Medium-weight, breathable weave</li>
+          <li>Naturally temperature regulating</li>
+          <li>Pre-washed for softness</li>
+          <li>OEKO-TEX® certified, eco-friendly dyes</li>
+        </ul>
+      </div>
+
+      <div class="detail-card">
+        <div class="detail-icon">💧</div>
+        <h3>CARE INSTRUCTIONS</h3>
+        <p>Designed to age beautifully with gentle care.</p>
+        <ul>
+          <li>Machine wash cold on gentle cycle</li>
+          <li>Use mild detergent, avoid bleach</li>
+          <li>Tumble dry low or hang to dry</li>
+          <li>Warm iron while slightly damp</li>
+          <li>Do not dry clean</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+  <div class="features-inner">
+    <h2>Why You'll Love Them</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🌬</div>
+        <h4>Breathable Linen</h4>
+        <p>Natural fibers keep you cool and comfortable from sunrise practice to evening stroll.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧘</div>
+        <h4>Relaxed Fit</h4>
+        <p>Wide-leg silhouette moves with your body, never against it — perfect for any practice.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✨</div>
+        <h4>Versatile Style</h4>
+        <p>From the studio to the street, pair with a simple tee or an elegant tunic.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌱</div>
+        <h4>Sustainable Craft</h4>
+        <p>Ethically made in small batches with certified eco-friendly materials.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews Section -->
+<section class="reviews-section">
+  <div class="reviews-inner">
+    <h2>Customer Reviews</h2>
+    <div class="reviews-summary">
+      <div class="avg-rating">
+        <div class="avg-number">4.9</div>
+        <div class="avg-stars">★★★★★</div>
+        <div class="avg-count">Based on 248 reviews</div>
+      </div>
+      <div class="rating-bars">
+        <div class="bar-row"><span>5 ★</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span>218</span></div>
+        <div class="bar-row"><span>4 ★</span><div class="bar-track"><div class="bar-fill" style="width:9%"></div></div><span>22</span></div>
+        <div class="bar-row"><span>3 ★</span><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div><span>5</span></div>
+        <div class="bar-row"><span>2 ★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span>2</span></div>
+        <div class="bar-row"><span>1 ★</span><div class="bar-track"><div class="bar-fill" style="width:0.5%"></div></div><span>1</span></div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <span class="reviewer-name">Elena M.</span>
+        <span class="review-date">March 14, 2025</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">These pants are everything I hoped for. The linen is so soft and breathable — I wore them through a full 90-minute yoga flow and felt completely at ease. The fit is beautifully relaxed without looking sloppy. I've already ordered the lavender pair.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <span class="reviewer-name">Priya S.</span>
+        <span class="review-date">February 28, 2025</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">I practice tai chi every morning and these have become my absolute favorite. The drawstring stays put, the fabric moves with me, and they look elegant enough to wear out for coffee afterward. True to size — I'm a medium and it fits perfectly.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <span class="reviewer-name">Claire D.</span>
+        <span class="review-date">February 10, 2025</span>
+      </div>
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">Lovely quality and beautiful drape. The natural linen color is warm and versatile. Only giving 4 stars because they wrinkled a bit more than I expected out of the package, but after one wash they softened up perfectly. Worth every penny.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">ZenFlow™</div>
+      <p>Mindful clothing crafted for movement, stillness, and the quiet moments in between.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Instagram">Ig</a>
+        <a href="#" aria-label="Facebook">Fb</a>
+        <a href="#" aria-label="Pinterest">Pt</a>
+        <a href="#" aria-label="YouTube">Yt</a>
+      </div>
+    </div>
+
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Women</a></li>
+        <li><a href="#">Men</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping &amp; Returns</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Journal</a></li>
+      </ul>
+      <h4 style="margin-top:20px;">Newsletter</h4>
+      <p>Join our mindful community.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="Your email" aria-label="Email">
+        <button type="submit">Join</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 ZenFlow™. All rights reserved. Crafted with intention.
+  </div>
+</footer>
+
+</body>
+</html>

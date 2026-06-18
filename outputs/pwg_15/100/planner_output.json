@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML product showcase page for 'CRICKET HAVEN' brand. The page must contain EXACTLY five <img> tags total — no more, no less. The color palette uses sienna brown (#A0522D, #8B4513) and beige (#F5F5DC, #FAEBD7, #FFF8DC). Headings use 'Playfair Display' font, body text uses 'Open Sans' font (both loaded from Google Fonts).\n\nPAGE STRUCTURE:\n\n1. **HEADER**: Sticky navigation bar with the quoted brand name \"CRICKET HAVEN\" in large Playfair Display font, sienna brown color. Navigation links: Home, Products, About, Contact in Open Sans. Background: beige with subtle bottom border in sienna.\n\n2. **HERO / PRODUCT SHOWCASE SECTION**: Two-column layout. Left column features the source product image (path: source_images/100.jpg, width: 500px, height: 500px) with a soft beige background, rounded corners, and subtle shadow. Right column contains: product title 'Premium English Willow Cricket Bat' in Playfair Display sienna brown, price '$249.99' in large bold text, a detailed product description paragraph about the handcrafted cricket bat, feature bullet points (Grade 1 English Willow, Concave spine profile, Premium leather grip, Balance-optimized weight distribution), color selector (Natural, Tinted, Dark Stained), size selector (Harrogate, Short Blade, Long Blade), and two CTA buttons — 'Add to Cart' (sienna brown background, white text) and 'Buy Now' (outlined sienna brown button).\n\n3. **ROTATIONAL VIEW GALLERY SECTION**: Section titled '360° Product View' in Playfair Display. A two-column grid layout displaying 4 additional product images with descriptions. Each grid cell contains an image and a caption below it. The images are:\n   - (path: assets/product_view_45.png, width: 400px, height: 400px) with caption '45° Angle — Front Quarter View'\n   - (path: assets/product_view_90.png, width: 400px, height: 400px) with caption '90° Angle — Side Profile View'\n   - (path: assets/product_view_135.png, width: 400px, height: 400px) with caption '135° Angle — Rear Quarter View'\n   - (path: assets/product_view_180.png, width: 400px, height: 400px) with caption '180° Angle — Back View'\n   Grid has beige card backgrounds with sienna brown borders, 20px gap.\n\n4. **CUSTOMER TESTIMONIALS SECTION**: Section titled 'What Our Players Say' in Playfair Display. Three testimonial cards in a row, each with a star rating (5 stars), a quoted review text, customer name, and a small label like 'Verified Purchase'. Cards have beige background, sienna brown accent borders on the left side. Reviews highlight satisfaction with the bat's performance, balance, and craftsmanship.\n\n5. **FEATURES HIGHLIGHT SECTION**: Three-column layout with icons (using Unicode/emoji) showing key features: 'Hand-Selected Willow', 'Precision Balanced', 'Match-Ready Performance'. Each with a title and short description. Sienna brown headings, beige card backgrounds.\n\n6. **FOOTER**: Dark sienna brown background (#3E1F0D), beige text. Contains brand name 'CRICKET HAVEN', copyright notice, and social media links.\n\nCRITICAL: The page must contain EXACTLY 5 <img> tags. The first references source_images/100.jpg and the other four reference the assets paths listed above. Every <img> tag MUST include an exceptionally detailed alt attribute describing the product appearance, texture, color, angle, and context."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/product_view_45.png",
+            "context": {
+                "section": "Rotational View Gallery",
+                "role": "Product showcase — 45 degree rotational view",
+                "page_style": "Premium e-commerce product page, sienna brown and beige palette, elegant and refined"
+            },
+            "compiled_attributes": {
+                "visual_style": "Photorealistic product photography, studio shot",
+                "color_tone": "Warm natural tones, sienna brown and beige harmony",
+                "composition": "Centered product at 45-degree angle from front, clean background with subtle shadow",
+                "lighting": "Soft studio lighting with gentle highlights on the product surface"
+            },
+            "prompt": "A premium English willow cricket bat photographed at a 45-degree angle from the front, showing the front face partially and the side edge. The bat features natural light-colored willow wood grain texture with visible straight grain lines, a premium black leather grip with diagonal winding pattern, and a subtle brand sticker on the blade. The bat is positioned upright at a slight diagonal angle against a clean, soft beige gradient background. Soft studio lighting creates gentle shadows and highlights emphasizing the wood texture and craftsmanship. Professional product photography style, high resolution, sharp details.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_view_90.png",
+            "context": {
+                "section": "Rotational View Gallery",
+                "role": "Product showcase — 90 degree side profile view",
+                "page_style": "Premium e-commerce product page, sienna brown and beige palette, elegant and refined"
+            },
+            "compiled_attributes": {
+                "visual_style": "Photorealistic product photography, studio shot",
+                "color_tone": "Warm natural tones, sienna brown and beige harmony",
+                "composition": "Centered product in exact side profile view, clean background with subtle shadow",
+                "lighting": "Soft studio lighting emphasizing edge profile and spine contour"
+            },
+            "prompt": "A premium English willow cricket bat photographed in exact side profile view (90-degree rotation from front). The image shows the bat's edge profile clearly, revealing the concave spine design, the thickness of the blade edge, the swell position, and the toe shape. The willow wood shows natural grain patterns visible from the edge. The black leather grip with diagonal winding is visible at the top. The handle-to-blade junction is clearly visible showing the V-shaped splice. Clean soft beige gradient background. Professional product photography, sharp focus on the profile contours and edge thickness. Soft directional lighting from the left creates depth.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_view_135.png",
+            "context": {
+                "section": "Rotational View Gallery",
+                "role": "Product showcase — 135 degree rear quarter view",
+                "page_style": "Premium e-commerce product page, sienna brown and beige palette, elegant and refined"
+            },
+            "compiled_attributes": {
+                "visual_style": "Photorealistic product photography, studio shot",
+                "color_tone": "Warm natural tones, sienna brown and beige harmony",
+                "composition": "Centered product at 135-degree angle showing back-quarter perspective, clean background",
+                "lighting": "Soft studio lighting highlighting the back face and spine details"
+            },
+            "prompt": "A premium English willow cricket bat photographed at a 135-degree rotation from the original front view, showing the rear quarter perspective. The back of the bat blade is partially visible showing the spine ridge running along the center, the back face wood grain texture, and any back stickers or branding marks. The side edge is also partially visible showing blade thickness. The black leather grip with diagonal winding pattern is visible. Natural willow wood color with light golden-brown grain patterns. Clean soft beige gradient background. Professional product photography with soft studio lighting creating gentle shadows that emphasize the three-dimensional form and spine profile.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_view_180.png",
+            "context": {
+                "section": "Rotational View Gallery",
+                "role": "Product showcase — 180 degree back view",
+                "page_style": "Premium e-commerce product page, sienna brown and beige palette, elegant and refined"
+            },
+            "compiled_attributes": {
+                "visual_style": "Photorealistic product photography, studio shot",
+                "color_tone": "Warm natural tones, sienna brown and beige harmony",
+                "composition": "Centered product showing complete back face, clean background with subtle shadow",
+                "lighting": "Even soft studio lighting illuminating the full back surface evenly"
+            },
+            "prompt": "A premium English willow cricket bat photographed from the complete back view (180-degree rotation from front). The full back face of the bat blade is visible showing the central spine ridge, the natural willow wood grain patterns running vertically, and any back-side branding stickers or labels. The prominent raised spine runs from the handle junction down to the toe. The black leather grip with diagonal winding pattern is clearly visible at the top. The wood shows beautiful natural golden-brown color with straight grain lines characteristic of Grade 1 English willow. Clean soft beige gradient background. Professional product photography with even, soft studio lighting that illuminates the entire back surface uniformly, revealing the craftsmanship and wood quality.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/100.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. A series of images creating a uniform rotational view of the product on its vertical axis, smoothly turning 180 degrees from front to back. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage consists of sienna brown and beige, with 'Playfair Display' used for headings and 'Open Sans' for body text. The customer testimonials section presents reviews from users, highlighting their satisfaction and experiences with the product. The image gallery features a grid layout with images and descriptions arranged in a two-column format for easy viewing. The header includes the quoted text \"CRICKET HAVEN\" as the brand name. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

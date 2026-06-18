@@ -1,0 +1,15 @@
+{
+  "run_id": "20260617_064950",
+  "file_id": "122",
+  "project_dir": "outputs/pwg_15/122",
+  "user_prompt": "[Source product image: source_images/122.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For each image, the wok is consistently placed on a rustic, dark gray granite countertop, with a scattering of three fresh, vibrant green scallions and two small, bright red chili peppers always visible next to its base. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of white, black, and sage green with the font families Montserrat for body text and Playfair Display for headings. The header prominently features the brand name 'CulinaryCraft' and includes navigation links such as Home, Shop All, Recipes, Contact, and Cart. The header is fixed at the top of the page and spans the full width, providing a consistent navigation experience. One of the customer reviews includes the quoted text \"This wok has revolutionized my stir-fries!\" which is part of a testimonial. Output only the complete HTML code (no extra explanation or comments outside the HTML).",
+  "planning": {
+    "status": "ok"
+  },
+  "tasks": {
+    "total": 5,
+    "success": 5,
+    "failed": 0,
+    "failed_tasks": []
+  }
+}

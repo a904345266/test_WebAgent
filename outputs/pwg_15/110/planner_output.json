@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML product showcase page for 'Dice Emporium'. The page uses a primary color palette of purple (#6B21A8, #9333EA), white (#FFFFFF), and gray (#F3F4F6, #6B7280). Font families: 'Pacifico' for all headings, 'Merriweather' for body text (loaded from Google Fonts).\n\n**HEADER**: A sticky top navigation bar with a dark purple background. Left side displays the site name 'Dice Emporium' in Pacifico font, white color. Right side has navigation links: Home, Shop All, About Us, Contact — styled in white with hover underline effect in lighter purple.\n\n**HERO / MAIN PRODUCT SECTION**: A two-column layout (stacking on mobile). Left column contains the source product image displayed prominently (path: source_images/110.jpg, width: 100%, max-width: 550px, height: auto) with a subtle purple-tinted drop shadow and rounded corners. Right column contains: product title 'Celestial Dragon Dice Set' in Pacifico font (large, purple), price '$89.99' in bold gray, a detailed product description paragraph in Merriweather, color selector buttons (purple, blue, red, green circles), size selector buttons, 'Add to Cart' button (solid purple background, white text, rounded) and 'Buy Now' button (outlined purple, purple text). Include a star rating display (5 stars in purple/gold).\n\n**FEATURES SECTION**: A row of 4 feature cards with purple icon accents on white/gray background. Each card has an icon (using Unicode or CSS shapes, NOT img tags), a title, and short description. Features: 'Handcrafted Precision', 'Dragon Scale Mat Included', 'Antique Brass Tray', 'Premium Weighted Feel'.\n\n**IMAGE GALLERY SECTION**: Titled 'Glimpse the Brilliance: Detailed Views' in Pacifico font, centered, purple color. Below is a responsive CSS Grid gallery that adapts from 1 column on mobile to 2 columns on tablet to 4 columns on desktop. The grid contains exactly 5 images total:\n1. The source product image (path: source_images/110.jpg, width: 100%, height: 300px, object-fit: cover, rounded corners)\n2. Showcase image 1 (path: assets/showcase_1.png, width: 100%, height: 300px, object-fit: cover, rounded corners)\n3. Showcase image 2 (path: assets/showcase_2.png, width: 100%, height: 300px, object-fit: cover, rounded corners)\n4. Showcase image 3 (path: assets/showcase_3.png, width: 100%, height: 300px, object-fit: cover, rounded corners)\n5. Showcase image 4 (path: assets/showcase_4.png, width: 100%, height: 300px, object-fit: cover, rounded corners)\nEach image MUST have an exceptionally detailed alt attribute. Each gallery image has a subtle hover zoom effect (transform: scale(1.05) with overflow hidden on container).\n\n**REVIEWS SECTION**: A section with 3 customer review cards on a light gray background. Each card has a reviewer name, star rating, date, and review text in Merriweather font.\n\n**FOOTER**: Dark purple background, white text. Contains copyright notice, social media links (using text/Unicode), and secondary navigation links.\n\nCRITICAL CONSTRAINT: The page MUST contain EXACTLY five <img> tags in total — no more, no less. One for source_images/110.jpg in the hero section, and four for assets/showcase_1.png through assets/showcase_4.png in the gallery. The source image also appears in the gallery making 5 total <img> tags. No other <img> tags are permitted anywhere on the page. All decorative elements must use CSS, Unicode characters, or SVG inline — never <img> tags."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_1.png",
+            "context": {
+                "section": "product image gallery",
+                "role": "product showcase — top-down flat lay view",
+                "page_style": "premium gaming product page, purple/white/gray palette, elegant and dark"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark, rich, moody with purple ambient accents",
+                "composition": "top-down flat lay, centered product arrangement, negative space around edges",
+                "lighting": "soft directional studio lighting from upper right, subtle purple rim light"
+            },
+            "prompt": "A premium RPG dice set arranged in a beautiful fan/spread pattern on a meticulously crafted dark faux-leather gaming mat with a subtly embossed repeating dragon scale pattern. The dice are translucent purple and deep violet with gold metallic inlaid numbers, including a d20, d12, d10, d8, d6, and d4. A small antique brass dice tray is partially visible in the upper left corner of the frame. Top-down flat lay perspective. The dark leather mat shows fine craftsmanship with visible stitching at the edges. Dramatic yet soft studio lighting highlights the translucency of the dice and the texture of the dragon scale embossing. Photorealistic, high-end product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_2.png",
+            "context": {
+                "section": "product image gallery",
+                "role": "product showcase — close-up detail angle",
+                "page_style": "premium gaming product page, purple/white/gray palette, elegant and dark"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro product photography",
+                "color_tone": "dark with rich purple and gold highlights",
+                "composition": "close-up angled shot, shallow depth of field, product in sharp focus with bokeh background",
+                "lighting": "dramatic side lighting with warm gold accents and cool purple fill"
+            },
+            "prompt": "An extreme close-up angled view of a translucent purple d20 die resting on a dark faux-leather gaming mat with a subtly embossed repeating dragon scale pattern. The die shows intricate gold metallic numbers catching the light beautifully. The dragon scale texture of the mat is clearly visible in the background with fine detail. A small antique brass dice tray is partially visible in the upper left corner, slightly out of focus. Shallow depth of field creates a dreamy bokeh effect. The lighting emphasizes the translucency and internal facets of the die. Photorealistic macro photography, luxury product detail shot.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_3.png",
+            "context": {
+                "section": "product image gallery",
+                "role": "product showcase — lifestyle in-use angle",
+                "page_style": "premium gaming product page, purple/white/gray palette, elegant and dark"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle product photography",
+                "color_tone": "warm dark tones with purple and amber accents",
+                "composition": "three-quarter elevated angle, dynamic scattered arrangement, sense of motion",
+                "lighting": "warm ambient lighting with a purple accent glow, as if candlelit gaming session"
+            },
+            "prompt": "A dynamic lifestyle shot of a complete RPG dice set scattered artfully across a dark faux-leather gaming mat with a subtly embossed repeating dragon scale pattern. The dice appear to have just been rolled, with some resting on their edges suggesting recent movement. The set includes translucent purple, deep violet, and smoky gray dice with gold inlaid numbers. A small antique brass dice tray sits partially visible in the upper left corner with a couple of dice near it. The scene evokes an atmospheric tabletop gaming session. Three-quarter elevated camera angle. Warm, moody lighting with subtle purple ambient glow. Photorealistic, cinematic product photography.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_4.png",
+            "context": {
+                "section": "product image gallery",
+                "role": "product showcase — full set organized display",
+                "page_style": "premium gaming product page, purple/white/gray palette, elegant and dark"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic catalog-style product photography",
+                "color_tone": "dark and luxurious with purple, gold, and brass tones",
+                "composition": "slightly angled overhead view, neatly organized grid arrangement of all dice, clean and symmetrical",
+                "lighting": "even soft studio lighting with gentle purple-tinted highlights"
+            },
+            "prompt": "A complete set of seven RPG dice (d4, d6, d8, d10, d10-percentile, d12, d20) arranged in a neat, organized row/arc formation on a meticulously crafted dark faux-leather gaming mat with a subtly embossed repeating dragon scale pattern. Each die is a different shade of purple/violet, all translucent with gold metallic inlaid numbers. The dice are arranged from smallest (d4) to largest (d20) left to right. A small antique brass dice tray is partially visible in the upper left corner of the frame. The leather mat edges show premium craftsmanship with visible stitching. Slightly angled overhead perspective. Clean, even studio lighting with subtle purple ambient reflections. Photorealistic, premium catalog product photography.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/110.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, the product is consistently displayed on a meticulously crafted, dark faux-leather gaming mat with a subtly embossed, repeating dragon scale pattern, with an identically placed, small, antique brass dice tray partially visible in the upper left corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of purple, white, and gray, with 'Pacifico' font family for headings and 'Merriweather' for body text. The header prominently features the site name 'Dice Emporium' with navigation links such as Home, Shop All, About Us, and Contact. The product image gallery is arranged in a grid layout that adapts from one to four columns depending on screen size. \"Glimpse the Brilliance: Detailed Views\\ Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

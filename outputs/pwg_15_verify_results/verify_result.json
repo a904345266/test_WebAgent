@@ -1,0 +1,881 @@
+{
+  "summary": {
+    "total_samples": 15,
+    "passed_after_verification": 11,
+    "overall_pass_rate": 0.7333333333333333,
+    "avg_retries": 0.8666666666666667,
+    "by_type": {
+      "model": {
+        "total": 4,
+        "passed": 3,
+        "pass_rate": 0.75,
+        "avg_final_score": 3.0,
+        "avg_retries": 0.75
+      },
+      "background": {
+        "total": 7,
+        "passed": 7,
+        "pass_rate": 1.0,
+        "avg_final_score": 3.0,
+        "avg_retries": 0.0
+      },
+      "watermark": {
+        "total": 2,
+        "passed": 1,
+        "pass_rate": 0.5,
+        "avg_final_score": 2.5,
+        "avg_retries": 2.0
+      },
+      "viewpoint": {
+        "total": 2,
+        "passed": 0,
+        "pass_rate": 0.0,
+        "avg_final_score": 1.0,
+        "avg_retries": 3.0
+      }
+    }
+  },
+  "detailed_results": [
+    {
+      "index": 10,
+      "instruction_type": "model",
+      "instruction": "For every image in the series, the exact same photo-realistic model is featured, and each image shares an identical background featuring a dark wooden room divider, an antique-style table with a lamp, and a brown upholstered chair.",
+      "iterations": [
+        {
+          "attempt": 1,
+          "score": 3,
+          "passed": true,
+          "feedback": null,
+          "regenerated": []
+        }
+      ],
+      "final_score": 3,
+      "passed": true,
+      "total_retries": 0,
+      "regenerated_images": []
+    },
+    {
+      "index": 11,
+      "instruction_type": "background",
+      "instruction": "Across all images, the product is consistently placed on a woven, coarse sisal rug in a natural beige tone, with a portion of a tufted, vibrant olive green sofa visible and out of focus in the background.",
+      "iterations": [
+        {
+          "attempt": 1,
+          "score": 3,
+          "passed": true,
+          "feedback": null,
+          "regenerated": []
+        }
+      ],
+      "final_score": 3,
+      "passed": true,
+      "total_retries": 0,
+      "regenerated_images": []
+    },
+    {
+      "index": 17,
+      "instruction_type": "background",
+      "instruction": "For each image, the product is consistently presented on the exact same surface of a sleek, dark gray brushed metal desktop, accompanied by a single, identical, out-of-focus, minimalist black wireless charging pad positioned to the left.",
+      "iterations": [
+        {
+          "attempt": 1,
+          "score": 3,
+          "passed": true,
+          "feedback": null,
+          "regenerated": []
+        }
+      ],
+      "final_score": 3,
+      "passed": true,
+      "total_retries": 0,
+      "regenerated_images": []
+    },
+    {
+      "index": 21,
+      "instruction_type": "watermark",
+      "instruction": "Across all images, an identical solid white circular icon is consistently placed in the top-right corner.",
+      "iterations": [
+        {
+          "attempt": 1,
+          "score": 0,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The required solid white circular watermark is missing, incorrectly styled, improperly positioned, or inconsistent across the generated images.",
+            "specific_feedback": [
+              "Add a perfectly round, solid white circular icon to the top-right corner of every single generated image.",
+              "Ensure the circle is 100% solid white with no transparency, gradients, shadows, or borders.",
+              "Maintain strict consistency by using the exact same watermark (identical size, color, and opacity) in the exact same top-right position across all images in the set."
+            ],
+            "key_requirements": [
+              "The watermark must be a solid, fully opaque white circle.",
+              "The watermark must be positioned consistently in the top-right corner of every image.",
+              "The watermark must be absolutely identical in size, shape, color, and position across all images in the batch."
+            ]
+          },
+          "regenerated": [
+            {
+              "file": "assets/gallery_closeup.png",
+              "success": true
+            },
+            {
+              "file": "assets/gallery_grip.png",
+              "success": true
+            },
+            {
+              "file": "assets/gallery_tablet.png",
+              "success": true
+            },
+            {
+              "file": "assets/gallery_lifestyle.png",
+              "success": true
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "score": 3,
+          "passed": true,
+          "feedback": null,
+          "regenerated": []
+        }
+      ],
+      "final_score": 3,
+      "passed": true,
+      "total_retries": 1,
+      "regenerated_images": [
+        "assets/gallery_closeup.png",
+        "assets/gallery_grip.png",
+        "assets/gallery_tablet.png",
+        "assets/gallery_lifestyle.png"
+      ]
+    },
+    {
+      "index": 100,
+      "instruction_type": "viewpoint",
+      "instruction": "A series of images creating a uniform rotational view of the product on its vertical axis, smoothly turning 180 degrees from front to back.",
+      "iterations": [
+        {
+          "attempt": 1,
+          "score": 0,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The generated image sequence completely fails to depict a uniform rotational view on the vertical axis, lacking the required 180-degree front-to-back progression and smooth transitions.",
+            "specific_feedback": [
+              "Generate a sequence of images where the product rotates strictly around its vertical (Y) axis, ensuring the camera remains completely stationary.",
+              "Ensure the rotation covers exactly 180 degrees, starting from a clear frontal view and ending at a clear rear view, with intermediate frames showing consistent, uniform angular increments.",
+              "Maintain identical lighting, scale, focal length, and background across all frames so that the only changing variable is the product's physical orientation.",
+              "Eliminate any abrupt jumps, morphing, or perspective shifts between frames to ensure the transition is a smooth, logical, and progressive physical rotation."
+            ],
+            "key_requirements": [
+              "The product must rotate exclusively on its vertical axis without any tilting, panning, zooming, or camera movement.",
+              "The sequence must span exactly 180 degrees, progressing logically and sequentially from the front face to the back face.",
+              "The transition between consecutive images must be smooth, uniform, and physically plausible without any visual artifacts or morphing."
+            ]
+          },
+          "regenerated": [
+            {
+              "file": "assets/product_view_45.png",
+              "success": true
+            },
+            {
+              "file": "assets/product_view_90.png",
+              "success": true
+            },
+            {
+              "file": "assets/product_view_135.png",
+              "success": true
+            },
+            {
+              "file": "assets/product_view_180.png",
+              "success": true
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "score": 0,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The generated image sequence completely fails to depict a uniform rotational view on the vertical axis, lacking the required 180-degree front-to-back progression and smooth transitions.",
+            "specific_feedback": [
+              "Generate a sequence of images where the product rotates strictly around its vertical (Y) axis, ensuring the camera remains completely stationary.",
+              "Ensure the rotation covers exactly 180 degrees, starting from a clear frontal view and ending at a clear rear view, with intermediate frames showing consistent, uniform angular increments.",
+              "Maintain identical lighting, scale, focal length, and background across all frames so that the only changing variable is the product's physical orientation.",
+              "Eliminate any abrupt jumps, morphing, or perspective shifts between frames to ensure the transition is a smooth, logical, and progressive physical rotation."
+            ],
+            "key_requirements": [
+              "The product must rotate exclusively on its vertical axis without any tilting, panning, zooming, or camera movement.",
+              "The sequence must span exactly 180 degrees, progressing logically and sequentially from the front face to the back face.",
+              "The transition between consecutive images must be smooth, uniform, and physically plausible without any visual artifacts or morphing."
+            ]
+          },
+          "regenerated": [
+            {
+              "file": "assets/product_view_45.png",
+              "success": false
+            },
+            {
+              "file": "assets/product_view_90.png",
+              "success": true
+            },
+            {
+              "file": "assets/product_view_135.png",
+              "success": true
+            },
+            {
+              "file": "assets/product_view_180.png",
+              "success": true
+            }
+          ]
+        },
+        {
+          "attempt": 3,
+          "score": 0,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The generated image sequence completely fails to depict a uniform rotational view on the vertical axis, lacking the required 180-degree front-to-back progression and smooth transitions.",
+            "specific_feedback": [
+              "Generate a sequence of images where the product rotates strictly around its vertical (Y) axis, ensuring the camera remains completely stationary.",
+              "Ensure the rotation covers exactly 180 degrees, starting from a clear frontal view and ending at a clear rear view, with intermediate frames showing consistent, uniform angular increments.",
+              "Maintain identical lighting, scale, focal length, and background across all frames so that the only changing variable is the product's physical orientation.",
+              "Eliminate any abrupt jumps, morphing, or perspective shifts between frames to ensure the transition is a smooth, logical, and progressive physical rotation."
+            ],
+            "key_requirements": [
+              "The product must rotate exclusively on its vertical axis without any tilting, panning, zooming, or camera movement.",
+              "The sequence must span exactly 180 degrees, progressing logically and sequentially from the front face to the back face.",
+              "The transition between consecutive images must be smooth, uniform, and physically plausible without any visual artifacts or morphing."
+            ]
+          },
+          "regenerated": [
+            {
+              "file": "assets/product_view_45.png",
+              "success": true
+            },
+            {
+              "file": "assets/product_view_90.png",
+              "success": true
+            },
+            {
+              "file": "assets/product_view_135.png",
+              "success": true
+            },
+            {
+              "file": "assets/product_view_180.png",
+              "success": true
+            }
+          ]
+        },
+        {
+          "attempt": 4,
+          "score": 0,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The generated image sequence completely fails to depict a uniform rotational view on the vertical axis, lacking the required 180-degree front-to-back progression and smooth transitions.",
+            "specific_feedback": [
+              "Generate a sequence of images where the product rotates strictly around its vertical (Y) axis, ensuring the camera remains completely stationary.",
+              "Ensure the rotation covers exactly 180 degrees, starting from a clear frontal view and ending at a clear rear view, with intermediate frames showing consistent, uniform angular increments.",
+              "Maintain identical lighting, scale, focal length, and background across all frames so that the only changing variable is the product's physical orientation.",
+              "Eliminate any abrupt jumps, morphing, or perspective shifts between frames to ensure the transition is a smooth, logical, and progressive physical rotation."
+            ],
+            "key_requirements": [
+              "The product must rotate exclusively on its vertical axis without any tilting, panning, zooming, or camera movement.",
+              "The sequence must span exactly 180 degrees, progressing logically and sequentially from the front face to the back face.",
+              "The transition between consecutive images must be smooth, uniform, and physically plausible without any visual artifacts or morphing."
+            ]
+          },
+          "regenerated": []
+        }
+      ],
+      "final_score": 0,
+      "passed": false,
+      "total_retries": 3,
+      "regenerated_images": [
+        "assets/product_view_45.png",
+        "assets/product_view_90.png",
+        "assets/product_view_135.png",
+        "assets/product_view_180.png",
+        "assets/product_view_90.png",
+        "assets/product_view_135.png",
+        "assets/product_view_180.png",
+        "assets/product_view_45.png",
+        "assets/product_view_90.png",
+        "assets/product_view_135.png",
+        "assets/product_view_180.png"
+      ]
+    },
+    {
+      "index": 101,
+      "instruction_type": "background",
+      "instruction": "In every image, the product is consistently presented on the exact same light beige upholstered sofa with a light-grained wooden frame, with a large, vibrant green tropical plant in a natural wooden planter box positioned immediately to its left.",
+      "iterations": [
+        {
+          "attempt": 1,
+          "score": 3,
+          "passed": true,
+          "feedback": null,
+          "regenerated": []
+        }
+      ],
+      "final_score": 3,
+      "passed": true,
+      "total_retries": 0,
+      "regenerated_images": []
+    },
+    {
+      "index": 103,
+      "instruction_type": "model",
+      "instruction": "The same live model demonstrates this clothing item with different movements and poses.",
+      "iterations": [
+        {
+          "attempt": 1,
+          "score": 1,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The generated images fail to use the exact same live model across the set, resulting in inconsistent facial features, body types, and hair, while also lacking the dynamic movements and poses required to properly demonstrate the clothing.",
+            "specific_feedback": [
+              "Lock the model's identity: Ensure the facial features, skin tone, hair style, and body proportions are 100% identical across every single image in the set.",
+              "Introduce distinct, natural movements: Generate varied poses such as walking, turning, sitting, or reaching to show how the clothing drapes and fits in motion.",
+              "Ensure photorealism: The model must appear as a real, live human being, avoiding any mannequin-like stiffness, AI artifacts, or unnatural proportions.",
+              "Highlight the garment: Ensure the different poses specifically showcase the key design elements, fit, and fabric movement of the clothing item."
+            ],
+            "key_requirements": [
+              "The model must be the EXACT SAME person across all images with absolutely no changes to facial features, hair, skin tone, or body type.",
+              "The model must be a photorealistic, live human being, not a mannequin, mannequin-like figure, or stylized character.",
+              "The model must demonstrate the clothing item using a variety of different, natural movements and poses to showcase the garment's fit and drape."
+            ]
+          },
+          "regenerated": [
+            {
+              "file": "assets/showcase_1.png",
+              "success": false
+            },
+            {
+              "file": "assets/showcase_2.png",
+              "success": false
+            },
+            {
+              "file": "assets/showcase_3.png",
+              "success": false
+            },
+            {
+              "file": "assets/showcase_4.png",
+              "success": false
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "score": 1,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The generated images fail to use the exact same live model across the set, resulting in inconsistent facial features, body types, and hair, while also lacking the dynamic movements and poses required to properly demonstrate the clothing.",
+            "specific_feedback": [
+              "Lock the model's identity: Ensure the facial features, skin tone, hair style, and body proportions are 100% identical across every single image in the set.",
+              "Introduce distinct, natural movements: Generate varied poses such as walking, turning, sitting, or reaching to show how the clothing drapes and fits in motion.",
+              "Ensure photorealism: The model must appear as a real, live human being, avoiding any mannequin-like stiffness, AI artifacts, or unnatural proportions.",
+              "Highlight the garment: Ensure the different poses specifically showcase the key design elements, fit, and fabric movement of the clothing item."
+            ],
+            "key_requirements": [
+              "The model must be the EXACT SAME person across all images with absolutely no changes to facial features, hair, skin tone, or body type.",
+              "The model must be a photorealistic, live human being, not a mannequin, mannequin-like figure, or stylized character.",
+              "The model must demonstrate the clothing item using a variety of different, natural movements and poses to showcase the garment's fit and drape."
+            ]
+          },
+          "regenerated": [
+            {
+              "file": "assets/showcase_1.png",
+              "success": false
+            },
+            {
+              "file": "assets/showcase_2.png",
+              "success": false
+            },
+            {
+              "file": "assets/showcase_3.png",
+              "success": false
+            },
+            {
+              "file": "assets/showcase_4.png",
+              "success": false
+            }
+          ]
+        },
+        {
+          "attempt": 3,
+          "score": 1,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The generated images fail to use the exact same live model across the set, resulting in inconsistent facial features, body types, and hair, while also lacking the dynamic movements and poses required to properly demonstrate the clothing.",
+            "specific_feedback": [
+              "Lock the model's identity: Ensure the facial features, skin tone, hair style, and body proportions are 100% identical across every single image in the set.",
+              "Introduce distinct, natural movements: Generate varied poses such as walking, turning, sitting, or reaching to show how the clothing drapes and fits in motion.",
+              "Ensure photorealism: The model must appear as a real, live human being, avoiding any mannequin-like stiffness, AI artifacts, or unnatural proportions.",
+              "Highlight the garment: Ensure the different poses specifically showcase the key design elements, fit, and fabric movement of the clothing item."
+            ],
+            "key_requirements": [
+              "The model must be the EXACT SAME person across all images with absolutely no changes to facial features, hair, skin tone, or body type.",
+              "The model must be a photorealistic, live human being, not a mannequin, mannequin-like figure, or stylized character.",
+              "The model must demonstrate the clothing item using a variety of different, natural movements and poses to showcase the garment's fit and drape."
+            ]
+          },
+          "regenerated": [
+            {
+              "file": "assets/showcase_1.png",
+              "success": false
+            },
+            {
+              "file": "assets/showcase_2.png",
+              "success": false
+            },
+            {
+              "file": "assets/showcase_3.png",
+              "success": false
+            },
+            {
+              "file": "assets/showcase_4.png",
+              "success": false
+            }
+          ]
+        },
+        {
+          "attempt": 4,
+          "score": 1,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The generated images fail to use the exact same live model across the set, resulting in inconsistent facial features, body types, and hair, while also lacking the dynamic movements and poses required to properly demonstrate the clothing.",
+            "specific_feedback": [
+              "Lock the model's identity: Ensure the facial features, skin tone, hair style, and body proportions are 100% identical across every single image in the set.",
+              "Introduce distinct, natural movements: Generate varied poses such as walking, turning, sitting, or reaching to show how the clothing drapes and fits in motion.",
+              "Ensure photorealism: The model must appear as a real, live human being, avoiding any mannequin-like stiffness, AI artifacts, or unnatural proportions.",
+              "Highlight the garment: Ensure the different poses specifically showcase the key design elements, fit, and fabric movement of the clothing item."
+            ],
+            "key_requirements": [
+              "The model must be the EXACT SAME person across all images with absolutely no changes to facial features, hair, skin tone, or body type.",
+              "The model must be a photorealistic, live human being, not a mannequin, mannequin-like figure, or stylized character.",
+              "The model must demonstrate the clothing item using a variety of different, natural movements and poses to showcase the garment's fit and drape."
+            ]
+          },
+          "regenerated": []
+        }
+      ],
+      "final_score": 1,
+      "passed": false,
+      "total_retries": 3,
+      "regenerated_images": []
+    },
+    {
+      "index": 106,
+      "instruction_type": "viewpoint",
+      "instruction": "A continuous sequence of images showing a single intricately carved, spherical object uniformly rotating 180 degrees from its current front view to a direct back view against a simple, neutral background.",
+      "iterations": [
+        {
+          "attempt": 1,
+          "score": 2,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The image sequence fails to accurately depict a smooth, uniform 180-degree rotation of a single intricately carved spherical object, likely suffering from morphing artifacts, inconsistent rotation angles, or background inconsistencies.",
+            "specific_feedback": [
+              "Ensure the spherical object maintains its exact intricate carving details and structural identity throughout the entire sequence without morphing, disappearing, or changing shape.",
+              "Enforce a strict, uniform 180-degree rotation along the vertical axis, starting precisely at the front view and ending exactly at the direct back view.",
+              "Maintain a consistent, simple, and neutral background (such as solid light gray or white) across all frames, avoiding any distracting elements or shifting lighting.",
+              "Improve the temporal consistency and smoothness of the transition between frames to eliminate jitter, warping, or unnatural perspective shifts during the rotation."
+            ],
+            "key_requirements": [
+              "The object must remain a single, intricately carved sphere with perfectly consistent details across all frames.",
+              "The viewpoint change must be a precise, uniform 180-degree rotation from the front view to the direct back view.",
+              "The background must remain simple, neutral, and completely static throughout the sequence.",
+              "The transition between frames must be smooth, logical, and progressive without any morphing or jitter artifacts."
+            ]
+          },
+          "regenerated": [
+            {
+              "file": "assets/rotate_45deg.png",
+              "success": true
+            },
+            {
+              "file": "assets/rotate_90deg.png",
+              "success": true
+            },
+            {
+              "file": "assets/rotate_135deg.png",
+              "success": true
+            },
+            {
+              "file": "assets/rotate_180deg.png",
+              "success": true
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "score": 2,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The image sequence fails to accurately depict a smooth, uniform 180-degree rotation of a single intricately carved spherical object, likely suffering from morphing artifacts, inconsistent rotation angles, or background inconsistencies.",
+            "specific_feedback": [
+              "Ensure the spherical object maintains its exact intricate carving details and structural identity throughout the entire sequence without morphing, disappearing, or changing shape.",
+              "Enforce a strict, uniform 180-degree rotation along the vertical axis, starting precisely at the front view and ending exactly at the direct back view.",
+              "Maintain a consistent, simple, and neutral background (such as solid light gray or white) across all frames, avoiding any distracting elements or shifting lighting.",
+              "Improve the temporal consistency and smoothness of the transition between frames to eliminate jitter, warping, or unnatural perspective shifts during the rotation."
+            ],
+            "key_requirements": [
+              "The object must remain a single, intricately carved sphere with perfectly consistent details across all frames.",
+              "The viewpoint change must be a precise, uniform 180-degree rotation from the front view to the direct back view.",
+              "The background must remain simple, neutral, and completely static throughout the sequence.",
+              "The transition between frames must be smooth, logical, and progressive without any morphing or jitter artifacts."
+            ]
+          },
+          "regenerated": [
+            {
+              "file": "assets/rotate_45deg.png",
+              "success": true
+            },
+            {
+              "file": "assets/rotate_90deg.png",
+              "success": true
+            },
+            {
+              "file": "assets/rotate_135deg.png",
+              "success": true
+            },
+            {
+              "file": "assets/rotate_180deg.png",
+              "success": true
+            }
+          ]
+        },
+        {
+          "attempt": 3,
+          "score": 1,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The generated sequence fails to demonstrate a continuous, smooth 180-degree rotation of a single intricately carved sphere, suffering from object morphing, inconsistent viewpoint progression, and a lack of uniform transition.",
+            "specific_feedback": [
+              "Ensure the object remains a single, consistently designed intricately carved sphere throughout the entire sequence without morphing, changing shape, or altering its carving details between frames.",
+              "Implement a strict, uniform 180-degree horizontal rotation, starting exactly at the front view and ending exactly at the direct back view, with mathematically even angular increments between each frame.",
+              "Maintain a simple, neutral, and completely static background across all frames to prevent visual distractions and ensure the rotation is the sole focus.",
+              "Generate a sufficient density of intermediate frames to guarantee a smooth, logical, and progressive transition, avoiding any sudden viewpoint jumps or temporal inconsistencies."
+            ],
+            "key_requirements": [
+              "The object must be a single, intricately carved sphere that maintains exact structural and textural consistency across all frames in the sequence.",
+              "The viewpoint must rotate exactly 180 degrees from the front view to the direct back view in a continuous, uniform, and progressive manner.",
+              "The background must remain simple, neutral, and completely static throughout the entire image sequence."
+            ]
+          },
+          "regenerated": [
+            {
+              "file": "assets/rotate_45deg.png",
+              "success": false
+            },
+            {
+              "file": "assets/rotate_90deg.png",
+              "success": false
+            },
+            {
+              "file": "assets/rotate_135deg.png",
+              "success": true
+            },
+            {
+              "file": "assets/rotate_180deg.png",
+              "success": true
+            }
+          ]
+        },
+        {
+          "attempt": 4,
+          "score": 2,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The image sequence fails to accurately depict a smooth, uniform 180-degree rotation of a single intricately carved spherical object, likely suffering from morphing artifacts, inconsistent rotation angles, or background inconsistencies.",
+            "specific_feedback": [
+              "Ensure the spherical object maintains its exact intricate carving details and structural identity throughout the entire sequence without morphing, disappearing, or changing shape.",
+              "Enforce a strict, uniform 180-degree rotation along the vertical axis, starting precisely at the front view and ending exactly at the direct back view.",
+              "Maintain a consistent, simple, and neutral background (such as solid light gray or white) across all frames, avoiding any distracting elements or shifting lighting.",
+              "Improve the temporal consistency and smoothness of the transition between frames to eliminate jitter, warping, or unnatural perspective shifts during the rotation."
+            ],
+            "key_requirements": [
+              "The object must remain a single, intricately carved sphere with perfectly consistent details across all frames.",
+              "The viewpoint change must be a precise, uniform 180-degree rotation from the front view to the direct back view.",
+              "The background must remain simple, neutral, and completely static throughout the sequence.",
+              "The transition between frames must be smooth, logical, and progressive without any morphing or jitter artifacts."
+            ]
+          },
+          "regenerated": []
+        }
+      ],
+      "final_score": 2,
+      "passed": false,
+      "total_retries": 3,
+      "regenerated_images": [
+        "assets/rotate_45deg.png",
+        "assets/rotate_90deg.png",
+        "assets/rotate_135deg.png",
+        "assets/rotate_180deg.png",
+        "assets/rotate_45deg.png",
+        "assets/rotate_90deg.png",
+        "assets/rotate_135deg.png",
+        "assets/rotate_180deg.png",
+        "assets/rotate_135deg.png",
+        "assets/rotate_180deg.png"
+      ]
+    },
+    {
+      "index": 107,
+      "instruction_type": "background",
+      "instruction": "In every image, the product hangs from the exact same rustic wooden clothes hanger, positioned consistently against a backdrop of dark, vertically aligned reclaimed barn wood planks with visible grain and knots.",
+      "iterations": [
+        {
+          "attempt": 1,
+          "score": 3,
+          "passed": true,
+          "feedback": null,
+          "regenerated": []
+        }
+      ],
+      "final_score": 3,
+      "passed": true,
+      "total_retries": 0,
+      "regenerated_images": []
+    },
+    {
+      "index": 110,
+      "instruction_type": "background",
+      "instruction": "Across all images, the product is consistently displayed on a meticulously crafted, dark faux-leather gaming mat with a subtly embossed, repeating dragon scale pattern, with an identically placed, small, antique brass dice tray partially visible in the upper left corner.",
+      "iterations": [
+        {
+          "attempt": 1,
+          "score": 3,
+          "passed": true,
+          "feedback": null,
+          "regenerated": []
+        }
+      ],
+      "final_score": 3,
+      "passed": true,
+      "total_retries": 0,
+      "regenerated_images": []
+    },
+    {
+      "index": 113,
+      "instruction_type": "background",
+      "instruction": "In every image, the product is consistently presented on a uniform, textured craft paper surface in a muted sage green, with a single, perfectly coiled, natural twine loop positioned subtly in the upper left corner.",
+      "iterations": [
+        {
+          "attempt": 1,
+          "score": 3,
+          "passed": true,
+          "feedback": null,
+          "regenerated": []
+        }
+      ],
+      "final_score": 3,
+      "passed": true,
+      "total_retries": 0,
+      "regenerated_images": []
+    },
+    {
+      "index": 117,
+      "instruction_type": "watermark",
+      "instruction": "Across all images in the series, an identical semi-transparent white oval shape is consistently placed in the top-right corner.",
+      "iterations": [
+        {
+          "attempt": 1,
+          "score": 0,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The required semi-transparent white oval watermark is either completely missing, incorrectly styled, placed in the wrong position, or inconsistent across the image series, resulting in a complete failure to meet the visual content instruction.",
+            "specific_feedback": [
+              "Add a distinct oval shape to the top-right corner of every single image in the series.",
+              "Ensure the oval shape is filled with a pure white color and set to a semi-transparent opacity (e.g., 40-50% opacity) so the underlying image is partially visible through it.",
+              "Strictly enforce identical dimensions, exact coordinates, and opacity levels for the oval watermark across all images in the series.",
+              "Remove any existing incorrect watermarks (e.g., circles, rectangles, solid colors, or watermarks in other corners) before applying the correct one."
+            ],
+            "key_requirements": [
+              "Every image in the series must contain the watermark; no images can be missing it.",
+              "The watermark must be strictly an oval shape, not a perfect circle or any other geometric shape.",
+              "The watermark must be white and semi-transparent.",
+              "The watermark must be positioned exclusively in the top-right corner of the image.",
+              "The watermark's size, exact position, shape, and transparency must be absolutely identical across all images in the series."
+            ]
+          },
+          "regenerated": [
+            {
+              "file": "assets/gallery_closeup.png",
+              "success": false
+            },
+            {
+              "file": "assets/gallery_inuse.png",
+              "success": true
+            },
+            {
+              "file": "assets/gallery_angle.png",
+              "success": true
+            },
+            {
+              "file": "assets/gallery_lifestyle.png",
+              "success": false
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "score": 2,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The semi-transparent white oval watermark is either missing, incorrectly styled, improperly positioned, or inconsistent across the generated image series.",
+            "specific_feedback": [
+              "Place a pure white oval shape strictly in the top-right corner of every single image in the series.",
+              "Adjust the opacity of the oval watermark to be distinctly semi-transparent (e.g., 30-50% opacity) so it is not fully opaque.",
+              "Ensure the shape is a true oval and not a circle, rectangle, or irregular blob.",
+              "Ensure the watermark is absolutely identical across all images in the series, maintaining the exact same dimensions, opacity, and shape in every frame."
+            ],
+            "key_requirements": [
+              "Every image in the series must contain a semi-transparent white oval watermark.",
+              "The watermark must be consistently positioned in the top-right corner of each image.",
+              "The watermark must be 100% identical in size, shape, color, and transparency across the entire image series."
+            ]
+          },
+          "regenerated": [
+            {
+              "file": "assets/gallery_closeup.png",
+              "success": false
+            },
+            {
+              "file": "assets/gallery_inuse.png",
+              "success": true
+            },
+            {
+              "file": "assets/gallery_angle.png",
+              "success": true
+            },
+            {
+              "file": "assets/gallery_lifestyle.png",
+              "success": false
+            }
+          ]
+        },
+        {
+          "attempt": 3,
+          "score": 2,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The semi-transparent white oval watermark is either missing, incorrectly styled, improperly positioned, or inconsistent across the generated image series.",
+            "specific_feedback": [
+              "Place a pure white oval shape strictly in the top-right corner of every single image in the series.",
+              "Adjust the opacity of the oval watermark to be distinctly semi-transparent (e.g., 30-50% opacity) so it is not fully opaque.",
+              "Ensure the shape is a true oval and not a circle, rectangle, or irregular blob.",
+              "Ensure the watermark is absolutely identical across all images in the series, maintaining the exact same dimensions, opacity, and shape in every frame."
+            ],
+            "key_requirements": [
+              "Every image in the series must contain a semi-transparent white oval watermark.",
+              "The watermark must be consistently positioned in the top-right corner of each image.",
+              "The watermark must be 100% identical in size, shape, color, and transparency across the entire image series."
+            ]
+          },
+          "regenerated": [
+            {
+              "file": "assets/gallery_closeup.png",
+              "success": false
+            },
+            {
+              "file": "assets/gallery_inuse.png",
+              "success": true
+            },
+            {
+              "file": "assets/gallery_angle.png",
+              "success": false
+            },
+            {
+              "file": "assets/gallery_lifestyle.png",
+              "success": false
+            }
+          ]
+        },
+        {
+          "attempt": 4,
+          "score": 2,
+          "passed": false,
+          "feedback": {
+            "overall_issue": "The semi-transparent white oval watermark is either missing, incorrectly styled, improperly positioned, or inconsistent across the generated image series.",
+            "specific_feedback": [
+              "Place a pure white oval shape strictly in the top-right corner of every single image in the series.",
+              "Adjust the opacity of the oval watermark to be distinctly semi-transparent (e.g., 30-50% opacity) so it is not fully opaque.",
+              "Ensure the shape is a true oval and not a circle, rectangle, or irregular blob.",
+              "Ensure the watermark is absolutely identical across all images in the series, maintaining the exact same dimensions, opacity, and shape in every frame."
+            ],
+            "key_requirements": [
+              "Every image in the series must contain a semi-transparent white oval watermark.",
+              "The watermark must be consistently positioned in the top-right corner of each image.",
+              "The watermark must be 100% identical in size, shape, color, and transparency across the entire image series."
+            ]
+          },
+          "regenerated": []
+        }
+      ],
+      "final_score": 2,
+      "passed": false,
+      "total_retries": 3,
+      "regenerated_images": [
+        "assets/gallery_inuse.png",
+        "assets/gallery_angle.png",
+        "assets/gallery_inuse.png",
+        "assets/gallery_angle.png",
+        "assets/gallery_inuse.png"
+      ]
+    },
+    {
+      "index": 122,
+      "instruction_type": "background",
+      "instruction": "For each image, the wok is consistently placed on a rustic, dark gray granite countertop, with a scattering of three fresh, vibrant green scallions and two small, bright red chili peppers always visible next to its base.",
+      "iterations": [
+        {
+          "attempt": 1,
+          "score": 3,
+          "passed": true,
+          "feedback": null,
+          "regenerated": []
+        }
+      ],
+      "final_score": 3,
+      "passed": true,
+      "total_retries": 0,
+      "regenerated_images": []
+    },
+    {
+      "index": 148,
+      "instruction_type": "model",
+      "instruction": "Each image features a real-life model, showing his face and wearing these jeans, posing in different positions to showcase it.",
+      "iterations": [
+        {
+          "attempt": 1,
+          "score": 5,
+          "passed": true,
+          "feedback": null,
+          "regenerated": []
+        }
+      ],
+      "final_score": 5,
+      "passed": true,
+      "total_retries": 0,
+      "regenerated_images": []
+    },
+    {
+      "index": 220,
+      "instruction_type": "model",
+      "instruction": "Each image features a real-life model, showing his face and wearing the leggings, posing in different positions to showcase it.",
+      "iterations": [
+        {
+          "attempt": 1,
+          "score": 3,
+          "passed": true,
+          "feedback": null,
+          "regenerated": []
+        }
+      ],
+      "final_score": 3,
+      "passed": true,
+      "total_retries": 0,
+      "regenerated_images": []
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML page for the product 'ZenFlow™ Linen Tai Chi Pants'. The page must contain exactly 5 <img> tags total. The primary color palette uses shades of purple (#6B4C9A, #8B6DB0, #E8DFF5), white (#FFFFFF, #F9F7FC), and gray (#4A4A4A, #7A7A7A, #D1D1D1). Use Google Fonts: 'Playfair Display' for headings and 'Open Sans' for body text.\n\nPAGE STRUCTURE:\n\n1. **Header/Navigation Bar**: Fixed top nav with logo text 'ZenFlow™' in Playfair Display, navigation links (Shop, About, Contact), and a cart icon. Background: white with subtle purple bottom border.\n\n2. **Breadcrumb**: Simple breadcrumb navigation (Home > Women > Pants > Tai Chi Pants) in gray text.\n\n3. **Main Product Section** (two-column layout for larger screens, stacked on mobile):\n   - LEFT COLUMN (50% width): Image gallery with the main product image displayed large, and 4 thumbnail images below in a row. The 5 <img> tags are:\n     - img 1: Main product image (source_images/107.jpg) displayed at approximately 600px width, 750px height\n     - img 2: Side view (assets/product_side.png) thumbnail at 140px x 175px\n     - img 3: Back view (assets/product_back.png) thumbnail at 140px x 175px\n     - img 4: Detail close-up (assets/product_detail.png) thumbnail at 140px x 175px\n     - img 5: Styled/artistic view (assets/product_styled.png) thumbnail at 140px x 175px\n   - RIGHT COLUMN (50% width): Product info including:\n     - The quoted text as a prominent heading: \"ZenFlow™ Linen Tai Chi Pants for Women: Ultimate Comfort & Style\" in Playfair Display, dark purple\n     - Price: $89.99 with a strikethrough original price of $119.99\n     - Star rating (5 stars) with review count\n     - Color selector (options: Natural Linen, Soft Lavender, Charcoal Gray) with visual swatches\n     - Size selector (XS, S, M, L, XL) as clickable buttons\n     - Quantity selector with +/- buttons\n     - Two CTA buttons: 'Add to Cart' (solid purple background, white text) and 'Buy Now' (outlined purple, purple text)\n     - Short feature highlights with checkmark icons\n     - Shipping & returns info\n\n4. **Product Description Section**: Full-width section with light gray background (#F9F7FC). Contains the quoted text again as a section header. Three paragraphs of detailed description about the pants, their philosophy, and craftsmanship.\n\n5. **Product Details Section**: Structured information panel with three columns or accordion-style sections:\n   - SIZE & FIT: Detailed measurements and fit description\n   - MATERIAL & COMPOSITION: Fabric details (premium linen blend, etc.)\n   - CARE INSTRUCTIONS: Washing, drying, ironing guidelines\n   Each with relevant icons and detailed text.\n\n6. **Features Section**: Grid of 4 feature cards with icons, each highlighting a key benefit (Breathable Linen, Relaxed Fit, Versatile Style, Sustainable Craft). Cards have white background with subtle purple accents.\n\n7. **Reviews Section**: Customer review summary with average rating, rating breakdown bars, and 3 sample customer reviews with names, dates, star ratings, and review text.\n\n8. **Footer**: Dark purple/charcoal background with columns for Shop, Support, Company info, newsletter signup, and social media links. White and light gray text.\n\nALL 5 <img> TAGS MUST HAVE EXCEPTIONALLY DETAILED alt ATTRIBUTES describing the product appearance, texture, color, angle, hanger, and barn wood backdrop. No other <img> tags are permitted anywhere on the page. Use CSS only (no external dependencies except Google Fonts). Make it fully responsive."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/product_side.png",
+            "context": {
+                "section": "product gallery thumbnail",
+                "role": "product showcase - side angle view",
+                "page_style": "elegant, natural, rustic-modern product page with purple/white/gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm muted tones with dark wood and soft fabric colors",
+                "composition": "centered product hanging vertically, side profile angle, negative space around product",
+                "lighting": "soft directional studio lighting with gentle shadows highlighting fabric texture"
+            },
+            "prompt": "A pair of women's ZenFlow Linen Tai Chi pants hanging on a rustic wooden clothes hanger against a backdrop of dark, vertically aligned reclaimed barn wood planks with visible grain, knots, and weathered texture. Side profile view showing the relaxed, wide-leg silhouette of the pants. The pants are made of soft, natural linen fabric in a light beige/natural linen color with a comfortable elastic waistband and flowing wide legs. The wooden hanger is a classic rustic style with visible wood grain. The barn wood background is dark brown/charcoal with natural imperfections. Professional product photography, clean and elegant presentation.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/product_back.png",
+            "context": {
+                "section": "product gallery thumbnail",
+                "role": "product showcase - back view",
+                "page_style": "elegant, natural, rustic-modern product page with purple/white/gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm muted tones with dark wood and soft fabric colors",
+                "composition": "centered product hanging vertically, rear view angle, negative space around product",
+                "lighting": "soft directional studio lighting with gentle shadows highlighting fabric drape"
+            },
+            "prompt": "A pair of women's ZenFlow Linen Tai Chi pants hanging on a rustic wooden clothes hanger against a backdrop of dark, vertically aligned reclaimed barn wood planks with visible grain, knots, and weathered texture. Back/rear view showing the back of the pants with the elastic waistband detail, relaxed fit through the hips, and flowing wide legs draping naturally. The pants are made of soft, natural linen fabric in a light beige/natural linen color. The wooden hanger is a classic rustic style with visible wood grain. The barn wood background is dark brown/charcoal with natural imperfections. Professional product photography, clean and elegant presentation.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/product_detail.png",
+            "context": {
+                "section": "product gallery thumbnail",
+                "role": "product showcase - detail/close-up view",
+                "page_style": "elegant, natural, rustic-modern product page with purple/white/gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography with macro detail",
+                "color_tone": "warm muted tones with emphasis on fabric texture",
+                "composition": "close-up cropped view focusing on waistband and upper fabric detail, shallow depth of field",
+                "lighting": "soft natural side lighting emphasizing linen weave texture and fabric quality"
+            },
+            "prompt": "A close-up detail view of women's ZenFlow Linen Tai Chi pants hanging on a rustic wooden clothes hanger against a backdrop of dark, vertically aligned reclaimed barn wood planks with visible grain and knots. The image focuses on the waistband area and upper portion of the pants, showing the elastic gathered waistband detail, the natural linen fabric texture with visible weave pattern, and the soft drape of the material. The pants are in a light beige/natural linen color. The wooden hanger hook is partially visible at the top. The barn wood background is slightly blurred due to close focus on the product. Professional product photography highlighting material quality and craftsmanship details.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/product_styled.png",
+            "context": {
+                "section": "product gallery thumbnail",
+                "role": "product showcase - styled/artistic view",
+                "page_style": "elegant, natural, rustic-modern product page with purple/white/gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle-influenced product photography",
+                "color_tone": "warm muted tones with subtle purple accent elements",
+                "composition": "centered product hanging vertically with slight artistic angle, styled with minimal props, negative space",
+                "lighting": "warm ambient lighting with soft shadows creating depth and mood"
+            },
+            "prompt": "A pair of women's ZenFlow Linen Tai Chi pants hanging on a rustic wooden clothes hanger against a backdrop of dark, vertically aligned reclaimed barn wood planks with visible grain, knots, and weathered texture. Artistic styled view with the pants slightly angled, showing the full length and flowing silhouette of the wide-leg design. A small sprig of dried lavender or eucalyptus is tucked near the hanger as a subtle styling accent. The pants are made of soft, natural linen fabric in a light beige/natural linen color with beautiful natural draping. The wooden hanger is a classic rustic style. The barn wood background is dark brown/charcoal. Professional product photography with an artistic, lifestyle-oriented presentation that evokes tranquility and natural elegance.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/107.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. In every image, the product hangs from the exact same rustic wooden clothes hanger, positioned consistently against a backdrop of dark, vertically aligned reclaimed barn wood planks with visible grain and knots. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage includes shades of purple, white, and gray, using 'Playfair Display' for headings and 'Open Sans' for body text. The product details section provides in-depth information on size, material, and care instructions for the ZenFlow™ Linen Tai Chi Pants. The main product section is arranged in a two-column layout with the image on the left and text information on the right for larger screens. The page features the quoted text: \"ZenFlow™ Linen Tai Chi Pants for Women: Ultimate Comfort & Style\". Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

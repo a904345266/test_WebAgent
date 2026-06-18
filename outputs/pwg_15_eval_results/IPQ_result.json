@@ -1,0 +1,245 @@
+{
+    "average_score": 8.2,
+    "detailed_scores": [
+        {
+            "image_path": "outputs/pwg_15/010/assets/showcase_golden_mustard.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/010/assets/showcase_lifestyle.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/010/assets/showcase_midnight_black.png",
+            "score": 8
+        },
+        {
+            "image_path": "outputs/pwg_15/010/assets/showcase_sky_blue.png",
+            "score": 8
+        },
+        {
+            "image_path": "outputs/pwg_15/011/assets/showcase_1.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/011/assets/showcase_2.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/011/assets/showcase_3.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/011/assets/showcase_4.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/017/assets/product_showcase_1.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/017/assets/product_showcase_2.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/017/assets/product_showcase_3.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/017/assets/product_showcase_4.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/021/assets/gallery_closeup.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/021/assets/gallery_grip.png",
+            "score": 8
+        },
+        {
+            "image_path": "outputs/pwg_15/021/assets/gallery_lifestyle.png",
+            "score": 6
+        },
+        {
+            "image_path": "outputs/pwg_15/021/assets/gallery_tablet.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/100/assets/product_view_135.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/100/assets/product_view_180.png",
+            "score": 8
+        },
+        {
+            "image_path": "outputs/pwg_15/100/assets/product_view_45.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/100/assets/product_view_90.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/101/assets/product_showcase_1.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/101/assets/product_showcase_2.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/101/assets/product_showcase_3.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/101/assets/product_showcase_4.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/103/assets/showcase_1.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/103/assets/showcase_2.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/103/assets/showcase_3.png",
+            "score": 2
+        },
+        {
+            "image_path": "outputs/pwg_15/103/assets/showcase_4.png",
+            "score": 8
+        },
+        {
+            "image_path": "outputs/pwg_15/106/assets/rotate_135deg.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/106/assets/rotate_180deg.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/106/assets/rotate_45deg.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/106/assets/rotate_90deg.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/107/assets/product_back.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/107/assets/product_detail.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/107/assets/product_side.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/107/assets/product_styled.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/110/assets/showcase_1.png",
+            "score": 6
+        },
+        {
+            "image_path": "outputs/pwg_15/110/assets/showcase_2.png",
+            "score": 8
+        },
+        {
+            "image_path": "outputs/pwg_15/110/assets/showcase_3.png",
+            "score": 6
+        },
+        {
+            "image_path": "outputs/pwg_15/110/assets/showcase_4.png",
+            "score": 8
+        },
+        {
+            "image_path": "outputs/pwg_15/113/assets/showcase_arrangement.png",
+            "score": 8
+        },
+        {
+            "image_path": "outputs/pwg_15/113/assets/showcase_detail.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/113/assets/showcase_lifestyle.png",
+            "score": 4
+        },
+        {
+            "image_path": "outputs/pwg_15/113/assets/showcase_overhead.png",
+            "score": 4
+        },
+        {
+            "image_path": "outputs/pwg_15/117/assets/gallery_angle.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/117/assets/gallery_closeup.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/117/assets/gallery_inuse.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/117/assets/gallery_lifestyle.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/122/assets/wok_angle.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/122/assets/wok_interior.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/122/assets/wok_side.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/122/assets/wok_topdown.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/148/assets/model_jeans_back.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/148/assets/model_jeans_front.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/148/assets/model_jeans_side.png",
+            "score": 8
+        },
+        {
+            "image_path": "outputs/pwg_15/148/assets/model_jeans_walking.png",
+            "score": 7
+        },
+        {
+            "image_path": "outputs/pwg_15/220/assets/model_back.png",
+            "score": 8
+        },
+        {
+            "image_path": "outputs/pwg_15/220/assets/model_front.png",
+            "score": 4
+        },
+        {
+            "image_path": "outputs/pwg_15/220/assets/model_lifestyle.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_15/220/assets/model_side.png",
+            "score": 4
+        }
+    ]
+}

@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Create a complete, single-file HTML product showcase page for 'LHHOMME Classic Comfort Tee'. The page uses a primary color palette of gray (#f5f5f5, #e0e0e0), white (#ffffff), yellow (#f5c518), and red (#d32f2f). Typography uses 'Roboto Slab' for all headings and 'Noto Sans' for body text.\n\n**HEADER**: A sticky header with a subtle box-shadow effect, using a flex layout to arrange: a brand logo on the left ('LHHOMME' in Roboto Slab bold), centered navigation links (Home, Shop, Collections, About), and a search bar with a magnifying glass icon on the right. Background is white with gray text.\n\n**HERO / MAIN PRODUCT SECTION**: A two-column layout. Left column contains the main product image using the source image (path: source_images/10.jpg, width: 550px, height: 700px) with a subtle border and rounded corners. Right column contains: product title 'LHHOMME Classic Comfort Tee' in large Roboto Slab heading, price '$49.99' in bold red, a detailed product description paragraph, a color selector section with three swatches labeled 'Midnight Black', 'Sky Blue', 'Golden Mustard', a size selector (S, M, L, XL, XXL), two CTA buttons ('Add to Cart' in yellow background with dark text, 'Buy Now' in red background with white text), and a small stock indicator.\n\n**PRODUCT GALLERY SECTION**: A section titled 'Product Showcase' with a horizontal row of four additional product images, each displayed in a card layout with captions below. The four images are:\n- Image 1: (path: assets/showcase_midnight_black.png, width: 280px, height: 360px) - Midnight Black variant\n- Image 2: (path: assets/showcase_sky_blue.png, width: 280px, height: 360px) - Sky Blue variant\n- Image 3: (path: assets/showcase_golden_mustard.png, width: 280px, height: 360px) - Golden Mustard variant\n- Image 4: (path: assets/showcase_lifestyle.png, width: 280px, height: 360px) - Lifestyle angle view\nEach image card has a caption with the color name and a brief description.\n\n**FEATURES SECTION**: A grid of four feature cards with icons, highlighting: Premium Cotton Fabric, Perfect Fit Design, Color-Fast Technology, and Easy Care Instructions. Cards have white backgrounds with subtle gray borders.\n\n**REVIEWS SECTION**: A customer review section with 3 review cards showing star ratings, reviewer names, dates, and review text. Section has a light gray background.\n\n**FOOTER**: A dark gray footer with white text containing brand info, quick links, newsletter signup, and social media icons.\n\nIMPORTANT: The page MUST contain exactly five <img> tags total. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive alt attribute comprehensively describing the image content including the product's appearance, texture, color, angle, and surrounding elements (dark wooden room divider, antique-style table with lamp, brown upholstered chair). No other img tags are permitted anywhere on the page."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_midnight_black.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image for Midnight Black color variant",
+                "page_style": "modern e-commerce product page with gray, white, yellow, and red palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark and moody with warm accents",
+                "composition": "full-body centered portrait of model wearing the product, with negative space around",
+                "lighting": "warm ambient lighting from a table lamp, soft shadows"
+            },
+            "prompt": "A photorealistic full-body portrait of the same fashion model wearing a Midnight Black classic crew-neck T-shirt. The T-shirt is a deep, rich black with a soft matte cotton texture, slightly fitted cut, short sleeves, and a clean round neckline. The model stands in a relaxed, confident pose facing slightly to the left at a three-quarter angle. The background is identical across all images: a dark wooden room divider with vertical slats on the left side, an antique-style wooden table with a warm-glowing vintage lamp on the right side, and a brown upholstered armchair with tufted leather detailing in the background. The lighting is warm and ambient, cast primarily from the table lamp creating soft shadows and highlights on the black fabric. The image has a premium, editorial fashion photography quality.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/showcase_sky_blue.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image for Sky Blue color variant",
+                "page_style": "modern e-commerce product page with gray, white, yellow, and red palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "cool blue tones contrasting with warm background",
+                "composition": "full-body centered portrait of model wearing the product, slightly angled",
+                "lighting": "warm ambient lighting from a table lamp, soft shadows"
+            },
+            "prompt": "A photorealistic full-body portrait of the same fashion model wearing a Sky Blue classic crew-neck T-shirt. The T-shirt is a soft, serene sky blue color with a smooth cotton texture, slightly fitted cut, short sleeves, and a clean round neckline. The model stands in a relaxed, natural pose facing slightly to the right at a three-quarter angle, with one hand casually in their pocket. The background is identical across all images: a dark wooden room divider with vertical slats on the left side, an antique-style wooden table with a warm-glowing vintage lamp on the right side, and a brown upholstered armchair with tufted leather detailing in the background. The warm lamp lighting creates a beautiful contrast with the cool blue fabric. The image has a premium, editorial fashion photography quality.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/showcase_golden_mustard.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image for Golden Mustard color variant",
+                "page_style": "modern e-commerce product page with gray, white, yellow, and red palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm golden tones harmonizing with background",
+                "composition": "full-body centered portrait of model wearing the product, facing forward",
+                "lighting": "warm ambient lighting from a table lamp, golden highlights"
+            },
+            "prompt": "A photorealistic full-body portrait of the same fashion model wearing a Golden Mustard classic crew-neck T-shirt. The T-shirt is a rich, warm golden mustard yellow color with a soft brushed cotton texture, slightly fitted cut, short sleeves, and a clean round neckline. The model stands facing the camera directly with a confident, relaxed posture and arms slightly away from the body. The background is identical across all images: a dark wooden room divider with vertical slats on the left side, an antique-style wooden table with a warm-glowing vintage lamp on the right side, and a brown upholstered armchair with tufted leather detailing in the background. The warm lamp lighting beautifully complements the golden mustard fabric, creating rich warm tones throughout. The image has a premium, editorial fashion photography quality.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/showcase_lifestyle.png",
+            "context": {
+                "section": "product gallery",
+                "role": "lifestyle product showcase image showing the T-shirt in a styled setting",
+                "page_style": "modern e-commerce product page with gray, white, yellow, and red palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle fashion photography",
+                "color_tone": "warm and inviting with rich earth tones",
+                "composition": "three-quarter body shot with model seated or leaning, environmental context",
+                "lighting": "warm ambient lighting from a table lamp, dramatic soft shadows"
+            },
+            "prompt": "A photorealistic lifestyle fashion photograph of the same model wearing a classic crew-neck T-shirt in a neutral heather gray color with a soft premium cotton texture. The model is seated casually on the brown upholstered armchair, leaning slightly forward with one arm resting on the armrest, looking off to the side in a natural, candid pose. The T-shirt has a relaxed fit with short sleeves and a clean round neckline, showing the fabric's soft drape. The background features the same consistent setting: a dark wooden room divider with vertical slats, an antique-style wooden table with a warm-glowing vintage lamp casting golden light, and the brown tufted leather armchair. The warm ambient lighting creates a cozy, inviting atmosphere with rich shadows and highlights that emphasize the texture of the cotton fabric. The image has a premium lifestyle editorial quality.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/10.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For every image in the series, the exact same photo-realistic model is featured, and each image shares an identical background featuring a dark wooden room divider, an antique-style table with a lamp, and a brown upholstered chair. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of gray white yellow and red with 'Roboto Slab' for headings and 'Noto Sans' for body text. The product image gallery highlights various color options of the T-shirt, including Midnight Black, Sky Blue, and Golden Mustard, displayed with descriptive text. The header has a shadow effect and uses a flex layout to arrange the logo, navigation, and search bar. \"LHHOMME Classic Comfort Tee\" is prominently displayed in the main product showcase. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

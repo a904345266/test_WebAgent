@@ -1,0 +1,19 @@
+api_config:
+  plain:
+    - "qwen3.7-plus"
+    - 4
+  imgen:
+    - "gpt_image"
+    - 4
+  shot:
+    - ""
+    - 4
+  imedit:
+    - "gpt_image"
+    - 2
+  vidgen:
+    - ""
+    - 1
+  imwebfix:
+    - ""
+    - 1

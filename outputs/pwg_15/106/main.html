@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArtistryCrafts - Artisan Carved Ornamental Sphere</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  color: #555;
+  line-height: 1.6;
+  background: #fff;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #333;
+  padding: 18px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #D4A017;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links a {
+  font-family: 'Roboto', sans-serif;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 400;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: #D4A017;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #D4A017;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Main Product Section */
+.product-section {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* Gallery */
+.product-gallery {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 15px;
+}
+
+.featured-image {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.featured-image:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+}
+
+.thumbnails {
+  display: grid;
+  grid-template-columns: repeat(4, 140px);
+  gap: 12px;
+}
+
+.thumbnail {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.thumbnail:hover {
+  border-color: #D4A017;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(212, 160, 23, 0.3);
+}
+
+/* Product Details */
+.product-details {
+  padding: 20px 0;
+}
+
+.product-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: #333;
+  margin-bottom: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.product-price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #D4A017;
+  margin-bottom: 12px;
+}
+
+.star-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.stars {
+  color: #D4A017;
+  font-size: 1.2rem;
+}
+
+.rating-text {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+.product-description {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.features-list {
+  list-style: none;
+  margin-bottom: 30px;
+}
+
+.features-list li {
+  padding: 6px 0;
+  font-size: 0.95rem;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.features-list li::before {
+  content: '◆';
+  color: #D4A017;
+  font-size: 0.7rem;
+}
+
+/* Color Selector */
+.selector-group {
+  margin-bottom: 22px;
+}
+
+.selector-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.color-swatches {
+  display: flex;
+  gap: 12px;
+}
+
+.color-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+  position: relative;
+}
+
+.color-swatch:hover, .color-swatch.active {
+  border-color: #D4A017;
+  transform: scale(1.15);
+}
+
+.color-swatch.natural-wood {
+  background: #C4A35A;
+}
+
+.color-swatch.dark-walnut {
+  background: #4A3728;
+}
+
+.color-swatch.charcoal-stone {
+  background: #4A4A4A;
+}
+
+/* Size Selector */
+.size-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.size-btn {
+  padding: 10px 20px;
+  border: 2px solid #ddd;
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #555;
+  transition: all 0.3s ease;
+}
+
+.size-btn:hover, .size-btn.active {
+  border-color: #D4A017;
+  color: #D4A017;
+  background: rgba(212, 160, 23, 0.05);
+}
+
+/* Quantity Selector */
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 25px;
+}
+
+.qty-btn {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #ddd;
+  background: #f9f9f9;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  color: #333;
+}
+
+.qty-btn:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.qty-btn:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.qty-btn:hover {
+  background: #D4A017;
+  color: #fff;
+  border-color: #D4A017;
+}
+
+.qty-input {
+  width: 50px;
+  height: 40px;
+  border: 2px solid #ddd;
+  border-left: none;
+  border-right: none;
+  text-align: center;
+  font-size: 1rem;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+}
+
+/* CTA Buttons */
+.cta-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  width: 100%;
+  padding: 16px 30px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.btn-add-cart {
+  background: #D4A017;
+  color: #fff;
+}
+
+.btn-add-cart:hover {
+  background: #b8890f;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 160, 23, 0.4);
+}
+
+.btn-buy-now {
+  background: #333;
+  color: #fff;
+}
+
+.btn-buy-now:hover {
+  background: #1a1a1a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* Free Shipping Badge */
+.shipping-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f0f8f0;
+  border: 1px solid #c3e6c3;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: #2d7a2d;
+  font-weight: 500;
+}
+
+.shipping-badge::before {
+  content: '🚚';
+}
+
+/* Features Highlight Section */
+.features-section {
+  background: #F5F5F5;
+  padding: 70px 40px;
+}
+
+.features-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  text-align: center;
+}
+
+.feature-item {
+  padding: 30px 20px;
+}
+
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: 18px;
+}
+
+.feature-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.feature-text {
+  font-size: 0.9rem;
+  color: #777;
+  line-height: 1.7;
+}
+
+/* Reviews Section */
+.reviews-section {
+  padding: 70px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.reviews-section h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 40px;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.review-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.reviewer-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+}
+
+.review-date {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+.review-stars {
+  color: #D4A017;
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.review-text {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.7;
+}
+
+/* Footer */
+.footer {
+  background: #333;
+  color: #ccc;
+  padding: 60px 40px 30px;
+}
+
+.footer-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-col h4 {
+  font-family: 'Playfair Display', serif;
+  color: #D4A017;
+  font-size: 1.1rem;
+  margin-bottom: 18px;
+}
+
+.footer-col p {
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: #aaa;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #D4A017;
+}
+
+.newsletter-input {
+  display: flex;
+  margin-top: 10px;
+}
+
+.newsletter-input input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #555;
+  background: #444;
+  color: #fff;
+  border-radius: 4px 0 0 4px;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.newsletter-input input::placeholder {
+  color: #888;
+}
+
+.newsletter-input button {
+  padding: 10px 16px;
+  background: #D4A017;
+  color: #fff;
+  border: none;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.newsletter-input button:hover {
+  background: #b8890f;
+}
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid #444;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .product-section {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .product-section {
+    padding: 0 20px;
+    margin: 30px auto;
+  }
+
+  .thumbnails {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .thumbnail {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .features-section {
+    padding: 50px 20px;
+  }
+
+  .reviews-section {
+    padding: 50px 20px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer {
+    padding: 40px 20px 20px;
+  }
+
+  .size-buttons {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-title {
+    font-size: 1.6rem;
+  }
+
+  .product-price {
+    font-size: 1.6rem;
+  }
+
+  .thumbnails {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav-links {
+    gap: 12px;
+    font-size: 0.85rem;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <a href="#" class="logo">ArtistryCrafts</a>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">All Collections</a></li>
+      <li><a href="#">About Us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Main Product Section -->
+<section class="product-section">
+  <!-- Left Column: Gallery -->
+  <div class="product-gallery">
+    <img src="source_images/106.jpg" alt="Front view of an intricately hand-carved ornamental sphere showcasing detailed geometric patterns and floral motifs etched into the surface, warm natural wood tones with amber highlights, resting on a neutral background with soft studio lighting emphasizing the depth of each carved groove and texture" class="featured-image">
+    <div class="thumbnails">
+      <img src="assets/rotate_45deg.png" alt="Artisan carved ornamental sphere rotated 45 degrees from front view, revealing the transition between the primary carved geometric pattern and the secondary ornamental band, warm natural wood grain visible along the curvature with amber-toned shadows in the carved recesses" class="thumbnail">
+      <img src="assets/rotate_90deg.png" alt="Artisan carved ornamental sphere rotated 90 degrees showing the side profile, displaying the full depth of the layered carved patterns with interlocking diamond motifs and delicate floral elements, natural wood texture with rich amber undertones illuminated from the side" class="thumbnail">
+      <img src="assets/rotate_135deg.png" alt="Artisan carved ornamental sphere rotated 135 degrees revealing the rear-quarter view, showcasing the continuation of the intricate carved lattice pattern transitioning into the back panel design, warm wood tones with pronounced shadow depth in the grooves" class="thumbnail">
+      <img src="assets/rotate_180deg.png" alt="Artisan carved ornamental sphere rotated 180 degrees showing the complete back view, featuring the mirrored carved ornamental pattern with a central medallion motif, natural wood surface with smooth polished finish and amber-colored grain patterns visible under even lighting" class="thumbnail">
+    </div>
+  </div>
+
+  <!-- Right Column: Product Details -->
+  <div class="product-details">
+    <h1 class="product-title">Artisan Carved Ornamental Sphere</h1>
+    <div class="product-price">$59.99</div>
+    <div class="star-rating">
+      <span class="stars">★★★★★</span>
+      <span class="rating-text">4.8/5 (127 reviews)</span>
+    </div>
+    <p class="product-description">
+      Discover the breathtaking artistry of our hand-carved ornamental sphere, meticulously crafted by skilled artisans using time-honored techniques passed down through generations. Each sphere is a unique masterpiece, featuring intricate geometric patterns and flowing organic motifs that capture light and shadow in mesmerizing ways. Made from premium sustainably-sourced natural materials, this decorative piece serves as both a stunning centerpiece and a conversation starter in any room.
+    </p>
+    <ul class="features-list">
+      <li>Hand-carved craftsmanship</li>
+      <li>Premium natural materials</li>
+      <li>Unique ornamental design</li>
+      <li>Perfect decorative accent</li>
+      <li>Gift-ready packaging</li>
+    </ul>
+
+    <!-- Color Selector -->
+    <div class="selector-group">
+      <span class="selector-label">Color: <strong>Natural Wood</strong></span>
+      <div class="color-swatches">
+        <div class="color-swatch natural-wood active" title="Natural Wood"></div>
+        <div class="color-swatch dark-walnut" title="Dark Walnut"></div>
+        <div class="color-swatch charcoal-stone" title="Charcoal Stone"></div>
+      </div>
+    </div>
+
+    <!-- Size Selector -->
+    <div class="selector-group">
+      <span class="selector-label">Size:</span>
+      <div class="size-buttons">
+        <button class="size-btn">Small 4"</button>
+        <button class="size-btn active">Medium 6"</button>
+        <button class="size-btn">Large 8"</button>
+      </div>
+    </div>
+
+    <!-- Quantity Selector -->
+    <div class="selector-group">
+      <span class="selector-label">Quantity:</span>
+      <div class="quantity-selector">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <input type="text" class="qty-input" value="1" id="qty" readonly>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+
+    <!-- CTA Buttons -->
+    <div class="cta-buttons">
+      <button class="btn btn-add-cart">Add to Cart</button>
+      <button class="btn btn-buy-now">Buy Now</button>
+    </div>
+
+    <!-- Free Shipping Badge -->
+    <div class="shipping-badge">Free shipping on orders over $50</div>
+  </div>
+</section>
+
+<!-- Features Highlight Section -->
+<section class="features-section">
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">🎨</div>
+      <h3 class="feature-title">Handcrafted Excellence</h3>
+      <p class="feature-text">Every piece is meticulously carved by master artisans with decades of experience, ensuring unparalleled quality and attention to detail in every curve and pattern.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🌿</div>
+      <h3 class="feature-title">Premium Materials</h3>
+      <p class="feature-text">We source only the finest sustainably-harvested natural materials, selected for their beauty, durability, and unique character that makes each piece one-of-a-kind.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">✓</div>
+      <h3 class="feature-title">Satisfaction Guaranteed</h3>
+      <p class="feature-text">Your satisfaction is our priority. If you're not completely delighted with your purchase, we offer a hassle-free 30-day return policy and dedicated customer support.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Customer Reviews Section -->
+<section class="reviews-section">
+  <h2>Customer Reviews</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-header">
+        <span class="reviewer-name">Margaret L.</span>
+        <span class="review-date">March 15, 2024</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Absolutely stunning piece! The craftsmanship is beyond anything I expected. The carved details are so intricate and the wood has a beautiful warm glow. It sits perfectly on my coffee table and everyone who visits comments on it. Worth every penny.</p>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <span class="reviewer-name">James T.</span>
+        <span class="review-date">February 28, 2024</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">I purchased the medium size in Dark Walnut as a gift for my wife's birthday. The packaging was elegant and the sphere itself is a true work of art. The patterns catch light beautifully throughout the day. Highly recommend!</p>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <span class="reviewer-name">Sarah K.</span>
+        <span class="review-date">January 10, 2024</span>
+      </div>
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">Beautiful artisanal quality and fast shipping. The sphere is even more impressive in person — photos don't do it justice. The only reason for 4 stars is I wish there were more size options. Already planning to order the large for my office.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>ArtistryCrafts</h4>
+      <p>We are dedicated to preserving traditional artisanal craftsmanship while bringing unique, handcrafted decorative pieces to homes around the world. Each creation tells a story of dedication, skill, and passion.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop All</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">About Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Service</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Care Instructions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p>Subscribe to receive updates on new collections, artisan stories, and exclusive offers.</p>
+      <div class="newsletter-input">
+        <input type="email" placeholder="Your email address">
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2024 ArtistryCrafts. All rights reserved. Handcrafted with love.</p>
+  </div>
+</footer>
+
+<script>
+function changeQty(delta) {
+  const qtyInput = document.getElementById('qty');
+  let val = parseInt(qtyInput.value) + delta;
+  if (val < 1) val = 1;
+  if (val > 99) val = 99;
+  qtyInput.value = val;
+}
+
+// Color swatch selection
+document.querySelectorAll('.color-swatch').forEach(swatch => {
+  swatch.addEventListener('click', function() {
+    document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+    this.classList.add('active');
+    document.querySelector('.selector-label strong').textContent = this.title;
+  });
+});
+
+// Size button selection
+document.querySelectorAll('.size-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>

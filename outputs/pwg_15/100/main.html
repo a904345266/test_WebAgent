@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRICKET HAVEN - Premium English Willow Cricket Bat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sienna: #A0522D;
+            --sienna-dark: #8B4513;
+            --beige: #F5F5DC;
+            --beige-light: #FAEBD7;
+            --beige-cornsilk: #FFF8DC;
+            --footer-bg: #3E1F0D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--beige-cornsilk);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--sienna-dark);
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--beige);
+            border-bottom: 2px solid var(--sienna);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--sienna-dark);
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            font-family: 'Open Sans', sans-serif;
+            text-decoration: none;
+            color: var(--sienna-dark);
+            margin-left: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--sienna);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            display: flex;
+            gap: 60px;
+            padding: 60px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .hero-image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--beige);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.15);
+        }
+
+        .hero-image-container img {
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .hero-details {
+            flex: 1;
+        }
+
+        .hero-details h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--sienna);
+            margin-bottom: 20px;
+        }
+
+        .description {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .features-list li {
+            padding: 8px 0;
+            font-size: 15px;
+            color: #444;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--sienna);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .selectors {
+            margin-bottom: 30px;
+        }
+
+        .selector-group {
+            margin-bottom: 20px;
+        }
+
+        .selector-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--sienna-dark);
+            font-size: 15px;
+        }
+
+        .selector-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .selector-options input[type="radio"] {
+            display: none;
+        }
+
+        .selector-options label.option {
+            padding: 10px 20px;
+            border: 2px solid var(--beige-light);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: white;
+            color: #555;
+        }
+
+        .selector-options input[type="radio"]:checked + label.option {
+            border-color: var(--sienna);
+            background-color: var(--beige);
+            color: var(--sienna-dark);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background-color: var(--sienna);
+            color: white;
+            border: 2px solid var(--sienna);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--sienna-dark);
+            border-color: var(--sienna-dark);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--sienna);
+            border: 2px solid var(--sienna);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--sienna);
+            color: white;
+        }
+
+        /* GALLERY SECTION */
+        .gallery {
+            padding: 80px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery h2 {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 50px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .gallery-card {
+            background-color: var(--beige);
+            border: 2px solid var(--sienna);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(139, 69, 19, 0.2);
+        }
+
+        .gallery-card img {
+            border-radius: 10px;
+            margin-bottom: 15px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .gallery-card p {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--sienna-dark);
+            font-weight: 600;
+        }
+
+        /* TESTIMONIALS SECTION */
+        .testimonials {
+            padding: 80px 5%;
+            background-color: var(--beige-light);
+        }
+
+        .testimonials-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 50px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--beige);
+            border-left: 5px solid var(--sienna);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .stars {
+            color: #DAA520;
+            font-size: 22px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            color: #555;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .customer-name {
+            font-weight: 700;
+            color: var(--sienna-dark);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .verified {
+            font-size: 12px;
+            color: #2E8B57;
+            font-weight: 600;
+            background-color: #E8F5E9;
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* FEATURES SECTION */
+        .features {
+            padding: 80px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--beige);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--beige);
+            padding: 50px 5%;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-copyright {
+            font-size: 14px;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: var(--beige);
+            text-decoration: none;
+            font-size: 20px;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--beige);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--beige);
+            color: var(--footer-bg);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+            }
+            .gallery-grid, .testimonials-grid, .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">"CRICKET HAVEN"</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO / PRODUCT SHOWCASE SECTION -->
+    <section class="hero">
+        <div class="hero-image-container">
+            <img src="source_images/100.jpg" width="500" height="500" alt="A high-resolution, front-facing product photograph of a Premium English Willow Cricket Bat, showcasing the natural light wood grain texture of the Grade 1 willow blade, the detailed premium leather grip with a diamond pattern at the handle, and the subtle toe guard, set against a clean, soft beige studio background with gentle lighting highlighting the craftsmanship and smooth finish.">
+        </div>
+        <div class="hero-details">
+            <h1>Premium English Willow Cricket Bat</h1>
+            <p class="price">$249.99</p>
+            <p class="description">Experience the pinnacle of cricket craftsmanship with our Premium English Willow Cricket Bat. Handcrafted by master artisans, each bat is meticulously selected and shaped to deliver unparalleled performance on the pitch. The Grade 1 English Willow ensures a massive sweet spot, while the precision-engineered profile guarantees optimal balance and power for every stroke.</p>
+            
+            <ul class="features-list">
+                <li>Grade 1 English Willow</li>
+                <li>Concave spine profile</li>
+                <li>Premium leather grip</li>
+                <li>Balance-optimized weight distribution</li>
+            </ul>
+
+            <div class="selectors">
+                <div class="selector-group">
+                    <label>Color:</label>
+                    <div class="selector-options">
+                        <input type="radio" id="color1" name="color" checked>
+                        <label for="color1" class="option">Natural</label>
+                        <input type="radio" id="color2" name="color">
+                        <label for="color2" class="option">Tinted</label>
+                        <input type="radio" id="color3" name="color">
+                        <label for="color3" class="option">Dark Stained</label>
+                    </div>
+                </div>
+                <div class="selector-group">
+                    <label>Size:</label>
+                    <div class="selector-options">
+                        <input type="radio" id="size1" name="size" checked>
+                        <label for="size1" class="option">Harrogate</label>
+                        <input type="radio" id="size2" name="size">
+                        <label for="size2" class="option">Short Blade</label>
+                        <input type="radio" id="size3" name="size">
+                        <label for="size3" class="option">Long Blade</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <button class="btn btn-primary">Add to Cart</button>
+                <button class="btn btn-secondary">Buy Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROTATIONAL VIEW GALLERY SECTION -->
+    <section class="gallery">
+        <h2>360° Product View</h2>
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <img src="assets/product_view_45.png" width="400" height="400" alt="A detailed 45-degree angle front quarter view of the Premium English Willow Cricket Bat, capturing the elegant curve of the concave spine profile, the rich natural wood tones, and the intricate stitching of the leather grip, illuminated by soft studio lighting to emphasize the blade's thickness and the premium quality of the handcrafted willow.">
+                <p>45° Angle — Front Quarter View</p>
+            </div>
+            <div class="gallery-card">
+                <img src="assets/product_view_90.png" width="400" height="400" alt="A precise 90-degree side profile view of the Premium English Willow Cricket Bat, highlighting the aerodynamic edge thickness, the seamless transition from the cylindrical leather-wrapped handle to the flat, expansive striking surface of the blade, and the smooth, sanded finish of the natural English willow wood against a neutral beige backdrop.">
+                <p>90° Angle — Side Profile View</p>
+            </div>
+            <div class="gallery-card">
+                <img src="assets/product_view_135.png" width="400" height="400" alt="A 135-degree rear quarter view of the Premium English Willow Cricket Bat, showcasing the back of the blade with its subtle branding decals, the pronounced concave spine profile designed for optimal weight distribution, and the textured leather grip, capturing the depth and structural integrity of the handcrafted cricket equipment.">
+                <p>135° Angle — Rear Quarter View</p>
+            </div>
+            <div class="gallery-card">
+                <img src="assets/product_view_180.png" width="400" height="400" alt="A direct 180-degree back view of the Premium English Willow Cricket Bat, displaying the reverse side of the wide, sweet-spot-optimized blade, the protective toe guard, the lower spine tapering, and the full length of the premium leather grip, presented in sharp focus against a soft, warm beige background to highlight the symmetry and balance of the bat.">
+                <p>180° Angle — Back View</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMER TESTIMONIALS SECTION -->
+    <section class="testimonials">
+        <div class="testimonials-inner">
+            <h2>What Our Players Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Absolutely phenomenal bat! The balance is perfect, and the pickup feels like an extension of my arms. The Grade 1 willow has a massive sweet spot that has completely transformed my cover drives. Worth every penny."</p>
+                    <p class="customer-name">Marcus T.</p>
+                    <span class="verified">Verified Purchase</span>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The craftsmanship on this bat is second to none. You can tell it's hand-selected and carefully shaped. The concave spine gives it a lightweight feel without sacrificing any power. My teammates are already asking where I got it."</p>
+                    <p class="customer-name">David R.</p>
+                    <span class="verified">Verified Purchase</span>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"I've played with dozens of bats over my 15-year career, and this is hands down the best match-ready performance I've experienced. The leather grip is incredibly comfortable, and the ping off the willow is music to my ears."</p>
+                    <p class="customer-name">James L.</p>
+                    <span class="verified">Verified Purchase</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES HIGHLIGHT SECTION -->
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌳</div>
+                <h3>Hand-Selected Willow</h3>
+                <p>Every bat is crafted from meticulously hand-selected Grade 1 English Willow, ensuring the highest quality wood grain, optimal moisture content, and superior performance right out of the box.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚖️</div>
+                <h3>Precision Balanced</h3>
+                <p>Engineered with a specialized concave spine profile and balance-optimized weight distribution, providing a featherlight pickup and effortless swing mechanics for all types of strokes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏏</div>
+                <h3>Match-Ready Performance</h3>
+                <p>Pre-pressed and professionally prepared to deliver explosive power and a massive sweet spot from day one. Experience match-winning performance and incredible ping with every shot.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-brand">CRICKET HAVEN</div>
+        <p class="footer-copyright">&copy; 2023 Cricket Haven. All rights reserved. Crafting champions since 1998.</p>
+        <div class="social-links">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Twitter">𝕏</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="YouTube">▶</a>
+        </div>
+    </footer>
+
+</body>
+</html>

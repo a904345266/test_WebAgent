@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Create a complete, single-file HTML product page for the 'Rhythm & Grace' Latin Dance Dress. The page uses a color palette of lavender (#E6E6FA), white (#FFFFFF), and deep purple (#4A0E5C). Fonts: 'Montserrat' for body text and 'Playfair Display' for headings (imported from Google Fonts).\n\nThe page MUST contain exactly five <img> tags total — no more, no less.\n\n**Structure:**\n\n1. **Navigation Bar**: Fixed top nav with brand logo text 'Rhythm & Grace' in Playfair Display, and links (Home, Collection, About, Contact) in Montserrat. Background: deep purple, text: white.\n\n2. **Hero / Main Product Display Section**: A two-column layout.\n   - Left column: Featured product image of the Latin Dance Dress (path: source_images/103.jpg, width: 100%, max-width: 550px, height: auto). This <img> tag must have a detailed alt attribute.\n   - Right column: Product details including:\n     - Product title: \"The 'Rhythm & Grace' Latin Dance Dress\" in Playfair Display, deep purple color, large font size.\n     - Price: $289.00 in Montserrat bold.\n     - Detailed product description paragraph.\n     - Color selector (swatches: Lavender, Deep Purple, Rose Gold).\n     - Size selector (XS, S, M, L, XL).\n     - Two CTA buttons: 'Add to Cart' (lavender background, deep purple text) and 'Buy Now' (deep purple background, white text).\n     - Star rating display (4.8/5 stars).\n\n3. **Gallery Section**: Title \"Movement & Elegance\" in Playfair Display. A responsive grid (2x2 on desktop, 1 column on mobile) of 4 product showcase images, each inside a card with:\n   - Card 1: Image (path: assets/showcase_1.png, width: 100%, height: 400px, object-fit: cover) with a caption below describing the pose.\n   - Card 2: Image (path: assets/showcase_2.png, width: 100%, height: 400px, object-fit: cover) with caption.\n   - Card 3: Image (path: assets/showcase_3.png, width: 100%, height: 400px, object-fit: cover) with caption.\n   - Card 4: Image (path: assets/showcase_4.png, width: 100%, height: 400px, object-fit: cover) with caption.\n   - Each card has a hover effect: transform scale(1.05) with smooth transition, subtle box-shadow on hover. Background: white, border-radius: 12px.\n\n4. **Features Section**: Title \"Why Dancers Love It\" in Playfair Display. Three feature cards in a row (icon + title + description):\n   - Premium Fabric: Description about flowing chiffon and stretch mesh.\n   - Perfect Fit: Description about tailored silhouette and adjustable straps.\n   - Stage-Ready Design: Description about hand-sewn crystals and dramatic fringe.\n   Use lavender card backgrounds with deep purple accent borders.\n\n5. **Reviews Section**: Title \"What Our Dancers Say\" in Playfair Display. Three review cards with reviewer name, star rating, and review text. White cards on lavender background.\n\n6. **Footer**: Deep purple background, white text. Brand name, copyright, social links placeholder.\n\nEvery <img> tag MUST include an exceptionally clear, detailed, and descriptive alt attribute that comprehensively describes the image content including the product's appearance, texture, color, angle, and any relevant context or surrounding elements.\n\nThe page should be fully responsive with appropriate media queries."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_1.png",
+            "context": {
+                "section": "gallery",
+                "role": "product showcase",
+                "page_style": "elegant, luxurious dance fashion with lavender, white, and deep purple palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "soft lavender and deep purple tones with warm skin tones",
+                "composition": "full-body shot, model centered with dynamic dance pose, slight negative space around figure",
+                "lighting": "soft studio lighting with gentle rim light highlighting fabric texture"
+            },
+            "prompt": "A professional fashion photograph of a female live model wearing an elegant lavender and deep purple Latin dance dress with flowing chiffon skirt, hand-sewn crystal embellishments, and dramatic fringe details. The model is captured in a dramatic Latin dance pose — one arm extended gracefully upward, the other swept back, torso twisted dynamically showing the dress's movement and flow. The dress features a fitted bodice with stretch mesh panels and a sweeping asymmetrical skirt. The model has her hair styled in an elegant updo. Shot against a soft lavender gradient studio background. Full-body composition, photorealistic, high-end fashion editorial quality.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/showcase_2.png",
+            "context": {
+                "section": "gallery",
+                "role": "product showcase",
+                "page_style": "elegant, luxurious dance fashion with lavender, white, and deep purple palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "soft lavender and deep purple tones with warm skin tones",
+                "composition": "three-quarter body shot, model in spinning motion capturing fabric movement",
+                "lighting": "dramatic side lighting creating depth and highlighting sequin details"
+            },
+            "prompt": "A professional fashion photograph of the same female live model wearing the same elegant lavender and deep purple Latin dance dress with flowing chiffon skirt, crystal embellishments, and fringe details. The model is captured mid-spin in a graceful turn, her skirt flaring out dramatically showing the flowing fabric and fringe in motion. One hand touches her hair, the other extends to the side. The dress's fitted bodice and asymmetrical hemline are clearly visible. Three-quarter body shot from slightly below, emphasizing the sweeping skirt. Shot against a soft white-to-lavender gradient studio background. Photorealistic, high-end fashion editorial quality.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/showcase_3.png",
+            "context": {
+                "section": "gallery",
+                "role": "product showcase",
+                "page_style": "elegant, luxurious dance fashion with lavender, white, and deep purple palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "deep purple dominant with lavender accents, rich and warm",
+                "composition": "full-body shot, model in a deep lunge dance position, low angle perspective",
+                "lighting": "warm spotlight from above creating dramatic shadows and highlighting crystal details"
+            },
+            "prompt": "A professional fashion photograph of the same female live model wearing the same elegant lavender and deep purple Latin dance dress with flowing chiffon skirt, crystal embellishments, and dramatic fringe details. The model is captured in a deep dramatic lunge pose — one leg extended far back, torso leaning forward with arms stretched out in a passionate Latin dance expression. The fringe on the dress cascades dynamically with the movement. Shot from a low angle to emphasize the dramatic pose and the flowing fabric. The model's expression is intense and passionate. Shot against a deep purple to black gradient studio background. Full-body composition, photorealistic, high-end fashion editorial quality.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/showcase_4.png",
+            "context": {
+                "section": "gallery",
+                "role": "product showcase",
+                "page_style": "elegant, luxurious dance fashion with lavender, white, and deep purple palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "soft lavender and white tones with deep purple accents",
+                "composition": "upper body to full body shot, model in an elegant standing pose with dress details visible",
+                "lighting": "soft diffused natural-style lighting with gentle highlights on fabric and crystals"
+            },
+            "prompt": "A professional fashion photograph of the same female live model wearing the same elegant lavender and deep purple Latin dance dress with flowing chiffon skirt, crystal embellishments, and fringe details. The model is captured in an elegant standing pose — one hand on her hip, the other gracefully extended forward, head tilted slightly with a confident smile. The dress's detailed bodice with crystal embellishments, mesh panels, and adjustable straps are clearly visible. The skirt drapes elegantly with subtle movement. Shot at eye level, upper body to mid-thigh framing showing both the dress details and the model's confident expression. Shot against a clean white-to-soft-lavender gradient studio background. Photorealistic, high-end fashion editorial quality.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/103.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. The same live model demonstrates this clothing item with different movements and poses. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the page includes lavender, white, and deep purple, with fonts 'Montserrat' for body text and 'Playfair Display' for headings. In the main product display section, there is a featured image of the 'Rhythm & Grace' Latin Dance Dress alongside its details and pricing. The gallery section arranges images and descriptions in a grid format, with a hover effect that slightly scales up the cards. In the product details, the phrase \"The 'Rhythm & Grace' Latin Dance Dress\" is prominently displayed as the product title. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

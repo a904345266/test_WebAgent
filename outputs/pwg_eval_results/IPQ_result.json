@@ -1,0 +1,21 @@
+{
+    "average_score": 9.0,
+    "detailed_scores": [
+        {
+            "image_path": "outputs/pwg_test/001/assets/showcase_1.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_test/001/assets/showcase_2.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_test/001/assets/showcase_3.png",
+            "score": 9
+        },
+        {
+            "image_path": "outputs/pwg_test/001/assets/showcase_4.png",
+            "score": 9
+        }
+    ]
+}

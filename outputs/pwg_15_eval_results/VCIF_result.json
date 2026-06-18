@@ -1,0 +1,95 @@
+{
+    "average_score": 4.4,
+    "detailed_scores": [
+        {
+            "index": 10,
+            "score": 6,
+            "visual_content_instruction_type": "model",
+            "visual_content_instruction": "For every image in the series, the exact same photo-realistic model is featured, and each image shares an identical background featuring a dark wooden room divider, an antique-style table with a lamp, and a brown upholstered chair."
+        },
+        {
+            "index": 11,
+            "score": 6,
+            "visual_content_instruction_type": "background",
+            "visual_content_instruction": "Across all images, the product is consistently placed on a woven, coarse sisal rug in a natural beige tone, with a portion of a tufted, vibrant olive green sofa visible and out of focus in the background."
+        },
+        {
+            "index": 17,
+            "score": 6,
+            "visual_content_instruction_type": "background",
+            "visual_content_instruction": "For each image, the product is consistently presented on the exact same surface of a sleek, dark gray brushed metal desktop, accompanied by a single, identical, out-of-focus, minimalist black wireless charging pad positioned to the left."
+        },
+        {
+            "index": 21,
+            "score": 0,
+            "visual_content_instruction_type": "watermark",
+            "visual_content_instruction": "Across all images, an identical solid white circular icon is consistently placed in the top-right corner."
+        },
+        {
+            "index": 100,
+            "score": 0,
+            "visual_content_instruction_type": "viewpoint",
+            "visual_content_instruction": "A series of images creating a uniform rotational view of the product on its vertical axis, smoothly turning 180 degrees from front to back."
+        },
+        {
+            "index": 101,
+            "score": 6,
+            "visual_content_instruction_type": "background",
+            "visual_content_instruction": "In every image, the product is consistently presented on the exact same light beige upholstered sofa with a light-grained wooden frame, with a large, vibrant green tropical plant in a natural wooden planter box positioned immediately to its left."
+        },
+        {
+            "index": 103,
+            "score": 0,
+            "visual_content_instruction_type": "model",
+            "visual_content_instruction": "The same live model demonstrates this clothing item with different movements and poses."
+        },
+        {
+            "index": 106,
+            "score": 4,
+            "visual_content_instruction_type": "viewpoint",
+            "visual_content_instruction": "A continuous sequence of images showing a single intricately carved, spherical object uniformly rotating 180 degrees from its current front view to a direct back view against a simple, neutral background."
+        },
+        {
+            "index": 107,
+            "score": 6,
+            "visual_content_instruction_type": "background",
+            "visual_content_instruction": "In every image, the product hangs from the exact same rustic wooden clothes hanger, positioned consistently against a backdrop of dark, vertically aligned reclaimed barn wood planks with visible grain and knots."
+        },
+        {
+            "index": 110,
+            "score": 6,
+            "visual_content_instruction_type": "background",
+            "visual_content_instruction": "Across all images, the product is consistently displayed on a meticulously crafted, dark faux-leather gaming mat with a subtly embossed, repeating dragon scale pattern, with an identically placed, small, antique brass dice tray partially visible in the upper left corner."
+        },
+        {
+            "index": 113,
+            "score": 6,
+            "visual_content_instruction_type": "background",
+            "visual_content_instruction": "In every image, the product is consistently presented on a uniform, textured craft paper surface in a muted sage green, with a single, perfectly coiled, natural twine loop positioned subtly in the upper left corner."
+        },
+        {
+            "index": 117,
+            "score": 0,
+            "visual_content_instruction_type": "watermark",
+            "visual_content_instruction": "Across all images in the series, an identical semi-transparent white oval shape is consistently placed in the top-right corner."
+        },
+        {
+            "index": 122,
+            "score": 6,
+            "visual_content_instruction_type": "background",
+            "visual_content_instruction": "For each image, the wok is consistently placed on a rustic, dark gray granite countertop, with a scattering of three fresh, vibrant green scallions and two small, bright red chili peppers always visible next to its base."
+        },
+        {
+            "index": 148,
+            "score": 8,
+            "visual_content_instruction_type": "model",
+            "visual_content_instruction": "Each image features a real-life model, showing his face and wearing these jeans, posing in different positions to showcase it."
+        },
+        {
+            "index": 220,
+            "score": 6,
+            "visual_content_instruction_type": "model",
+            "visual_content_instruction": "Each image features a real-life model, showing his face and wearing the leggings, posing in different positions to showcase it."
+        }
+    ]
+}

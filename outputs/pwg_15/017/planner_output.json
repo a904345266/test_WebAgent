@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Create a complete, single-file HTML product showcase page for an audio device brand called 'Audio Ascent'. The page uses a primary color palette of red (#D32F2F) and white (#FFFFFF), with headings in a sans-serif font and body text in the 'sans' font family.\n\n**HEADER SECTION:**\n- A sticky header with a flexbox layout: brand name 'Audio Ascent' on the left (styled in bold red, large font), and navigation links on the right: Home, Audio Devices, Accessories, Cables (white text, clean spacing).\n- Header background is dark charcoal (#1A1A1A) with a subtle red accent underline on active nav items.\n\n**HERO PRODUCT SECTION:**\n- Two-column layout. Left column contains the main product image (path: source_images/17.jpg, width: 550px, height: 550px, object-fit: contain) showing the product on a dark gray brushed metal desktop with a black wireless charging pad to the left.\n- Right column contains: product title (e.g., 'Audio Ascent Pro Buds X1'), price ('$149.99' in large red bold text, original price '$199.99' struck through), star rating (5 stars in red), a detailed product description paragraph, color selector buttons (4 circular swatches: Black, White, Red, Silver), size/type selector buttons, and two CTA buttons: 'Add to Cart' (red background, white text) and 'Buy Now' (white background, red border and text).\n\n**FEATURES SECTION:**\n- A section with 4 feature cards in a grid layout. Each card has an icon area, title, and description. Features include:\n  1. 'Universal Compatibility: Seamlessly connects with a wide range of devices.'\n  2. 'Active Noise Cancellation: Block out the world with advanced ANC technology.'\n  3. '36-Hour Battery Life: Extended playtime with the charging case.'\n  4. 'IPX5 Water Resistant: Perfect for workouts and outdoor adventures.'\n- Cards have white backgrounds with red accent borders on hover.\n\n**PRODUCT GALLERY SECTION:**\n- Section title 'Product Showcase' centered in red.\n- A 2x2 grid of product showcase images, each (path: assets/product_showcase_1.png, width: 400px, height: 400px), (path: assets/product_showcase_2.png, width: 400px, height: 400px), (path: assets/product_showcase_3.png, width: 400px, height: 400px), (path: assets/product_showcase_4.png, width: 400px, height: 400px). Each image shows the same product from different angles on the dark gray brushed metal desktop with the black wireless charging pad to the left.\n- Images have rounded corners, subtle shadow, and a hover scale effect.\n\n**REVIEWS SECTION:**\n- Section title 'Customer Reviews' with an average rating display.\n- 3 review cards, each with reviewer name, star rating, date, and review text. Clean white cards with red star icons.\n\n**FOOTER SECTION:**\n- Dark background (#1A1A1A) with white text. Contains brand name, quick links, social media icons, and copyright notice.\n\n**CRITICAL CONSTRAINTS:**\n- The page MUST contain exactly five <img> tags total: one for source_images/17.jpg and four for the showcase images.\n- Every <img> tag MUST include an exceptionally clear, detailed, and descriptive alt attribute that comprehensively describes the product's appearance, texture, color, angle, and surrounding elements including the dark gray brushed metal desktop surface and the out-of-focus minimalist black wireless charging pad positioned to the left.\n- No other <img> tags are permitted anywhere on the page. Use CSS or Unicode characters for any icons needed."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/product_showcase_1.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image - front angled view",
+                "page_style": "modern e-commerce product page, red and white palette, clean minimal"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark and sleek with product as focal point",
+                "composition": "centered product at a 30-degree front angle, negative space around, charging pad to the left",
+                "lighting": "studio lighting with soft highlights on product, dramatic shadows on metal surface"
+            },
+            "prompt": "A premium wireless audio earbuds product photographed from a 30-degree front angle, sitting on a sleek dark gray brushed metal desktop surface. To the left of the product, a minimalist black wireless charging pad is positioned, rendered out of focus with a shallow depth of field bokeh effect. The earbuds case is open showing the earbuds inside, with a glossy premium finish. The brushed metal surface reflects subtle light streaks. Clean, professional product photography style with studio lighting creating soft highlights and elegant shadows.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_showcase_2.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image - top-down view",
+                "page_style": "modern e-commerce product page, red and white palette, clean minimal"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark and sleek with product as focal point",
+                "composition": "overhead top-down view, product centered, charging pad to the left",
+                "lighting": "even studio lighting from above, subtle reflections on metal surface"
+            },
+            "prompt": "A premium wireless audio earbuds product photographed from a top-down overhead bird's eye view, sitting on a sleek dark gray brushed metal desktop surface. To the left of the product, a minimalist black wireless charging pad is positioned, rendered out of focus with a shallow depth of field effect. The earbuds case is closed with its lid showing the brand's premium design. The brushed metal texture is clearly visible with fine linear grain patterns. Clean professional product photography with even overhead studio lighting.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_showcase_3.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image - side profile view",
+                "page_style": "modern e-commerce product page, red and white palette, clean minimal"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark and sleek with product as focal point",
+                "composition": "side profile view at eye level, product centered, charging pad to the left out of focus",
+                "lighting": "side studio lighting creating dramatic highlights and depth"
+            },
+            "prompt": "A premium wireless audio earbuds product photographed from a side profile view at eye level, sitting on a sleek dark gray brushed metal desktop surface. To the left of the product, a minimalist black wireless charging pad is positioned, rendered out of focus with a beautiful bokeh effect. The side profile reveals the slim elegant form factor of the charging case with its premium matte and glossy finish details. The brushed metal desktop surface shows fine texture details with subtle reflections. Professional product photography with dramatic side lighting.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_showcase_4.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image - lifestyle angle with single earbud",
+                "page_style": "modern e-commerce product page, red and white palette, clean minimal"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark and sleek with product as focal point",
+                "composition": "three-quarter angle showing case open with one earbud removed beside it, charging pad to the left out of focus",
+                "lighting": "soft studio lighting with accent highlights on the earbud"
+            },
+            "prompt": "A premium wireless audio earbuds product photographed from a three-quarter angle on a sleek dark gray brushed metal desktop surface. The charging case is open with one earbud removed and placed elegantly beside the case, showcasing its ergonomic design and premium finish. To the left of the product, a minimalist black wireless charging pad is positioned, rendered out of focus with a shallow depth of field bokeh effect. The brushed metal surface provides a sophisticated backdrop with subtle light reflections. Professional product photography with soft studio lighting highlighting the product details and textures.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/17.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For each image, the product is consistently presented on the exact same surface of a sleek, dark gray brushed metal desktop, accompanied by a single, identical, out-of-focus, minimalist black wireless charging pad positioned to the left. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of red and white, with headings in a sans-serif font and body text in the font family sans. The header region prominently features the brand name 'Audio Ascent' along with navigation links such as Home, Audio Devices, Accessories, and Cables. The header contains a flexbox layout with the brand logo on the left and navigation links on the right. One of the product features listed is 'Universal Compatibility: Seamlessly connects with a wide range of devices. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}
