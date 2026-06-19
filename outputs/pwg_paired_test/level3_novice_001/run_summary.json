@@ -1,0 +1,12 @@
+{
+  "index": "level3_novice_001",
+  "difficulty_level": 3,
+  "project_dir": "outputs/pwg_paired_test/level3_novice_001",
+  "images_generated": {
+    "assets/product_a_hero.png": true,
+    "assets/product_a_detail.png": true,
+    "assets/product_b_hero.png": true,
+    "assets/product_b_detail.png": true
+  },
+  "html_generated": true
+}

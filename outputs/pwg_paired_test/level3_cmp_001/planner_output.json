@@ -1,0 +1,29 @@
+{
+  "image_generation": [
+    {
+      "prompt": "Professional product photography of a real-life Asian female model showing her face clearly, wearing a simple white apron, demonstrating a non-stick wok with a stir-frying cooking pose. The wok is placed on a rustic dark gray granite countertop. Fresh green scallions and red chili peppers are scattered nearby on the countertop. Bright, natural lighting, high-end culinary brand aesthetic, clean and modern composition.",
+      "save_path": "assets/product_a_model_1.png",
+      "size": "1024x1024"
+    },
+    {
+      "prompt": "Professional product photography of a real-life Asian female model showing her face clearly, wearing a simple white apron, demonstrating a non-stick wok with a flipping food cooking pose. The wok is placed on a rustic dark gray granite countertop. Fresh green scallions and red chili peppers are scattered nearby on the countertop. Bright, natural lighting, high-end culinary brand aesthetic, clean and modern composition.",
+      "save_path": "assets/product_a_model_2.png",
+      "size": "1024x1024"
+    },
+    {
+      "prompt": "Professional product photography of a real-life male model showing his face clearly, wearing a dark chef apron, demonstrating a cast iron wok with a confident powerful cooking pose. A semi-transparent white oval shape with the text 'CulinaryCraft' is placed in the top-right corner as a watermark. Dark, dramatic lighting, high-end culinary brand aesthetic, professional kitchen atmosphere.",
+      "save_path": "assets/product_b_model_1.png",
+      "size": "1024x1024"
+    },
+    {
+      "prompt": "Professional product photography of a real-life male model showing his face clearly, wearing a dark chef apron, demonstrating a cast iron wok with a confident stirring cooking pose. A semi-transparent white oval shape with the text 'CulinaryCraft' is placed in the top-right corner as a watermark. Dark, dramatic lighting, high-end culinary brand aesthetic, professional kitchen atmosphere.",
+      "save_path": "assets/product_b_model_2.png",
+      "size": "1024x1024"
+    }
+  ],
+  "code_generation": [
+    {
+      "prompt": "Create a complete HTML product comparison webpage for the brand 'CulinaryCraft', a high-end kitchenware brand. Use the following specifications:\n\nBRAND STYLE:\n- Colors: white, black, and sage green (#9CAF88)\n- Title font: Playfair Display (from Google Fonts)\n- Body font: Montserrat (from Google Fonts)\n- Clean, modern, premium aesthetic\n\nPRODUCT A: CulinaryCraft 经典不粘炒锅\n- Source image: source_images/122.jpg (alt: 'CulinaryCraft Classic Non-stick Wok product shot')\n- Generated images: assets/product_a_model_1.png (alt: 'Female chef in white apron demonstrating the classic non-stick wok with stir-frying technique on granite countertop with scallions and chili peppers'), assets/product_a_model_2.png (alt: 'Female chef in white apron flipping food in the classic non-stick wok on granite countertop with fresh ingredients')\n- Price: ¥299\n- Key features: 重量仅1.2kg，轻便易操控; 麦饭石不粘涂层，少油烹饪; 适合中小火快炒，导热迅速\n- Customer review: \"This wok has revolutionized my stir-fries!\"\n\nPRODUCT B: CulinaryCraft 专业铸铁炒锅\n- Source image: source_images/16.jpg (alt: 'CulinaryCraft Pro Cast Iron Wok product shot')\n- Generated images: assets/product_b_model_1.png (alt: 'Male chef in dark apron confidently demonstrating the cast iron wok with CulinaryCraft watermark'), assets/product_b_model_2.png (alt: 'Male chef in dark apron stirring in the cast iron wok with CulinaryCraft watermark')\n- Price: ¥459\n- Key features: 铸铁材质，耐高温500°C; 使用寿命10年以上，越用越好; 重量2.0kg，稳重扎实，适合大火爆炒\n- Customer review: \"Built like a tank, this wok will last a lifetime!\"\n\nPAGE STRUCTURE:\n1. Header with brand name 'CulinaryCraft' and navigation\n2. Hero section introducing the comparison\n3. Side-by-side product showcase section displaying both products with their source images, names, prices, and key features\n4. Visual comparison section displaying all 4 generated model images in a grid or carousel format\n5. Comparison table with columns for: Feature, Product A (经典不粘炒锅), Product B (专业铸铁炒锅), showing: Price (¥299 vs ¥459), Material (Non-stick coating vs Cast iron), Weight (1.2kg vs 2.0kg), Heat Resistance (Medium heat vs 500°C), Expected Lifespan (3-5 years vs 10+ years)\n6. Recommendation section with two cards:\n   - Card 1: \"If you rarely cook and prefer lightweight, easy-to-handle cookware\" → Recommend Product A with explanation\n   - Card 2: \"If you are a cooking enthusiast who needs durable, high-heat cookware\" → Recommend Product B with explanation\n7. Footer with brand info\n\nTECHNICAL REQUIREMENTS:\n- Total of 6 <img> tags: 2 source images + 4 generated images\n- Every <img> tag must have a detailed alt attribute as specified above\n- Responsive design\n- All text in Chinese where appropriate (product names, features, recommendations)\n- Use semantic HTML5 tags\n- Include inline CSS or a <style> tag with all styling\n- Maintain unified brand style throughout all sections"
+    }
+  ]
+}

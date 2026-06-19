@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CulinaryCraft | 炒锅对比 — 经典不粘 vs 专业铸铁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sage:#9CAF88;
+    --sage-dark:#7E9270;
+    --sage-soft:#E8EDE2;
+    --black:#111111;
+    --ink:#2a2a2a;
+    --muted:#6b6b6b;
+    --line:#e6e6e6;
+    --bg:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Montserrat',sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    font-weight:400;
+  }
+  h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:600;color:var(--black);letter-spacing:.3px}
+  img{max-width:100%;display:block}
+  a{text-decoration:none;color:inherit}
+  .container{max-width:1200px;margin:0 auto;padding:0 28px}
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;letter-spacing:1px;color:var(--black)}
+  .brand span{color:var(--sage)}
+  nav ul{display:flex;gap:32px;list-style:none}
+  nav a{font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink);transition:color .2s}
+  nav a:hover{color:var(--sage)}
+  .nav-cta{border:1px solid var(--black);padding:10px 20px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;transition:all .25s}
+  .nav-cta:hover{background:var(--black);color:#fff}
+
+  /* Hero */
+  .hero{padding:100px 0 80px;text-align:center;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:20px}
+  .hero h1{font-size:clamp(36px,5vw,64px);line-height:1.1;margin-bottom:24px}
+  .hero h1 em{font-style:italic;color:var(--sage);font-weight:500}
+  .hero p{max-width:680px;margin:0 auto;color:var(--muted);font-size:17px}
+  .divider{width:60px;height:2px;background:var(--sage);margin:32px auto}
+
+  /* Section titles */
+  .section{padding:90px 0}
+  .section-head{text-align:center;margin-bottom:60px}
+  .section-head h2{font-size:clamp(30px,3.5vw,44px);margin-bottom:14px}
+  .section-head p{color:var(--muted);max-width:600px;margin:0 auto}
+
+  /* Product showcase */
+  .showcase{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .product-card{
+    background:#fff;
+    border:1px solid var(--line);
+    padding:0;
+    transition:transform .3s, box-shadow .3s;
+    display:flex;flex-direction:column;
+  }
+  .product-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.08)}
+  .product-img{
+    aspect-ratio:4/3;
+    overflow:hidden;
+    background:var(--sage-soft);
+    position:relative;
+  }
+  .product-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .product-card:hover .product-img img{transform:scale(1.04)}
+  .badge{
+    position:absolute;top:20px;left:20px;
+    background:var(--black);color:#fff;
+    font-size:11px;letter-spacing:2px;padding:6px 12px;text-transform:uppercase;font-weight:600;
+  }
+  .product-body{padding:32px 32px 36px;flex:1;display:flex;flex-direction:column}
+  .product-name{font-size:26px;margin-bottom:10px}
+  .product-price{font-family:'Playfair Display',serif;font-size:32px;color:var(--sage);margin-bottom:24px;font-weight:600}
+  .product-price small{font-size:14px;color:var(--muted);font-weight:400;margin-left:8px;font-family:'Montserrat',sans-serif}
+  .features{list-style:none;margin-bottom:28px;flex:1}
+  .features li{
+    padding:12px 0 12px 28px;
+    border-bottom:1px solid var(--line);
+    font-size:14px;color:var(--ink);
+    position:relative;
+  }
+  .features li:last-child{border-bottom:none}
+  .features li::before{
+    content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
+    width:8px;height:8px;background:var(--sage);border-radius:50%;
+  }
+  .review{
+    background:var(--sage-soft);
+    padding:20px 22px;
+    font-style:italic;
+    font-size:14px;
+    color:var(--ink);
+    border-left:3px solid var(--sage);
+  }
+  .review::before{content:'“';font-family:'Playfair Display',serif;font-size:28px;color:var(--sage);line-height:0;margin-right:4px;vertical-align:-8px}
+
+  /* Visual comparison */
+  .visuals{background:#fafaf7}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid-item{
+    aspect-ratio:3/4;
+    overflow:hidden;
+    position:relative;
+    background:var(--sage-soft);
+  }
+  .grid-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .grid-item:hover img{transform:scale(1.05)}
+  .grid-label{
+    position:absolute;bottom:0;left:0;right:0;
+    background:linear-gradient(to top,rgba(0,0,0,.75),transparent);
+    color:#fff;padding:20px 16px 14px;
+    font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+  }
+
+  /* Table */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:#fff;min-width:640px}
+  thead{background:var(--black);color:#fff}
+  th{
+    font-family:'Playfair Display',serif;
+    font-weight:600;font-size:18px;
+    padding:22px 24px;text-align:left;
+    letter-spacing:.5px;
+  }
+  th:first-child{width:30%}
+  td{padding:20px 24px;border-bottom:1px solid var(--line);font-size:15px}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fafaf7}
+  .feat-label{font-weight:600;color:var(--black);letter-spacing:.5px}
+  .feat-label small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px;letter-spacing:1px;text-transform:uppercase}
+  .col-a{color:var(--sage-dark);font-weight:500}
+  .col-b{color:var(--black);font-weight:500}
+
+  /* Recommendations */
+  .recs{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .rec-card{
+    padding:44px 40px;
+    border:1px solid var(--line);
+    background:#fff;
+    position:relative;
+    transition:all .3s;
+  }
+  .rec-card:hover{border-color:var(--sage)}
+  .rec-tag{
+    display:inline-block;
+    background:var(--sage);color:#fff;
+    font-size:11px;letter-spacing:2px;text-transform:uppercase;
+    padding:6px 14px;font-weight:600;margin-bottom:20px;
+  }
+  .rec-card h3{font-size:24px;margin-bottom:16px;line-height:1.3}
+  .rec-card .if{font-style:italic;color:var(--muted);margin-bottom:24px;font-size:15px;border-left:3px solid var(--sage);padding-left:16px}
+  .rec-product{
+    display:flex;align-items:center;gap:16px;
+    padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    margin-bottom:18px;
+  }
+  .rec-product .dot{width:10px;height:10px;background:var(--sage);border-radius:50%;flex-shrink:0}
+  .rec-product strong{font-family:'Playfair Display',serif;font-size:18px;color:var(--black)}
+  .rec-product span{margin-left:auto;color:var(--sage);font-weight:600;font-size:16px}
+  .rec-card p{color:var(--muted);font-size:14px;line-height:1.7}
+
+  /* Footer */
+  footer{background:var(--black);color:#aaa;padding:70px 0 30px;margin-top:0}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:50px}
+  footer .brand{color:#fff;font-size:28px;margin-bottom:16px}
+  footer p{font-size:14px;line-height:1.7;color:#888}
+  footer h4{color:#fff;font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;font-family:'Montserrat',sans-serif;font-weight:600}
+  footer ul{list-style:none}
+  footer li{margin-bottom:10px;font-size:14px;color:#888}
+  footer li a:hover{color:var(--sage)}
+  .foot-bottom{border-top:1px solid #2a2a2a;padding-top:24px;text-align:center;font-size:12px;color:#666;letter-spacing:1px}
+
+  @media (max-width:860px){
+    .showcase,.recs{grid-template-columns:1fr}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr;gap:30px}
+    nav ul{display:none}
+    .section{padding:60px 0}
+    .hero{padding:60px 0 50px}
+    .product-body{padding:24px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container nav">
+    <a href="#" class="brand">Culinary<span>Craft</span></a>
+    <nav>
+      <ul>
+        <li><a href="#showcase">产品</a></li>
+        <li><a href="#visuals">场景</a></li>
+        <li><a href="#compare">对比</a></li>
+        <li><a href="#recommend">选购建议</a></li>
+      </ul>
+    </nav>
+    <a href="#recommend" class="nav-cta">立即选购</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">Wok Comparison · 2025 Collection</div>
+    <h1>选择属于你的 <em>完美炒锅</em></h1>
+    <div class="divider"></div>
+    <p>CulinaryCraft 为您精心打造两款风格迥异的炒锅——轻盈灵动的经典不粘款，与沉稳厚重的专业铸铁款。从材质到火候，从手感寿命到使用场景，让我们一同揭晓哪一款更契合您的厨房哲学。</p>
+  </div>
+</section>
+
+<section id="showcase" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Product Showcase</div>
+      <h2>两款匠心之作</h2>
+      <p>每一款炒锅都承载着 CulinaryCraft 对烹饪美学的极致追求</p>
+    </div>
+
+    <div class="showcase">
+      <!-- Product A -->
+      <article class="product-card">
+        <div class="product-img">
+          <span class="badge">Product A</span>
+          <img src="source_images/122.jpg" alt="CulinaryCraft Classic Non-stick Wok product shot">
+        </div>
+        <div class="product-body">
+          <h3 class="product-name">经典不粘炒锅</h3>
+          <div class="product-price">¥299 <small>RMB</small></div>
+          <ul class="features">
+            <li>重量仅1.2kg，轻便易操控</li>
+            <li>麦饭石不粘涂层，少油烹饪</li>
+            <li>适合中小火快炒，导热迅速</li>
+          </ul>
+          <div class="review">This wok has revolutionized my stir-fries!</div>
+        </div>
+      </article>
+
+      <!-- Product B -->
+      <article class="product-card">
+        <div class="product-img">
+          <span class="badge">Product B</span>
+          <img src="source_images/16.jpg" alt="CulinaryCraft Pro Cast Iron Wok product shot">
+        </div>
+        <div class="product-body">
+          <h3 class="product-name">专业铸铁炒锅</h3>
+          <div class="product-price">¥459 <small>RMB</small></div>
+          <ul class="features">
+            <li>铸铁材质，耐高温500°C</li>
+            <li>使用寿命10年以上，越用越好</li>
+            <li>重量2.0kg，稳重扎实，适合大火爆炒</li>
+          </ul>
+          <div class="review">Built like a tank, this wok will last a lifetime!</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="visuals" class="section visuals">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">In Action</div>
+      <h2>真实厨房场景</h2>
+      <p>由专业主厨演绎，感受两款炒锅在不同料理中的独特魅力</p>
+    </div>
+
+    <div class="grid">
+      <figure class="grid-item">
+        <img src="assets/product_a_model_1.png" alt="Female chef in white apron demonstrating the classic non-stick wok with stir-frying technique on granite countertop with scallions and chili peppers">
+        <figcaption class="grid-label">经典不粘 · 翻炒</figcaption>
+      </figure>
+      <figure class="grid-item">
+        <img src="assets/product_a_model_2.png" alt="Female chef in white apron flipping food in the classic non-stick wok on granite countertop with fresh ingredients">
+        <figcaption class="grid-label">经典不粘 · 颠锅</figcaption>
+      </figure>
+      <figure class="grid-item">
+        <img src="assets/product_b_model_1.png" alt="Male chef in dark apron confidently demonstrating the cast iron wok with CulinaryCraft watermark">
+        <figcaption class="grid-label">专业铸铁 · 展示</figcaption>
+      </figure>
+      <figure class="grid-item">
+        <img src="assets/product_b_model_2.png" alt="Male chef in dark apron stirring in the cast iron wok with CulinaryCraft watermark">
+        <figcaption class="grid-label">专业铸铁 · 翻炒</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="compare" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Specifications</div>
+      <h2>详细参数对比</h2>
+      <p>从价格到性能，全方位解析两款炒锅的核心差异</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>经典不粘炒锅</th>
+            <th>专业铸铁炒锅</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat-label">Price<small>价格</small></td>
+            <td class="col-a">¥299</td>
+            <td class="col-b">¥459</td>
+          </tr>
+          <tr>
+            <td class="feat-label">Material<small>材质</small></td>
+            <td class="col-a">麦饭石不粘涂层</td>
+            <td class="col-b">精铸铁</td>
+          </tr>
+          <tr>
+            <td class="feat-label">Weight<small>重量</small></td>
+            <td class="col-a">1.2 kg</td>
+            <td class="col-b">2.0 kg</td>
+          </tr>
+          <tr>
+            <td class="feat-label">Heat Resistance<small>耐热温度</small></td>
+            <td class="col-a">中小火适用</td>
+            <td class="col-b">最高 500°C</td>
+          </tr>
+          <tr>
+            <td class="feat-label">Expected Lifespan<small>预期寿命</small></td>
+            <td class="col-a">3 – 5 年</td>
+            <td class="col-b">10 年以上</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="recommend" class="section visuals">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Recommendation</div>
+      <h2>为您量身推荐</h2>
+      <p>不同的烹饪习惯，对应不同的理想之选</p>
+    </div>
+
+    <div class="recs">
+      <article class="rec-card">
+        <span class="rec-tag">推荐 A</span>
+        <h3>如果您很少下厨，偏好轻盈易操控的厨具</h3>
+        <p class="if">"If you rarely cook and prefer lightweight, easy-to-handle cookware."</p>
+        <div class="rec-product">
+          <span class="dot"></span>
+          <strong>经典不粘炒锅</strong>
+          <span>¥299</span>
+        </div>
+        <p>仅 1.2kg 的轻盈重量让单手颠锅毫无负担，麦饭石不粘涂层更让清洁变得轻松惬意。中小火即可快速导热，即便烹饪经验不多，也能轻松完成一道色香味俱全的家常菜。适合追求便捷与高效的现代都市生活。</p>
+      </article>
+
+      <article class="rec-card">
+        <span class="rec-tag">推荐 B</span>
+        <h3>如果您是烹饪爱好者，需要耐用且耐高温的锅具</h3>
+        <p class="if">"If you are a cooking enthusiast who needs durable, high-heat cookware."</p>
+        <div class="rec-product">
+          <span class="dot"></span>
+          <strong>专业铸铁炒锅</strong>
+          <span>¥459</span>
+        </div>
+        <p>可承受 500°C 高温的精铸铁材质，完美驾驭大火爆炒的中式烹饪精髓。2.0kg 的稳重手感带来扎实的操控体验，而越用越好的天然油膜更让它成为可以传承的厨房伙伴。十年以上的超长寿命，是对烹饪热情最值得的投资。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">CulinaryCraft</div>
+        <p>CulinaryCraft 致力于将东方烹饪美学与现代工艺完美融合，为每一位热爱生活的你打造值得珍藏的厨房器具。</p>
+      </div>
+      <div>
+        <h4>探索</h4>
+        <ul>
+          <li><a href="#showcase">全部产品</a></li>
+          <li><a href="#compare">参数对比</a></li>
+          <li><a href="#recommend">选购建议</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li>service@culinarycraft.com</li>
+          <li>400-888-0000</li>
+          <li>上海市静安区</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2025 CULINARYCRAFT · CRAFTED WITH PASSION</div>
+  </div>
+</footer>
+
+</body>
+</html>

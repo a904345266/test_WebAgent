@@ -1,0 +1,29 @@
+{
+  "image_generation": [
+    {
+      "prompt": "Professional product photography, elegant Asian female chef model in her 30s wearing stylish dark apron, cooking with a premium non-stick frying pan in a modern luxury kitchen with marble countertops and warm ambient lighting, steam rising from the pan, shallow depth of field, high-end lifestyle photography, cinematic lighting, sophisticated atmosphere, premium kitchenware brand aesthetic",
+      "save_path": "assets/product_a_hero.png",
+      "size": "1024x1024"
+    },
+    {
+      "prompt": "Close-up detail shot of premium non-stick frying pan surface, perfectly cooked sunny-side-up eggs sliding effortlessly on the non-stick coating, soft focus background of fresh vegetables, warm kitchen lighting, food photography style, highlighting the non-stick technology, professional product photography, high-end aesthetic",
+      "save_path": "assets/product_a_detail.png",
+      "size": "1024x1024"
+    },
+    {
+      "prompt": "Professional product photography, confident Asian male chef model in his 40s wearing professional chef attire, holding a premium traditional iron wok in a professional kitchen setting, dramatic lighting highlighting the wok's seasoned surface, steam and cooking action, high-end lifestyle photography, cinematic composition, premium kitchenware brand aesthetic, text watermark 'CulinaryCraft' in elegant serif font positioned in top-right corner of the image",
+      "save_path": "assets/product_b_hero.png",
+      "size": "1024x1024"
+    },
+    {
+      "prompt": "Close-up detail shot of premium forged iron wok showing beautiful patina and seasoned surface, professional kitchen environment, dramatic side lighting highlighting the texture and craftsmanship, shallow depth of field, high-end product photography, sophisticated aesthetic, text watermark 'CulinaryCraft' in elegant serif font positioned in top-right corner of the image",
+      "save_path": "assets/product_b_detail.png",
+      "size": "1024x1024"
+    }
+  ],
+  "code_generation": [
+    {
+      "prompt": "Create a premium, sophisticated e-commerce product comparison page for kitchenware brand 'CulinaryCraft'. Use a dark, elegant color scheme with black (#1a1a1a), charcoal gray (#2d2d2d), and gold accents (#d4af37) to convey luxury and premium quality. Use modern sans-serif fonts for body text and elegant serif fonts for headings. The page must include:\n\n1. Hero header section with brand name 'CulinaryCraft' prominently displayed, tagline about premium kitchenware craftsmanship\n\n2. Two product showcase sections side by side:\n   - Product A: '云柔不粘煎锅' (Cloud Soft Non-stick Pan), ¥299, featuring images from source_images/122.jpg, assets/product_a_hero.png, and assets/product_a_detail.png. Key features: advanced ceramic non-stick coating, lightweight aluminum construction, easy cleanup, perfect for everyday cooking, PFOA-free materials\n   - Product B: '锻铁精铸炒锅' (Forged Iron Precision Wok), ¥459, featuring images from source_images/16.jpg, assets/product_b_hero.png, and assets/product_b_detail.png. Key features: hand-forged carbon steel, superior heat retention and distribution, natural non-stick patina develops over time, professional-grade durability, suitable for high-heat cooking\n\n3. Detailed comparison table with at least 6 dimensions: Price, Material, Weight, Heat Conductivity, Maintenance Level, Ideal User Profile, Durability, Cooking Style\n\n4. Smart recommendation section with clear guidance: 'For beginners and casual home cooks who value convenience and easy maintenance → Choose 云柔不粘煎锅' and 'For experienced cooks and culinary enthusiasts who prioritize performance and traditional cooking techniques → Choose 锻铁精铸炒锅'\n\n5. All 6 <img> tags must have descriptive alt attributes in Chinese describing the image content\n\n6. Responsive design that works on mobile and desktop\n\n7. Consistent brand styling throughout with premium, grand aesthetic (大气)\n\n8. Professional layout with proper spacing, visual hierarchy, and call-to-action buttons for each product"
+    }
+  ]
+}

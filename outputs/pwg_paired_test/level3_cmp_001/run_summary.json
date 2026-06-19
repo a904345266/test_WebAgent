@@ -1,0 +1,12 @@
+{
+  "index": "level3_cmp_001",
+  "difficulty_level": 3,
+  "project_dir": "outputs/pwg_paired_test/level3_cmp_001",
+  "images_generated": {
+    "assets/product_a_model_1.png": false,
+    "assets/product_a_model_2.png": true,
+    "assets/product_b_model_1.png": true,
+    "assets/product_b_model_2.png": true
+  },
+  "html_generated": true
+}

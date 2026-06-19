@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CulinaryCraft - 厨具产品对比</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Header */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #d4af37;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Product Showcase */
+        .product-showcase {
+            padding: 80px 20px;
+            background-color: #1a1a1a;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: linear-gradient(145deg, #2d2d2d 0%, #252525 100%);
+            border-radius: 12px;
+            padding: 40px;
+            border: 1px solid #3a3a3a;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #d4af37;
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.2);
+        }
+
+        .product-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .product-name {
+            font-size: 2rem;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 2.5rem;
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .product-images {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .product-images img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #3a3a3a;
+        }
+
+        .product-features {
+            margin-bottom: 30px;
+        }
+
+        .product-features h3 {
+            color: #d4af37;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .product-features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .product-features li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #c0c0c0;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+
+        .product-features li:before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+            font-size: 1.2rem;
+        }
+
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+            color: #1a1a1a;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, #e4bf47 0%, #c8a42f 100%);
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Comparison Table */
+        .comparison-section {
+            padding: 80px 20px;
+            background-color: #2d2d2d;
+        }
+
+        .comparison-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 50px;
+        }
+
+        .comparison-table {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr 2fr;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-row.header {
+            background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+        }
+
+        .comparison-cell {
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .comparison-row.header .comparison-cell {
+            color: #1a1a1a;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .comparison-cell:first-child {
+            background: #252525;
+            color: #d4af37;
+            font-weight: 500;
+        }
+
+        /* Recommendation Section */
+        .recommendation-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+
+        .recommendation-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 50px;
+        }
+
+        .recommendations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .recommendation-card {
+            background: #2d2d2d;
+            padding: 40px;
+            border-radius: 12px;
+            border-left: 5px solid #d4af37;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .recommendation-card h3 {
+            color: #d4af37;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .recommendation-card p {
+            color: #c0c0c0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .recommendation-card .arrow {
+            color: #d4af37;
+            font-size: 2rem;
+            margin: 15px 0;
+        }
+
+        .recommendation-card .product-choice {
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 2px solid #d4af37;
+        }
+
+        .footer p {
+            color: #808080;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .comparison-row {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-cell:first-child {
+                background: #2d2d2d;
+                font-weight: 600;
+            }
+
+            .recommendations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 50px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .product-card {
+                padding: 25px;
+            }
+
+            .product-name {
+                font-size: 1.5rem;
+            }
+
+            .product-price {
+                font-size: 2rem;
+            }
+
+            .comparison-section h2,
+            .recommendation-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .comparison-cell {
+                padding: 15px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Header -->
+    <header class="hero">
+        <div class="container">
+            <h1>CulinaryCraft</h1>
+            <p>匠心独运，铸就非凡厨具 | 为您的烹饪艺术提供卓越工具</p>
+        </div>
+    </header>
+
+    <!-- Product Showcase -->
+    <section class="product-showcase">
+        <div class="products-grid">
+            <!-- Product A -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h2 class="product-name">云柔不粘煎锅</h2>
+                    <div class="product-price">¥299</div>
+                </div>
+                
+                <div class="product-images">
+                    <img src="source_images/122.jpg" alt="云柔不粘煎锅产品主图展示">
+                    <img src="assets/product_a_hero.png" alt="云柔不粘煎锅侧面角度展示">
+                    <img src="assets/product_a_detail.png" alt="云柔不粘煎锅细节特写">
+                </div>
+
+                <div class="product-features">
+                    <h3>核心特性</h3>
+                    <ul>
+                        <li>先进陶瓷不粘涂层技术</li>
+                        <li>轻质铝合金锅体结构</li>
+                        <li>清洁简便，省时省力</li>
+                        <li>日常烹饪的理想选择</li>
+                        <li>PFOA-free 环保安全材料</li>
+                    </ul>
+                </div>
+
+                <button class="cta-button">立即购买</button>
+            </div>
+
+            <!-- Product B -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h2 class="product-name">锻铁精铸炒锅</h2>
+                    <div class="product-price">¥459</div>
+                </div>
+
+                <div class="product-images">
+                    <img src="source_images/16.jpg" alt="锻铁精铸炒锅产品主图展示">
+                    <img src="assets/product_b_hero.png" alt="锻铁精铸炒锅侧面角度展示">
+                    <img src="assets/product_b_detail.png" alt="锻铁精铸炒锅细节特写">
+                </div>
+
+                <div class="product-features">
+                    <h3>核心特性</h3>
+                    <ul>
+                        <li>手工锻造碳钢材质</li>
+                        <li>卓越的热 retention 和均匀导热</li>
+                        <li>随使用时间形成天然不粘层</li>
+                        <li>专业级耐用性能</li>
+                        <li>适合高温爆炒烹饪</li>
+                    </ul>
+                </div>
+
+                <button class="cta-button">立即购买</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2>详细对比</h2>
+            <div class="comparison-table">
+                <div class="comparison-row header">
+                    <div class="comparison-cell">对比维度</div>
+                    <div class="comparison-cell">云柔不粘煎锅</div>
+                    <div class="comparison-cell">锻铁精铸炒锅</div>
+                </div>
+                
+                <div class="comparison-row">
+                    <div class="comparison-cell">价格</div>
+                    <div class="comparison-cell">¥299</div>
+                    <div class="comparison-cell">¥459</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">材质</div>
+                    <div class="comparison-cell">铝合金 + 陶瓷涂层</div>
+                    <div class="comparison-cell">手工锻造碳钢</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">重量</div>
+                    <div class="comparison-cell">轻量级 (约1.2kg)</div>
+                    <div class="comparison-cell">中等重量 (约2.5kg)</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">导热性能</div>
+                    <div class="comparison-cell">快速均匀导热</div>
+                    <div class="comparison-cell">优异的热 retention 和分布</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">保养难度</div>
+                    <div class="comparison-cell">简单 - 易清洁</div>
+                    <div class="comparison-cell">中等 - 需要开锅和养护</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">理想用户</div>
+                    <div class="comparison-cell">烹饪新手、家庭日常使用</div>
+                    <div class="comparison-cell">烹饪爱好者、专业厨师</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">耐用性</div>
+                    <div class="comparison-cell">3-5年 (取决于使用频率)</div>
+                    <div class="comparison-cell">10年以上 (可传承)</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">烹饪风格</div>
+                    <div class="comparison-cell">煎、炒、煮 - 多功能</div>
+                    <div class="comparison-cell">高温爆炒、传统中式烹饪</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendation Section -->
+    <section class="recommendation-section">
+        <div class="container">
+            <h2>智能推荐</h2>
+            <div class="recommendations-grid">
+                <div class="recommendation-card">
+                    <h3>适合人群 A</h3>
+                    <p>烹饪新手和注重便利性的家庭厨师，追求轻松维护和简单清洁的使用体验</p>
+                    <div class="arrow">↓</div>
+                    <div class="product-choice">选择 云柔不粘煎锅</div>
+                </div>
+
+                <div class="recommendation-card">
+                    <h3>适合人群 B</h3>
+                    <p>经验丰富的烹饪爱好者和美食家，重视烹饪性能和传统烹饪技法的完美呈现</p>
+                    <div class="arrow">↓</div>
+                    <div class="product-choice">选择 锻铁精铸炒锅</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 CulinaryCraft. 匠心独运，铸就非凡厨具</p>
+        </div>
+    </footer>
+</body>
+</html>

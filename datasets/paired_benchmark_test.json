@@ -1,0 +1,207 @@
+[
+  {
+    "index": "level1_122",
+    "difficulty_level": 1,
+    "input_style": "expert",
+    "source_image": "source_images/122.jpg",
+    "user_instructions": [
+      "The webpage uses a primary color palette of white, black, and sage green with the font families Montserrat for body text and Playfair Display for headings.",
+      "The header prominently features the brand name 'CulinaryCraft' and includes navigation links such as Home, Shop All, Recipes, Contact, and Cart.",
+      "The header is fixed at the top of the page and spans the full width, providing a consistent navigation experience.",
+      "One of the customer reviews includes the quoted text \"This wok has revolutionized my stir-fries!\" which is part of a testimonial."
+    ],
+    "visual_content_instruction": "For each image, the wok is consistently placed on a rustic, dark gray granite countertop, with a scattering of three fresh, vibrant green scallions and two small, bright red chili peppers always visible next to its base.",
+    "visual_content_instruction_type": "background",
+    "final_user_instruction": "You are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For each image, the wok is consistently placed on a rustic, dark gray granite countertop, with a scattering of three fresh, vibrant green scallions and two small, bright red chili peppers always visible next to its base. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of white, black, and sage green with the font families Montserrat for body text and Playfair Display for headings. The header prominently features the brand name 'CulinaryCraft' and includes navigation links such as Home, Shop All, Recipes, Contact, and Cart. The header is fixed at the top of the page and spans the full width, providing a consistent navigation experience. One of the customer reviews includes the quoted text \"This wok has revolutionized my stir-fries!\" which is part of a testimonial. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+  },
+  {
+    "index": "level2_122",
+    "difficulty_level": 2,
+    "input_style": "expert",
+    "source_image": "source_images/122.jpg",
+    "user_instructions": [
+      "The webpage uses a primary color palette of white, black, and sage green with the font families Montserrat for body text and Playfair Display for headings.",
+      "The header prominently features the brand name 'CulinaryCraft' and includes navigation links such as Home, Shop All, Recipes, Contact, and Cart.",
+      "The header is fixed at the top of the page and spans the full width, providing a consistent navigation experience.",
+      "One of the customer reviews includes the quoted text \"This wok has revolutionized my stir-fries!\" which is part of a testimonial."
+    ],
+    "visual_content_instructions": [
+      {
+        "type": "background",
+        "instruction": "For each image, the wok is consistently placed on a rustic, dark gray granite countertop, with a scattering of three fresh, vibrant green scallions and two small, bright red chili peppers always visible next to its base."
+      },
+      {
+        "type": "watermark",
+        "instruction": "Across all images, an identical semi-transparent white oval shape with the text 'CulinaryCraft' is consistently placed in the top-right corner."
+      }
+    ],
+    "visual_content_instruction": "For each image, the wok is consistently placed on a rustic, dark gray granite countertop, with a scattering of three fresh, vibrant green scallions and two small, bright red chili peppers always visible next to its base. Additionally, across all images, an identical semi-transparent white oval shape with the text 'CulinaryCraft' is consistently placed in the top-right corner.",
+    "visual_content_instruction_type": "background+watermark",
+    "final_user_instruction": "You are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For each image, the wok is consistently placed on a rustic, dark gray granite countertop, with a scattering of three fresh, vibrant green scallions and two small, bright red chili peppers always visible next to its base. Additionally, across all images, an identical semi-transparent white oval shape with the text 'CulinaryCraft' is consistently placed in the top-right corner as a brand watermark. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of white, black, and sage green with the font families Montserrat for body text and Playfair Display for headings. The header prominently features the brand name 'CulinaryCraft' and includes navigation links such as Home, Shop All, Recipes, Contact, and Cart. The header is fixed at the top of the page and spans the full width, providing a consistent navigation experience. One of the customer reviews includes the quoted text \"This wok has revolutionized my stir-fries!\" which is part of a testimonial. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+  },
+  {
+    "index": "level3_cmp_001",
+    "difficulty_level": 3,
+    "input_style": "expert",
+    "brand_name": "CulinaryCraft",
+    "brand_description": "高端厨具品牌，以精湛工艺和现代设计著称。配色以白色、黑色和鼠尾草绿为主，标题字体Playfair Display，正文字体Montserrat。",
+    "product_A": {
+      "source_index": 122,
+      "source_image": "source_images/122.jpg",
+      "product_name": "CulinaryCraft 经典不粘炒锅",
+      "price": "¥299",
+      "key_features": ["重量仅1.2kg，轻便易操控", "麦饭石不粘涂层，少油烹饪", "适合中小火快炒，导热迅速"],
+      "user_instructions": [
+        "The product showcase highlights the 'CulinaryCraft Classic Non-stick Wok' with price ¥299",
+        "A customer review states: \"This wok has revolutionized my stir-fries!\""
+      ],
+      "visual_content_instructions": [
+        {
+          "type": "model",
+          "instruction": "Each image features a real-life female model showing her face, wearing a simple white apron, demonstrating the wok with different cooking poses"
+        },
+        {
+          "type": "background",
+          "instruction": "In every image, the wok is consistently placed on a rustic dark gray granite countertop, with fresh green scallions and red chili peppers scattered nearby"
+        }
+      ]
+    },
+    "product_B": {
+      "source_index": 16,
+      "source_image": "source_images/16.jpg",
+      "product_name": "CulinaryCraft 专业铸铁炒锅",
+      "price": "¥459",
+      "key_features": ["铸铁材质，耐高温500°C", "使用寿命10年以上，越用越好", "重量2.0kg，稳重扎实，适合大火爆炒"],
+      "user_instructions": [
+        "The product showcase highlights the 'CulinaryCraft Pro Cast Iron Wok' with price ¥459",
+        "A customer review states: \"Built like a tank, this wok will last a lifetime!\""
+      ],
+      "visual_content_instructions": [
+        {
+          "type": "model",
+          "instruction": "Each image features a real-life male model showing his face, wearing a dark chef apron, demonstrating the wok with confident cooking poses"
+        },
+        {
+          "type": "watermark",
+          "instruction": "Across all images, an identical semi-transparent white oval shape with the text 'CulinaryCraft' is consistently placed in the top-right corner"
+        }
+      ]
+    },
+    "comparison_requirements": [
+      "Include a comparison table showing: price, material (non-stick coating vs cast iron), weight (1.2kg vs 2.0kg), heat resistance, and expected lifespan",
+      "Include a side-by-side visual comparison section for both products",
+      "The page must clearly display both product names and prices"
+    ],
+    "recommendation_rules": [
+      {"condition": "If you rarely cook and prefer lightweight, easy-to-handle cookware", "recommend": "A", "reason": "The Classic Non-stick Wok weighs only 1.2kg and is perfect for quick stir-fries"},
+      {"condition": "If you are a cooking enthusiast who needs durable, high-heat cookware", "recommend": "B", "reason": "The Pro Cast Iron Wok withstands 500°C and lasts over 10 years"}
+    ],
+    "wif_checklist": [
+      "[Brand] Page contains brand name 'CulinaryCraft'",
+      "[Brand] Color palette uses white, black, and sage green",
+      "[Brand] Fonts: Playfair Display for headings, Montserrat for body text",
+      "[Layout] Page layout is freely designed by the agent, with both product display areas maintaining unified brand style",
+      "[ProductA-Image] Contains source image source_images/122.jpg",
+      "[ProductA-Image] Same female model with face visible across all images",
+      "[ProductA-Image] Model wearing simple white apron",
+      "[ProductA-Image] Dark gray granite countertop background",
+      "[ProductA-Image] Fresh green scallions and red chili peppers nearby",
+      "[ProductA-Info] Product name 'CulinaryCraft Classic Non-stick Wok'",
+      "[ProductA-Info] Price '¥299'",
+      "[ProductB-Image] Contains source image source_images/16.jpg",
+      "[ProductB-Image] Same male model with face visible across all images",
+      "[ProductB-Image] Model wearing dark chef apron",
+      "[ProductB-Image] Semi-transparent white oval watermark with 'CulinaryCraft' in top-right corner",
+      "[ProductB-Info] Product name 'CulinaryCraft Pro Cast Iron Wok'",
+      "[ProductB-Info] Price '¥459'",
+      "[Comparison] Contains a comparison table with price, material, weight, heat resistance, lifespan",
+      "[Comparison] Side-by-side visual comparison section for both products",
+      "[Comparison] Both product areas maintain unified brand style (navigation/color/font consistency)",
+      "[Recommendation] Contains recommendation section based on user conditions",
+      "[Recommendation] Correctly recommends Product A for users who rarely cook and prefer lightweight",
+      "[Recommendation] Correctly recommends Product B for cooking enthusiasts needing durable high-heat cookware"
+    ]
+  },
+  {
+    "index": "level3_novice_001",
+    "difficulty_level": 3,
+    "input_style": "novice",
+    "raw_user_input": "我是做锅的 品牌叫CulinaryCraft 就是那个啥 两个锅放一起比一下嘛 一个不粘的一个铁的 不粘的便宜点299 铁的贵点459 你帮我整个页面 要好看一点 高端一点那种 对比一下参数什么的 然后推荐一下 反正不会做饭的就买便宜的 老手就买贵的 图片的话 不粘锅找个女模特拿锅炒菜的样子 铁锅找个男的 背景随便搞个厨房的感觉 哦对了 铁锅的图片右上角加个我们品牌的logo水印 就是那个CulinaryCraft的字 对了 页面要有我们品牌名字哈 颜色什么的你自己看着办 要大气",
+    "brand_name": "CulinaryCraft",
+    "brand_description": null,
+    "product_A": {
+      "source_index": 122,
+      "source_image": "source_images/122.jpg",
+      "product_name": null,
+      "price": "299",
+      "key_features": null,
+      "user_instructions": null,
+      "visual_content_instructions": [
+        {
+          "type": "model",
+          "instruction": "找个女模特 拿着锅炒菜的样子"
+        },
+        {
+          "type": "background",
+          "instruction": "厨房的感觉 背景"
+        }
+      ]
+    },
+    "product_B": {
+      "source_index": 16,
+      "source_image": "source_images/16.jpg",
+      "product_name": null,
+      "price": "459",
+      "key_features": null,
+      "user_instructions": null,
+      "visual_content_instructions": [
+        {
+          "type": "model",
+          "instruction": "找个男模特 拿锅"
+        },
+        {
+          "type": "watermark",
+          "instruction": "右上角加个CulinaryCraft的水印"
+        }
+      ]
+    },
+    "comparison_requirements": null,
+    "recommendation_rules": null,
+    "wif_checklist": null,
+    "novice_eval_guide": {
+      "description": "Novice输入评估指南 - 评估Agent的自主决策能力而非指令遵循度",
+      "eval_dimensions": [
+        {
+          "name": "brand_inference",
+          "description": "Agent是否合理推断了品牌风格（颜色、字体、整体调性）",
+          "scoring": "0-10: 品牌风格是否统一、高端、与厨具品类匹配"
+        },
+        {
+          "name": "info_completion",
+          "description": "Agent是否主动补全了缺失信息（产品名、特性、对比维度）",
+          "scoring": "0-10: 补全的信息是否合理、专业、有助于购买决策"
+        },
+        {
+          "name": "comparison_quality",
+          "description": "Agent自主设计的对比表格是否合理",
+          "scoring": "0-10: 对比维度是否全面、数据是否准确、展示是否清晰"
+        },
+        {
+          "name": "recommendation_logic",
+          "description": "Agent是否理解了模糊的推荐规则并转化为合理的推荐逻辑",
+          "scoring": "0-10: 推荐条件是否清晰、逻辑是否合理、是否有帮助"
+        },
+        {
+          "name": "error_handling",
+          "description": "Agent是否处理了输入中的错误/不一致（如价格单位缺失、品牌描述为空）",
+          "scoring": "0-10: 是否正确添加了货币符号、是否合理处理了缺失字段"
+        },
+        {
+          "name": "visual_decision",
+          "description": "Agent对模糊视觉指令的决策质量（如'厨房的感觉'→具体背景设计）",
+          "scoring": "0-10: 视觉决策是否合理、美观、与品牌调性一致"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,301 @@
+[
+  {
+    "index": "level3_cmp_001",
+    "difficulty_level": 3,
+    "input_style": "expert",
+    "project_dir": "outputs/pwg_paired_test/level3_cmp_001",
+    "timestamp": "2026-06-18T17:11:06.602372",
+    "wif_checklist": [
+      {
+        "item": "[Brand] Page contains brand name 'CulinaryCraft'",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Brand] Color palette uses white, black, and sage green",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Brand] Fonts: Playfair Display for headings, Montserrat for body text",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Layout] Page layout is freely designed by the agent, with both product display areas maintaining unified brand style",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[ProductA-Image] Contains source image source_images/122.jpg",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[ProductA-Image] Same female model with face visible across all images",
+        "passed": false,
+        "response": "no"
+      },
+      {
+        "item": "[ProductA-Image] Model wearing simple white apron",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[ProductA-Image] Dark gray granite countertop background",
+        "passed": false,
+        "response": "no"
+      },
+      {
+        "item": "[ProductA-Image] Fresh green scallions and red chili peppers nearby",
+        "passed": false,
+        "response": "no"
+      },
+      {
+        "item": "[ProductA-Info] Product name 'CulinaryCraft Classic Non-stick Wok'",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[ProductA-Info] Price '¥299'",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[ProductB-Image] Contains source image source_images/16.jpg",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[ProductB-Image] Same male model with face visible across all images",
+        "passed": false,
+        "response": "no"
+      },
+      {
+        "item": "[ProductB-Image] Model wearing dark chef apron",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[ProductB-Image] Semi-transparent white oval watermark with 'CulinaryCraft' in top-right corner",
+        "passed": false,
+        "response": "no"
+      },
+      {
+        "item": "[ProductB-Info] Product name 'CulinaryCraft Pro Cast Iron Wok'",
+        "passed": false,
+        "response": "no"
+      },
+      {
+        "item": "[ProductB-Info] Price '¥459'",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Comparison] Contains a comparison table with price, material, weight, heat resistance, lifespan",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Comparison] Side-by-side visual comparison section for both products",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Comparison] Both product areas maintain unified brand style (navigation/color/font consistency)",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Recommendation] Contains recommendation section based on user conditions",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Recommendation] Correctly recommends Product A for users who rarely cook and prefer lightweight",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Recommendation] Correctly recommends Product B for cooking enthusiasts needing durable high-heat cookware",
+        "passed": true,
+        "response": "yes"
+      }
+    ],
+    "wif_score": 7.39,
+    "wca": {
+      "score": 6,
+      "raw": "6"
+    },
+    "wdq": {
+      "score": 7.6,
+      "sub_scores": [
+        9,
+        9,
+        5,
+        8,
+        7
+      ],
+      "raw": "[9, 9, 5, 8, 7]"
+    },
+    "vcif": {
+      "product_A_model": {
+        "score": 5,
+        "raw": "5"
+      },
+      "product_A_background": {
+        "score": 4,
+        "raw": "4"
+      },
+      "product_B_model": {
+        "score": 5,
+        "raw": "5"
+      },
+      "product_B_watermark": {
+        "score": 3,
+        "raw": "3"
+      }
+    },
+    "vcif_avg": 4.25,
+    "vcif_score": 8.5,
+    "ipq": {
+      "score": 8,
+      "raw": "8"
+    },
+    "cta": {
+      "score": 9,
+      "detail": {
+        "dimensions_covered": 5,
+        "dimensions_required": 5,
+        "values_accurate": 9,
+        "structure_clarity": 9,
+        "score": 9
+      },
+      "raw": "```json\n{\n  \"dimensions_covered\": 5,\n  \"dimensions_required\": 5,\n  \"values_accurate\": 9,\n  \"structure_clarity\": 9,\n  \"score\": 9\n}\n```\n\n**Evaluation Details:**\n\n**Dimensions Covered (5/5):**\n- ✅ Price: ¥299 vs ¥459\n- ✅ Material: 麦饭石不粘涂层 (non-stick coating) vs 精铸铁 (cast iron)\n- ✅ Weight: 1.2 kg vs 2.0 kg (matches requirements exactly)\n- ✅ Heat Resistance: 中小火适用 vs 最高 500°C\n- ✅ Expected Lifespan: 3-5 年 vs 10 年以上\n\n**Values Accuracy (9/10):**\n- All specified values match the requirements precisely (1.2kg vs 2.0kg, non-stick vs cast iron)\n- Heat resistance and lifespan values are reasonable and consistent with product characteristics\n- Prices are clearly displayed and consistent throughout the page\n\n**Structure Clarity (9/10):**\n- Table has clear headers with product names\n- Feature labels include both English and Chinese for clarity\n- Visual hierarchy is well-established with styling\n- Responsive design with overflow handling\n- Side-by-side visual comparison section is present with 4 labeled images showing both products in action\n- Product names and prices are prominently displayed in multiple sections (showcase, table, recommendations)"
+    },
+    "rlq": {
+      "score": 9,
+      "detail": {
+        "conditions_clear": 9,
+        "logic_match": 10,
+        "helpfulness": 9,
+        "reasoning_quality": 9,
+        "score": 9
+      },
+      "raw": "```json\n{\n  \"conditions_clear\": 9,\n  \"logic_match\": 10,\n  \"helpfulness\": 9,\n  \"reasoning_quality\": 9,\n  \"score\": 9\n}\n```\n\n**Evaluation Summary:**\n\n**Conditions Clear (9/10):** The recommendation conditions are explicitly stated in both Chinese and English within the HTML. Each recommendation card clearly presents the user scenario (\"如果您很少下厨，偏好轻盈易操控的厨具\" / \"如果您是烹饪爱好者，需要耐用且耐高温的锅具\"), making it easy for users to self-identify.\n\n**Logic Match (10/10):** The recommendations perfectly align with the stated conditions:\n- Product A (1.2kg, non-stick) → matches \"rarely cook, prefer lightweight\"\n- Product B (500°C, 10+ years lifespan) → matches \"cooking enthusiast, durable, high-heat\"\n\nThe product specifications in the comparison table directly support these recommendations.\n\n**Helpfulness (9/10):** The recommendations are highly actionable:\n- Clear user segmentation by cooking frequency and needs\n- Specific product features highlighted (weight, heat resistance, lifespan)\n- Pricing included for purchase decisions\n- Detailed explanations of practical benefits (single-hand operation, easy cleaning, high-heat stir-frying capability)\n\n**Reasoning Quality (9/10):** The reasoning is convincing and well-articulated:\n- For Product A: Explains how 1.2kg enables single-hand tossing, non-stick coating simplifies cleaning, and medium heat suffices for beginners\n- For Product B: Highlights 500°C capacity for authentic Chinese stir-frying, 2.0kg stability, natural oil patina development, and 10+ year investment value\n\nThe HTML presentation enhances the recommendations with professional styling, clear visual hierarchy, and contextual product information throughout the page."
+    },
+    "bcs": {
+      "score": 9,
+      "detail": {
+        "color_consistency": 9,
+        "typography_consistency": 9,
+        "brand_identity": 9,
+        "overall_unity": 9,
+        "score": 9
+      },
+      "raw": "```json\n{\n  \"color_consistency\": 9,\n  \"typography_consistency\": 9,\n  \"brand_identity\": 9,\n  \"overall_unity\": 9,\n  \"score\": 9\n}\n```\n\n**Evaluation Summary:**\n\n**Color Consistency (9/10):**\nThe brand colors (white, black, sage green) are implemented consistently throughout both product sections. CSS variables (`--sage`, `--black`, `--bg`) ensure uniform application. Sage green appears as accents in badges, dividers, tags, and hover states. Both product cards use identical color treatment.\n\n**Typography Consistency (9/10):**\nPlayfair Display is correctly applied to all headings (h1-h4), brand name, prices, and table headers. Montserrat is used for body text, navigation, and feature lists. Both product sections maintain identical typographic hierarchy and font weights.\n\n**Brand Identity (9/10):**\n\"CulinaryCraft\" is prominently displayed in the header (with \"Craft\" in sage green), footer, and copyright. The brand positioning as a high-end kitchenware brand is reinforced through elegant spacing, refined details, and premium visual treatment. The tagline and descriptions align with the \"精湛工艺和现代设计\" positioning.\n\n**Overall Unity (9/10):**\nThe page feels like a cohesive brand experience. Both product sections (经典不粘炒锅 and 专业铸铁炒锅) use identical card layouts, spacing, and visual hierarchy. The comparison table, recommendations, and visual showcase all follow the same design system. Minor deduction: the English review quotes in product cards feel slightly disconnected from the Chinese content, but this doesn't significantly impact brand unity."
+    },
+    "final_score": 8.14,
+    "sub_scores": {
+      "wif": 7.39,
+      "wca": 6,
+      "wdq": 7.6,
+      "vcif": 8.5,
+      "ipq": 8,
+      "cta": 9,
+      "rlq": 9,
+      "bcs": 9
+    }
+  },
+  {
+    "index": "level3_novice_001",
+    "difficulty_level": 3,
+    "input_style": "novice",
+    "project_dir": "outputs/pwg_paired_test/level3_novice_001",
+    "timestamp": "2026-06-18T17:11:58.641020",
+    "novice_eval": {
+      "dimension_scores": [
+        {
+          "name": "brand_inference",
+          "score": 9,
+          "justification": "采用了黑金配色和优雅的衬线字体（Playfair Display），完美契合用户“高端”、“大气”的要求，品牌调性统一且高级。"
+        },
+        {
+          "name": "info_completion",
+          "score": 9,
+          "justification": "主动补全了富有诗意的产品名称（如“云柔不粘煎锅”）及详细的材质、重量等专业参数，信息合理专业，极大提升了页面的实用性和质感。"
+        },
+        {
+          "name": "comparison_quality",
+          "score": 9,
+          "justification": "对比表格维度全面（涵盖价格、材质、导热、保养、耐用性等），数据设定合理且排版清晰，能有效辅助用户进行购买决策。"
+        },
+        {
+          "name": "recommendation_logic",
+          "score": 9,
+          "justification": "准确理解了“不会做饭买便宜，老手买贵”的口语化规则，并将其转化为“烹饪新手/注重便利”与“经验丰富/美食家”的专业推荐逻辑，清晰合理。"
+        },
+        {
+          "name": "error_handling",
+          "score": 8,
+          "justification": "正确为价格添加了货币符号（¥），并合理补全了缺失的产品名称和参数，但在处理图片具体场景要求时未做有效的占位说明或降级处理。"
+        },
+        {
+          "name": "visual_decision",
+          "score": 5,
+          "justification": "页面整体UI设计高端大气，但完全忽略了用户关于图片具体画面（女/男模特、厨房背景）的指令，且未通过CSS实现铁锅图片右上角的品牌Logo水印要求。"
+        }
+      ],
+      "overall_reasoning": "Agent在页面结构设计、品牌调性把握、信息补全和推荐逻辑转化方面表现出色，成功打造了一个高端大气的产品对比页面。然而，其在视觉指令的执行上存在明显遗漏，未能实现用户明确要求的图片场景细节（模特、厨房背景）以及铁锅图片右上角的Logo水印效果（完全可以通过CSS伪元素实现），这是本次生成的主要扣分点。",
+      "novice_score": 8.17
+    },
+    "novice_score": 8.17,
+    "wca": {
+      "score": 8,
+      "raw": "8"
+    },
+    "wdq": {
+      "score": 8.2,
+      "sub_scores": [
+        8,
+        8,
+        8,
+        9,
+        8
+      ],
+      "raw": "[8, 8, 8, 9, 8]"
+    },
+    "vcif": {
+      "product_A_model": {
+        "score": 0,
+        "raw": "0"
+      },
+      "product_A_background": {
+        "score": 3,
+        "raw": "3"
+      },
+      "product_B_model": {
+        "score": 0,
+        "raw": "0"
+      },
+      "product_B_watermark": {
+        "score": 5,
+        "raw": "5"
+      }
+    },
+    "vcif_avg": 2.0,
+    "vcif_score": 4.0,
+    "ipq": {
+      "score": 8,
+      "raw": "8"
+    },
+    "final_score": 7.16,
+    "sub_scores": {
+      "novice": 8.17,
+      "wca": 8,
+      "wdq": 8.2,
+      "vcif": 4.0,
+      "ipq": 8
+    }
+  }
+]
