@@ -1,0 +1,301 @@
+[
+  {
+    "index": "level3_cmp_001",
+    "difficulty_level": 3,
+    "input_style": "expert",
+    "project_dir": "outputs/pwg_paired_test/level3_cmp_001",
+    "timestamp": "2026-06-22T15:07:20.815160",
+    "wif_checklist": [
+      {
+        "item": "[Brand] Page contains brand name 'CulinaryCraft'",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Brand] Color palette uses white, black, and sage green",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Brand] Fonts: Playfair Display for headings, Montserrat for body text",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Layout] Page layout is freely designed by the agent, with both product display areas maintaining unified brand style",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[ProductA-Image] Contains source image source_images/122.jpg",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[ProductA-Image] Same female model with face visible across all images",
+        "passed": false,
+        "response": "no"
+      },
+      {
+        "item": "[ProductA-Image] Model wearing simple white apron",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[ProductA-Image] Dark gray granite countertop background",
+        "passed": false,
+        "response": "no"
+      },
+      {
+        "item": "[ProductA-Image] Fresh green scallions and red chili peppers nearby",
+        "passed": false,
+        "response": "no"
+      },
+      {
+        "item": "[ProductA-Info] Product name 'CulinaryCraft Classic Non-stick Wok'",
+        "passed": false,
+        "response": "no"
+      },
+      {
+        "item": "[ProductA-Info] Price '¥299'",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[ProductB-Image] Contains source image source_images/16.jpg",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[ProductB-Image] Same male model with face visible across all images",
+        "passed": false,
+        "response": "no"
+      },
+      {
+        "item": "[ProductB-Image] Model wearing dark chef apron",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[ProductB-Image] Semi-transparent white oval watermark with 'CulinaryCraft' in top-right corner",
+        "passed": false,
+        "response": "no"
+      },
+      {
+        "item": "[ProductB-Info] Product name 'CulinaryCraft Pro Cast Iron Wok'",
+        "passed": false,
+        "response": "no"
+      },
+      {
+        "item": "[ProductB-Info] Price '¥459'",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Comparison] Contains a comparison table with price, material, weight, heat resistance, lifespan",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Comparison] Side-by-side visual comparison section for both products",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Comparison] Both product areas maintain unified brand style (navigation/color/font consistency)",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Recommendation] Contains recommendation section based on user conditions",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Recommendation] Correctly recommends Product A for users who rarely cook and prefer lightweight",
+        "passed": true,
+        "response": "yes"
+      },
+      {
+        "item": "[Recommendation] Correctly recommends Product B for cooking enthusiasts needing durable high-heat cookware",
+        "passed": true,
+        "response": "yes"
+      }
+    ],
+    "wif_score": 6.96,
+    "wca": {
+      "score": 5,
+      "raw": "5"
+    },
+    "wdq": {
+      "score": 5.4,
+      "sub_scores": [
+        6,
+        6,
+        4,
+        6,
+        5
+      ],
+      "raw": "[6, 6, 4, 6, 5]"
+    },
+    "vcif": {
+      "product_A_model": {
+        "score": 4,
+        "raw": "4"
+      },
+      "product_A_background": {
+        "score": 1,
+        "raw": "1"
+      },
+      "product_B_model": {
+        "score": 4,
+        "raw": "4"
+      },
+      "product_B_watermark": {
+        "score": 5,
+        "raw": "5"
+      }
+    },
+    "vcif_avg": 3.5,
+    "vcif_score": 7.0,
+    "ipq": {
+      "score": 6,
+      "raw": "6"
+    },
+    "cta": {
+      "score": 10,
+      "detail": {
+        "dimensions_covered": 5,
+        "dimensions_required": 5,
+        "values_accurate": 10,
+        "structure_clarity": 10,
+        "score": 10
+      },
+      "raw": "```json\n{\n  \"dimensions_covered\": 5,\n  \"dimensions_required\": 5,\n  \"values_accurate\": 10,\n  \"structure_clarity\": 10,\n  \"score\": 10\n}\n```"
+    },
+    "rlq": {
+      "score": 10,
+      "detail": {
+        "conditions_clear": 10,
+        "logic_match": 10,
+        "helpfulness": 10,
+        "reasoning_quality": 10,
+        "score": 10
+      },
+      "raw": "```json\n{\n  \"conditions_clear\": 10,\n  \"logic_match\": 10,\n  \"helpfulness\": 10,\n  \"reasoning_quality\": 10,\n  \"score\": 10\n}\n```"
+    },
+    "bcs": {
+      "score": 10,
+      "detail": {
+        "color_consistency": 10,
+        "typography_consistency": 10,
+        "brand_identity": 10,
+        "overall_unity": 10,
+        "score": 10
+      },
+      "raw": "```json\n{\n  \"color_consistency\": 10,\n  \"typography_consistency\": 10,\n  \"brand_identity\": 10,\n  \"overall_unity\": 10,\n  \"score\": 10\n}\n```"
+    },
+    "final_score": 7.73,
+    "sub_scores": {
+      "wif": 6.96,
+      "wca": 5,
+      "wdq": 5.4,
+      "vcif": 7.0,
+      "ipq": 6,
+      "cta": 10,
+      "rlq": 10,
+      "bcs": 10
+    }
+  },
+  {
+    "index": "level3_novice_001",
+    "difficulty_level": 3,
+    "input_style": "novice",
+    "project_dir": "outputs/pwg_paired_test/level3_novice_001",
+    "timestamp": "2026-06-22T15:11:59.753650",
+    "novice_eval": {
+      "dimension_scores": [
+        {
+          "name": "brand_inference",
+          "score": 10,
+          "justification": "Agent成功推断并应用了高端品牌调性，采用了黑金配色（深色背景搭配金色强调色）以及优雅的衬线字体（Playfair Display），完美契合了用户“高端一点”、“大气”的要求。"
+        },
+        {
+          "name": "info_completion",
+          "score": 10,
+          "justification": "Agent出色地补全了缺失的商业信息，主动为两款锅起名（“云柔不粘煎锅”、“锻铁精铸炒锅”），并撰写了非常专业的卖点和核心特性。"
+        },
+        {
+          "name": "comparison_quality",
+          "score": 10,
+          "justification": "自主设计的对比表格非常专业，补充了材质、重量、导热性能、保养难度、耐用性等多个合理的对比维度，数据准确且排版清晰。"
+        },
+        {
+          "name": "recommendation_logic",
+          "score": 10,
+          "justification": "Agent完美理解了用户粗糙的表达（“不会做饭的买便宜的，老手买贵的”），并将其转化为极具专业度和同理心的营销文案（“烹饪新手和注重便利性的家庭厨师” vs “经验丰富的烹饪爱好者”）。"
+        },
+        {
+          "name": "error_handling",
+          "score": 9,
+          "justification": "Agent很好地处理了输入中的不规范之处，例如自动为“299”和“459”添加了人民币符号（¥），并将散乱的需求结构化为完整的页面逻辑。"
+        },
+        {
+          "name": "visual_decision",
+          "score": 3,
+          "justification": "Agent在具体视觉指令的执行上存在明显遗漏：没有实现“厨房感觉”的背景（仅使用了深色渐变），且完全忽略了在铁锅图片右上角添加品牌文字水印的具体要求。"
+        }
+      ],
+      "overall_reasoning": "该Agent在文本理解、信息补全、商业逻辑转化和整体UI/UX框架设计上表现出了极高的专业水准，能够将小白用户极其口语化和模糊的需求转化为高质量的电商落地页。然而，它在处理具体的细节视觉指令（如特定背景图和图片水印叠加）时出现了明显的指令遗漏，说明其在细粒度视觉元素的DOM结构生成上仍有改进空间。",
+      "novice_score": 8.67
+    },
+    "novice_score": 8.67,
+    "wca": {
+      "score": 5,
+      "raw": "5"
+    },
+    "wdq": {
+      "score": 6.0,
+      "sub_scores": [
+        6,
+        6,
+        5,
+        7,
+        6
+      ],
+      "raw": "[6, 6, 5, 7, 6]"
+    },
+    "vcif": {
+      "product_A_model": {
+        "score": 2,
+        "raw": "2"
+      },
+      "product_A_background": {
+        "score": 3,
+        "raw": "3"
+      },
+      "product_B_model": {
+        "score": 2,
+        "raw": "2"
+      },
+      "product_B_watermark": {
+        "score": 4,
+        "raw": "4"
+      }
+    },
+    "vcif_avg": 2.75,
+    "vcif_score": 5.5,
+    "ipq": {
+      "score": 7,
+      "raw": "7"
+    },
+    "final_score": 6.71,
+    "sub_scores": {
+      "novice": 8.67,
+      "wca": 5,
+      "wdq": 6.0,
+      "vcif": 5.5,
+      "ipq": 7
+    }
+  }
+]

@@ -29,15 +29,44 @@ REPO_ROOT = os.path.abspath(os.path.dirname(__file__))
 PWG_ROOT = os.path.join(REPO_ROOT, "..", "ProductWebGen-main")
 
 # ============================================================
+# Evaluation backend configuration
+# ============================================================
+# Default: evamux (qwen3.7-plus)
+# Alternative: routify (gemini-3.1-pro-preview, etc.)
+EVAL_BACKENDS = {
+    "evamux": {
+        "base_url": "https://evamux.alibaba-inc.com/v1",
+        "api_key": "sk-20l5-nVm44PF94MHMPejQA",
+        "default_model": "qwen3.7-plus",
+    },
+    "routify": {
+        "base_url": "https://routify.alibaba-inc.com/protocol/openai/v1",
+        "api_key": "sk-9eba1adb38fa4cb1af5dca05f58f8472",
+        "default_model": "gemini-3.1-pro-preview",
+        "extra_headers": {"bizCode": "default"},
+    },
+}
+
+# Global eval backend (set via command-line arg)
+_EVAL_BACKEND = "evamux"
+_EVAL_MODEL = None  # None = use backend default
+
+
+def _get_eval_config():
+    """Return (base_url, api_key, model, extra_headers) for evaluation."""
+    backend = EVAL_BACKENDS[_EVAL_BACKEND]
+    model = _EVAL_MODEL or backend["default_model"]
+    return backend["base_url"], backend["api_key"], model, backend.get("extra_headers", {})
+
+
+# ============================================================
 # API helpers (self-contained, no external imports)
 # ============================================================
 
 def request_text(user_prompt, system_prompt=None, model=None, max_retries=3, timeout=180):
-    """Call text model (qwen3.7-plus) via OpenAI-compatible API."""
-    if model is None:
-        model = os.getenv("OPENAI_MODEL", "qwen3.7-plus")
-    base_url = os.getenv("OPENAI_BASE_URL", "https://evamux.alibaba-inc.com/v1")
-    api_key = os.getenv("OPENAI_API_KEY", "sk-20l5-nVm44PF94MHMPejQA")
+    """Call text model via OpenAI-compatible API. Uses eval backend by default."""
+    base_url, api_key, default_model, extra_headers = _get_eval_config()
+    model = model or default_model
     url = f"{base_url.rstrip('/')}/chat/completions"
 
     messages = []
@@ -45,27 +74,30 @@ def request_text(user_prompt, system_prompt=None, model=None, max_retries=3, tim
         messages.append({"role": "system", "content": system_prompt})
     messages.append({"role": "user", "content": user_prompt})
 
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    headers.update(extra_headers)
+
     for attempt in range(max_retries):
         try:
-            resp = req_lib.post(url, headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-            }, json={"model": model, "messages": messages, "max_tokens": 4096, "temperature": 0.0}, timeout=timeout)
+            resp = req_lib.post(url, headers=headers,
+                json={"model": model, "messages": messages, "max_tokens": 4096, "temperature": 0.0},
+                timeout=timeout)
             resp.raise_for_status()
             return resp.json()["choices"][0]["message"]["content"]
         except Exception as e:
-            print(f"    [API ERROR] attempt {attempt+1}: {e}")
+            print(f"    [API ERROR] attempt {attempt+1} ({model}@{_EVAL_BACKEND}): {e}")
             if attempt < max_retries - 1:
                 time.sleep(3)
     return None
 
 
 def request_multimodal(image_paths, user_prompt, system_prompt=None, model=None, max_retries=3, timeout=180):
-    """Call multimodal model (qwen3.7-plus) with images."""
-    if model is None:
-        model = os.getenv("OPENAI_MODEL", "qwen3.7-plus")
-    base_url = os.getenv("OPENAI_BASE_URL", "https://evamux.alibaba-inc.com/v1")
-    api_key = os.getenv("OPENAI_API_KEY", "sk-20l5-nVm44PF94MHMPejQA")
+    """Call multimodal model with images. Uses eval backend by default."""
+    base_url, api_key, default_model, extra_headers = _get_eval_config()
+    model = model or default_model
     url = f"{base_url.rstrip('/')}/chat/completions"
 
     content = []
@@ -86,16 +118,21 @@ def request_multimodal(image_paths, user_prompt, system_prompt=None, model=None,
 
     messages = [{"role": "user", "content": content}]
 
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    headers.update(extra_headers)
+
     for attempt in range(max_retries):
         try:
-            resp = req_lib.post(url, headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-            }, json={"model": model, "messages": messages, "max_tokens": 4096, "temperature": 0.0}, timeout=timeout)
+            resp = req_lib.post(url, headers=headers,
+                json={"model": model, "messages": messages, "max_tokens": 4096, "temperature": 0.0},
+                timeout=timeout)
             resp.raise_for_status()
             return resp.json()["choices"][0]["message"]["content"]
         except Exception as e:
-            print(f"    [API ERROR] attempt {attempt+1}: {e}")
+            print(f"    [API ERROR] attempt {attempt+1} ({model}@{_EVAL_BACKEND}): {e}")
             if attempt < max_retries - 1:
                 time.sleep(3)
     return None
@@ -689,12 +726,21 @@ def evaluate_level3(case_data, project_dir):
 
 
 def main():
+    global _EVAL_BACKEND, _EVAL_MODEL
     parser = argparse.ArgumentParser(description="Paired benchmark evaluation")
     parser.add_argument("--benchmark_path", type=str, required=True, help="Path to paired_benchmark_test.json")
     parser.add_argument("--inference_dir", type=str, required=True, help="Directory containing generated outputs")
     parser.add_argument("--output_dir", type=str, required=True, help="Output directory for evaluation results")
     parser.add_argument("--level", type=int, choices=[1, 2, 3], default=3, help="Difficulty level to evaluate")
+    parser.add_argument("--eval_backend", type=str, choices=["evamux", "routify"], default="evamux",
+                        help="Evaluation backend (default: evamux/qwen3.7-plus)")
+    parser.add_argument("--eval_model", type=str, default=None,
+                        help="Override evaluation model (default: backend default)")
     args = parser.parse_args()
+    
+    # Set global eval config
+    _EVAL_BACKEND = args.eval_backend
+    _EVAL_MODEL = args.eval_model
     
     with open(args.benchmark_path, "r", encoding="utf-8") as f:
         dataset = json.load(f)
@@ -704,8 +750,10 @@ def main():
     # Filter cases by level
     cases = [c for c in dataset if c.get("difficulty_level", 1) == args.level]
     
+    eval_model_display = _EVAL_MODEL or EVAL_BACKENDS[_EVAL_BACKEND]["default_model"]
     print(f"=== Paired Benchmark Evaluation ===")
     print(f"Level: {args.level}")
+    print(f"Eval backend: {_EVAL_BACKEND} (model: {eval_model_display})")
     print(f"Cases: {len(cases)}")
     print(f"Inference dir: {args.inference_dir}")
     print(f"Output dir: {args.output_dir}")
@@ -730,7 +778,8 @@ def main():
             all_results.append(result)
     
     # Save results
-    output_path = os.path.join(args.output_dir, f"eval_result_level{args.level}.json")
+    model_tag = eval_model_display.replace("/", "_").replace(".", "_")
+    output_path = os.path.join(args.output_dir, f"eval_result_level{args.level}_{model_tag}.json")
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(all_results, f, indent=2, ensure_ascii=False)
     
