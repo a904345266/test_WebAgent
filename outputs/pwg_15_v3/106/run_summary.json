@@ -1,0 +1,71 @@
+{
+  "run_id": "20260623_054038",
+  "file_id": "106",
+  "project_dir": "outputs/pwg_15_v3/106",
+  "user_prompt": "You are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. A continuous sequence of images showing a single intricately carved, spherical object uniformly rotating 180 degrees from its current front view to a direct back view against a simple, neutral background. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage is gray and amber with fonts Roboto for body text and Playfair Display for headings. The header region contains the logo ArtistryCrafts and a navigation menu with links to Home, Shop All, Collections, and About Us. The main product area prominently features the quoted text \"$59.99\" for the product price. The page follows a clean vertical flow: a full-width header, a hero section with centered product image (max 600px wide), a two-column detail section (image left 45%, text right 55%), and a related products carousel at the bottom. The price '$59.99' is displayed in amber (#ff8f00) at 26px bold, with a 'Was $79.99' strikethrough in gray (#aaa) at 16px directly above. A 'Save 25%' tag in white text on amber background sits to the right with 6px 12px padding and 4px border-radius. The header is 56px tall with a white background and 1px bottom border (#e0e0e0). Logo 'ArtistryCrafts' is 20px bold in gray (#424242). Navigation links are 14px with 22px spacing. The main content has 48px top padding and 24px side padding. The product gallery section uses a masonry-style grid: the first image spans full width at 400px height, below which two images sit side by side at 50% width and 300px height each, all with 8px gap and 4px border-radius. The page MUST NOT contain any inline style attributes. All styling must be in a single <style> block. The HTML MUST NOT contain any <script> tags or inline JavaScript. The page MUST NOT use any <br> tags. All vertical spacing must be achieved via margin/padding CSS. The product gallery must use a <figure> element containing <picture> tags for each image with at least one <source> element. The related products section must use a <section aria-label='related'> containing <article> elements for each related product. The main content side padding (24px) must equal the top padding of the header (0) plus 24px. Additionally, the total horizontal padding of main content (24 + 24 = 48px) must equal the top padding (48px) of the main content — these numeric values must all appear literally in CSS. Since the price section shows a strikethrough original price ('Was $79.99'), a 'Save 25%' badge MUST be displayed adjacent to the price. The related products carousel must have navigation arrows (<button> elements) visible only on hover (opacity: 0 → 1 transition). Output only the complete HTML code (no extra explanation or comments outside the HTML).",
+  "planning": {
+    "status": "ok"
+  },
+  "tasks": {
+    "total": 6,
+    "success": 1,
+    "failed": 5,
+    "failed_tasks": [
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v3/106/assets/product_front.png",
+        "extra_info": {
+          "prompt": "A single intricately carved spherical object photographed from the direct front view against a simple neutral light gray background. The sphere features elaborate hand-carved geometric and organic patterns including interlocking mandala-like designs, floral motifs, and lattice work across its entire surface. The material appears to be warm-toned wood or amber-colored resin with a smooth polished finish. The carving creates beautiful shadow play in the recessed areas. Studio product photography style with soft diffused lighting from above-left creating gentle shadows. The sphere is perfectly centered in the frame with ample negative space around it. Photorealistic, high detail, e-commerce product photo quality.\nThe image will be incorporated into a clean minimal e-commerce, gray and amber palette webpage, serving as a primary product showcase image in the hero section.\n\nThe image should have a photorealistic product photography visual style, warm neutral with amber undertones color tone, centered object, front view, clean negative space composition, and soft studio lighting with gentle shadows lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v3/106/assets/product_quarter.png",
+        "extra_info": {
+          "prompt": "The same intricately carved spherical object rotated approximately 45 degrees clockwise from the front view, showing a three-quarter front angle against a simple neutral light gray background. The elaborate hand-carved geometric patterns, mandala designs, floral motifs, and lattice work are visible from this angled perspective, revealing the depth and dimensionality of the carvings. The warm-toned wood or amber-colored resin material shows the polished surface catching light differently at this angle. Studio product photography with soft diffused lighting. The sphere is centered with clean negative space. Photorealistic, high detail, consistent with front view but showing rotation progression.\nThe image will be incorporated into a clean minimal e-commerce, gray and amber palette webpage, serving as a rotation sequence - 45 degree turn image in the product gallery section.\n\nThe image should have a photorealistic product photography visual style, warm neutral with amber undertones color tone, centered object, three-quarter front view, clean negative space composition, and soft studio lighting with gentle shadows lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v3/106/assets/product_side.png",
+        "extra_info": {
+          "prompt": "The same intricately carved spherical object rotated exactly 90 degrees from the front view, showing the direct side profile against a simple neutral light gray background. The side view reveals a different arrangement of the elaborate hand-carved geometric patterns, showing the continuous nature of the carving that wraps around the sphere. The mandala and lattice patterns are seen in profile with deep recesses creating dramatic shadows. The warm-toned amber-colored material shows the polished curved surface. Studio product photography with soft diffused lighting from above. The sphere is perfectly centered with clean negative space. Photorealistic, high detail, clearly showing the 90-degree rotation from the front view.\nThe image will be incorporated into a clean minimal e-commerce, gray and amber palette webpage, serving as a rotation sequence - 90 degree turn image in the product gallery section.\n\nThe image should have a photorealistic product photography visual style, warm neutral with amber undertones color tone, centered object, direct side profile view, clean negative space composition, and soft studio lighting with gentle shadows lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v3/106/assets/product_three_quarter.png",
+        "extra_info": {
+          "prompt": "The same intricately carved spherical object rotated approximately 135 degrees from the front view, showing a three-quarter back angle against a simple neutral light gray background. This perspective reveals the back-side carving patterns that are distinct from the front, with elaborate geometric and organic designs visible from behind. The hand-carved lattice work, mandala patterns, and floral motifs wrap continuously around the sphere. The warm-toned wood or amber-colored resin material shows depth in the carved recesses. Studio product photography with soft diffused lighting. The sphere is centered with clean negative space. Photorealistic, high detail, showing clear progression in the 180-degree rotation sequence.\nThe image will be incorporated into a clean minimal e-commerce, gray and amber palette webpage, serving as a rotation sequence - 135 degree turn image in the product detail/description area section.\n\nThe image should have a photorealistic product photography visual style, warm neutral with amber undertones color tone, centered object, three-quarter back view, clean negative space composition, and soft studio lighting with gentle shadows lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v3/106/assets/product_back.png",
+        "extra_info": {
+          "prompt": "The same intricately carved spherical object rotated exactly 180 degrees from the front view, showing the direct back view against a simple neutral light gray background. The back of the sphere features its own unique arrangement of elaborate hand-carved geometric patterns, with a central medallion design surrounded by radiating lattice work and organic floral carvings. The warm-toned amber-colored resin or wood material shows the polished surface with deep carved recesses creating shadow contrast. Studio product photography with soft diffused lighting from above. The sphere is perfectly centered with ample negative space. Photorealistic, high detail, completing the 180-degree rotation sequence from front to back.\nThe image will be incorporated into a clean minimal e-commerce, gray and amber palette webpage, serving as a rotation sequence - 180 degree (back view) image in the product gallery section.\n\nThe image should have a photorealistic product photography visual style, warm neutral with amber undertones color tone, centered object, direct back view, clean negative space composition, and soft studio lighting with gentle shadows lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      }
+    ]
+  }
+}

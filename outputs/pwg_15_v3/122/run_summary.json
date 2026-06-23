@@ -1,0 +1,71 @@
+{
+  "run_id": "20260623_055103",
+  "file_id": "122",
+  "project_dir": "outputs/pwg_15_v3/122",
+  "user_prompt": "You are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For each image, the wok is consistently placed on a rustic, dark gray granite countertop, with a scattering of three fresh, vibrant green scallions and two small, bright red chili peppers always visible next to its base. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of white, black, and sage green with the font families Montserrat for body text and Playfair Display for headings. The header prominently features the brand name 'CulinaryCraft' and includes navigation links such as Home, Shop All, Recipes, Contact, and Cart. One of the customer reviews includes the quoted text \"This wok has revolutionized my stir-fries!\" which is part of a testimonial. The page uses a modern e-commerce layout: a sticky header, a full-width hero with product image and overlaid CTA, a three-column feature highlights section (icon + text each), and a two-column product detail area (gallery left, info right). The hero CTA 'Shop Now' button uses sage green (#6b8e23) background with white 18px bold text, 16px 36px padding, 8px border-radius, and a 0.3s hover transition that darkens the background by 15%. The feature highlights section has 3 columns each 33.33% wide with 32px gap. Each feature block has a 48px circular icon container (sage green background, white icon), 18px bold title, and 14px description with 1.5 line-height. Section padding is 64px vertical. The header is fixed with a 72px height, white background, and 0 2px 4px rgba(0,0,0,0.05) shadow. It contains the brand name 'CulinaryCraft' (24px bold black, left) and navigation (Home, Shop All, Recipes, Contact, Cart) right-aligned in 15px with 24px gap. The cart link shows a sage green circular badge with item count. The page MUST NOT use any inline style attributes. All styling must be in a single <style> block. The page MUST NOT use any external CSS framework classes. No two elements on the page may share the same id attribute value. The feature highlights must use a <section aria-label='features'> containing 3 <article> elements, each with a <div class='feature-icon'> and an <h3> for the title. The cart badge must be a <span class='cart-count'> inside the navigation <a> for Cart. The sage green color (#6b8e23) used for the 'Shop Now' CTA button must also be used for (a) the feature icon circular containers' background and (b) the cart badge background. The same hex value must appear in all three CSS rules. At viewport width ≤ 768px, the three-column feature highlights must collapse to a single column, and the two-column product detail area must collapse to gallery on top, info below. The sticky header must remain sticky at all breakpoints. Output only the complete HTML code (no extra explanation or comments outside the HTML).",
+  "planning": {
+    "status": "ok"
+  },
+  "tasks": {
+    "total": 6,
+    "success": 1,
+    "failed": 5,
+    "failed_tasks": [
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v3/122/assets/wok_main.png",
+        "extra_info": {
+          "prompt": "A premium carbon steel wok with a polished dark metallic surface and wooden handle, placed on a rustic dark gray granite countertop. Three fresh vibrant green scallions are scattered artfully next to the base of the wok, and two small bright red chili peppers are placed nearby on the countertop. The wok is photographed from a slight 3/4 angle, showing the interior cooking surface and the curved sides. Professional product photography with soft studio lighting creating gentle highlights on the wok's metallic surface. The granite countertop has natural texture and subtle veining. Clean, premium culinary aesthetic with warm tones.\nThe image will be incorporated into a modern e-commerce, clean, premium culinary webpage, serving as a main product showcase image in the hero section.\n\nThe image should have a photorealistic product photography visual style, warm with high contrast, dark countertop against bright accents color tone, centered product, slight 3/4 angle, negative space above for text overlay composition, and soft studio lighting with gentle highlights on the wok surface lighting.\n",
+          "size": "1536x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v3/122/assets/wok_side.png",
+        "extra_info": {
+          "prompt": "A premium carbon steel wok viewed from the side profile angle, showing its elegant curved form and long wooden handle extending to the right. The wok sits on a rustic dark gray granite countertop with natural texture and subtle veining. Three fresh vibrant green scallions are scattered near the base of the wok on the countertop, and two small bright red chili peppers are placed nearby. The side lighting emphasizes the wok's smooth metallic curvature and the contrast between the dark steel and bright vegetable accents. Professional product photography.\nThe image will be incorporated into a modern e-commerce, clean, premium culinary webpage, serving as a side angle product showcase image in the product gallery section.\n\nThe image should have a photorealistic product photography visual style, warm with high contrast, dark countertop against bright accents color tone, side profile view, product centered, showing handle and curved form composition, and soft natural side lighting emphasizing the wok's curvature lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v3/122/assets/wok_top.png",
+        "extra_info": {
+          "prompt": "A premium carbon steel wok photographed from directly above in a bird's-eye view, showing the full circular interior cooking surface with its dark seasoned patina and subtle metallic sheen. The wok sits on a rustic dark gray granite countertop. Three fresh vibrant green scallions are arranged around the edge of the wok on the countertop, and two small bright red chili peppers are placed near the base. The wooden handle is visible extending from one side. Even overhead lighting reveals the interior texture and the natural grain of the granite surface. Professional product photography.\nThe image will be incorporated into a modern e-commerce, clean, premium culinary webpage, serving as a top-down angle product showcase image in the product gallery section.\n\nThe image should have a photorealistic product photography visual style, warm with high contrast, dark countertop against bright accents color tone, overhead bird's-eye view, wok centered showing interior surface composition, and even overhead lighting showing interior details lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v3/122/assets/wok_detail.png",
+        "extra_info": {
+          "prompt": "A close-up detail shot of a premium carbon steel wok, focusing on the junction where the wooden handle meets the metal body and the polished rim edge. The wok sits on a rustic dark gray granite countertop showing its natural stone texture. Three fresh vibrant green scallions are visible in the background near the base of the wok, and two small bright red chili peppers are partially visible at the edge of the frame on the countertop. Directional side lighting creates depth, emphasizing the craftsmanship of the handle attachment and the smooth finish of the wok's rim. Professional macro product photography.\nThe image will be incorporated into a modern e-commerce, clean, premium culinary webpage, serving as a close-up detail product showcase image in the product gallery section.\n\nThe image should have a photorealistic product photography, macro detail visual style, warm with high contrast, dark countertop against bright accents color tone, close-up cropped view focusing on handle-to-body junction and rim detail composition, and directional side lighting creating depth and texture emphasis lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v3/122/assets/wok_lifestyle.png",
+        "extra_info": {
+          "prompt": "A premium carbon steel wok in a lifestyle kitchen setting, placed on a rustic dark gray granite countertop. The wok is shown at a slightly elevated 3/4 angle as if someone has just finished preparing ingredients. Three fresh vibrant green scallions are scattered artfully next to the wok's base on the countertop, and two small bright red chili peppers are placed nearby. The warm ambient lighting suggests a cozy home kitchen environment. The granite countertop shows natural texture and veining. The scene evokes the feeling of preparing a delicious stir-fry. Professional lifestyle product photography.\nThe image will be incorporated into a modern e-commerce, clean, premium culinary webpage, serving as a lifestyle contextual product showcase image in the product gallery section.\n\nThe image should have a photorealistic lifestyle photography visual style, warm, inviting, with rich contrast between dark surfaces and vibrant accents color tone, slightly elevated 3/4 angle, wok as focal point with kitchen context composition, and warm ambient kitchen lighting with soft highlights lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      }
+    ]
+  }
+}

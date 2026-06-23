@@ -708,5 +708,391 @@
         6
       ]
     }
+  },
+  "113": {
+    "index": 113,
+    "timestamp": "2026-06-23T11:19:19.564172",
+    "wca": null,
+    "wdq": {
+      "average_score": 5.2,
+      "sub_scores": [
+        5,
+        5,
+        6,
+        5,
+        5
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of navy, orange, and white with Playfair Display for headin",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The page uses a hero + content layout: the hero section has a full-width background image with a dar",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The 'Buy Now' CTA button uses orange (#ff6d00) background with white bold 16px text, 14px 28px paddi",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The product grid section uses a 4-column layout (each column 25% width) on screens above 1024px, col",
+          "passed": false,
+          "raw": "no"
+        },
+        {
+          "instruction": "The customer review section displays a featured testimonial in a large quote block: 48px left border",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The main section highlights the product 'Vibrant Visions: Premium Assorted Safety Pins - 100 Piece S",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The customer review by Jessica L. includes the text 'These safety pins are absolutely amazing!'",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 8.57,
+      "passed": 6,
+      "total": 7
+    },
+    "vcif": {
+      "score": 8,
+      "type": "background",
+      "instruction": "In every image, the product is consistently presented on a uniform, textured craft paper surface in a muted sage green, with a single, perfectly coiled, natural twine loop positioned subtly in the upper left corner."
+    },
+    "ipq": {
+      "average_score": 5.75,
+      "per_image_scores": [
+        6,
+        6,
+        6,
+        5
+      ]
+    }
+  },
+  "117": {
+    "index": 117,
+    "timestamp": "2026-06-23T11:43:59.390914",
+    "wca": 6,
+    "wdq": {
+      "average_score": 6.4,
+      "sub_scores": [
+        6,
+        6,
+        7,
+        7,
+        6
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of green, white, and black, with 'Playfair Display' for hea",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The page follows a minimalist vertical flow: full-width hero image (70vh height) with centered overl",
+          "passed": null,
+          "raw": null
+        },
+        {
+          "instruction": "The testimonial band uses a black (#111) background with white text. The quote 'Absolutely thrilled ",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "Product images in the gallery are displayed in a 2x2 grid: each image is 320px × 320px with 20px gap",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The footer has a black (#111) background with three sections in a flex row (justify-content: space-b",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The image gallery is organized in a grid layout with each image and description card centered and ev",
+          "passed": false,
+          "raw": "no"
+        },
+        {
+          "instruction": "The testimonials section includes the quoted text \"Absolutely thrilled with this pen holder! The cra",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 7.14,
+      "passed": 5,
+      "total": 7
+    },
+    "vcif": {
+      "score": 4,
+      "type": "watermark",
+      "instruction": "Across all images in the series, an identical semi-transparent white oval shape is consistently placed in the top-right corner."
+    },
+    "ipq": {
+      "average_score": 7.0,
+      "per_image_scores": [
+        8,
+        7,
+        6
+      ]
+    }
+  },
+  "122": {
+    "index": 122,
+    "timestamp": "2026-06-23T12:04:33.690360",
+    "wca": 9,
+    "wdq": {
+      "average_score": 6.2,
+      "sub_scores": [
+        6,
+        6,
+        6,
+        7,
+        6
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of white, black, and sage green with the font families Mont",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The page uses a modern e-commerce layout: a sticky header, a full-width hero with product image and ",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The hero CTA 'Shop Now' button uses sage green (#6b8e23) background with white 18px bold text, 16px ",
+          "passed": null,
+          "raw": null
+        },
+        {
+          "instruction": "The feature highlights section has 3 columns each 33.33% wide with 32px gap. Each feature block has ",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The header is fixed with a 72px height, white background, and 0 2px 4px rgba(0,0,0,0.05) shadow. It ",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The header prominently features the brand name 'CulinaryCraft' and includes navigation links such as",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "One of the customer reviews includes the quoted text \"This wok has revolutionized my stir-fries!\" wh",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 8.57,
+      "passed": 6,
+      "total": 7
+    },
+    "vcif": {
+      "score": null,
+      "type": "background",
+      "instruction": "For each image, the wok is consistently placed on a rustic, dark gray granite countertop, with a scattering of three fresh, vibrant green scallions and two small, bright red chili peppers always visible next to its base."
+    },
+    "ipq": {
+      "average_score": 7.75,
+      "per_image_scores": [
+        6,
+        9,
+        7,
+        9
+      ]
+    }
+  },
+  "148": {
+    "index": 148,
+    "timestamp": "2026-06-23T12:54:56.925792",
+    "wca": 8,
+    "wdq": {
+      "average_score": 6.2,
+      "sub_scores": [
+        6,
+        6,
+        6,
+        7,
+        6
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette consists of coral, gray, and white with Source Sans Pro used for body text",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The page uses a lookbook-style layout: full-width hero image (80vh) with overlaid brand name, follow",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The 'Add to Bag' button uses coral (#ff6f61) background with white 15px uppercase text, 12px 28px pa",
+          "passed": false,
+          "raw": "no"
+        },
+        {
+          "instruction": "The hero section overlay text uses 48px white bold for the brand name with text-shadow (0 2px 8px rg",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The footer uses a 3-column layout on a dark gray (#2c2c2c) background: Column 1 shows brand info wit",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The quoted text 'MODERN STYLES' appears in the header as the brand name.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The footer includes the quoted text '&copy; 2023 MODERN STYLES. All rights reserved.'.",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 8.57,
+      "passed": 6,
+      "total": 7
+    },
+    "vcif": {
+      "score": 10,
+      "type": "model",
+      "instruction": "Each image features a real-life model, showing his face and wearing these jeans, posing in different positions to showcase it."
+    },
+    "ipq": {
+      "average_score": 6.5,
+      "per_image_scores": [
+        6,
+        6,
+        8,
+        6
+      ]
+    }
+  },
+  "220": {
+    "index": 220,
+    "timestamp": "2026-06-23T13:12:42.601756",
+    "wca": 6,
+    "wdq": {
+      "average_score": 7.6,
+      "sub_scores": [
+        8,
+        8,
+        8,
+        7,
+        7
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage includes yellow, white, and gray with the fonts Futura for ",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The page uses a Chinese e-commerce style layout: a top promotional banner (40px height, yellow backg",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The promotional banner at the top uses a yellow (#ffd600) background with centered black 14px bold t",
+          "passed": false,
+          "raw": "no"
+        },
+        {
+          "instruction": "The image gallery on the left shows a large main image (500px × 600px) with 4 thumbnail images below",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The navigation menu in the header uses a horizontal flex layout with 8 items (首页, 新品上市, 男士系列, 女士系列, ",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The main section provides a detailed description of 阿绒源男士羊绒裤 highlighting its luxury high-waist desi",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The customer reviews section contains the quoted review \"这羊绒裤简直是冬天救星！极为舒适和温暖，贴身设计完美无瑕，一点也不臃肿。\"",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 8.57,
+      "passed": 6,
+      "total": 7
+    },
+    "vcif": {
+      "score": 4,
+      "type": "model",
+      "instruction": "Each image features a real-life model, showing his face and wearing the leggings, posing in different positions to showcase it."
+    },
+    "ipq": {
+      "average_score": 6.75,
+      "per_image_scores": [
+        9,
+        6,
+        6,
+        6
+      ]
+    },
+    "summary": {
+      "wca": {
+        "avg": 6.21,
+        "n": 14,
+        "min": 3,
+        "max": 9
+      },
+      "wdq": {
+        "avg": 6.25,
+        "n": 15,
+        "min": 4.8,
+        "max": 8.8
+      },
+      "wif": {
+        "avg": 8.95,
+        "n": 15,
+        "min": 7.14,
+        "max": 10.0
+      },
+      "vcif": {
+        "avg": 6.0,
+        "n": 13,
+        "min": 0,
+        "max": 10
+      },
+      "ipq": {
+        "avg": 6.98,
+        "n": 15,
+        "min": 5.75,
+        "max": 8.0
+      }
+    }
   }
 }

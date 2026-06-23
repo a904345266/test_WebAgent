@@ -1,0 +1,71 @@
+{
+  "run_id": "20260623_054038",
+  "file_id": "21",
+  "project_dir": "outputs/pwg_15_v3/21",
+  "user_prompt": "You are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, an identical solid white circular icon is consistently placed in the top-right corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage includes navy blue and gold, with fonts Futura for headings and Lato for body text. The main product showcase section presents the GuardianGrip™ Elite Tablet Case, highlighting its price and stock availability. The review from Jessica L. states, \"This case is an absolute lifesaver!\" The main product section uses a side-by-side two-column layout on screens wider than 768px: the left column displays a large hero image, and the right column stacks the product title, price, description, size selector, and CTA button vertically with 16px gaps. The product title uses navy blue (#1a237e) at 32px bold weight. The price is shown in gold (#d4a017) at 22px with a strikethrough original price in gray (#999) at 16px above it, creating a clear price hierarchy. The image gallery below the main section displays 4 images in a 4-column grid with 12px gap. Each image has a 4px border-radius and a 1px solid #ddd border. On hover, images scale to 1.05x with a 0.3s ease transition. The footer section has a dark navy (#0d1b2a) background with gold (#d4a017) text, containing three columns (Brand, Support, Legal) each 300px wide, with 14px link text and 8px vertical spacing between links. The page MUST NOT contain any inline style attributes. All styling must be in a single <style> block. The HTML MUST NOT contain any <script> tags or inline JavaScript. The page MUST NOT use any <br> tags. All vertical spacing must be achieved via margin/padding CSS. The product gallery must use <figure> containing <picture> tags for each image, with at least one <source> element. The footer must use a <footer> tag containing three <section> elements with aria-label attributes ('Brand', 'Support', 'Legal'). The gold color (#d4a017) used in the price must also be used as the text color for all links in the footer. The same hex value must appear in both CSS rules. Since the price section shows a strikethrough original price, a discount badge MUST be displayed: a gold (#d4a017) background with white 12px bold text showing the percentage off. Include a @media rule: at viewport width ≤ 768px, the two-column product section must collapse to a single column. Output only the complete HTML code (no extra explanation or comments outside the HTML).",
+  "planning": {
+    "status": "ok"
+  },
+  "tasks": {
+    "total": 6,
+    "success": 1,
+    "failed": 5,
+    "failed_tasks": [
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v3/21/assets/hero_product.png",
+        "extra_info": {
+          "prompt": "A premium rugged tablet case called GuardianGrip Elite in a deep navy blue color with gold accent trim and reinforced corner bumpers. The case is shown at a slight 3/4 angle on a clean white/light gray studio background. The tablet case features a textured grip surface, a built-in kickstand partially visible, and precise cutouts for ports. The case has a matte finish with subtle gold stitching along the edges. Professional product photography with soft studio lighting creating gentle shadows beneath the product.\nThe image will be incorporated into a modern e-commerce, navy blue and gold palette, clean professional webpage, serving as a primary product showcase image image in the hero / main product section section.\n\nThe image should have a photorealistic product photography visual style, neutral with navy and gold accents color tone, centered product, slight 3/4 angle, clean background with subtle shadow composition, and studio lighting, soft diffused, professional product shot lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v3/21/assets/showcase_1.png",
+        "extra_info": {
+          "prompt": "Front view of the GuardianGrip Elite Tablet Case in navy blue with gold accents, shown flat from directly above. The case displays its full front face with the textured grip pattern visible, gold trim around the edges, and the brand logo embossed on the front. Clean white background. Professional product photography showing the precise craftsmanship and material texture.\nThe image will be incorporated into a modern e-commerce, navy blue and gold palette, clean professional webpage, serving as a product detail showcase - front view image in the image gallery section.\n\nThe image should have a photorealistic product photography visual style, neutral with navy and gold accents color tone, front-facing flat lay, centered product, minimal background composition, and even studio lighting, no harsh shadows lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v3/21/assets/showcase_2.png",
+        "extra_info": {
+          "prompt": "The GuardianGrip Elite Tablet Case in navy blue shown from a side angle with its built-in kickstand fully deployed and extended. The gold-accented kickstand mechanism is clearly visible, demonstrating the adjustable viewing angle feature. The case is on a clean light background. Professional product photography emphasizing the functional kickstand design with the gold hinge detail catching the light.\nThe image will be incorporated into a modern e-commerce, navy blue and gold palette, clean professional webpage, serving as a product detail showcase - kickstand feature image in the image gallery section.\n\nThe image should have a photorealistic product photography visual style, neutral with navy and gold accents color tone, angled side view showing kickstand deployed, dynamic perspective composition, and studio lighting with subtle directional light highlighting the kickstand lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v3/21/assets/showcase_3.png",
+        "extra_info": {
+          "prompt": "Close-up detail shot of the GuardianGrip Elite Tablet Case corner showing the reinforced military-grade protective bumper in navy blue with gold accent strip. The textured rubberized grip surface is clearly visible with its diamond-pattern texture. The precise port cutouts are shown with clean edges. Professional macro product photography highlighting the premium materials and protective construction details.\nThe image will be incorporated into a modern e-commerce, navy blue and gold palette, clean professional webpage, serving as a product detail showcase - durability/protection image in the image gallery section.\n\nThe image should have a photorealistic product photography visual style, neutral with navy and gold accents color tone, close-up detail shot of reinforced corner, macro perspective composition, and focused studio lighting emphasizing texture and material quality lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v3/21/assets/showcase_4.png",
+        "extra_info": {
+          "prompt": "Lifestyle photograph of the GuardianGrip Elite Tablet Case in navy blue with gold accents being used on a modern minimalist desk. The tablet is propped up using the kickstand at an angle, displaying a colorful screen. The desk surface is light wood with a coffee cup and notebook slightly blurred in the background. Warm natural lighting from a window creates a cozy productive atmosphere. The case stands out as the hero product in the scene.\nThe image will be incorporated into a modern e-commerce, navy blue and gold palette, clean professional webpage, serving as a lifestyle showcase - product in use image in the image gallery section.\n\nThe image should have a photorealistic lifestyle photography visual style, warm ambient tones with navy and gold product standing out color tone, lifestyle scene with tablet in case on a desk, environmental context composition, and warm natural ambient lighting, soft and inviting lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      }
+    ]
+  }
+}
