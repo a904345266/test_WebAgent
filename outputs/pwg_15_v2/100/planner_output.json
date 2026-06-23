@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML product showcase page for 'CRICKET HAVEN' brand with the following specifications:\n\n**Overall Design:**\n- Color palette: sienna brown (#a0522d) as primary accent, beige (#f5f5dc) as secondary, white background\n- Fonts: 'Playfair Display' (Google Fonts) for all headings, 'Open Sans' (Google Fonts) for body text\n- Body text: 15px, color #333, line-height 1.7\n- Section headings: 28px, centered, with a decorative underline — 60px wide, 3px thick sienna brown (#a0522d) line centered below the heading text\n\n**Header:**\n- Fixed/sticky header bar with the brand name 'CRICKET HAVEN' in Playfair Display, styled elegantly\n- Navigation links: Home, Shop, About, Contact\n\n**Hero Section (full width):**\n- Full viewport width, large product image as background or prominent display\n- Overlaid brand name 'CRICKET HAVEN' in large Playfair Display text\n- Include the source product image: <img src='source_images/100.jpg' alt='...'> — this is the front-facing view of the product\n- Overlay with semi-transparent gradient for text readability\n\n**Product Info Section (alternating layout):**\n- Text-left / image-right layout (50% width each on desktop, stacking on mobile)\n- Product title in Playfair Display 36px\n- Price displayed prominently in sienna brown\n- Detailed product description paragraph\n- Features list with checkmark icons\n- Color/size selectors as styled buttons or dropdowns\n- CTA buttons: 'Add to Cart' (sienna brown background, white text) and 'Buy Now' (outlined sienna brown)\n\n**Product Gallery Section:**\n- Section heading 'Product Gallery' with decorative underline\n- 2x2 grid layout: each cell 280px × 280px, 16px gap, 8px border-radius\n- Images use object-fit: cover\n- Contains exactly 4 <img> tags for rotational views:\n  - <img src='assets/rotate_45.png' alt='...'> (45-degree rotation)\n  - <img src='assets/rotate_90.png' alt='...'> (90-degree side view)\n  - <img src='assets/rotate_135.png' alt='...'> (135-degree back-right view)\n  - <img src='assets/rotate_180.png' alt='...'> (180-degree back view)\n- Each image MUST have an exceptionally detailed alt attribute describing the product appearance, texture, color, angle, and context\n\n**Customer Testimonials Section:**\n- Section heading 'What Our Customers Say' with decorative underline\n- Vertical stack of review cards\n- Each card: beige (#f5f5dc) background, 24px padding, 8px border-radius\n- Reviewer name: 16px bold sienna brown\n- Review text: 14px italic, #333\n- Star rating display\n- At least 3 testimonial cards with realistic reviews\n\n**Footer:**\n- Dark sienna/brown background\n- Brand name, copyright, social media links, newsletter signup\n\n**CRITICAL CONSTRAINT:** The page MUST contain EXACTLY 5 <img> tags total — no more, no less. One for source_images/100.jpg and four for the gallery rotational views. No other img tags anywhere on the page (use CSS/HTML for icons, logos, etc. instead).\n\nOutput only the complete HTML code."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/rotate_45.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - rotational view at 45 degrees",
+                "page_style": "magazine-style product page, sienna brown and beige palette, elegant and refined"
+            },
+            "compiled_attributes": {
+                "visual_style": "professional product photography, studio shot",
+                "color_tone": "warm neutral tones, consistent with sienna/beige palette",
+                "composition": "centered product, 45-degree angle from front, clean background",
+                "lighting": "soft studio lighting, even illumination, subtle shadows"
+            },
+            "prompt": "Professional product photography of a cricket-themed product (matching source_images/100.jpg) rotated 45 degrees to the right from the front view. The product is shown at a three-quarter angle revealing both the front and right side. Clean, neutral beige/cream studio background. Soft, even studio lighting with gentle shadows. The product maintains the same appearance, texture, and color as the original but viewed from a 45-degree rotational angle. High-resolution, sharp focus, professional e-commerce product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/rotate_90.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - rotational view at 90 degrees (side profile)",
+                "page_style": "magazine-style product page, sienna brown and beige palette, elegant and refined"
+            },
+            "compiled_attributes": {
+                "visual_style": "professional product photography, studio shot",
+                "color_tone": "warm neutral tones, consistent with sienna/beige palette",
+                "composition": "centered product, exact 90-degree side profile view, clean background",
+                "lighting": "soft studio lighting, even illumination, subtle shadows"
+            },
+            "prompt": "Professional product photography of a cricket-themed product (matching source_images/100.jpg) rotated exactly 90 degrees showing the pure side profile view. The product is viewed directly from the right side, revealing the side silhouette and depth. Clean, neutral beige/cream studio background. Soft, even studio lighting with gentle shadows. The product maintains the same appearance, texture, and color as the original but viewed from a perfect 90-degree side angle. High-resolution, sharp focus, professional e-commerce product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/rotate_135.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - rotational view at 135 degrees (back-right angle)",
+                "page_style": "magazine-style product page, sienna brown and beige palette, elegant and refined"
+            },
+            "compiled_attributes": {
+                "visual_style": "professional product photography, studio shot",
+                "color_tone": "warm neutral tones, consistent with sienna/beige palette",
+                "composition": "centered product, 135-degree angle showing back-right perspective, clean background",
+                "lighting": "soft studio lighting, even illumination, subtle shadows"
+            },
+            "prompt": "Professional product photography of a cricket-themed product (matching source_images/100.jpg) rotated 135 degrees from the front, showing a three-quarter back-right view. The product is viewed from behind and to the right, revealing the back and partial right side. Clean, neutral beige/cream studio background. Soft, even studio lighting with gentle shadows. The product maintains the same appearance, texture, and color as the original but viewed from a 135-degree rotational angle showing the rear perspective. High-resolution, sharp focus, professional e-commerce product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/rotate_180.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - rotational view at 180 degrees (back view)",
+                "page_style": "magazine-style product page, sienna brown and beige palette, elegant and refined"
+            },
+            "compiled_attributes": {
+                "visual_style": "professional product photography, studio shot",
+                "color_tone": "warm neutral tones, consistent with sienna/beige palette",
+                "composition": "centered product, exact 180-degree back view, clean background",
+                "lighting": "soft studio lighting, even illumination, subtle shadows"
+            },
+            "prompt": "Professional product photography of a cricket-themed product (matching source_images/100.jpg) rotated exactly 180 degrees showing the complete back view. The product is viewed directly from behind, revealing the full back design, any rear details, labels, or features. Clean, neutral beige/cream studio background. Soft, even studio lighting with gentle shadows. The product maintains the same appearance, texture, and color as the original but viewed from the exact opposite direction (back). High-resolution, sharp focus, professional e-commerce product photography style.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/100.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. A series of images creating a uniform rotational view of the product on its vertical axis, smoothly turning 180 degrees from front to back. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage consists of sienna brown and beige, with 'Playfair Display' used for headings and 'Open Sans' for body text. The page uses a magazine-style layout: the hero section spans full width with a large product image and overlaid brand name. Below, content alternates between text-left/image-right and image-left/text-right sections, each 50% width on desktop. Section headings use a decorative underline: 60px wide, 3px thick sienna brown (#a0522d) line centered below the 28px heading text. Body text is 15px in #333 with 1.7 line-height for readability. The product image gallery uses a 2x2 grid with each cell being 280px × 280px, 16px gap, and 8px border-radius. Images use object-fit: cover to maintain aspect ratio. The customer testimonials section displays reviews in a vertical stack: each review card has a beige (#f5f5dc) background, 24px padding, 8px border-radius, with the reviewer name in 16px bold sienna and review text in 14px italic. The customer testimonials section presents reviews from users, highlighting their satisfaction and experiences with the product. The header includes the quoted text \"CRICKET HAVEN\" as the brand name. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenFlow™ Linen Tai Chi Pants for Women</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #555;
+            font-size: 15px;
+            line-height: 1.8;
+            background: #fff;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .hero-left {
+            width: 50vw;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            overflow: hidden;
+        }
+
+        .hero-left img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-right {
+            width: 50vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 50px;
+            max-width: 50vw;
+        }
+
+        .hero-right .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .hero-right .quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 18px;
+            color: #6a1b9a;
+            border-left: 3px solid #6a1b9a;
+            padding-left: 16px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .hero-right .price {
+            font-size: 28px;
+            font-weight: 700;
+            color: #6a1b9a;
+            margin-bottom: 20px;
+        }
+
+        .hero-right .description {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 24px;
+        }
+
+        .hero-right .description h4 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-top: 24px;
+            margin-bottom: 8px;
+        }
+
+        .size-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .size-selector label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 36px;
+            border: 2px solid #ddd;
+            border-radius: 18px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+            transition: all 0.2s ease;
+        }
+
+        .size-selector input[type="radio"] {
+            display: none;
+        }
+
+        .size-selector input[type="radio"]:checked + label {
+            border-color: #6a1b9a;
+            background: #6a1b9a;
+            color: #fff;
+        }
+
+        .size-selector label:hover {
+            border-color: #6a1b9a;
+            color: #6a1b9a;
+        }
+
+        .btn-cart {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            background: #6a1b9a;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.3s ease;
+            margin-bottom: 12px;
+        }
+
+        .btn-cart:hover {
+            background: #4a148c;
+        }
+
+        .btn-wishlist {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            background: transparent;
+            color: #6a1b9a;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 16px;
+            border: 2px solid #6a1b9a;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-wishlist:hover {
+            background: #6a1b9a;
+            color: #fff;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-section h2 {
+            font-size: 32px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            justify-items: center;
+        }
+
+        .gallery-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(106, 27, 154, 0.15);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            display: block;
+        }
+
+        /* Product Details Section */
+        .details-section {
+            padding: 80px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fafafa;
+        }
+
+        .details-section h2 {
+            font-size: 32px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .details-section h4 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-top: 24px;
+            margin-bottom: 8px;
+        }
+
+        .details-section p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 16px;
+        }
+
+        /* Specifications Table */
+        .specs-section {
+            padding: 80px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .specs-section h2 {
+            font-size: 32px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #eee;
+        }
+
+        .specs-table tr:nth-child(odd) {
+            background: #fff;
+        }
+
+        .specs-table tr:nth-child(even) {
+            background: #f9f5ff;
+        }
+
+        .specs-table td {
+            padding: 12px;
+            font-size: 14px;
+            border: 1px solid #eee;
+        }
+
+        .specs-table td:first-child {
+            width: 200px;
+            font-weight: 700;
+            color: #555;
+        }
+
+        .specs-table td:last-child {
+            color: #555;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 80px 40px;
+            background: #f9f5ff;
+        }
+
+        .features-section h2 {
+            font-size: 32px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #666;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            padding: 80px 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .reviews-section h2 {
+            font-size: 32px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .overall-rating {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .overall-rating .stars {
+            font-size: 28px;
+            color: #f5a623;
+            margin-bottom: 4px;
+        }
+
+        .overall-rating .rating-text {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .review-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .review-date {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .review-stars {
+            color: #f5a623;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .review-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: #ccc;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin-bottom: 16px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin: 0 16px;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ce93d8;
+        }
+
+        .footer-copyright {
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-left {
+                width: 100vw;
+                height: 60vh;
+                position: relative;
+            }
+
+            .hero-right {
+                width: 100%;
+                max-width: 100%;
+                padding: 40px 24px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-right .product-title {
+                font-size: 28px;
+            }
+
+            .specs-table td:first-child {
+                width: 140px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-right .product-title {
+                font-size: 24px;
+            }
+
+            .gallery-section,
+            .details-section,
+            .specs-section,
+            .features-section,
+            .reviews-section {
+                padding: 60px 20px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-left">
+            <img src="source_images/107.jpg" alt="ZenFlow Linen Tai Chi pants hanging on a rustic wooden clothes hanger against dark vertically aligned reclaimed barn wood planks">
+        </div>
+        <div class="hero-right">
+            <h1 class="product-title">ZenFlow™ Linen Tai Chi Pants</h1>
+            <p class="quote">"ZenFlow™ Linen Tai Chi Pants for Women: Ultimate Comfort &amp; Style"</p>
+            <p class="price">$89.95</p>
+            <div class="description">
+                <p>Experience the perfect harmony of tradition and modern comfort with ZenFlow™ Linen Tai Chi Pants. Crafted from premium breathable linen, these pants are designed for women who seek effortless elegance in every movement.</p>
+                <h4>Designed for Flow</h4>
+                <p>The wide-leg silhouette allows complete freedom of movement, making them ideal for Tai Chi, yoga, meditation, or simply lounging in effortless style. Each pair is thoughtfully constructed to drape beautifully while maintaining a flattering fit.</p>
+                <h4>Natural Fabric, Natural Feel</h4>
+                <p>Made from 100% premium linen, these pants offer exceptional breathability and a soft, lived-in feel that only gets better with each wash. The natural texture of linen adds a refined, organic aesthetic to your wardrobe.</p>
+            </div>
+            <div class="size-selector">
+                <input type="radio" name="size" id="size-xs">
+                <label for="size-xs">XS</label>
+                <input type="radio" name="size" id="size-s">
+                <label for="size-s">S</label>
+                <input type="radio" name="size" id="size-m" checked>
+                <label for="size-m">M</label>
+                <input type="radio" name="size" id="size-l">
+                <label for="size-l">L</label>
+                <input type="radio" name="size" id="size-xl">
+                <label for="size-xl">XL</label>
+            </div>
+            <button class="btn-cart">Add to Cart</button>
+            <button class="btn-wishlist">♡ Add to Wishlist</button>
+        </div>
+    </section>
+
+    <!-- Product Gallery Section -->
+    <section class="gallery-section">
+        <h2>Product Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <img src="assets/product_front_view.png" alt="ZenFlow Linen Tai Chi Pants front view showing wide-leg design and elastic waist">
+            </div>
+            <div class="gallery-card">
+                <img src="assets/product_side_view.png" alt="ZenFlow Linen Tai Chi Pants side view showing drape and silhouette">
+            </div>
+            <div class="gallery-card">
+                <img src="assets/product_fabric_detail.png" alt="Close-up detail of premium linen fabric texture used in ZenFlow pants">
+            </div>
+            <div class="gallery-card">
+                <img src="assets/product_full_length.png" alt="Full length view of ZenFlow Linen Tai Chi Pants showing complete design">
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details Section -->
+    <section class="details-section">
+        <h2>Product Details</h2>
+        <h4>Sizing &amp; Fit</h4>
+        <p>ZenFlow™ Linen Tai Chi Pants feature a relaxed, wide-leg fit designed for unrestricted movement. The elastic waistband sits comfortably at your natural waist with an adjustable drawstring for a customized fit. Available in sizes XS through XL, these pants are true to size with a generous cut that flatters all body types.</p>
+        <h4>Material &amp; Construction</h4>
+        <p>Crafted from 100% premium European linen, these pants offer superior breathability and moisture-wicking properties. The fabric is pre-washed for a soft, comfortable feel from the very first wear. Reinforced stitching at stress points ensures lasting durability, while the lightweight construction keeps you cool during practice or warm-weather wear.</p>
+        <h4>Care Instructions</h4>
+        <p>Machine wash cold on a gentle cycle with like colors. Tumble dry low or hang dry for best results. Warm iron if desired — linen's natural wrinkles are part of its charm. Avoid bleach and harsh detergents to preserve the fabric's natural softness and color integrity.</p>
+    </section>
+
+    <!-- Specifications Table -->
+    <section class="specs-section">
+        <h2>Specifications</h2>
+        <table class="specs-table">
+            <tr>
+                <td>Material</td>
+                <td>100% Premium European Linen</td>
+            </tr>
+            <tr>
+                <td>Waist</td>
+                <td>Elastic with adjustable drawstring, sits at natural waist</td>
+            </tr>
+            <tr>
+                <td>Inseam</td>
+                <td>28" (XS/S), 30" (M/L), 32" (XL)</td>
+            </tr>
+            <tr>
+                <td>Rise</td>
+                <td>12" front rise, 14" back rise</td>
+            </tr>
+            <tr>
+                <td>Fabric Weight</td>
+                <td>180 GSM (medium weight)</td>
+            </tr>
+            <tr>
+                <td>Closure</td>
+                <td>Elastic waistband with internal drawstring</td>
+            </tr>
+            <tr>
+                <td>Pockets</td>
+                <td>Two side seam pockets, one back patch pocket</td>
+            </tr>
+            <tr>
+                <td>Care</td>
+                <td>Machine wash cold, tumble dry low or hang dry</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <h2>Why You'll Love Them</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">🌿</span>
+                <h3>Breathable Linen</h3>
+                <p>Premium European linen offers exceptional airflow and moisture-wicking properties, keeping you cool and comfortable all day long.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">⭕</span>
+                <h3>Elastic Waist</h3>
+                <p>The soft elastic waistband with adjustable drawstring provides a secure, customized fit without digging in or restricting movement.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🦋</span>
+                <h3>Wide-Leg Design</h3>
+                <p>The flowing wide-leg silhouette allows complete freedom of movement, perfect for Tai Chi, yoga, meditation, or everyday wear.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">✨</span>
+                <h3>Pre-Washed Softness</h3>
+                <p>Each pair is pre-washed for an immediately soft, lived-in feel that only improves with every subsequent wash.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🧵</span>
+                <h3>Reinforced Stitching</h3>
+                <p>Double-stitched stress points ensure these pants stand up to daily wear and rigorous practice sessions.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🌸</span>
+                <h3>Elegant Drape</h3>
+                <p>The natural weight of linen creates a beautiful drape that looks effortlessly elegant whether you're practicing or relaxing.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+        <h2>Customer Reviews</h2>
+        <div class="overall-rating">
+            <div class="stars">★★★★★</div>
+            <p class="rating-text">4.8 out of 5 based on 127 reviews</p>
+        </div>
+
+        <div class="review-card">
+            <div class="review-header">
+                <span class="reviewer-name">Sarah M.</span>
+                <span class="review-date">November 12, 2024</span>
+            </div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">These pants are absolutely perfect for my morning Tai Chi practice. The linen is so breathable and the wide-leg design gives me complete freedom of movement. I've worn them almost every day since they arrived. The quality is outstanding for the price!</p>
+        </div>
+
+        <div class="review-card">
+            <div class="review-header">
+                <span class="reviewer-name">Linda K.</span>
+                <span class="review-date">October 28, 2024</span>
+            </div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">I was looking for comfortable pants that still look put-together, and these exceeded my expectations. The elastic waist is so comfortable — no pinching or rolling. I ordered a Medium and the fit is perfect. Already ordered another pair in a different color!</p>
+        </div>
+
+        <div class="review-card">
+            <div class="review-header">
+                <span class="reviewer-name">Jennifer T.</span>
+                <span class="review-date">October 15, 2024</span>
+            </div>
+            <div class="review-stars">★★★★☆</div>
+            <p class="review-text">Beautiful pants with lovely drape. The linen quality is excellent and they're incredibly lightweight. I took off one star only because they wrinkle easily, but honestly that's just the nature of linen and part of the charm. Very happy with this purchase overall.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#">Home</a>
+            <a href="#">Shop</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#">Shipping &amp; Returns</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+        <p class="footer-copyright">&copy; 2024 ZenFlow™. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

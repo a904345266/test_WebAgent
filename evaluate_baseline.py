@@ -274,7 +274,7 @@ def eval_wif(html_code, instructions):
             else:
                 # Ambiguous - try stricter check
                 passed = r.startswith("yes")
-        results.append({"instruction": instr[:100], "passed": passed, "raw": response[:50] if response else None})
+        results.append({"instruction": instr, "passed": passed, "raw": response[:50] if response else None})
         time.sleep(0.3)
     return results
 

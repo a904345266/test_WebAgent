@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artisan Sisal Rug — Product Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #f5f5f5;
+    color: #1a237e;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+  /* Header */
+  header {
+    height: 72px;
+    padding: 0 40px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e5e5e5;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a237e;
+    letter-spacing: 1px;
+  }
+  .logo span { color: #4a90d9; }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+  }
+  nav a {
+    text-decoration: none;
+    color: #1a237e;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: #4a90d9; }
+
+  /* Showcase */
+  .showcase { padding: 40px 0; }
+  .hero-img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(26, 35, 126, 0.15);
+  }
+  .row-trio {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .row-trio img {
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(26, 35, 126, 0.1);
+  }
+  .img-left { width: 25%; height: 400px; }
+  .img-center { width: 50%; height: 400px; }
+  .img-right { width: 25%; height: 400px; }
+  .centered-img-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+  }
+  .centered-img {
+    width: 60%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(26, 35, 126, 0.1);
+  }
+
+  /* Product Details */
+  .product-details {
+    padding: 80px 0 60px;
+  }
+  .product-title {
+    font-size: 56px;
+    font-weight: 700;
+    color: #1a237e;
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+  .price-badge {
+    display: inline-block;
+    background: #1a237e;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 4px;
+    margin-bottom: 32px;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .product-description {
+    font-size: 16px;
+    color: #444;
+    max-width: 800px;
+    margin-bottom: 40px;
+    line-height: 1.8;
+  }
+  .features {
+    list-style: none;
+    margin-bottom: 40px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 800px;
+  }
+  .features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    color: #1a237e;
+  }
+  .feature-icon {
+    width: 32px;
+    height: 32px;
+    background: #4a90d9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .selectors {
+    display: flex;
+    gap: 48px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .selector-group h4 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+    color: #1a237e;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+  .swatches { display: flex; gap: 12px; }
+  .swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s;
+  }
+  .swatch:hover { transform: scale(1.1); }
+  .swatch.active { border-color: #1a237e; }
+  .swatch-beige { background: #d4c4a0; }
+  .swatch-grey { background: #8a8a8a; }
+  .swatch-navy { background: #1a237e; }
+  .swatch-sage { background: #9caf88; }
+  .sizes { display: flex; gap: 10px; }
+  .size-btn {
+    padding: 10px 18px;
+    border: 2px solid #1a237e;
+    background: transparent;
+    color: #1a237e;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .size-btn:hover, .size-btn.active {
+    background: #1a237e;
+    color: #ffffff;
+  }
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .btn {
+    padding: 16px 36px;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: #ffffff;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26, 35, 126, 0.25); }
+  .btn-cart { background: #1a237e; }
+  .btn-buy { background: #4a90d9; }
+
+  /* Testimonials */
+  .testimonials {
+    padding: 80px 0;
+    background: #ffffff;
+  }
+  .testimonials h2 {
+    font-size: 42px;
+    color: #1a237e;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  .testimonials-scroll {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px 40px 30px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .testimonials-scroll::-webkit-scrollbar { height: 8px; }
+  .testimonials-scroll::-webkit-scrollbar-track { background: #e5e5e5; border-radius: 4px; }
+  .testimonials-scroll::-webkit-scrollbar-thumb { background: #4a90d9; border-radius: 4px; }
+  .testimonial-card {
+    flex: 0 0 320px;
+    background: #f5f5f5;
+    padding: 28px;
+    border-radius: 8px;
+    scroll-snap-align: start;
+    border: 1px solid #e5e5e5;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #1a237e;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .avatar-2 { background: #4a90d9; }
+  .avatar-3 { background: #2a3a8e; }
+  .reviewer-name {
+    font-weight: 600;
+    color: #1a237e;
+    font-size: 15px;
+  }
+  .stars {
+    color: #f1c40f;
+    font-size: 14px;
+    margin-top: 2px;
+    letter-spacing: 2px;
+  }
+  .review-text {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+  .review-date {
+    font-size: 12px;
+    color: #999;
+  }
+
+  /* Footer */
+  footer {
+    background: #1a237e;
+    color: #ffffff;
+    padding: 40px;
+    text-align: center;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+  .footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+  .footer-links a:hover { opacity: 1; }
+  .social-icons {
+    display: flex;
+    gap: 16px;
+  }
+  .social-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.2s;
+  }
+  .social-icon:hover { background: #4a90d9; }
+  .copyright {
+    font-size: 13px;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Artisan<span>Home</span></div>
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="showcase">
+  <div class="container">
+    <img class="hero-img"
+         src="source_images/11.jpg"
+         alt="Full overhead view of a hand-woven coarse sisal rug in natural beige tone with visible cross-hatch weave texture, laid flat on a light oak hardwood floor, with a tufted vibrant olive green velvet sofa partially visible at the top edge, softly out of focus, alongside a small round wooden side table holding a ceramic vase with dried pampas grass, warm afternoon sunlight casting gentle diagonal shadows across the rug's fibrous surface.">
+
+    <div class="row-trio">
+      <img class="img-left"
+           src="assets/showcase_1.png"
+           alt="Close-up side angle of the woven coarse sisal rug in natural beige tone showing the intricate cross-hatch weave pattern and fibrous texture in sharp detail, with the tufted vibrant olive green sofa visible and out of focus in the background, a soft cream wool throw draped casually over the sofa arm, and warm ambient light highlighting the rug's earthy tones.">
+      <img class="img-center"
+           src="assets/showcase_2.png"
+           alt="Wide straight-on perspective of the full sisal rug in natural beige tone stretched across a sunlit living room floor, with a tufted vibrant olive green velvet sofa centered in the background and slightly out of focus, flanked by two minimalist wooden side tables, brass floor lamps, and a large framed abstract artwork on a pale grey wall, showcasing the rug's generous proportions and hand-woven texture.">
+      <img class="img-right"
+           src="assets/showcase_3.png"
+           alt="Low ground-level angle of the sisal rug in natural beige tone with a macro view of the coarse woven fibers and fringed edge detail, a portion of the tufted vibrant olive green sofa visible and out of focus in the background, a pair of tan leather slippers resting casually on the rug, and soft diffused daylight revealing the natural variations in the sisal's color and weave.">
+    </div>
+
+    <div class="centered-img-wrap">
+      <img class="centered-img"
+           src="assets/showcase_4.png"
+           alt="Elevated three-quarter angle view of the sisal rug in natural beige tone laid beneath a modern wooden coffee table holding a stack of art books and a small potted succulent, with the tufted vibrant olive green sofa visible and out of focus in the background, surrounded by a minimalist Scandinavian-style living room featuring white walls, a grey linen armchair, and a tall fiddle-leaf fig plant in the corner, emphasizing the rug's natural texture and grounding presence in the space.">
+    </div>
+  </div>
+</section>
+
+<section class="product-details">
+  <div class="container">
+    <h1 class="product-title">Artisan Hand-Woven Sisal Rug</h1>
+    <div class="price-badge">$199.99</div>
+    <p class="product-description">
+      Crafted from 100% natural sisal fibers harvested sustainably, this hand-woven rug brings organic warmth and timeless texture to any living space. Each piece is meticulously crafted by skilled artisans using traditional weaving techniques passed down through generations, resulting in a uniquely textured surface that softens underfoot while maintaining its durable, earthy character. The natural beige tone complements a wide range of interior styles, from minimalist Scandinavian to cozy bohemian, and pairs beautifully with the rich olive green upholstery of modern statement sofas.
+    </p>
+
+    <ul class="features">
+      <li><span class="feature-icon">✓</span> 100% Natural Sisal Fiber</li>
+      <li><span class="feature-icon">✓</span> Hand-Woven by Artisans</li>
+      <li><span class="feature-icon">✓</span> Eco-Friendly &amp; Sustainable</li>
+      <li><span class="feature-icon">✓</span> Non-Slip Backing Included</li>
+      <li><span class="feature-icon">✓</span> Hypoallergenic Material</li>
+      <li><span class="feature-icon">✓</span> Easy to Clean &amp; Maintain</li>
+    </ul>
+
+    <div class="selectors">
+      <div class="selector-group">
+        <h4>Color</h4>
+        <div class="swatches">
+          <div class="swatch swatch-beige active" title="Natural Beige"></div>
+          <div class="swatch swatch-grey" title="Soft Grey"></div>
+          <div class="swatch swatch-navy" title="Deep Navy"></div>
+          <div class="swatch swatch-sage" title="Sage Green"></div>
+        </div>
+      </div>
+      <div class="selector-group">
+        <h4>Size</h4>
+        <div class="sizes">
+          <button class="size-btn">5' × 7'</button>
+          <button class="size-btn active">6' × 9'</button>
+          <button class="size-btn">8' × 10'</button>
+          <button class="size-btn">9' × 12'</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-buttons">
+      <button class="btn btn-cart">Add to Cart</button>
+      <button class="btn btn-buy">Buy Now</button>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <h2>Customer Testimonials</h2>
+  </div>
+  <div class="testimonials-scroll">
+    <div class="testimonial-card">
+      <div class="card-header">
+        <div class="avatar">JL</div>
+        <div>
+          <div class="reviewer-name">Jessica L.</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <p class="review-text">Absolutely stunning quality and design! The weave is tight and even, the color is a perfect warm beige that matches everything, and it feels incredibly durable underfoot. It has completely transformed my living room — I couldn't be happier with this purchase.</p>
+      <div class="review-date">March 15, 2025</div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="card-header">
+        <div class="avatar avatar-2">ST</div>
+        <div>
+          <div class="reviewer-name">Samuel T.</div>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+      <p class="review-text">The craftsmanship on this rug is truly impressive. You can tell it was made with care and attention to detail. It's sturdy, natural-looking, and adds a lovely organic texture to the space. Only giving four stars because I wish it came in more size options.</p>
+      <div class="review-date">February 28, 2025</div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="card-header">
+        <div class="avatar avatar-3">ER</div>
+        <div>
+          <div class="reviewer-name">Emily R.</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <p class="review-text">I am in love with this rug! It complements my olive green sofa and mid-century decor perfectly. The natural fibers give the room such a warm, inviting feel, and the quality is outstanding for the price. Highly recommend to anyone looking for an authentic, earthy piece!</p>
+      <div class="review-date">March 2, 2025</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <ul class="footer-links">
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Service</a></li>
+      <li><a href="#">Shipping</a></li>
+      <li><a href="#">Returns</a></li>
+      <li><a href="#">Support</a></li>
+    </ul>
+    <div class="social-icons">
+      <a href="#" class="social-icon" aria-label="Facebook">f</a>
+      <a href="#" class="social-icon" aria-label="Instagram">ig</a>
+      <a href="#" class="social-icon" aria-label="Twitter">t</a>
+      <a href="#" class="social-icon" aria-label="Pinterest">p</a>
+    </div>
+    <div class="copyright">© 2025 ArtisanHome. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "run_id": "20260622_133431",
+  "file_id": "100",
+  "project_dir": "outputs/pwg_15_v2/100",
+  "user_prompt": "[Source product image: source_images/100.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. A series of images creating a uniform rotational view of the product on its vertical axis, smoothly turning 180 degrees from front to back. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage consists of sienna brown and beige, with 'Playfair Display' used for headings and 'Open Sans' for body text. The page uses a magazine-style layout: the hero section spans full width with a large product image and overlaid brand name. Below, content alternates between text-left/image-right and image-left/text-right sections, each 50% width on desktop. Section headings use a decorative underline: 60px wide, 3px thick sienna brown (#a0522d) line centered below the 28px heading text. Body text is 15px in #333 with 1.7 line-height for readability. The product image gallery uses a 2x2 grid with each cell being 280px × 280px, 16px gap, and 8px border-radius. Images use object-fit: cover to maintain aspect ratio. The customer testimonials section displays reviews in a vertical stack: each review card has a beige (#f5f5dc) background, 24px padding, 8px border-radius, with the reviewer name in 16px bold sienna and review text in 14px italic. The customer testimonials section presents reviews from users, highlighting their satisfaction and experiences with the product. The header includes the quoted text \"CRICKET HAVEN\" as the brand name. Output only the complete HTML code (no extra explanation or comments outside the HTML).",
+  "planning": {
+    "status": "ok"
+  },
+  "tasks": {
+    "total": 5,
+    "success": 1,
+    "failed": 4,
+    "failed_tasks": [
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v2/100/assets/rotate_45.png",
+        "extra_info": {
+          "prompt": "Professional product photography of a cricket-themed product (matching source_images/100.jpg) rotated 45 degrees to the right from the front view. The product is shown at a three-quarter angle revealing both the front and right side. Clean, neutral beige/cream studio background. Soft, even studio lighting with gentle shadows. The product maintains the same appearance, texture, and color as the original but viewed from a 45-degree rotational angle. High-resolution, sharp focus, professional e-commerce product photography style.\nThe image will be incorporated into a magazine-style product page, sienna brown and beige palette, elegant and refined webpage, serving as a product showcase - rotational view at 45 degrees image in the product gallery section.\n\nThe image should have a professional product photography, studio shot visual style, warm neutral tones, consistent with sienna/beige palette color tone, centered product, 45-degree angle from front, clean background composition, and soft studio lighting, even illumination, subtle shadows lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v2/100/assets/rotate_90.png",
+        "extra_info": {
+          "prompt": "Professional product photography of a cricket-themed product (matching source_images/100.jpg) rotated exactly 90 degrees showing the pure side profile view. The product is viewed directly from the right side, revealing the side silhouette and depth. Clean, neutral beige/cream studio background. Soft, even studio lighting with gentle shadows. The product maintains the same appearance, texture, and color as the original but viewed from a perfect 90-degree side angle. High-resolution, sharp focus, professional e-commerce product photography style.\nThe image will be incorporated into a magazine-style product page, sienna brown and beige palette, elegant and refined webpage, serving as a product showcase - rotational view at 90 degrees (side profile) image in the product gallery section.\n\nThe image should have a professional product photography, studio shot visual style, warm neutral tones, consistent with sienna/beige palette color tone, centered product, exact 90-degree side profile view, clean background composition, and soft studio lighting, even illumination, subtle shadows lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v2/100/assets/rotate_135.png",
+        "extra_info": {
+          "prompt": "Professional product photography of a cricket-themed product (matching source_images/100.jpg) rotated 135 degrees from the front, showing a three-quarter back-right view. The product is viewed from behind and to the right, revealing the back and partial right side. Clean, neutral beige/cream studio background. Soft, even studio lighting with gentle shadows. The product maintains the same appearance, texture, and color as the original but viewed from a 135-degree rotational angle showing the rear perspective. High-resolution, sharp focus, professional e-commerce product photography style.\nThe image will be incorporated into a magazine-style product page, sienna brown and beige palette, elegant and refined webpage, serving as a product showcase - rotational view at 135 degrees (back-right angle) image in the product gallery section.\n\nThe image should have a professional product photography, studio shot visual style, warm neutral tones, consistent with sienna/beige palette color tone, centered product, 135-degree angle showing back-right perspective, clean background composition, and soft studio lighting, even illumination, subtle shadows lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v2/100/assets/rotate_180.png",
+        "extra_info": {
+          "prompt": "Professional product photography of a cricket-themed product (matching source_images/100.jpg) rotated exactly 180 degrees showing the complete back view. The product is viewed directly from behind, revealing the full back design, any rear details, labels, or features. Clean, neutral beige/cream studio background. Soft, even studio lighting with gentle shadows. The product maintains the same appearance, texture, and color as the original but viewed from the exact opposite direction (back). High-resolution, sharp focus, professional e-commerce product photography style.\nThe image will be incorporated into a magazine-style product page, sienna brown and beige palette, elegant and refined webpage, serving as a product showcase - rotational view at 180 degrees (back view) image in the product gallery section.\n\nThe image should have a professional product photography, studio shot visual style, warm neutral tones, consistent with sienna/beige palette color tone, centered product, exact 180-degree back view, clean background composition, and soft studio lighting, even illumination, subtle shadows lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for a premium cooking wok. The page uses a primary color palette of white, black, and sage green (#6b8e23) with font families Montserrat for body text and Playfair Display for headings (loaded from Google Fonts).\n\n**HEADER (sticky/fixed):**\n- Fixed position, 72px height, white background, box-shadow: 0 2px 4px rgba(0,0,0,0.05)\n- Left: Brand name 'CulinaryCraft' in 24px bold black Playfair Display\n- Right: Navigation links (Home, Shop All, Recipes, Contact, Cart) in 15px Montserrat, 24px gap between links\n- Cart link has a sage green circular badge showing item count '2'\n\n**HERO SECTION (full-width):**\n- Full-width hero banner with a dark overlay\n- Contains the source product image of the wok (path: source_images/122.jpg, width: 600px, height: 600px) displayed prominently\n- Overlaid text: Product title 'Artisan Carbon Steel Wok' in Playfair Display 48px white\n- Subtitle: 'Hand-forged excellence for the modern kitchen' in Montserrat 18px\n- CTA button 'Shop Now' with sage green (#6b8e23) background, white 18px bold text, 16px 36px padding, 8px border-radius, 0.3s hover transition that darkens background by 15%\n\n**FEATURE HIGHLIGHTS SECTION:**\n- Section padding 64px vertical\n- 3 columns, each 33.33% wide with 32px gap\n- Each feature block: 48px circular icon container (sage green background, white icon), 18px bold title in Playfair Display, 14px description in Montserrat with 1.5 line-height\n- Feature 1: 'Even Heat Distribution' - icon of flame\n- Feature 2: 'Hand-Forged Quality' - icon of hammer\n- Feature 3: 'Versatile Cooking' - icon of utensils\n\n**PRODUCT DETAIL SECTION (two-column):**\n- Left column (gallery): Contains 4 additional product showcase images arranged in a grid. Each image shows the wok on a rustic dark gray granite countertop with 3 fresh green scallions and 2 bright red chili peppers at its base.\n  - Image 1 (path: assets/wok_front_view.png, width: 100%, height: auto, max-width: 500px)\n  - Image 2 (path: assets/wok_side_angle.png, width: 100%, height: auto, max-width: 500px)\n  - Image 3 (path: assets/wok_top_down.png, width: 100%, height: auto, max-width: 500px)\n  - Image 4 (path: assets/wok_detail_closeup.png, width: 100%, height: auto, max-width: 500px)\n- Right column (product info):\n  - Product title 'Artisan Carbon Steel Wok' in Playfair Display 36px\n  - Price '$89.95' in 28px bold sage green\n  - Detailed product description paragraph\n  - Color selector (Black, Natural Carbon)\n  - Size selector (12 inch, 14 inch)\n  - 'Add to Cart' button (sage green, same style as hero CTA)\n  - 'Buy Now' button (black background, white text)\n\n**REVIEW SECTION:**\n- Section padding 64px vertical\n- Customer reviews with star ratings\n- One review includes the quoted text: \"This wok has revolutionized my stir-fries!\"\n- Reviewer name, date, and star rating\n- At least 3 reviews total\n\n**FOOTER:**\n- Dark background (#1a1a1a), white text\n- Brand name, copyright, social links\n\nIMPORTANT: The page MUST contain exactly 5 <img> tags total:\n1. <img src=\"source_images/122.jpg\"> (hero/source product image)\n2. <img src=\"assets/wok_front_view.png\"> (gallery image 1)\n3. <img src=\"assets/wok_side_angle.png\"> (gallery image 2)\n4. <img src=\"assets/wok_top_down.png\"> (gallery image 3)\n5. <img src=\"assets/wok_detail_closeup.png\"> (gallery image 4)\n\nEvery <img> tag MUST include an exceptionally clear, detailed, and descriptive alt attribute that comprehensively describes the image content including the product's appearance, texture, color, angle, and surrounding elements (rustic dark gray granite countertop, 3 fresh vibrant green scallions, 2 bright red chili peppers at the base). No other img tags are permitted on the page."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/wok_front_view.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern e-commerce, clean and elegant"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm with rich contrasts, dark granite, vibrant green and red accents",
+                "composition": "centered front-facing view of wok, symmetrical, negative space around edges",
+                "lighting": "soft studio lighting with subtle highlights on the wok surface"
+            },
+            "prompt": "A premium hand-forged carbon steel wok viewed from a direct front angle, sitting on a rustic dark gray granite countertop with visible natural stone texture and subtle speckles. The wok has a beautifully seasoned dark patina interior with a polished metallic rim. Three fresh vibrant green scallions are scattered artfully to the left of the wok base, and two small bright red chili peppers are placed to the right of the base. The scallions have long green stalks with white root ends. The lighting is soft and professional, creating gentle highlights on the curved surface of the wok. Clean, minimal background that fades to a soft warm gray. Product photography style, high resolution, sharp focus.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/wok_side_angle.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern e-commerce, clean and elegant"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm with rich contrasts, dark granite, vibrant green and red accents",
+                "composition": "three-quarter side angle showing depth and curvature of the wok",
+                "lighting": "directional studio lighting emphasizing the wok's curved profile"
+            },
+            "prompt": "A premium hand-forged carbon steel wok viewed from a three-quarter side angle, revealing the depth and beautiful curvature of the bowl shape. The wok sits on a rustic dark gray granite countertop with natural stone texture. The seasoned interior shows a rich dark patina with subtle oil sheen. The long wooden handle extends to the right. Three fresh vibrant green scallions with white root ends are scattered near the base on the left side, and two small bright red chili peppers rest near the base on the right. The angle showcases the wok's generous capacity and elegant silhouette. Professional product photography, soft directional lighting from upper left, clean minimal background.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/wok_top_down.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern e-commerce, clean and elegant"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography, overhead flat-lay style",
+                "color_tone": "warm with rich contrasts, dark granite, vibrant green and red accents",
+                "composition": "top-down bird's eye view looking directly into the wok, circular composition",
+                "lighting": "even overhead lighting showing interior surface details"
+            },
+            "prompt": "A premium hand-forged carbon steel wok viewed from directly above, bird's eye view looking down into the bowl. The seasoned interior reveals a beautiful dark patina with concentric circular hammer marks visible on the metal surface, showing the hand-forged craftsmanship. The polished rim catches light creating a bright circular border. The wok sits on a rustic dark gray granite countertop visible around the edges. Three fresh vibrant green scallions are arranged artfully around the base of the wok on the countertop, and two small bright red chili peppers are placed nearby adding pops of color. Overhead flat-lay product photography style, even soft lighting, high detail on the textured interior surface.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/wok_detail_closeup.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern e-commerce, clean and elegant"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro product photography",
+                "color_tone": "warm tones, rich darks with vibrant accent colors",
+                "composition": "close-up cropped detail shot focusing on the wok's rim and upper interior, with countertop elements visible at bottom",
+                "lighting": "dramatic side lighting highlighting texture and material quality"
+            },
+            "prompt": "A close-up detail shot of a premium hand-forged carbon steel wok, focusing on the rim area and upper interior surface. The image reveals the intricate hammered texture of the hand-forged carbon steel, with visible concentric dimples and a beautifully seasoned dark patina that shows years of careful use. The polished metallic rim gleams with subtle reflections. At the bottom of the frame, the rustic dark gray granite countertop is visible with three fresh vibrant green scallions and two small bright red chili peppers artfully placed near the wok's base. Macro product photography with shallow depth of field, dramatic side lighting that emphasizes the metallic texture and craftsmanship. Rich, detailed, high-resolution.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/122.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For each image, the wok is consistently placed on a rustic, dark gray granite countertop, with a scattering of three fresh, vibrant green scallions and two small, bright red chili peppers always visible next to its base. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of white, black, and sage green with the font families Montserrat for body text and Playfair Display for headings. The page uses a modern e-commerce layout: a sticky header, a full-width hero with product image and overlaid CTA, a three-column feature highlights section (icon + text each), and a two-column product detail area (gallery left, info right). The hero CTA 'Shop Now' button uses sage green (#6b8e23) background with white 18px bold text, 16px 36px padding, 8px border-radius, and a 0.3s hover transition that darkens the background by 15%. The feature highlights section has 3 columns each 33.33% wide with 32px gap. Each feature block has a 48px circular icon container (sage green background, white icon), 18px bold title, and 14px description with 1.5 line-height. Section padding is 64px vertical. The header is fixed with a 72px height, white background, and 0 2px 4px rgba(0,0,0,0.05) shadow. It contains the brand name 'CulinaryCraft' (24px bold black, left) and navigation (Home, Shop All, Recipes, Contact, Cart) right-aligned in 15px with 24px gap. The cart link shows a sage green circular badge with item count. The header prominently features the brand name 'CulinaryCraft' and includes navigation links such as Home, Shop All, Recipes, Contact, and Cart. One of the customer reviews includes the quoted text \"This wok has revolutionized my stir-fries!\" which is part of a testimonial. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

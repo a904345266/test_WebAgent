@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for 'Dice Emporium' with the following specifications:\n\n**Global Styles:**\n- Import Google Fonts: 'Pacifico' for headings, 'Merriweather' for body text\n- Primary color palette: purple (#6a1b9a, #4a148c), white (#ffffff), gray (#777, #eee)\n- Body background: light gray (#f5f5f5)\n\n**Header (64px tall, purple #4a148c background, white text):**\n- Centered site name 'Dice Emporium' in Pacifico font\n- Navigation links flanking both sides: left links (Home, Shop All) and right links (About Us, Contact) in 14px with 18px spacing\n\n**Main Product Card (centered, max-width 800px, 32px padding, box-shadow 0 4px 12px rgba(0,0,0,0.08), white background, border-radius 12px):**\n- Product title 'Dice Emporium' in Pacifico font, 42px, purple (#6a1b9a), text-shadow 2px 2px 4px rgba(0,0,0,0.1)\n- Tagline 'Glimpse the Brilliance: Detailed Views' in 16px italic gray (#777)\n- Main product image: source_images/110.jpg (displayed at 100% width, max 500px height, object-fit: contain, centered)\n  - alt: 'Hand-crafted translucent purple polyhedral dice set with gold-inlaid numerals arranged in an artistic fan layout on a dark faux-leather gaming mat with embossed dragon scale pattern, antique brass dice tray partially visible in upper left corner'\n- Product price: '$34.99' in 28px bold purple\n- Product description paragraph in Merriweather 15px, line-height 1.7\n- Feature list with bullet points (e.g., 'Precision-balanced for fair rolls', 'Premium resin construction', 'Gold-inlaid numerals', 'Includes 7 dice: d4, d6, d8, d10, d12, d20, and percentile')\n- Color selector: labeled 'Color Variant' with options (Amethyst Purple, Obsidian Black, Sapphire Blue) as styled radio buttons\n- Size selector: labeled 'Dice Size' with options (Standard 16mm, Large 20mm) as styled radio buttons\n- CTA buttons: 'Add to Cart' (purple #6a1b9a background, white text, 16px padding, 8px border-radius) and 'Buy Now' (white background, purple border, purple text)\n- Detail showcase image below CTAs: assets/product_detail.png (displayed at 100% width, max 350px height, object-fit: contain, centered, with subtle border)\n  - alt: 'Extreme close-up macro shot of a single translucent amethyst-purple d20 die with intricately gold-inlaid Arabic numerals resting on dark faux-leather gaming mat showing fine embossed dragon scale texture, antique brass dice tray edge visible in upper left corner, shallow depth of field highlighting facet reflections'\n- Review section with 3 sample reviews (star ratings, reviewer name, date, comment text)\n\n**Related Items Section (below main card, max-width 1000px, centered):**\n- Section heading 'You May Also Like' in Pacifico 28px purple\n- 3-column grid with equal-width cards\n- Each card: 20px padding, 8px border-radius, white background, 1px #eee border\n- Card images: 240px × 240px, object-fit: contain, centered\n- Card titles: 16px bold Merriweather\n- Card prices: 18px purple (#6a1b9a)\n- Card 1 image: assets/related_1.png\n  - alt: 'Set of seven luminous teal-green polyhedral dice with silver-inlaid numerals displayed in a cascading arrangement on dark faux-leather gaming mat with embossed dragon scale pattern, small antique brass dice tray partially visible in upper left corner, soft overhead lighting creating gentle reflections'\n- Card 2 image: assets/related_2.png\n  - alt: 'Collection of obsidian-black polyhedral dice with rose-gold-inlaid numerals scattered artfully across dark faux-leather gaming mat featuring repeating embossed dragon scale motif, antique brass dice tray partially visible in upper left corner, dramatic side lighting emphasizing glossy surface'\n- Card 3 image: assets/related_3.png\n  - alt: 'Elegant sapphire-blue polyhedral dice set with white-inlaid numerals arranged in a circular pattern on dark faux-leather gaming mat with subtly embossed dragon scale texture, small antique brass dice tray partially visible in upper left corner, even studio lighting showcasing translucent depth'\n\n**Footer:**\n- Simple footer with copyright text and social links in gray\n\nIMPORTANT: The page must contain EXACTLY five <img> tags total. No other <img> tags are permitted. All images must have comprehensive alt attributes."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/product_detail.png",
+            "context": {
+                "section": "main product card - detail showcase",
+                "role": "product detail close-up",
+                "page_style": "elegant gaming product page with purple, white, and gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography, macro lens",
+                "color_tone": "rich purple and deep black with gold accents",
+                "composition": "extreme close-up centered on single die, shallow depth of field, negative space around subject",
+                "lighting": "soft directional studio lighting with gentle highlights on facets"
+            },
+            "prompt": "Extreme close-up macro photograph of a single translucent amethyst-purple d20 polyhedral die with intricately gold-inlaid Arabic numerals, resting on a meticulously crafted dark faux-leather gaming mat with a subtly embossed repeating dragon scale pattern. A small antique brass dice tray is partially visible in the upper left corner. Shallow depth of field with the die in sharp focus and background softly blurred. The die shows beautiful light refraction through its translucent body. Professional product photography style with soft directional lighting creating gentle highlights on the die facets.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/related_1.png",
+            "context": {
+                "section": "related items grid - card 1",
+                "role": "related product showcase",
+                "page_style": "elegant gaming product page with purple, white, and gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography, clean commercial style",
+                "color_tone": "teal-green and deep black with silver accents",
+                "composition": "centered arrangement of seven dice in cascading layout, balanced framing",
+                "lighting": "soft overhead lighting creating gentle reflections on die surfaces"
+            },
+            "prompt": "Top-down product photograph of a set of seven luminous teal-green translucent polyhedral dice (d4, d6, d8, d10, d12, d20, and percentile d10) with silver-inlaid numerals, displayed in an elegant cascading arrangement on a meticulously crafted dark faux-leather gaming mat with a subtly embossed repeating dragon scale pattern. A small antique brass dice tray is partially visible in the upper left corner. Soft overhead lighting creates gentle reflections on the glossy die surfaces. Clean, professional product photography on dark background.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/related_2.png",
+            "context": {
+                "section": "related items grid - card 2",
+                "role": "related product showcase",
+                "page_style": "elegant gaming product page with purple, white, and gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography, dramatic commercial style",
+                "color_tone": "obsidian black and deep charcoal with rose-gold accents",
+                "composition": "artfully scattered dice arrangement, dynamic composition",
+                "lighting": "dramatic side lighting emphasizing glossy surfaces and creating depth"
+            },
+            "prompt": "Product photograph of a collection of obsidian-black opaque polyhedral dice (d4, d6, d8, d10, d12, d20, and percentile d10) with rose-gold-inlaid numerals, scattered artfully across a meticulously crafted dark faux-leather gaming mat featuring a repeating embossed dragon scale motif. A small antique brass dice tray is partially visible in the upper left corner. Dramatic side lighting emphasizes the glossy surface of the black dice and creates depth through shadows. Professional product photography with moody atmosphere.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/related_3.png",
+            "context": {
+                "section": "related items grid - card 3",
+                "role": "related product showcase",
+                "page_style": "elegant gaming product page with purple, white, and gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography, elegant commercial style",
+                "color_tone": "sapphire blue and deep black with white accents",
+                "composition": "circular arrangement of dice, symmetrical and balanced",
+                "lighting": "even studio lighting showcasing translucent depth of the dice"
+            },
+            "prompt": "Product photograph of an elegant sapphire-blue translucent polyhedral dice set (d4, d6, d8, d10, d12, d20, and percentile d10) with white-inlaid numerals, arranged in a circular pattern on a meticulously crafted dark faux-leather gaming mat with subtly embossed dragon scale texture. A small antique brass dice tray is partially visible in the upper left corner. Even studio lighting showcases the beautiful translucent depth and internal light play within the blue dice. Clean, elegant product photography style.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/110.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, the product is consistently displayed on a meticulously crafted, dark faux-leather gaming mat with a subtly embossed, repeating dragon scale pattern, with an identically placed, small, antique brass dice tray partially visible in the upper left corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of purple, white, and gray, with 'Pacifico' font family for headings and 'Merriweather' for body text. The page uses a card-based layout: the main product card is centered at 800px max-width with 32px padding and a subtle box-shadow (0 4px 12px rgba(0,0,0,0.08)). Below it, a related items section uses a 3-column grid with equal-width cards. The product title 'Dice Emporium' uses the Pacifico font at 42px in purple (#6a1b9a) with a decorative text-shadow (2px 2px 4px rgba(0,0,0,0.1)). The tagline 'Glimpse the Brilliance: Detailed Views' appears below in 16px italic gray (#777). Each product card in the grid has 20px padding, 8px border-radius, white background, and 1px #eee border. Card images are 240px × 240px with object-fit: contain. Card titles are 16px bold, prices are 18px in purple. The header features a centered logo with navigation links flanking both sides: left links (Home, Shop All) and right links (About Us, Contact) in 14px with 18px spacing, all within a 64px tall bar with purple (#4a148c) background and white text. The header prominently features the site name 'Dice Emporium' with navigation links such as Home, Shop All, About Us, and Contact. \"Glimpse the Brilliance: Detailed Views\" Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

@@ -1,0 +1,60 @@
+{
+  "run_id": "20260622_133431",
+  "file_id": "101",
+  "project_dir": "outputs/pwg_15_v2/101",
+  "user_prompt": "[Source product image: source_images/101.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. In every image, the product is consistently presented on the exact same light beige upholstered sofa with a light-grained wooden frame, with a large, vibrant green tropical plant in a natural wooden planter box positioned immediately to its left. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage includes pink, purple, and gray, with the font family 'Source Sans Pro' for body text and 'Playfair Display' for headings. The page adopts a full-width hero section (100vh height) with a centered product image and overlaid promotional banner. Below the hero, a three-column features section (each column 33.33% width) transitions into a two-column product detail area. The promotional banner 'Save 33% today!' is displayed in a purple gradient badge (#6a1b9a to #8e24aa) with white 20px bold text, 12px 24px padding, and 20px border-radius, positioned at the top-right corner of the hero section. The header is 68px tall with a purple (#4a148c) background. Logo text is 22px bold white. Navigation links (New Arrivals, Dresses) are 14px white with 28px horizontal spacing. The search bar is 200px wide with 36px height and 18px border-radius. The footer uses a 4-column grid layout (25% each on desktop, stacking to 1 column below 600px): Column 1 has brand info (14px), Column 2 has quick links (14px with 10px line-spacing), Column 3 has a subscription form (input 280px wide + 36px tall button), Column 4 has social icons. The header region includes a logo, navigation links for sections like New Arrivals and Dresses, and a search bar with icons for account, wishlist, and cart. The promotional text highlights \"Save 33% today!\". Output only the complete HTML code (no extra explanation or comments outside the HTML).",
+  "planning": {
+    "status": "ok"
+  },
+  "tasks": {
+    "total": 5,
+    "success": 1,
+    "failed": 4,
+    "failed_tasks": [
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v2/101/assets/product_showcase_3.png",
+        "extra_info": {
+          "prompt": "A photorealistic close-up detail photograph of an elegant women's dress draped on a light beige upholstered sofa with a light-grained wooden frame. The image focuses on the fabric texture, stitching details, and material quality of the dress. A large, vibrant green tropical plant in a natural wooden planter box is partially visible to the left in the soft-focus background. Shallow depth of field emphasizes the dress details. Professional macro-style product photography with warm soft lighting.\nThe image will be incorporated into a elegant product page with pink, purple, and gray palette webpage, serving as a product showcase image showing close-up detail view image in the product detail area - left column, bottom-left position section.\n\nThe image should have a photorealistic product photography with shallow depth of field visual style, warm tones, vibrant fabric colors against beige sofa color tone, close-up cropped view of product detail on sofa, plant partially visible in background composition, and soft focused lighting highlighting texture details lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v2/101/assets/product_showcase_2.png",
+        "extra_info": {
+          "prompt": "A photorealistic product photograph showing an elegant women's dress displayed on a light beige upholstered sofa with a light-grained wooden frame, viewed from a 45-degree side angle. A large, vibrant green tropical plant in a natural wooden planter box is positioned immediately to the left of the sofa. The side angle reveals the dress silhouette, drape, and fabric flow. The sofa's wooden frame grain is visible from this perspective. Clean interior background with soft warm lighting. Professional product photography.\nThe image will be incorporated into a elegant product page with pink, purple, and gray palette webpage, serving as a product showcase image showing side angle view image in the product detail area - left column, top-right position section.\n\nThe image should have a photorealistic product photography visual style, warm, soft natural tones with vibrant green accent color tone, product on sofa from 45-degree side angle, plant visible to the left composition, and soft natural daylight, warm ambient lighting lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v2/101/assets/product_showcase_1.png",
+        "extra_info": {
+          "prompt": "A photorealistic product photograph showing an elegant women's dress displayed on a light beige upholstered sofa with a light-grained wooden frame. A large, vibrant green tropical plant in a natural wooden planter box is positioned immediately to the left of the sofa. The dress is the focal point, shown from a front-facing angle, with fabric texture and color clearly visible. The sofa cushions are plush and inviting. The background is a clean, softly lit interior wall in a neutral warm tone. Professional product photography style with soft shadows.\nThe image will be incorporated into a elegant product page with pink, purple, and gray palette webpage, serving as a product showcase image showing front view image in the product detail area - left column, top-left position section.\n\nThe image should have a photorealistic product photography visual style, warm, soft natural tones with vibrant green accent color tone, centered product on sofa, slightly angled front view, negative space around composition, and soft natural daylight from the left, gentle shadows lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      },
+      {
+        "type": "image_generation",
+        "save_path": "outputs/pwg_15_v2/101/assets/product_showcase_4.png",
+        "extra_info": {
+          "prompt": "A photorealistic lifestyle product photograph showing an elegant women's dress artfully arranged on a light beige upholstered sofa with a light-grained wooden frame. A large, vibrant green tropical plant in a natural wooden planter box is positioned immediately to the left of the sofa. The wider shot captures the full sofa, the plant, and some surrounding room context including a warm-toned wall and perhaps a subtle decorative element. The dress is the clear focal point. Warm golden hour lighting creates a cozy, inviting atmosphere. Professional lifestyle product photography.\nThe image will be incorporated into a elegant product page with pink, purple, and gray palette webpage, serving as a product showcase image showing lifestyle/context view image in the product detail area - left column, bottom-right position section.\n\nThe image should have a photorealistic lifestyle product photography visual style, warm, inviting tones with green plant accent color tone, wider shot showing full sofa scene with product, plant, and room context composition, and golden hour warm natural light, soft shadows lighting.\n",
+          "size": "1024x1024"
+        },
+        "error": {
+          "error_type": "task_returned_false"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Emporium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Merriweather', serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            height: 64px;
+            background-color: #4a148c;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0 24px;
+        }
+
+        .header-left,
+        .header-right {
+            display: flex;
+            gap: 18px;
+            position: absolute;
+        }
+
+        .header-left {
+            left: 24px;
+        }
+
+        .header-right {
+            right: 24px;
+        }
+
+        .header-left a,
+        .header-right a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-family: 'Merriweather', serif;
+            transition: opacity 0.2s;
+        }
+
+        .header-left a:hover,
+        .header-right a:hover {
+            opacity: 0.8;
+        }
+
+        .header-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 24px;
+            color: #ffffff;
+        }
+
+        /* Main Product Card */
+        .main-content {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 42px;
+            color: #6a1b9a;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .product-tagline {
+            font-size: 16px;
+            font-style: italic;
+            color: #777;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .product-image-container {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .product-image-container img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .product-price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #6a1b9a;
+            margin-bottom: 16px;
+        }
+
+        .product-description {
+            font-family: 'Merriweather', serif;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            list-style: disc;
+            padding-left: 24px;
+            margin-bottom: 24px;
+        }
+
+        .feature-list li {
+            font-family: 'Merriweather', serif;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 6px;
+        }
+
+        /* Selectors */
+        .selector-group {
+            margin-bottom: 20px;
+        }
+
+        .selector-label {
+            font-family: 'Merriweather', serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .radio-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            position: relative;
+        }
+
+        .radio-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .radio-option label {
+            display: inline-block;
+            padding: 10px 18px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-family: 'Merriweather', serif;
+            font-size: 14px;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            border-color: #6a1b9a;
+            background-color: #f3e5f5;
+            color: #6a1b9a;
+            font-weight: 700;
+        }
+
+        .radio-option label:hover {
+            border-color: #6a1b9a;
+        }
+
+        /* CTA Buttons */
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            margin: 28px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn-add-to-cart {
+            background-color: #6a1b9a;
+            color: #ffffff;
+            border: 2px solid #6a1b9a;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-family: 'Merriweather', serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-add-to-cart:hover {
+            background-color: #4a148c;
+        }
+
+        .btn-buy-now {
+            background-color: #ffffff;
+            color: #6a1b9a;
+            border: 2px solid #6a1b9a;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-family: 'Merriweather', serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-buy-now:hover {
+            background-color: #f3e5f5;
+        }
+
+        /* Detail Image */
+        .detail-image-container {
+            text-align: center;
+            margin: 28px 0;
+        }
+
+        .detail-image-container img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+
+        /* Reviews */
+        .reviews-section {
+            margin-top: 32px;
+            border-top: 1px solid #eee;
+            padding-top: 24px;
+        }
+
+        .reviews-heading {
+            font-family: 'Pacifico', cursive;
+            font-size: 24px;
+            color: #6a1b9a;
+            margin-bottom: 20px;
+        }
+
+        .review-card {
+            padding: 16px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .review-card:last-child {
+            border-bottom: none;
+        }
+
+        .review-stars {
+            color: #f9a825;
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .review-meta {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        .review-meta strong {
+            color: #333;
+        }
+
+        .review-comment {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        /* Related Items */
+        .related-section {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 16px;
+        }
+
+        .related-heading {
+            font-family: 'Pacifico', cursive;
+            font-size: 28px;
+            color: #6a1b9a;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .related-card {
+            background: #ffffff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: box-shadow 0.2s;
+        }
+
+        .related-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .related-card img {
+            width: 240px;
+            height: 240px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 16px;
+        }
+
+        .related-card-title {
+            font-family: 'Merriweather', serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .related-card-price {
+            font-size: 18px;
+            color: #6a1b9a;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 32px 16px;
+            color: #777;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            margin-top: 40px;
+        }
+
+        .footer-social {
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            color: #777;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-social a:hover {
+            color: #6a1b9a;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-left,
+            .header-right {
+                display: none;
+            }
+
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-title {
+                font-size: 32px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="header-left">
+            <a href="#">Home</a>
+            <a href="#">Shop All</a>
+        </nav>
+        <span class="header-title">Dice Emporium</span>
+        <nav class="header-right">
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Main Product Card -->
+    <main class="main-content">
+        <h1 class="product-title">Dice Emporium</h1>
+        <p class="product-tagline">Glimpse the Brilliance: Detailed Views</p>
+
+        <div class="product-image-container">
+            <img src="source_images/110.jpg" alt="Hand-crafted translucent purple polyhedral dice set with gold-inlaid numerals arranged in an artistic fan layout on a dark faux-leather gaming mat with embossed dragon scale pattern, antique brass dice tray partially visible in upper left corner">
+        </div>
+
+        <p class="product-price">$34.99</p>
+
+        <p class="product-description">
+            Elevate your tabletop experience with our hand-crafted translucent purple polyhedral dice set. Each die is precision-molded from premium resin and features stunning gold-inlaid numerals that catch the light beautifully. Designed for discerning gamers who appreciate both aesthetics and performance, this set delivers perfectly balanced rolls every time. The set arrives in a luxurious presentation, ready to become the centerpiece of your gaming collection.
+        </p>
+
+        <ul class="feature-list">
+            <li>Precision-balanced for fair rolls</li>
+            <li>Premium resin construction</li>
+            <li>Gold-inlaid numerals</li>
+            <li>Includes 7 dice: d4, d6, d8, d10, d12, d20, and percentile</li>
+        </ul>
+
+        <!-- Color Selector -->
+        <div class="selector-group">
+            <span class="selector-label">Color Variant</span>
+            <div class="radio-options">
+                <div class="radio-option">
+                    <input type="radio" name="color" id="color-amethyst" value="amethyst-purple" checked>
+                    <label for="color-amethyst">Amethyst Purple</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="color" id="color-obsidian" value="obsidian-black">
+                    <label for="color-obsidian">Obsidian Black</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="color" id="color-sapphire" value="sapphire-blue">
+                    <label for="color-sapphire">Sapphire Blue</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Size Selector -->
+        <div class="selector-group">
+            <span class="selector-label">Dice Size</span>
+            <div class="radio-options">
+                <div class="radio-option">
+                    <input type="radio" name="size" id="size-standard" value="standard-16mm" checked>
+                    <label for="size-standard">Standard 16mm</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="size" id="size-large" value="large-20mm">
+                    <label for="size-large">Large 20mm</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="cta-buttons">
+            <button class="btn-add-to-cart">Add to Cart</button>
+            <button class="btn-buy-now">Buy Now</button>
+        </div>
+
+        <!-- Detail Showcase Image -->
+        <div class="detail-image-container">
+            <img src="assets/product_detail.png" alt="Extreme close-up macro shot of a single translucent amethyst-purple d20 die with intricately gold-inlaid Arabic numerals resting on dark faux-leather gaming mat showing fine embossed dragon scale texture, antique brass dice tray edge visible in upper left corner, shallow depth of field highlighting facet reflections">
+        </div>
+
+        <!-- Reviews Section -->
+        <section class="reviews-section">
+            <h2 class="reviews-heading">Customer Reviews</h2>
+
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-meta"><strong>Alexandra M.</strong> — March 12, 2024</p>
+                <p class="review-comment">Absolutely stunning dice! The gold inlay is flawless and the translucency of the amethyst purple is gorgeous. They roll beautifully and feel substantial in hand. My entire D&D group was jealous at our last session.</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-meta"><strong>Marcus T.</strong> — February 28, 2024</p>
+                <p class="review-comment">These are hands down the best dice I've ever owned. The balance is perfect — no favoring any face after hundreds of rolls. The presentation was also top-notch, arrived in a beautiful case. Worth every penny.</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-stars">★★★★☆</div>
+                <p class="review-meta"><strong>Priya K.</strong> — January 15, 2024</p>
+                <p class="review-comment">Beautiful craftsmanship and the numbers are incredibly crisp. Only giving 4 stars because I wish they came with a velvet pouch, but the dice themselves are phenomenal. The dragon scale mat in the photos is sold separately FYI.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Related Items Section -->
+    <section class="related-section">
+        <h2 class="related-heading">You May Also Like</h2>
+        <div class="related-grid">
+            <div class="related-card">
+                <img src="assets/related_1.png" alt="Set of seven luminous teal-green polyhedral dice with silver-inlaid numerals displayed in a cascading arrangement on dark faux-leather gaming mat with embossed dragon scale pattern, small antique brass dice tray partially visible in upper left corner, soft overhead lighting creating gentle reflections">
+                <p class="related-card-title">Teal Green Polyhedral Set</p>
+                <p class="related-card-price">$32.99</p>
+            </div>
+            <div class="related-card">
+                <img src="assets/related_2.png" alt="Collection of obsidian-black polyhedral dice with rose-gold-inlaid numerals scattered artfully across dark faux-leather gaming mat featuring repeating embossed dragon scale motif, antique brass dice tray partially visible in upper left corner, dramatic side lighting emphasizing glossy surface">
+                <p class="related-card-title">Obsidian Black Rose-Gold Set</p>
+                <p class="related-card-price">$36.99</p>
+            </div>
+            <div class="related-card">
+                <img src="assets/related_3.png" alt="Elegant sapphire-blue polyhedral dice set with white-inlaid numerals arranged in a circular pattern on dark faux-leather gaming mat with subtly embossed dragon scale texture, small antique brass dice tray partially visible in upper left corner, even studio lighting showcasing translucent depth">
+                <p class="related-card-title">Sapphire Blue White-Inlay Set</p>
+                <p class="related-card-price">$34.99</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Dice Emporium. All rights reserved.</p>
+        <div class="footer-social">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">Twitter</a>
+            <a href="#">YouTube</a>
+        </div>
+    </footer>
+
+</body>
+</html>

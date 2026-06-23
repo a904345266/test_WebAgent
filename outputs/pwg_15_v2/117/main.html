@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crackle Glaze Pen Holder — Artisan Ceramic Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: 'Raleway', sans-serif; color: #111; background: #ffffff; line-height: 1.6; }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; }
+  img { display: block; max-width: 100%; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+  }
+  .hero img {
+    width: 100%;
+    height: 70vh;
+    object-fit: cover;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 17, 17, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 24px;
+  }
+  .hero-overlay h1 {
+    color: #ffffff;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .hero-overlay p {
+    color: #ffffff;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* PRODUCT INFO */
+  .product-info {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    background: #ffffff;
+  }
+  .product-info h2 {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+  }
+  .price {
+    font-size: 1.75rem;
+    color: #2e7d32;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .product-info .description {
+    font-size: 1.05rem;
+    color: #333;
+    margin-bottom: 32px;
+  }
+  .features {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+  .features li {
+    padding: 8px 0 8px 28px;
+    position: relative;
+    color: #222;
+  }
+  .features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #2e7d32;
+    font-weight: 700;
+  }
+  .selectors {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .selector-group label {
+    display: block;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .selector-group select {
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    background: #fff;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.95rem;
+    min-width: 180px;
+    cursor: pointer;
+  }
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 14px 32px;
+    border: none;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-cart { background: #2e7d32; color: #fff; }
+  .btn-buy { background: #111; color: #fff; }
+
+  /* ALTERNATING SECTIONS */
+  .alt-section {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    gap: 48px;
+  }
+  .alt-section .text, .alt-section .image {
+    width: 50%;
+  }
+  .alt-section .text h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #111;
+  }
+  .alt-section .text p {
+    font-size: 1.05rem;
+    color: #333;
+    margin-bottom: 14px;
+  }
+  .alt-section .image img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+  .alt-section.reverse { flex-direction: row-reverse; }
+
+  /* GALLERY */
+  .gallery {
+    padding: 80px 24px;
+    background: #fafafa;
+  }
+  .gallery h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 320px);
+    gap: 20px;
+    justify-content: center;
+  }
+  .gallery-card {
+    width: 320px;
+    height: 320px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .gallery-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(46, 125, 50, 0.2);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .gallery-card:hover::after { opacity: 1; }
+
+  /* TESTIMONIAL */
+  .testimonial {
+    background: #111;
+    color: #fff;
+    padding: 80px 24px;
+  }
+  .testimonial-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .testimonial blockquote {
+    font-size: 22px;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    border-left: 3px solid #2e7d32;
+    padding: 32px;
+    line-height: 1.5;
+    color: #fff;
+  }
+  .testimonial .attribution {
+    margin-top: 24px;
+    padding-left: 32px;
+    font-size: 14px;
+    color: #2e7d32;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #111;
+    color: #fff;
+    padding: 32px 48px;
+  }
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-brand {
+    width: 200px;
+  }
+  .footer-brand h4 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+  .footer-brand p {
+    font-size: 0.9rem;
+    color: #bbb;
+    line-height: 1.6;
+  }
+  .footer-links {
+    font-size: 14px;
+  }
+  .footer-links h5 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .footer-links ul {
+    list-style: none;
+  }
+  .footer-links li {
+    line-height: 12px;
+    margin-bottom: 12px;
+  }
+  .footer-links a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: #2e7d32; }
+  .footer-newsletter h5 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input {
+    width: 240px;
+    padding: 10px 14px;
+    border: 1px solid #444;
+    background: #222;
+    color: #fff;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.9rem;
+  }
+  .newsletter-form input::placeholder { color: #888; }
+  .newsletter-form button {
+    width: 100px;
+    padding: 10px;
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .newsletter-form button:hover { background: #256628; }
+
+  @media (max-width: 768px) {
+    .alt-section, .alt-section.reverse { flex-direction: column; }
+    .alt-section .text, .alt-section .image { width: 100%; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-card { margin: 0 auto; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form input { width: 100%; }
+    .newsletter-form button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="source_images/117.jpg" alt="Crackle glaze ceramic pen holder photographed from a slightly elevated three-quarter angle, showcasing its cylindrical form with a rich forest-green base glaze overlaid with an intricate network of fine ivory-white crackle lines that branch and intersect across the surface, set against a softly blurred neutral studio background with gentle diffused lighting highlighting the glossy texture and subtle dimensional depth of the handcrafted piece.">
+    <div class="hero-overlay">
+      <h1>Crackle Glaze Pen Holder</h1>
+      <p>Handcrafted Ceramic · Timeless Elegance</p>
+    </div>
+  </section>
+
+  <!-- PRODUCT INFO -->
+  <section class="product-info">
+    <h2>Crackle Glaze Pen Holder</h2>
+    <div class="price">$48.00</div>
+    <p class="description">
+      Elevate your workspace with a piece of quiet artistry. Each crackle glaze pen holder is individually wheel-thrown and kiln-fired by skilled ceramicists, producing a one-of-a-kind surface where a deep emerald green base glaze fractures into a delicate web of ivory crackles — a pattern that can never be precisely replicated. Designed to hold pens, pencils, brushes, and small tools with grace, it brings a sense of calm craftsmanship to any desk, shelf, or vanity.
+    </p>
+    <ul class="features">
+      <li>Hand-thrown stoneware ceramic, kiln-fired at 1260°C</li>
+      <li>Authentic crackle glaze finish — each piece uniquely patterned</li>
+      <li>Weighted base for stability on any surface</li>
+      <li>Smooth interior rim protects delicate pen nibs</li>
+      <li>Food-safe, lead-free glazes</li>
+      <li>Dimensions: 9 cm height × 8 cm diameter</li>
+    </ul>
+    <div class="selectors">
+      <div class="selector-group">
+        <label for="color">Color</label>
+        <select id="color">
+          <option>Forest Green</option>
+          <option>Midnight Blue</option>
+          <option>Sage</option>
+        </select>
+      </div>
+      <div class="selector-group">
+        <label for="size">Size</label>
+        <select id="size">
+          <option>Standard (9 cm)</option>
+          <option>Compact (7 cm)</option>
+          <option>Tall (12 cm)</option>
+        </select>
+      </div>
+    </div>
+    <div class="cta-buttons">
+      <button class="btn btn-cart">Add to Cart</button>
+      <button class="btn btn-buy">Buy Now</button>
+    </div>
+  </section>
+
+  <!-- ALTERNATING SECTION 1: Craftsmanship -->
+  <section class="alt-section">
+    <div class="text">
+      <h3>The Art of Craftsmanship</h3>
+      <p>Every pen holder begins as a lump of refined stoneware clay, shaped slowly on a potter's wheel by hands that have practiced the craft for decades. The cylindrical form is trimmed, dried, and bisque-fired before receiving its first coat of glaze.</p>
+      <p>The signature crackle effect emerges during the final firing — as the glaze cools, it contracts at a different rate than the clay body beneath, producing a fine, unpredictable network of fractures that reveals the warm earth tone underneath. No two pieces share the same pattern.</p>
+    </div>
+    <div class="image">
+      <img src="assets/showcase_angle.png" alt="Crackle glaze pen holder photographed from a low diagonal angle, emphasizing its cylindrical silhouette and the layered depth of its forest-green glaze fractured by a fine web of ivory-white crackle lines, with soft directional lighting casting a gentle shadow that reveals the subtle curvature of the hand-thrown form and the semi-transparent white oval watermark subtly placed in the upper right corner of the composition.">
+    </div>
+  </section>
+
+  <!-- ALTERNATING SECTION 2: Materials -->
+  <section class="alt-section reverse">
+    <div class="text">
+      <h3>Materials &amp; Finish</h3>
+      <p>We source high-fire stoneware clay known for its durability and refined texture, capable of withstanding decades of daily use without chipping or fading. The glaze itself is a proprietary blend of silica, feldspar, and natural mineral oxides — formulated to produce the distinctive crackle pattern while remaining completely food-safe and lead-free.</p>
+      <p>The finished surface is glossy to the touch yet subtly tactile, inviting you to run your fingers across the raised ridges of the crackle lines. A felt pad on the base protects delicate surfaces beneath.</p>
+    </div>
+    <div class="image">
+      <img src="assets/showcase_detail.png" alt="Extreme close-up detail shot of the crackle glaze pen holder surface, revealing the intricate branching network of fine ivory-white crackle lines over a deep forest-green glossy base glaze, with sharp focus on the textured ridges where the glaze has fractured, showing the subtle variation in crackle density and the warm earthy undertone visible through the translucent glaze, with the semi-transparent white oval watermark visible in the upper right corner.">
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <img src="assets/showcase_top.png" alt="Top-down overhead view of the crackle glaze pen holder, showing the circular opening and the radial pattern of the ivory-white crackle lines radiating outward across the deep forest-green glazed rim, with soft even lighting that reveals the smooth interior surface and the consistent thickness of the hand-thrown ceramic walls, and the semi-transparent white oval watermark positioned in the upper right corner.">
+      </div>
+      <div class="gallery-card">
+        <img src="assets/showcase_context.png" alt="Lifestyle photograph of the crackle glaze pen holder placed on a warm-toned wooden desk alongside a fountain pen, a leather-bound notebook, and a small potted succulent, with soft natural window light streaming in from the left to highlight the glossy green crackle surface and create a cozy, productive workspace atmosphere, with the semi-transparent white oval watermark subtly visible in the upper right corner.">
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial">
+    <div class="testimonial-inner">
+      <blockquote>
+        "Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person."
+      </blockquote>
+      <div class="attribution">— Eleanor M., Verified Buyer</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-row">
+      <div class="footer-brand">
+        <h4>Atelier Ceramics</h4>
+        <p>Handcrafted ceramic goods made with care in small batches. Each piece tells a story of clay, fire, and patience.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#">Shop</a></li>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Care Guide</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h5>Newsletter</h5>
+        <form class="newsletter-form" onsubmit="event.preventDefault();">
+          <input type="email" placeholder="Your email address" aria-label="Email address">
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product showcase page for 'LHHOMME Classic Comfort Tee'. The page uses a primary color palette of gray (#f5f5f5, #e0e0e0), white (#ffffff), yellow (#f1c40f), and red (#c0392b, #e74c3c). Typography uses Google Fonts: 'Roboto Slab' for all headings and 'Noto Sans' for body text.\n\n**Fixed Header (64px height):**\n- Semi-transparent white background (rgba(255,255,255,0.85)) with backdrop-filter: blur(10px)\n- Brand logo text 'LHHOMME' on the left in Roboto Slab bold, 20px\n- Navigation links on the right: 'Shop', 'Collections', 'About', 'Contact' in Noto Sans 14px\n- 1px bottom border in light gray (#e0e0e0)\n- z-index: 1000, position: fixed, top: 0, full width\n\n**Main Content - Two-column layout (below header, padding-top: 80px):**\n- Max-width container: 1200px, centered\n- Left column: 40% width - Product Image Gallery\n- Right column: 60% width - Product Details\n\n**Left Column - Image Gallery:**\n- Main product image display area with border-radius: 8px, overflow hidden, box-shadow\n- The main display shows the currently selected image large\n- Below/beside the main image: a vertical thumbnail strip with 5 small thumbnail images\n- Each thumbnail is clickable to change the main display image\n- Thumbnails have border-radius: 8px, 2px border (active state uses red border)\n- The 5 images in the gallery are:\n  1. Source product image (path: source_images/10.jpg, width: 100%, height: auto) - alt: 'LHHOMME Classic Comfort Tee in original colorway, photo-realistic male model standing in a warmly lit room with a dark wooden room divider, antique-style wooden table with a glowing brass lamp, and a brown upholstered armchair in the background, front-facing three-quarter view showcasing the relaxed fit and fabric texture of the classic comfort tee'\n  2. Midnight Black variant (path: assets/showcase_black.png, width: 100%, height: auto) - alt: 'LHHOMME Classic Comfort Tee in Midnight Black colorway, same photo-realistic male model in identical setting with dark wooden room divider, antique table with lamp, and brown upholstered chair, front-facing view highlighting the deep black cotton fabric with subtle texture detail and relaxed comfortable fit of the tee'\n  3. Sky Blue variant (path: assets/showcase_blue.png, width: 100%, height: auto) - alt: 'LHHOMME Classic Comfort Tee in Sky Blue colorway, same photo-realistic male model in identical warmly lit room with dark wooden room divider, antique-style table with glowing lamp, and brown upholstered chair, front-facing three-quarter angle showing the soft sky blue cotton fabric drape and classic tee silhouette'\n  4. Golden Mustard variant (path: assets/showcase_mustard.png, width: 100%, height: auto) - alt: 'LHHOMME Classic Comfort Tee in Golden Mustard colorway, same photo-realistic male model in identical setting with dark wooden room divider, antique wooden table with brass lamp, and brown upholstered armchair, front-facing view emphasizing the warm golden mustard tone of the premium cotton tee with visible fabric weave texture'\n  5. Detail/angle shot (path: assets/showcase_detail.png, width: 100%, height: auto) - alt: 'LHHOMME Classic Comfort Tee close-up side angle detail shot, same photo-realistic male model in identical warmly lit room with dark wooden room divider, antique-style table with glowing brass lamp, and brown upholstered chair visible in background, side profile view showcasing the tee sleeve construction, shoulder seam detail, and relaxed fit drape of the premium cotton fabric'\n\n**Right Column - Product Details (stacked vertically):**\n- Product title: 'LHHOMME Classic Comfort Tee' in Roboto Slab, 28px, bold, color #333\n- Price: '$49.99' in 24px, color #e74c3c, bold, with original price '$69.99' struck through in gray\n- Rating: 5-star rating display with '(128 reviews)' text\n- Divider line (1px, #e0e0e0)\n- Product description paragraph: 14px Noto Sans, line-height 1.6, color #555, describing the premium cotton tee, its comfort, versatility, and craftsmanship\n- Color selector section: Label 'Color' in Roboto Slab 16px bold, then 3 color swatch buttons (Midnight Black #1a1a1a, Sky Blue #87CEEB, Golden Mustard #D4A017) as circles 32px diameter with border, active state has red border\n- Size selector section: Label 'Size' in Roboto Slab 16px bold, then size buttons S, M, L, XL, XXL as rectangles with border-radius: 8px, 40px height, hover and active states\n- Quantity selector with minus/plus buttons and number display\n- CTA Buttons:\n  - 'Add to Cart' button: solid red background (#c0392b), white bold text (Noto Sans 16px), border-radius: 8px, box-shadow: 0 4px 12px rgba(192,57,43,0.3), padding 16px 32px, full width. On hover: background darkens to #a93226, transform: scale(1.02), transition: all 0.3s ease\n  - 'Buy Now' button: outlined style, border 2px solid #c0392b, transparent background, red text, same border-radius and sizing\n- Divider line\n- Features section: Card with border-radius: 8px, light gray background (#f9f9f9), padding 20px, listing features with checkmark icons: '100% Premium Cotton', 'Pre-shrunk Fabric', 'Reinforced Stitching', 'Relaxed Comfort Fit', 'Machine Washable'\n- Divider line\n- Reviews section: Card with border-radius: 8px, showing 3 sample reviews with reviewer name, star rating, date, and review text\n\n**Footer:**\n- Simple footer with brand name, copyright, and social links\n- Background: #333, text: white, padding: 40px\n\n**JavaScript functionality:**\n- Thumbnail click changes main image display\n- Color swatch click updates selected state\n- Size button click updates selected state\n- Quantity increment/decrement\n- Smooth transitions on image swap\n\nAll card elements use border-radius: 8px. The page should be responsive with the two-column layout collapsing to single column on mobile."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_black.png",
+            "context": {
+                "section": "product image gallery - thumbnail and main display",
+                "role": "product showcase image showing Midnight Black color variant",
+                "page_style": "modern e-commerce product page with warm, sophisticated aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photo-realistic product photography",
+                "color_tone": "warm, muted with deep black focal point",
+                "composition": "centered full-body portrait of male model, three-quarter front view, product as focal point",
+                "lighting": "soft warm ambient lighting from brass lamp, gentle shadows"
+            },
+            "prompt": "Photo-realistic product photography of a fit male model wearing a Midnight Black premium cotton T-shirt with a relaxed comfortable fit. The model stands in a warmly lit interior room featuring a dark wooden room divider panel, an antique-style wooden table with a glowing brass table lamp casting warm light, and a brown upholstered armchair. The black T-shirt shows subtle fabric texture and weave detail under the warm lighting. The model faces slightly angled toward camera in a natural relaxed pose. The background elements are consistent and clearly visible. Professional e-commerce product photography style with shallow depth of field focusing on the garment.",
+            "size": "1024x1280"
+        },
+        {
+            "save_path": "assets/showcase_blue.png",
+            "context": {
+                "section": "product image gallery - thumbnail and main display",
+                "role": "product showcase image showing Sky Blue color variant",
+                "page_style": "modern e-commerce product page with warm, sophisticated aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photo-realistic product photography",
+                "color_tone": "warm ambient tones with cool sky blue focal point",
+                "composition": "centered full-body portrait of male model, three-quarter front view, product as focal point",
+                "lighting": "soft warm ambient lighting from brass lamp, gentle shadows"
+            },
+            "prompt": "Photo-realistic product photography of a fit male model wearing a Sky Blue premium cotton T-shirt with a relaxed comfortable fit. The model stands in a warmly lit interior room featuring a dark wooden room divider panel, an antique-style wooden table with a glowing brass table lamp casting warm light, and a brown upholstered armchair. The sky blue T-shirt has a soft, calm blue color with visible cotton fabric texture and natural drape. The model faces slightly angled toward camera in a natural relaxed pose. The background elements are identical to the other product shots - dark wood divider, antique table with lamp, brown chair. Professional e-commerce product photography with warm lighting contrasting the cool blue garment.",
+            "size": "1024x1280"
+        },
+        {
+            "save_path": "assets/showcase_mustard.png",
+            "context": {
+                "section": "product image gallery - thumbnail and main display",
+                "role": "product showcase image showing Golden Mustard color variant",
+                "page_style": "modern e-commerce product page with warm, sophisticated aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photo-realistic product photography",
+                "color_tone": "warm golden tones harmonizing with ambient lighting",
+                "composition": "centered full-body portrait of male model, three-quarter front view, product as focal point",
+                "lighting": "soft warm ambient lighting from brass lamp, gentle shadows"
+            },
+            "prompt": "Photo-realistic product photography of a fit male model wearing a Golden Mustard premium cotton T-shirt with a relaxed comfortable fit. The model stands in a warmly lit interior room featuring a dark wooden room divider panel, an antique-style wooden table with a glowing brass table lamp casting warm light, and a brown upholstered armchair. The golden mustard T-shirt has a rich warm yellow-gold tone with visible premium cotton fabric weave texture. The model faces slightly angled toward camera in a natural relaxed pose. The background elements are identical - dark wood room divider, antique table with glowing lamp, brown upholstered chair. The warm mustard color harmonizes beautifully with the warm ambient lighting. Professional e-commerce product photography.",
+            "size": "1024x1280"
+        },
+        {
+            "save_path": "assets/showcase_detail.png",
+            "context": {
+                "section": "product image gallery - thumbnail and main display",
+                "role": "product showcase detail/angle shot showing construction and fit",
+                "page_style": "modern e-commerce product page with warm, sophisticated aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photo-realistic product photography",
+                "color_tone": "warm muted tones, focus on fabric detail",
+                "composition": "side profile three-quarter angle, slightly closer framing showing sleeve and shoulder detail",
+                "lighting": "soft warm ambient lighting from brass lamp, highlighting fabric texture"
+            },
+            "prompt": "Photo-realistic product photography detail shot of a fit male model wearing a premium cotton T-shirt, captured from a side angle showing the sleeve construction, shoulder seam detail, and relaxed fit drape. The model is in the same warmly lit interior room with the dark wooden room divider panel, antique-style wooden table with glowing brass table lamp, and brown upholstered armchair all visible in the background. This is a closer, more detailed view emphasizing the quality of stitching, the fabric texture and weave, and how the tee drapes naturally on the body. The warm side lighting accentuates the fabric texture. Professional e-commerce product detail photography with focus on garment construction quality.",
+            "size": "1024x1280"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/10.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For every image in the series, the exact same photo-realistic model is featured, and each image shares an identical background featuring a dark wooden room divider, an antique-style table with a lamp, and a brown upholstered chair. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of gray, white, yellow, and red with 'Roboto Slab' for headings and 'Noto Sans' for body text. The page adopts a two-column layout on desktop: the left column (40% width) contains the product image gallery with a vertical thumbnail strip, and the right column (60% width) contains product details, price, and CTA stacked vertically. The 'Add to Cart' button uses a solid red background (#c0392b) with white bold text, rounded corners, and a subtle box-shadow. On hover, the button darkens by 10% and scales up by 2%. The product title font size is 28px bold, the price is displayed at 24px in red (#e74c3c), and the body description text is 14px with 1.6 line height. All card elements use a border-radius of 8px. The header is fixed at the top with a height of 64px, semi-transparent white background with backdrop-filter blur(10px), containing the brand logo on the left and navigation links on the right, with a 1px bottom border in light gray. The product image gallery highlights various color options of the T-shirt, including Midnight Black, Sky Blue, and Golden Mustard, displayed with descriptive text. \"LHHOMME Classic Comfort Tee\" is prominently displayed in the main product showcase. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

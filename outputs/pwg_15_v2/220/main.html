@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阿绒源男士羊绒裤 - 奢华高腰保暖贴身设计</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', 'Microsoft YaHei', sans-serif;
+            color: #333;
+            background: #fff;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Futura', 'Lato', sans-serif;
+        }
+
+        /* Top Promotional Banner */
+        .promo-banner {
+            height: 40px;
+            background: #ffd600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        /* Header */
+        .header {
+            padding: 20px 0 0;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .brand-logo {
+            font-family: 'Futura', 'Lato', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 12px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+            padding: 4px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #ffd600;
+        }
+
+        .nav-menu a.active {
+            color: #333;
+            font-weight: 700;
+        }
+
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #ffd600;
+        }
+
+        /* Main Product Section */
+        .main-product {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        /* Left Column - Image Gallery */
+        .gallery {
+            width: 500px;
+            flex-shrink: 0;
+        }
+
+        .main-image {
+            width: 500px;
+            height: 600px;
+            border-radius: 4px;
+            object-fit: cover;
+            display: block;
+            background: #f5f5f5;
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .thumbnail {
+            width: 120px;
+            height: 120px;
+            border-radius: 4px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid #ccc;
+            transition: border-color 0.3s;
+            background: #f5f5f5;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: #ffd600;
+        }
+
+        /* Right Column - Product Info */
+        .product-info {
+            flex: 1;
+            position: sticky;
+            top: 20px;
+        }
+
+        .product-title {
+            font-family: 'Futura', 'Lato', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 16px;
+            background: #fafafa;
+            border-radius: 4px;
+        }
+
+        .price-original {
+            font-size: 16px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .price-current {
+            font-size: 28px;
+            font-weight: 700;
+            color: #d32f2f;
+        }
+
+        .badge-sale {
+            background: #d32f2f;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 2px;
+            white-space: nowrap;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .selector-group {
+            margin-bottom: 20px;
+        }
+
+        .selector-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 12px;
+        }
+
+        .color-swatch {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #ddd;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .color-swatch:hover,
+        .color-swatch.active {
+            border-color: #ffd600;
+            box-shadow: 0 0 0 2px #ffd600;
+        }
+
+        .color-swatch.black { background: #1a1a1a; }
+        .color-swatch.dark-gray { background: #555; }
+        .color-swatch.navy { background: #1a237e; }
+        .color-swatch.camel { background: #c4956a; }
+
+        .color-name {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        .color-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .size-btn {
+            min-width: 56px;
+            height: 36px;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #333;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 12px;
+        }
+
+        .size-btn:hover,
+        .size-btn.active {
+            border-color: #ffd600;
+            background: #fffde7;
+            color: #333;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .btn-cart {
+            flex: 1;
+            height: 48px;
+            background: #ffd600;
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .btn-cart:hover {
+            opacity: 0.85;
+        }
+
+        .btn-buy {
+            flex: 1;
+            height: 48px;
+            background: #d32f2f;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .btn-buy:hover {
+            opacity: 0.85;
+        }
+
+        .feature-highlights {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-top: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .feature-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffd600;
+            font-size: 16px;
+        }
+
+        /* Product Features Section */
+        .features-section {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-family: 'Futura', 'Lato', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .features-grid {
+            display: flex;
+            gap: 24px;
+        }
+
+        .feature-card {
+            flex: 1;
+            text-align: center;
+            padding: 40px 24px;
+            background: #fafafa;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        .feature-card-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card-title {
+            font-family: 'Futura', 'Lato', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        .feature-card-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Customer Reviews Section */
+        .reviews-section {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .review-card {
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 32px;
+            max-width: 700px;
+            margin: 0 auto;
+            border-left: 4px solid #ffd600;
+        }
+
+        .review-stars {
+            color: #ffd600;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .review-text {
+            font-size: 16px;
+            color: #444;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        .review-text::before {
+            content: '"';
+            font-size: 24px;
+            color: #ffd600;
+            font-weight: 700;
+        }
+
+        .review-text::after {
+            content: '"';
+            font-size: 24px;
+            color: #ffd600;
+            font-weight: 700;
+        }
+
+        .review-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            color: #999;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: #aaa;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ffd600;
+        }
+
+        .footer-copyright {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-product {
+                flex-direction: column;
+                align-items: center;
+            }
+            .gallery {
+                width: 100%;
+                max-width: 500px;
+            }
+            .main-image {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 5/6;
+            }
+            .product-info {
+                position: static;
+                width: 100%;
+                max-width: 500px;
+            }
+            .features-grid {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Promotional Banner -->
+    <div class="promo-banner">
+        全场满299包邮 | 新用户立减50元 | 7天无理由退换
+    </div>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="brand-logo">阿绒源 ARONGYUAN</div>
+        <nav class="nav-menu">
+            <a href="#">首页</a>
+            <a href="#">新品上市</a>
+            <a href="#" class="active">男士系列</a>
+            <a href="#">女士系列</a>
+            <a href="#">限时优惠</a>
+            <a href="#">品牌故事</a>
+            <a href="#">会员中心</a>
+            <a href="#">联系我们</a>
+        </nav>
+    </header>
+
+    <!-- Main Product Section -->
+    <section class="main-product">
+        <!-- Left Column - Image Gallery -->
+        <div class="gallery">
+            <img 
+                id="mainImage"
+                class="main-image" 
+                src="source_images/220.jpg" 
+                width="500" 
+                height="600" 
+                alt="阿绒源男士羊绒裤主图：展示一条深黑色高腰男士羊绒裤的正面全身效果图，裤身采用细腻柔软的100%纯山羊绒面料，表面呈现自然柔和的绒面光泽，高腰设计贴合腰部曲线，裤腿修长笔直，整体剪裁修身而不紧绷，展现出奢华质感与优雅轮廓，背景为简洁的浅灰色纯色背景。"
+            >
+            <div class="thumbnails">
+                <img 
+                    class="thumbnail active" 
+                    src="assets/model_front.png" 
+                    width="120" 
+                    height="120" 
+                    data-main="source_images/220.jpg"
+                    alt="模特正面展示阿绒源男士羊绒裤：男性模特正面站立，身穿经典黑色高腰羊绒裤，搭配简约白色上衣，裤装贴合腿部线条，展现修身剪裁效果，羊绒面料呈现细腻柔滑的质地，模特姿态自然自信，背景为纯白色摄影棚环境。"
+                >
+                <img 
+                    class="thumbnail" 
+                    src="assets/model_side.png" 
+                    width="120" 
+                    height="120" 
+                    data-main="source_images/220.jpg"
+                    alt="模特侧面展示阿绒源男士羊绒裤：男性模特侧面站立姿势，清晰展示羊绒裤的侧面轮廓线条，高腰设计在侧面视角下完美贴合腰部与臀部曲线，裤腿从膝盖到脚踝呈现流畅的直线剪裁，深灰色羊绒面料在侧光下展现丰富的层次感和柔软绒面纹理。"
+                >
+                <img 
+                    class="thumbnail" 
+                    src="assets/model_walking.png" 
+                    width="120" 
+                    height="120" 
+                    data-main="source_images/220.jpg"
+                    alt="模特行走展示阿绒源男士羊绒裤：男性模特在室内环境中自然行走的动态抓拍，展示羊绒裤在运动状态下的舒适贴合效果，藏青色裤装在行走时展现优异的弹性和延展性，裤腿随步伐自然摆动，体现轻薄贴身不臃肿的穿着体验，背景为温暖的木质地板空间。"
+                >
+                <img 
+                    class="thumbnail" 
+                    src="assets/model_detail.png" 
+                    width="120" 
+                    height="120" 
+                    data-main="source_images/220.jpg"
+                    alt="阿绒源男士羊绒裤细节特写：近距离微距拍摄展示驼色羊绒裤的面料细节和工艺质感，清晰可见山羊绒纤维的细腻绒面纹理，每一根纤维都呈现自然卷曲的蓬松状态，高腰部位的精密缝线工艺清晰可辨，腰头采用弹力织带设计，面料表面散发柔和的暖色调光泽。"
+                >
+            </div>
+        </div>
+
+        <!-- Right Column - Product Info -->
+        <div class="product-info">
+            <h1 class="product-title">阿绒源男士羊绒裤 奢华高腰保暖贴身设计</h1>
+            
+            <div class="price-section">
+                <span class="price-original">¥899</span>
+                <span class="price-current">¥599</span>
+                <span class="badge-sale">限时特惠</span>
+            </div>
+
+            <p class="product-description">
+                采用100%内蒙古阿拉善优质山羊绒，经过12道精细工序匠心打造。高腰设计贴合腰部曲线，360度全方位保暖。轻薄贴身不臃肿，让您在寒冬中依然保持优雅风度。羊绒纤维细腻柔软，触感如云般轻盈，是冬季贴身穿着的不二之选。
+            </p>
+
+            <div class="selector-group">
+                <div class="selector-label">颜色</div>
+                <div class="color-options">
+                    <div class="color-item">
+                        <div class="color-swatch black active" data-color="经典黑"></div>
+                        <span class="color-name">经典黑</span>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch dark-gray" data-color="深灰"></div>
+                        <span class="color-name">深灰</span>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch navy" data-color="藏青"></div>
+                        <span class="color-name">藏青</span>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch camel" data-color="驼色"></div>
+                        <span class="color-name">驼色</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="selector-group">
+                <div class="selector-label">尺码</div>
+                <div class="size-options">
+                    <button class="size-btn" data-size="M">M</button>
+                    <button class="size-btn active" data-size="L">L</button>
+                    <button class="size-btn" data-size="XL">XL</button>
+                    <button class="size-btn" data-size="XXL">XXL</button>
+                    <button class="size-btn" data-size="XXXL">XXXL</button>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <button class="btn-cart">加入购物车</button>
+                <button class="btn-buy">立即购买</button>
+            </div>
+
+            <div class="feature-highlights">
+                <div class="feature-item">
+                    <span class="feature-icon">✦</span>
+                    <span>100%纯羊绒</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✦</span>
+                    <span>高腰保暖</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✦</span>
+                    <span>轻薄贴身</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✦</span>
+                    <span>7天退换</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Features Section -->
+    <section class="features-section">
+        <h2 class="section-title">产品特色</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-card-icon">🐐</div>
+                <h3 class="feature-card-title">优质羊绒材质</h3>
+                <p class="feature-card-desc">精选内蒙古阿拉善地区100%优质山羊绒，纤维直径仅14-16微米，柔软度远超普通羊毛，带来极致亲肤体验。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-card-icon">✂️</div>
+                <h3 class="feature-card-title">精湛工艺</h3>
+                <p class="feature-card-desc">历经12道精细工序匠心打造，从原绒分梳到成品缝制，每一步都经过严格品控，确保卓越品质与持久耐穿。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-card-icon">☁️</div>
+                <h3 class="feature-card-title">舒适体验</h3>
+                <p class="feature-card-desc">高腰贴身设计360度全方位保暖，轻薄如云不臃肿，弹力面料自由活动无束缚，让您在寒冬中依然优雅从容。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="reviews-section">
+        <h2 class="section-title">客户评价</h2>
+        <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">这羊绒裤简直是冬天救星！极为舒适和温暖，贴身设计完美无瑕，一点也不臃肿。</p>
+            <div class="review-meta">
+                <span class="reviewer-name">张先生</span>
+                <span>|</span>
+                <span>2024年12月15日</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#">关于我们</a>
+            <a href="#">隐私政策</a>
+            <a href="#">服务条款</a>
+            <a href="#">配送说明</a>
+            <a href="#">退换政策</a>
+            <a href="#">联系客服</a>
+        </div>
+        <p class="footer-copyright">© 2024 阿绒源 ARONGYUAN 版权所有 | 内蒙古阿拉善羊绒制品有限公司</p>
+    </footer>
+
+    <script>
+        // Thumbnail click interaction
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        const mainImage = document.getElementById('mainImage');
+
+        thumbnails.forEach(function(thumb) {
+            thumb.addEventListener('click', function() {
+                // Remove active class from all thumbnails
+                thumbnails.forEach(function(t) {
+                    t.classList.remove('active');
+                });
+                // Add active class to clicked thumbnail
+                this.classList.add('active');
+                // Swap main image src
+                var newSrc = this.getAttribute('data-main');
+                if (newSrc) {
+                    mainImage.src = newSrc;
+                }
+            });
+        });
+
+        // Color swatch selection
+        const colorSwatches = document.querySelectorAll('.color-swatch');
+        colorSwatches.forEach(function(swatch) {
+            swatch.addEventListener('click', function() {
+                colorSwatches.forEach(function(s) {
+                    s.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        // Size button selection
+        const sizeBtns = document.querySelectorAll('.size-btn');
+        sizeBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                sizeBtns.forEach(function(b) {
+                    b.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

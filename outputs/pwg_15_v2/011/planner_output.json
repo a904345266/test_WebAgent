@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML product showcase page with the following specifications:\n\n**Global Styles:**\n- Color palette: light grey (#f5f5f5), blue (#4a90d9), dark navy (#1a237e)\n- Body text: Montserrat font family\n- Headings: Playfair Display font family\n- Main content area: max-width 1200px, centered with auto margins\n\n**Header (72px height, padding 0 40px):**\n- Logo on the left\n- Navigation links on the right with 15px font size and 24px gap between items\n- Links: Home, Shop, About, Contact\n\n**Product Showcase Section (Asymmetric Grid):**\n- Hero image at top: full width (path: source_images/11.jpg, width: 100%, height: 600px, object-fit: cover) — this is the source product image\n- Below hero: three images in a 1:2:1 ratio row\n  - Left image (path: assets/showcase_1.png, width: 25%, height: 400px)\n  - Center image (path: assets/showcase_2.png, width: 50%, height: 400px)\n  - Right image (path: assets/showcase_3.png, width: 25%, height: 400px)\n- Below the row, one more image centered (path: assets/showcase_4.png, width: 60%, height: 450px)\n- All images must have exceptionally detailed alt attributes describing the product appearance, texture, color, angle, and surrounding context (sisal rug, olive green sofa)\n\n**Product Details Section:**\n- Product title in Playfair Display, large size\n- Price '$199.99' displayed in a highlighted badge: dark navy background (#1a237e), white text, 20px font size, padding 8px 16px, border-radius 4px, positioned directly below the product title\n- Detailed product description paragraph\n- Features list with icons\n- Color selector (swatches)\n- Size selector (buttons)\n- CTA buttons: 'Add to Cart' (dark navy #1a237e background, white text) and 'Buy Now' (blue #4a90d9 background, white text)\n\n**Customer Testimonials Section:**\n- Horizontal scrollable card layout\n- Each card: 320px wide, 20px gap between cards\n- Card contains: user avatar (48px circle), star rating (5 stars in gold #f1c40f), review text in 14px, review date in 12px gray (#999)\n- Reviews from:\n  - Jessica L. — 5 stars, glowing review about quality and design, dated March 15, 2025\n  - Samuel T. — 4 stars, positive review about craftsmanship, dated February 28, 2025\n  - Emily R. — 5 stars, enthusiastic review about how it complements her decor, dated March 2, 2025\n\n**Footer:**\n- Simple footer with copyright, links, and social icons\n\n**IMPORTANT: The page MUST contain EXACTLY five <img> tags total — no more, no less. One for source_images/11.jpg and four for assets/showcase_1.png through assets/showcase_4.png. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive alt attribute that comprehensively describes the image content including the product's appearance, texture, color, angle, and surrounding elements (woven coarse sisal rug in natural beige tone, portion of tufted vibrant olive green sofa visible and out of focus in background)."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_1.png",
+            "context": {
+                "section": "product showcase grid - left panel",
+                "role": "product detail view showing side angle",
+                "page_style": "modern e-commerce product page with light grey, blue, and dark navy palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm natural tones with beige, olive green accents",
+                "composition": "side angle view, product centered with negative space, shallow depth of field",
+                "lighting": "soft natural window light from the left, gentle shadows"
+            },
+            "prompt": "A premium home decor product photographed from a three-quarter side angle, placed on a woven coarse sisal rug in natural beige tone. A portion of a tufted vibrant olive green sofa is visible and softly out of focus in the background. The product is shown from the side revealing its texture and form. Warm, natural lighting creates gentle shadows. Clean, minimal composition with the product as the clear focal point. Professional product photography style.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/showcase_2.png",
+            "context": {
+                "section": "product showcase grid - center panel (largest)",
+                "role": "hero detail view showing front-facing angle with texture emphasis",
+                "page_style": "modern e-commerce product page with light grey, blue, and dark navy palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography, high detail",
+                "color_tone": "warm natural tones with beige sisal, olive green accents",
+                "composition": "front-facing centered view, product fills center frame, shallow depth of field on background",
+                "lighting": "diffused natural light, soft even illumination highlighting surface textures"
+            },
+            "prompt": "A premium home decor product photographed from a direct front-facing angle, placed prominently on a woven coarse sisal rug in natural beige tone. The product's surface texture and craftsmanship details are clearly visible. A portion of a tufted vibrant olive green sofa is visible and beautifully out of focus in the background. The lighting is soft and diffused, highlighting the product's textures and materials. Professional studio-quality product photography with a warm, inviting atmosphere.",
+            "size": "1536x1024"
+        },
+        {
+            "save_path": "assets/showcase_3.png",
+            "context": {
+                "section": "product showcase grid - right panel",
+                "role": "close-up detail view emphasizing texture and materials",
+                "page_style": "modern e-commerce product page with light grey, blue, and dark navy palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic close-up product photography",
+                "color_tone": "warm beige and olive tones, natural palette",
+                "composition": "close-up cropped detail shot, product fills most of the frame, shallow depth of field",
+                "lighting": "soft directional light emphasizing texture and surface detail"
+            },
+            "prompt": "A close-up detail shot of a premium home decor product, photographed from a slightly elevated angle showing texture and material quality. The product sits on a woven coarse sisal rug in natural beige tone, with the coarse weave texture of the rug visible. A portion of a tufted vibrant olive green sofa is softly blurred in the background. The close-up reveals fine details, surface textures, and craftsmanship. Soft directional lighting creates depth and dimension.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/showcase_4.png",
+            "context": {
+                "section": "product showcase - bottom lifestyle/contextual view",
+                "role": "lifestyle contextual view showing product in room setting",
+                "page_style": "modern e-commerce product page with light grey, blue, and dark navy palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle product photography",
+                "color_tone": "warm natural tones, beige, olive green, soft neutrals",
+                "composition": "wider lifestyle shot, product centered on rug with more room context visible, olive green sofa more prominent",
+                "lighting": "warm ambient natural light, golden hour quality"
+            },
+            "prompt": "A lifestyle-style photograph of a premium home decor product placed on a woven coarse sisal rug in natural beige tone, positioned near a tufted vibrant olive green sofa. The sofa is more visible in this wider shot, showing its tufted texture and rich olive green color. The product is the clear focal point, centered on the rug. The scene evokes a cozy, stylish living room atmosphere. Warm ambient lighting suggests late afternoon golden hour. Professional interior design photography style with shallow depth of field keeping the product sharp while the surroundings are gently softened.",
+            "size": "1536x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/11.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, the product is consistently placed on a woven, coarse sisal rug in a natural beige tone, with a portion of a tufted, vibrant olive green sofa visible and out of focus in the background. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette includes light grey, blue, and dark navy with Montserrat used for body text and Playfair Display for headings. The product showcase section uses an asymmetric grid: the hero image occupies the top full width, below which three images are arranged in a 1:2:1 ratio row, creating visual rhythm. The price '$199.99' is displayed in a highlighted badge style: dark navy background (#1a237e) with white text, 20px font size, padding 8px 16px, and border-radius 4px, positioned directly below the product title. The header height is 72px with padding 0 40px. Navigation links use 15px font with 24px gap between items. The main content area has a max-width of 1200px and is centered with auto margins. The customer testimonials section uses a horizontal scrollable card layout: each card is 320px wide with 20px gap, showing user avatar (48px circle), star rating (5 stars in gold #f1c40f), review text in 14px, and review date in 12px gray (#999). The customer testimonials section contains reviews from users like Jessica L., Samuel T., and Emily R. with star ratings and review dates. The product details section quotes the text \"$199.99\" as the product price. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}
