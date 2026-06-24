@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LHHOMME Classic Comfort Tee — Premium Streetwear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:#0d0d0d;color:#f5f5f5;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  /* HEADER */
+  .site-header{position:fixed;top:0;left:0;right:0;height:64px;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #e0e0e0;z-index:1000;transition:height .25s ease, box-shadow .25s ease;display:flex;align-items:center}
+  .site-header.shrunk{height:48px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+  .header-inner{max-width:1400px;width:100%;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Oswald',sans-serif;font-weight:700;font-size:24px;color:#0d0d0d;letter-spacing:2px;transition:font-size .25s ease}
+  .site-header.shrunk .logo{font-size:20px}
+  .nav-list{display:flex;gap:32px;list-style:none}
+  .nav-list a{font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;color:#0d0d0d;text-transform:uppercase;letter-spacing:1.5px;padding:8px 0;position:relative;transition:color .2s ease}
+  .nav-list a.active{border-bottom:2px solid #c0392b}
+  .nav-list a:hover{color:#c0392b}
+  .hamburger{display:none;flex-direction:column;gap:4px;padding:8px;cursor:pointer}
+  .hamburger span{display:block;width:20px;height:2px;background:#0d0d0d;transition:all .2s ease}
+  .hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* HERO */
+  .hero{padding-top:96px;padding-bottom:80px;background:#0d0d0d}
+  .hero-inner{max-width:1400px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start}
+
+  /* GALLERY */
+  .gallery{position:sticky;top:96px}
+  .main-image-wrap{background:#1a1a1a;border-radius:12px;overflow:hidden;aspect-ratio:4/5;margin-bottom:16px}
+  .main-image-wrap img{width:100%;height:100%;object-fit:cover;transition:opacity .3s ease}
+  .thumbnails{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .thumb{background:#1a1a1a;border-radius:8px;overflow:hidden;aspect-ratio:1;cursor:pointer;border:2px solid transparent;transition:border-color .2s ease, transform .2s ease}
+  .thumb:hover{transform:translateY(-2px)}
+  .thumb.active{border-color:#c0392b}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+
+  /* PRODUCT INFO */
+  .product-info h1{font-family:'Anton',sans-serif;font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:1px;text-transform:uppercase;color:#fff;margin-bottom:16px}
+  .price-row{display:flex;align-items:center;gap:16px;margin-bottom:12px;flex-wrap:wrap}
+  .price{font-family:'Oswald',sans-serif;font-size:32px;font-weight:600;color:#fff}
+  .rating{display:flex;align-items:center;gap:8px;color:#d4a017;font-size:14px}
+  .stars{letter-spacing:2px}
+  .review-count{color:#999;font-size:13px}
+  .description{color:#bbb;font-size:15px;margin:20px 0;line-height:1.7}
+  .description strong{color:#fff}
+  .features-list{list-style:none;margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .features-list li{display:flex;align-items:center;gap:10px;color:#ddd;font-size:14px}
+  .features-list .feat-icon{width:28px;height:28px;background:#2d2d2d;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#c0392b;font-size:14px;flex-shrink:0}
+
+  .option-label{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:10px;margin-top:24px}
+  .color-swatches{display:flex;gap:12px;flex-wrap:wrap}
+  .swatch{width:32px;height:32px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform .2s ease;position:relative}
+  .swatch:hover{transform:scale(1.1)}
+  .swatch.active{box-shadow:0 0 0 2px #0d0d0d, 0 0 0 4px #c0392b}
+  .swatch[data-color="midnight"]{background:#1a1a1a;border:1px solid #444}
+  .swatch[data-color="sky"]{background:#5dade2}
+  .swatch[data-color="mustard"]{background:#d4a017}
+
+  .size-options{display:flex;gap:8px;flex-wrap:wrap}
+  .size-btn{padding:10px 18px;background:#1a1a1a;border:1px solid #2d2d2d;border-radius:999px;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:1px;color:#ddd;cursor:pointer;transition:all .2s ease;min-width:52px;text-align:center}
+  .size-btn:hover{border-color:#c0392b;color:#fff}
+  .size-btn.active{background:#c0392b;border-color:#c0392b;color:#fff}
+
+  /* CTAs */
+  .cta-group{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{background:#c0392b;color:#fff;font-size:16px;font-weight:700;font-family:'Oswald',sans-serif;letter-spacing:1.5px;text-transform:uppercase;padding:12px 28px;border-radius:8px;transition:background .2s ease, transform .2s ease;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:160px;position:relative}
+  .btn:hover{background:#a93226;transform:scale(1.02)}
+  .btn:active{transform:scale(0.98)}
+  .btn:disabled{background:#bdc3c7;cursor:not-allowed;transform:none}
+  .btn.outline{background:transparent;border:2px solid #c0392b;color:#c0392b}
+  .btn.outline:hover{background:#c0392b;color:#fff}
+  .btn.loading .btn-text{opacity:0}
+  .btn.loading::after{content:"";position:absolute;width:16px;height:16px;border:2px solid transparent;border-top:2px solid #fff;border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* FEATURES SECTION */
+  .features-section{background:#1a1a1a;padding:80px 0}
+  .section-inner{max-width:1400px;margin:0 auto;padding:0 32px}
+  .section-title{font-family:'Anton',sans-serif;font-size:clamp(28px,4vw,44px);text-transform:uppercase;letter-spacing:1px;text-align:center;margin-bottom:48px;color:#fff}
+  .section-title span{color:#c0392b}
+  .features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .feature-card{background:#2d2d2d;border-radius:12px;padding:32px 24px;text-align:center;transition:transform .3s ease, box-shadow .3s ease;border:1px solid #333}
+  .feature-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,0.4)}
+  .feature-icon{width:56px;height:56px;margin:0 auto 20px;background:#c0392b;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff}
+  .feature-card h3{font-family:'Oswald',sans-serif;font-size:18px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;color:#fff}
+  .feature-card p{color:#aaa;font-size:14px;line-height:1.6}
+
+  /* REVIEWS */
+  .reviews-section{background:#0d0d0d;padding:80px 0}
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .review-card{background:#1a1a1a;border-radius:12px;padding:28px;border:1px solid #2d2d2d}
+  .review-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+  .reviewer{font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:1px;color:#fff}
+  .review-stars{color:#d4a017;letter-spacing:2px;font-size:14px}
+  .review-text{color:#bbb;font-size:14px;line-height:1.7}
+  .review-date{color:#666;font-size:12px;margin-top:12px}
+
+  /* FOOTER */
+  .site-footer{background:#0a0a0a;padding:60px 0 30px;border-top:1px solid #1a1a1a}
+  .footer-inner{max-width:1400px;margin:0 auto;padding:0 32px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  .footer-brand{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;letter-spacing:2px;color:#fff;margin-bottom:12px}
+  .footer-tagline{color:#888;font-size:13px;max-width:280px;line-height:1.6}
+  .footer-col h4{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-bottom:16px}
+  .footer-col ul{list-style:none}
+  .footer-col li{margin-bottom:10px}
+  .footer-col a{color:#888;font-size:13px;transition:color .2s ease}
+  .footer-col a:hover{color:#c0392b}
+  .social-icons{display:flex;gap:12px;margin-top:16px}
+  .social-icons a{width:36px;height:36px;background:#1a1a1a;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#888;transition:all .2s ease;font-size:14px}
+  .social-icons a:hover{background:#c0392b;color:#fff}
+  .footer-bottom{text-align:center;padding-top:24px;border-top:1px solid #1a1a1a;color:#666;font-size:14px;font-family:'Oswald',sans-serif;letter-spacing:1px}
+  .footer-bottom .brand-name{color:#fff;font-weight:400}
+
+  /* MOBILE CTA BAR */
+  .mobile-cta-bar{display:none}
+
+  /* RESPONSIVE */
+  @media (max-width:1024px){
+    .thumbnails{grid-template-columns:repeat(3,1fr)}
+    .features-grid{grid-template-columns:repeat(2,1fr)}
+    .reviews-grid{grid-template-columns:repeat(2,1fr)}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    .hamburger{display:flex}
+    .nav-list{position:absolute;top:100%;left:0;right:0;background:rgba(255,255,255,0.98);backdrop-filter:blur(10px);flex-direction:column;gap:0;padding:12px 32px;max-height:0;overflow:hidden;transition:max-height .2s ease;border-bottom:1px solid #e0e0e0}
+    .nav-list.open{max-height:400px;padding:20px 32px}
+    .nav-list li{padding:10px 0;border-bottom:1px solid #eee}
+    .nav-list li:last-child{border-bottom:none}
+    .hero-inner{grid-template-columns:1fr;gap:40px}
+    .gallery{position:static}
+    .features-list{grid-template-columns:1fr}
+    .reviews-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    .header-inner{padding:0 20px}
+    .hero{padding-top:80px;padding-bottom:40px}
+    .hero-inner{padding:0 20px}
+    .section-inner{padding:0 20px}
+    .color-swatches{gap:10px}
+    .cta-group .btn:not(.mobile-only){display:none}
+    .mobile-cta-bar{display:block;position:fixed;bottom:0;left:0;right:0;background:#0d0d0d;padding:10px 16px;border-top:1px solid #2d2d2d;z-index:999;box-shadow:0 -4px 20px rgba(0,0,0,0.5)}
+    .mobile-cta-bar .btn{width:100%;height:56px;font-size:14px;padding:0}
+    body{padding-bottom:76px}
+    .product-info h1{font-size:32px}
+  }
+  @media (hover:none){
+    .btn:hover{transform:none;background:#c0392b}
+    .btn:active{transform:scale(0.98);background:#a93226}
+    .feature-card:hover{transform:none;box-shadow:none}
+    .feature-card:active{transform:scale(0.98)}
+    .thumb:hover{transform:none}
+    .thumb:active{transform:scale(0.97)}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#" class="logo">LHHOMME</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-list" id="navList">
+      <li><a href="#hero" class="active">Shop</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#footer">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="gallery">
+      <div class="main-image-wrap">
+        <img id="mainImage" src="source_images/10.jpg" alt="LHHOMME Classic Comfort Tee in Midnight Black, premium cotton T-shirt front view, male model standing confidently in dark wooden room with antique table lamp and brown upholstered chair, streetwear fashion photography">
+      </div>
+      <div class="thumbnails">
+        <div class="thumb active" data-src="source_images/10.jpg" data-alt="LHHOMME Classic Comfort Tee in Midnight Black, premium cotton T-shirt front view, male model standing confidently in dark wooden room with antique table lamp and brown upholstered chair, streetwear fashion photography">
+          <img src="source_images/10.jpg" alt="Front view thumbnail">
+        </div>
+        <div class="thumb" data-src="assets/showcase_side.png" data-alt="LHHOMME Classic Comfort Tee in Sky Blue, premium cotton T-shirt three-quarter angle view, male model turned slightly showing tee fit and drape, dark wooden room divider background with antique table lamp and brown upholstered chair, streetwear style">
+          <img src="assets/showcase_side.png" alt="LHHOMME Classic Comfort Tee in Sky Blue, premium cotton T-shirt three-quarter angle view, male model turned slightly showing tee fit and drape, dark wooden room divider background with antique table lamp and brown upholstered chair, streetwear style">
+        </div>
+        <div class="thumb" data-src="assets/showcase_back.png" data-alt="LHHOMME Classic Comfort Tee in Golden Mustard, premium cotton T-shirt back view showing relaxed streetwear silhouette, male model facing away, dark wooden room divider with antique-style table and lamp, brown upholstered chair visible, urban fashion photography">
+          <img src="assets/showcase_back.png" alt="LHHOMME Classic Comfort Tee in Golden Mustard, premium cotton T-shirt back view showing relaxed streetwear silhouette, male model facing away, dark wooden room divider with antique-style table and lamp, brown upholstered chair visible, urban fashion photography">
+        </div>
+        <div class="thumb" data-src="assets/showcase_detail.png" data-alt="LHHOMME Classic Comfort Tee in Midnight Black, premium cotton T-shirt close-up detail of fabric texture and stitching on male model, dark wooden room divider background with antique table lamp and brown upholstered chair, streetwear aesthetic">
+          <img src="assets/showcase_detail.png" alt="LHHOMME Classic Comfort Tee in Midnight Black, premium cotton T-shirt close-up detail of fabric texture and stitching on male model, dark wooden room divider background with antique table lamp and brown upholstered chair, streetwear aesthetic">
+        </div>
+        <div class="thumb" data-src="assets/showcase_lifestyle.png" data-alt="LHHOMME Classic Comfort Tee in Sky Blue, premium cotton T-shirt lifestyle pose, male model leaning casually against dark wooden room divider, antique-style table with warm lamp glow, brown upholstered chair, urban streetwear energy">
+          <img src="assets/showcase_lifestyle.png" alt="LHHOMME Classic Comfort Tee in Sky Blue, premium cotton T-shirt lifestyle pose, male model leaning casually against dark wooden room divider, antique-style table with warm lamp glow, brown upholstered chair, urban streetwear energy">
+        </div>
+      </div>
+    </div>
+
+    <div class="product-info">
+      <h1>LHHOMME Classic Comfort Tee</h1>
+      <div class="price-row">
+        <span class="price">$49.99</span>
+        <div class="rating">
+          <span class="stars">★★★★★</span>
+          <span style="color:#fff;font-weight:600">4.8</span>
+          <span class="review-count">(2,341 reviews)</span>
+        </div>
+      </div>
+      <p class="description">
+        Built for the streets, crafted for comfort. The <strong>LHHOMME Classic Comfort Tee</strong> is your new everyday essential — available in <strong>Midnight Black</strong>, <strong>Sky Blue</strong>, and <strong>Golden Mustard</strong>. Cut from premium heavyweight cotton with a relaxed streetwear fit that drapes clean and moves with you. Pre-shrunk, reinforced, and ready for the concrete.
+      </p>
+
+      <ul class="features-list">
+        <li><span class="feat-icon">◆</span> 100% Premium Cotton</li>
+        <li><span class="feat-icon">◆</span> Relaxed Streetwear Fit</li>
+        <li><span class="feat-icon">◆</span> Pre-Shrunk Fabric</li>
+        <li><span class="feat-icon">◆</span> Reinforced Stitching</li>
+      </ul>
+
+      <div class="option-label">Color — <span id="colorName">Midnight Black</span></div>
+      <div class="color-swatches" id="colorSwatches">
+        <button class="swatch active" data-color="midnight" data-name="Midnight Black" aria-label="Midnight Black"></button>
+        <button class="swatch" data-color="sky" data-name="Sky Blue" aria-label="Sky Blue"></button>
+        <button class="swatch" data-color="mustard" data-name="Golden Mustard" aria-label="Golden Mustard"></button>
+      </div>
+
+      <div class="option-label">Size</div>
+      <div class="size-options" id="sizeOptions">
+        <button class="size-btn" data-size="S">S</button>
+        <button class="size-btn active" data-size="M">M</button>
+        <button class="size-btn" data-size="L">L</button>
+        <button class="size-btn" data-size="XL">XL</button>
+        <button class="size-btn" data-size="XXL">XXL</button>
+      </div>
+
+      <div class="cta-group">
+        <button class="btn" id="addToCartBtn"><span class="btn-text">ADD TO CART</span></button>
+        <button class="btn" id="buyNowBtn">BUY NOW</button>
+        <button class="btn outline" id="wishlistBtn">ADD TO WISHLIST</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features-section" id="features">
+  <div class="section-inner">
+    <h2 class="section-title">Built For The <span>Streets</span></h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">✦</div>
+        <h3>Premium Cotton</h3>
+        <p>Heavyweight 240gsm combed cotton that holds its shape wash after wash. Soft hand-feel, zero compromise.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◈</div>
+        <h3>Streetwear Fit</h3>
+        <p>Relaxed drop-shoulder cut designed for layering. Boxy silhouette that moves with the city, not against it.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⬢</div>
+        <h3>Reinforced Build</h3>
+        <p>Double-needle stitching at seams and hem. Built tough for daily rotation — no fraying, no fading, no quit.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◉</div>
+        <h3>Color That Pops</h3>
+        <p>Reactive-dyed in three signature colorways: Midnight Black, Sky Blue, and Golden Mustard. Stays bold, season after season.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews-section" id="reviews">
+  <div class="section-inner">
+    <h2 class="section-title">What The <span>Crew</span> Says</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-head">
+          <span class="reviewer">MARCUS T.</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">"The fit is insane. Heavy enough to feel premium, soft enough to live in. The Midnight Black is my daily driver now. Already copped Sky Blue too."</p>
+        <div class="review-date">Verified Buyer · 2 weeks ago</div>
+      </div>
+      <div class="review-card">
+        <div class="review-head">
+          <span class="reviewer">JADE R.</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">"Finally a tee that doesn't shrink after one wash. The Golden Mustard colorway is fire — gets compliments every time I wear it. Worth every penny."</p>
+        <div class="review-date">Verified Buyer · 1 month ago</div>
+      </div>
+      <div class="review-card">
+        <div class="review-head">
+          <span class="reviewer">KAI M.</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">"Quality is top-tier. The stitching is reinforced like they said, the fabric weight is perfect for layering. LHHOMME nailed the streetwear silhouette."</p>
+        <div class="review-date">Verified Buyer · 3 weeks ago</div>
+      </div>
+      <div class="review-card">
+        <div class="review-head">
+          <span class="reviewer">DEVON P.</span>
+          <span class="review-stars">★★★★☆</span>
+        </div>
+        <p class="review-text">"Runs slightly oversized which I actually prefer for the streetwear look. Cotton feels luxurious. Shipping was fast too. Would def buy again."</p>
+        <div class="review-date">Verified Buyer · 1 month ago</div>
+      </div>
+      <div class="review-card">
+        <div class="review-head">
+          <span class="reviewer">AMARA L.</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">"The Sky Blue is *chef's kiss*. Pairs with everything. Fabric has that premium heft without being too hot. My new go-to summer staple."</p>
+        <div class="review-date">Verified Buyer · 2 weeks ago</div>
+      </div>
+      <div class="review-card">
+        <div class="review-head">
+          <span class="reviewer">TYRELL W.</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">"Been wearing streetwear for 10+ years and this is easily top 3 tees I've owned. The drop shoulder, the weight, the colors — all dialed in."</p>
+        <div class="review-date">Verified Buyer · 5 days ago</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" id="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">LHHOMME</div>
+        <p class="footer-tagline">Premium streetwear for the modern urban soul. Built different. Worn loud.</p>
+        <div class="social-icons">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Twitter">X</a>
+          <a href="#" aria-label="TikTok">TT</a>
+          <a href="#" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Tees</a></li>
+          <li><a href="#">Hoodies</a></li>
+          <li><a href="#">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Journal</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 <span class="brand-name">LHHOMME</span> · ALL RIGHTS RESERVED
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta-bar">
+  <button class="btn" id="mobileAddToCart"><span class="btn-text">ADD TO CART — $49.99</span></button>
+</div>
+
+<script>
+  // Header scroll shrink
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 100) header.classList.add('shrunk');
+    else header.classList.remove('shrunk');
+  });
+
+  // Hamburger toggle
+  const hamburger = document.getElementById('hamburger');
+  const navList = document.getElementById('navList');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    navList.classList.toggle('open');
+  });
+  navList.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      navList.classList.remove('open');
+      navList.querySelectorAll('a').forEach(x => x.classList.remove('active'));
+      a.classList.add('active');
+    });
+  });
+
+  // Thumbnail swap
+  const mainImage = document.getElementById('mainImage');
+  document.querySelectorAll('.thumb').forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+      mainImage.style.opacity = '0';
+      setTimeout(() => {
+        mainImage.src = thumb.dataset.src;
+        mainImage.alt = thumb.dataset.alt;
+        mainImage.style.opacity = '1';
+      }, 150);
+    });
+  });
+
+  // Color swatches
+  const colorName = document.getElementById('colorName');
+  document.querySelectorAll('#colorSwatches .swatch').forEach(sw => {
+    sw.addEventListener('click', () => {
+      document.querySelectorAll('#colorSwatches .swatch').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      colorName.textContent = sw.dataset.name;
+    });
+  });
+
+  // Size selection
+  document.querySelectorAll('#sizeOptions .size-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#sizeOptions .size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Add to cart loading state
+  function triggerAddToCart(btn) {
+    if (btn.classList.contains('loading')) return;
+    btn.classList.add('loading');
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.classList.remove('loading');
+      btn.disabled = false;
+      const txt = btn.querySelector('.btn-text');
+      const original = txt.textContent;
+      txt.textContent = '✓ ADDED';
+      setTimeout(() => { txt.textContent = original; }, 1500);
+    }, 1600);
+  }
+  const addToCartBtn = document.getElementById('addToCartBtn');
+  const mobileAddToCart = document.getElementById('mobileAddToCart');
+  addToCartBtn.addEventListener('click', () => triggerAddToCart(addToCartBtn));
+  mobileAddToCart.addEventListener('click', () => triggerAddToCart(mobileAddToCart));
+
+  // Buy now smooth scroll (to checkout placeholder)
+  document.getElementById('buyNowBtn').addEventListener('click', () => {
+    alert('Proceeding to checkout...');
+  });
+
+  // Wishlist
+  const wishlistBtn = document.getElementById('wishlistBtn');
+  wishlistBtn.addEventListener('click', () => {
+    const txt = wishlistBtn.querySelector('.btn-text') || wishlistBtn;
+    const original = wishlistBtn.textContent;
+    wishlistBtn.textContent = '♥ ADDED';
+    setTimeout(() => { wishlistBtn.textContent = original; }, 1500);
+  });
+
+  // Smooth scroll for nav
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>

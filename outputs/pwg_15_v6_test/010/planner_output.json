@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Create a single-file HTML product page for 'LHHOMME Classic Comfort Tee' with urban streetwear energy. The design uses a dark editorial aesthetic with bold accents.\n\n**COLOR PALETTE**: Base: #0a0a0a (near-black), #f5f5f0 (off-white/cream), #1a1a1a (dark gray). Accent: #c0392b (red for CTA), #c8ff00 (neon lime for streetwear highlights). Text: #f5f5f0 on dark, #0a0a0a on light.\n\n**TYPOGRAPHY**: Headings use 'Arial Black', 'Impact', sans-serif in UPPERCASE with tight letter-spacing (-1px) for condensed streetwear feel. Body uses 'Helvetica Neue', Arial, sans-serif. Product title is extra-large (clamp(2.5rem, 5vw, 4rem)), bold uppercase.\n\n**HEADER**: Fixed at top, 64px tall, rgba(255,255,255,0.95) background with backdrop-filter blur(10px), flex layout with logo left ('LHHOMME' in bold black uppercase with a neon lime underline accent) and nav right (SHOP, COLLECTIONS, ABOUT), 1px bottom border #e0e0e0. Z-index 1000.\n\n**HERO/PRODUCT SECTION**: Two-column layout on desktop (55% gallery left, 45% info right). At viewport <=768px collapses to single column.\n\nLEFT COLUMN - GALLERY:\n- Main large product image displayed prominently (width: 100%, max-height: 75vh, object-fit: cover) with a subtle dark vignette overlay. Image: source_images/10.jpg with alt='LHHOMME Classic Comfort Tee in black, front view, photo-realistic male model wearing fitted black cotton t-shirt with small white chest logo, standing in vintage room with dark wooden room divider, antique table with warm lamp, and brown upholstered chair, studio-quality fashion photography'.\n- Below main image: horizontal scrollable thumbnail strip with 4 additional images (each 120px wide, 150px tall, object-fit: cover, border-radius 4px). On hover, thumbnails scale to 1.05x with 0.3s ease and gain a #c8ff00 border. Clicking a thumbnail swaps the main image via JavaScript.\n- Thumbnail 1: assets/showcase_1.png alt='LHHOMME Classic Comfort Tee in black, three-quarter angle view, photo-realistic male model wearing fitted black cotton t-shirt with small white chest logo, slightly turned showing shirt drape and fit, standing in vintage room with dark wooden room divider, antique table with warm glowing lamp, and brown upholstered chair, editorial fashion photography'\n- Thumbnail 2: assets/showcase_2.png alt='LHHOMME Classic Comfort Tee in black, side profile view, photo-realistic male model wearing fitted black cotton t-shirt with small white chest logo, profile angle showing sleeve fit and shoulder seam, standing in vintage room with dark wooden room divider, antique table with warm lamp light, and brown upholstered chair, high-end streetwear photography'\n- Thumbnail 3: assets/showcase_3.png alt='LHHOMME Classic Comfort Tee in black, back view, photo-realistic male model wearing fitted black cotton t-shirt showing back panel and relaxed fit through torso, standing in vintage room with dark wooden room divider, antique table with ambient lamp glow, and brown upholstered chair, fashion lookbook photography'\n- Thumbnail 4: assets/showcase_4.png alt='LHHOMME Classic Comfort Tee in black, close-up detail shot, photo-realistic male model wearing fitted black cotton t-shirt zoomed into fabric texture and small white embroidered chest logo, vintage room with dark wooden room divider, antique table with warm lamp, and brown upholstered chair visible in soft focus background, product detail photography'\n\nRIGHT COLUMN - PRODUCT INFO (padded 40px):\n- Small neon lime (#c8ff00) tag: 'NEW DROP' in uppercase, 12px, bold, letter-spacing 2px\n- Product title: 'LHHOMME Classic Comfort Tee' in #f5f5f0, clamp(2rem, 4vw, 3rem), uppercase, font-weight 900, letter-spacing -1px\n- Price: '$89.00' in #c8ff00, 28px, bold\n- Divider line: 1px solid #333\n- Description paragraph in #aaa, 15px, line-height 1.7\n- Color selector: Label 'COLOR' in 12px uppercase gray. 5 clickable circular swatches (32px diameter each, 8px gap): Black (#0a0a0a), White (#f5f5f0), Navy (#1a2744), Olive (#4a5a3a), Charcoal (#3a3a3a). Each swatch has 2px border, selected state shows #c8ff00 border with 0.2s transition. More than 3 options so displayed as swatches not dropdown.\n- Size selector: Label 'SIZE' in 12px uppercase gray. Rectangular buttons (S, M, L, XL, XXL) with 1px border #444, hover border becomes #c8ff00, selected gets solid #c8ff00 border and background rgba(200,255,0,0.1).\n- CTA BUTTONS stacked:\n  - 'ADD TO CART': solid red #c0392b background, 16px white bold text, padding 12px 28px, border-radius 8px, hover darkens to #a93226 and scales to 1.02x with 0.2s ease transition. Width 100%.\n  - 'BUY NOW': transparent background, 2px border #f5f5f0, same text styling, hover fills with #f5f5f0 and text becomes #0a0a0a.\n- Features list with custom bullet points (neon lime dashes): Premium 100% Organic Cotton, Relaxed Streetwear Fit, Pre-shrunk Fabric, Reinforced Stitching, Eco-friendly Dyes\n\n**FEATURES SECTION**: Full-width dark section (#111). Three feature cards in a row (grid). Each card: icon area with neon lime accent, bold title, short description. Cards have 1px border #222, hover lifts with translateY(-4px) and border-color becomes #c8ff00.\n\n**REVIEWS SECTION**: Dark background (#0a0a0a). Section title 'WHAT THEY SAY' in large uppercase. 3 review cards with star ratings (neon lime stars), reviewer name, date, review text. Clean card design with #1a1a1a background.\n\n**FOOTER**: Minimal dark footer with logo, social links, copyright. Background #050505.\n\n**INTERACTION EFFECTS**: Smooth scroll, image gallery swap on thumbnail click, swatch selection animation, subtle parallax on main image, glitch text effect on page load for the product title (CSS animation, brief 0.5s).\n\n**MOBILE (<=768px)**: Single column. Gallery main image full width. Thumbnails scroll horizontally with snap. Product info below gallery. Reduced padding. Header nav collapses to hamburger icon."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_1.png",
+            "context": {
+                "section": "product gallery",
+                "role": "showcase thumbnail",
+                "page_style": "urban streetwear energy, dark editorial, bold and edgy"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "dark, moody, warm lamp highlights against deep shadows",
+                "composition": "three-quarter angle, model slightly turned, full body visible",
+                "lighting": "warm directional lamp light from left, ambient fill, dramatic shadows"
+            },
+            "prompt": "Photo-realistic fashion photograph of a young male model wearing a fitted black cotton t-shirt with a small white embroidered logo on the left chest. Three-quarter angle view, model slightly turned to the right showing the drape and fit of the t-shirt. The model has a lean athletic build, short dark hair, neutral expression. Background is identical across all images: a dark wooden room divider with vertical slats on the left side, an antique-style wooden table with a warm-glowing vintage lamp in the center-back, and a brown upholstered armchair on the right side. The room has dark walls creating a moody, premium atmosphere. Studio-quality lighting with warm lamp light creating depth. High-end streetwear editorial style.",
+            "size": "1024x1280"
+        },
+        {
+            "save_path": "assets/showcase_2.png",
+            "context": {
+                "section": "product gallery",
+                "role": "showcase thumbnail",
+                "page_style": "urban streetwear energy, dark editorial, bold and edgy"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "dark, moody, warm lamp highlights against deep shadows",
+                "composition": "side profile view, model facing right, showing sleeve and shoulder fit",
+                "lighting": "warm directional lamp light, side lighting emphasizing fabric texture"
+            },
+            "prompt": "Photo-realistic fashion photograph of a young male model wearing a fitted black cotton t-shirt with a small white embroidered logo on the left chest. Side profile view, model facing to the right, clearly showing the sleeve fit, shoulder seam construction, and how the t-shirt drapes from the side. The model has a lean athletic build, short dark hair, looking slightly downward. Background is identical: a dark wooden room divider with vertical slats, an antique-style wooden table with a warm-glowing vintage lamp, and a brown upholstered armchair. Dark moody room with premium atmosphere. Warm lamp light creates beautiful side lighting on the fabric. High-end streetwear editorial photography.",
+            "size": "1024x1280"
+        },
+        {
+            "save_path": "assets/showcase_3.png",
+            "context": {
+                "section": "product gallery",
+                "role": "showcase thumbnail",
+                "page_style": "urban streetwear energy, dark editorial, bold and edgy"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "dark, moody, warm ambient tones",
+                "composition": "back view, model facing away, showing back panel of t-shirt",
+                "lighting": "warm ambient lamp glow from behind-left, soft rim lighting on shoulders"
+            },
+            "prompt": "Photo-realistic fashion photograph of a young male model wearing a fitted black cotton t-shirt, captured from the back view. The model is facing away from the camera, showing the back panel of the t-shirt, the relaxed fit through the torso, and how the hem sits. The model has short dark hair, lean athletic build. Background is identical: a dark wooden room divider with vertical slats visible on one side, an antique-style wooden table with a warm-glowing vintage lamp, and a brown upholstered armchair. Dark moody premium room. Warm ambient lamp glow creates soft rim lighting on the model's shoulders. Fashion lookbook editorial style photography.",
+            "size": "1024x1280"
+        },
+        {
+            "save_path": "assets/showcase_4.png",
+            "context": {
+                "section": "product gallery",
+                "role": "showcase thumbnail",
+                "page_style": "urban streetwear energy, dark editorial, bold and edgy"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product detail photography",
+                "color_tone": "dark, warm, focused on fabric texture",
+                "composition": "close-up detail shot, zoomed into chest area showing fabric and logo",
+                "lighting": "warm focused lamp light highlighting fabric texture and embroidery detail"
+            },
+            "prompt": "Photo-realistic close-up detail photograph of a black cotton t-shirt being worn by a male model, zoomed into the upper chest area. The image clearly shows the premium fabric texture of the black cotton, the stitching quality, and a small white embroidered logo on the left chest. The model's neck and lower jaw are partially visible. Background is softly out of focus but still recognizable: dark wooden room divider, antique-style table with warm-glowing vintage lamp, and brown upholstered chair all visible in beautiful bokeh. Warm focused lighting highlights the fabric weave and embroidery detail. Premium product detail photography for streetwear brand.",
+            "size": "1024x1280"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/10.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For every image in the series, the exact same photo-realistic model is featured, and each image shares an identical background featuring a dark wooden room divider, an antique-style table with a lamp, and a brown upholstered chair. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page.\n\n[Design Brief — you must make design decisions, not just follow specifications]:\nDesign a color scheme and visual hierarchy conveying 'urban streetwear energy'. You decide colors, typography, and interaction effects — the design should feel bold, edgy, and youth-oriented.\nBalance: the product gallery needs large impactful images to showcase the T-shirt's streetwear appeal, BUT the page must stay clean with minimal scroll for mobile users. Decide how to prioritize visual impact vs information density.\nAnalyze whether this T-shirt leans 'casual everyday' or 'premium designer'. Choose layout, typography, and interaction style accordingly — a casual everyday shirt might use a relaxed grid with playful hover effects, while a premium designer shirt might use editorial spacing with refined transitions.\n\n[Precise Implementation Requirements — implement exactly as specified]:\nThe 'Add to Cart' button uses solid red #c0392b, 16px white bold text, 12px 28px padding, 8px border-radius, hover darkens to #a93226 and scales to 1.02x with 0.2s ease transition.\nThe header is fixed at top, 64px tall, rgba(255,255,255,0.95) background with backdrop-filter blur(10px), flex layout with logo left and nav right, 1px bottom border #e0e0e0.\nAt viewport <=768px, the two-column product layout collapses to single column. If the product has more than 3 color options, display them as clickable swatches instead of a dropdown.\n\n[Required Content]:\n\"LHHOMME Classic Comfort Tee\" is prominently displayed in the main product showcase.\n\nOutput only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

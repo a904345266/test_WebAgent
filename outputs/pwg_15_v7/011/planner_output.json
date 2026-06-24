@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Create a complete single-file HTML product showcase page with a 'natural and authentic' eco-friendly aesthetic. The page uses earthy tones (warm beiges, olive greens, soft creams), organic shapes, generous whitespace, and clean minimalist typography. Use Playfair Display for headings/price and a clean sans-serif (Inter or similar) for body text.\n\n**Page Structure:**\n\n1. **Header/Navigation:** Simple top bar with brand logo text (e.g., 'TERRA & LOOM') in earthy green, minimal nav links.\n\n2. **Hero/Product Section (two-column layout on desktop):**\n   - Left: Main product image using the source image (img tag 1: src='source_images/11.jpg', alt='Handwoven natural beige sisal storage basket with leather handles, artisan crafted eco-friendly home organizer, displayed on coarse woven sisal rug with tufted olive green sofa blurred in background'). Below it, a row of 4 thumbnail images (img tags 2-5) for the gallery.\n   - Right: Product title 'Artisan Handwoven Sisal Basket', price container with: strikethrough original price '$249.99' (14px, #999, 8px margin below), sale price '$199.99' (28px Playfair Display, bold, #2c3e50), SALE badge (14px bold uppercase white on #e74c3c, 4px 8px padding, 4px border-radius, absolute top-right of price container). Below: star rating display, short description, color selector (Natural Beige, Sand, Wheat), size selector (Small, Medium, Large), Add to Cart button (earthy green background), Buy Now button (outline style).\n\n3. **Product Details Section:** A distinct <section> with heading 'Product Details & Specifications'. Include material info (100% natural sisal fiber, handwoven), dimensions, care instructions, eco-friendly credentials. Use a clean two-column spec layout.\n\n4. **Features Section:** 3-4 feature cards with icons highlighting: Handcrafted Artistry, Sustainable Materials, Versatile Storage, Timeless Design.\n\n5. **Image Gallery Showcase Section:** Display the 4 additional showcase images (img tags 2-5) in a grid layout:\n   - img tag 2: src='assets/showcase_angle.png', alt='Side angle view of handwoven natural beige sisal basket showing woven texture detail and braided leather handle, placed on coarse woven sisal rug with out-of-focus tufted olive green tufted sofa in background'\n   - img tag 3: src='assets/showcase_topdown.png', alt='Top-down overhead view of artisan handwoven sisal basket interior revealing tight weave pattern and natural beige fibers, resting on coarse woven sisal rug with edge of olive green tufted sofa visible'\n   - img tag 4: src='assets/showcase_lifestyle.png', alt='Lifestyle setting of natural beige woven sisal basket used as home decor storage on coarse woven sisal rug beside tufted olive green sofa, warm natural lighting showcasing eco-friendly craftsmanship'\n   - img tag 5: src='assets/showcase_detail.png', alt='Close-up detail shot of handwoven natural sisal basket texture showing individual coarse fibers and artisan weaving technique, basket sitting on natural beige sisal rug with blurred olive green sofa background'\n\n6. **Testimonials Section:** Heading with average star rating (4.6 stars calculated from 5 reviews: 5+4+5+4+5=23/5=4.6). 3-column grid (24px gap), each card: 20px padding, 12px border-radius, 1px solid #e8e8e8 border, 4px left accent border #4a90d9. Hover: translateY(-4px), box-shadow 0 8px 24px rgba(0,0,0,0.12), 0.3s ease. Max-height 600px, overflow-y auto, custom scrollbar (8px wide, #4a90d9 thumb, #f0f0f0 track). Reviews with >150 chars truncated with '...' and 'Read more' link (0.3s max-height transition). Include 5 reviews with ratings 5,4,5,4,5 stars. Savings display showing 'You save $50.00' with $ symbol.\n\n7. **Footer:** Simple footer with brand info, links, newsletter signup.\n\n**Responsive breakpoints:**\n- <=1024px: testimonials grid becomes 2 columns\n- <=768px: price font 22px, badge 11px, testimonials single column with max-height removed, hero becomes single column\n- <=480px: if >4 testimonials show only first 2 with 'Load more' button\n- @media orientation portrait: testimonial card padding 24px\n\n**Total img tags: exactly 5 (1 source + 4 showcase). No other img tags permitted.**\n\n**Color palette:** Primary #2c3e50, accent olive #6b7c3e, warm beige #d4c5a9, sale red #e74c3c, accent blue #4a90d9 (testimonials), background #faf8f5, card bg #ffffff, text #333333."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_angle.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image showing side angle",
+                "page_style": "natural and authentic eco-friendly aesthetic with earthy tones"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm earthy tones, natural beige, olive green accents",
+                "composition": "three-quarter side angle view, product centered with negative space",
+                "lighting": "soft natural window lighting, warm tones"
+            },
+            "prompt": "A handwoven natural beige sisal basket with braided leather handles, photographed from a three-quarter side angle showing the woven texture detail and handle attachment. The basket sits on a coarse woven sisal rug in natural beige tone. In the background, a portion of a tufted vibrant olive green sofa is visible but out of focus with beautiful bokeh. The lighting is soft and natural, creating warm shadows that highlight the artisan craftsmanship and natural fiber texture. Clean, minimal styling consistent with eco-friendly home decor aesthetic.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_topdown.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image showing top-down overhead view",
+                "page_style": "natural and authentic eco-friendly aesthetic with earthy tones"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic overhead product photography",
+                "color_tone": "warm natural beige, olive green, cream whites",
+                "composition": "top-down bird's eye view, product centered showing interior",
+                "lighting": "even soft natural light from above, minimal shadows"
+            },
+            "prompt": "Top-down overhead view of an artisan handwoven sisal basket in natural beige, revealing the tight concentric weave pattern and interior of the basket showing individual natural fibers. The basket rests on a coarse woven sisal rug in natural beige tone. At the edge of the frame, part of a tufted olive green sofa is visible, slightly out of focus. The overhead perspective showcases the circular weaving technique and craftsmanship. Soft even lighting reveals texture details of the natural sisal material.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_lifestyle.png",
+            "context": {
+                "section": "product gallery",
+                "role": "lifestyle product showcase showing product in home setting",
+                "page_style": "natural and authentic eco-friendly aesthetic with earthy tones"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle interior photography",
+                "color_tone": "warm earthy palette, beige, olive green, cream, natural wood tones",
+                "composition": "lifestyle scene with product as focal point, environmental context",
+                "lighting": "warm golden hour natural lighting, soft directional light"
+            },
+            "prompt": "A lifestyle interior photograph showing a handwoven natural beige sisal basket used as decorative home storage, placed on a coarse woven sisal rug in natural beige tone. The basket is positioned beside a tufted vibrant olive green sofa, with the sofa slightly out of focus creating depth. The scene includes warm natural lighting suggesting a cozy living room setting. Small dried botanical elements or a linen throw may be subtly visible nearby. The overall mood is serene, natural, and authentically eco-friendly with a modern organic aesthetic.",
+            "size": "1536x1024"
+        },
+        {
+            "save_path": "assets/showcase_detail.png",
+            "context": {
+                "section": "product gallery",
+                "role": "close-up detail texture showcase",
+                "page_style": "natural and authentic eco-friendly aesthetic with earthy tones"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro detail photography",
+                "color_tone": "warm natural beige, tan, cream fiber tones",
+                "composition": "close-up cropped detail focusing on texture, shallow depth of field",
+                "lighting": "soft directional side lighting emphasizing texture and fiber detail"
+            },
+            "prompt": "An extreme close-up detail shot of a handwoven natural sisal basket showing the individual coarse natural fibers and artisan weaving technique in sharp focus. The tight interlocking weave pattern is clearly visible with natural variations in the beige and tan sisal fibers. The basket sits on a natural beige sisal rug surface. In the softly blurred background, hints of an olive green tufted sofa are visible. The macro perspective highlights the handcrafted quality, natural material texture, and sustainable craftsmanship of the product.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/11.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, the product is consistently placed on a woven, coarse sisal rug in a natural beige tone, with a portion of a tufted, vibrant olive green sofa visible and out of focus in the background. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page.\n\n[Design Brief — you must make design decisions, not just follow specifications]:\nDesign a visual style emphasizing 'natural and authentic' aesthetics. Choose colors, spacing, and typography that complement the product's natural setting. All interactive elements must have clear visual feedback on hover.\nBalance: the page needs to include comprehensive product information (features, specs, material details) BUT must maintain a clean, minimalist aesthetic with generous whitespace. Decide how to organize information hierarchy without overwhelming the user.\nAnalyze whether this home product leans 'eco-friendly natural' or 'modern luxury'. Choose layout and visual treatment accordingly — eco-friendly might use earthy tones and organic shapes, while modern luxury might use sleek lines and premium spacing.\n\n[Precise Implementation Requirements — implement exactly as specified]:\nThe price text \"$199.99\" uses 28px Playfair Display font, color #2c3e50, with a 14px strikethrough original price in #999 above it and 8px margin between them. A 'SALE' badge (14px bold uppercase white text on #e74c3c, 4px 8px padding, 4px border-radius) is positioned absolute top-right of the price container. At viewport <=768px, the price font-size reduces to 22px and the badge font-size reduces to 11px.\nThe testimonials section is a 3-column grid with 24px gap, each card has 20px padding, 12px border-radius, 1px solid #e8e8e8 border, and a 4px left accent border in #4a90d9. On hover, the card lifts with transform: translateY(-4px) and box-shadow deepens to 0 8px 24px rgba(0,0,0,0.12) over 0.3s ease. The section has a max-height of 600px with overflow-y: auto and a custom scrollbar (8px wide, #4a90d9 thumb, #f0f0f0 track). At viewport <=768px, the grid becomes single column with the max-height removed.\nAt viewport <=1024px, the testimonials grid becomes 2 columns. At viewport <=768px, it becomes single column. When a review exceeds 150 characters, truncate with \"...\" and add a \"Read more\" expandable link that toggles full text with a 0.3s max-height transition. At viewport <=480px, if there are more than 4 testimonials, show only the first 2 with a 'Load more' button. If the device is in portrait orientation (@media orientation: portrait), increase the card padding to 24px.\n\n[Cross-Element Consistency — elements must be internally consistent]:\nThe average star rating displayed prominently at the top of the testimonials section must be mathematically consistent with the individual review ratings shown below it. For example, if 3 reviews with 5, 4, and 3 stars are displayed, the average must show 4.0 (not 4.5 or 3.8). The average must be calculated from visible reviews only and update if reviews are filtered or expanded.\n\n[Image-Text Coherence — image alt text must align with page text content]:\nThe product name in the page title and the main product image's alt attribute must share at least 3 semantically meaningful words related to the product (e.g., material, color, shape, function). Any texture or material mentioned in the product description (e.g., woven, sisal, beige, olive green) must appear in at least one image's alt text to ensure semantic alignment between visual and textual content.\n\n[Required Content]:\nThe price \"$199.99\" appears in the product details section as bold text, AND the currency symbol \"$\" also appears in at least one other location on the page (e.g., a price comparison or savings display). The product details section must be a distinct <section> element with a heading containing the word 'Details' or 'Specifications'.\n\nOutput only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TERRA & LOOM — Artisan Handwoven Sisal Basket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #faf8f5;
+    color: #333333;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4, .price-sale { font-family: 'Playfair Display', serif; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* Header */
+  header {
+    background: #faf8f5;
+    border-bottom: 1px solid #e8e3d8;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #6b7c3e;
+    letter-spacing: 2px;
+  }
+  nav ul {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  nav a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #2c3e50;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: #6b7c3e; }
+
+  /* Hero */
+  .hero {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .hero-left .main-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #e8e3d8;
+  }
+  .thumbnails {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .thumbnails img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 2px solid transparent;
+  }
+  .thumbnails img:hover {
+    transform: translateY(-2px);
+    border-color: #6b7c3e;
+  }
+
+  .hero-right h1 {
+    font-size: 40px;
+    font-weight: 700;
+    color: #2c3e50;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .price-container {
+    position: relative;
+    margin-bottom: 24px;
+    padding: 16px 0;
+  }
+  .price-original {
+    font-size: 14px;
+    color: #999;
+    text-decoration: line-through;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .price-sale {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2c3e50;
+  }
+  .sale-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #e74c3c;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+  }
+  .stars {
+    color: #d4a017;
+    font-size: 18px;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+  .stars .rating-num {
+    color: #666;
+    font-size: 14px;
+    margin-left: 8px;
+    font-family: 'Inter', sans-serif;
+  }
+  .short-desc {
+    color: #555;
+    margin-bottom: 28px;
+    font-size: 15px;
+  }
+  .selector-group {
+    margin-bottom: 22px;
+  }
+  .selector-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+  }
+  .options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .option {
+    padding: 10px 18px;
+    border: 1px solid #d4c5a9;
+    background: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .option:hover { border-color: #6b7c3e; }
+  .option.active {
+    background: #6b7c3e;
+    color: #fff;
+    border-color: #6b7c3e;
+  }
+  .color-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+    border: 1px solid #ccc;
+  }
+  .buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .btn {
+    flex: 1;
+    padding: 16px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid #6b7c3e;
+    font-family: inherit;
+    letter-spacing: 0.5px;
+  }
+  .btn-primary {
+    background: #6b7c3e;
+    color: #fff;
+  }
+  .btn-primary:hover { background: #556332; border-color: #556332; }
+  .btn-outline {
+    background: transparent;
+    color: #6b7c3e;
+  }
+  .btn-outline:hover { background: #6b7c3e; color: #fff; }
+
+  /* Sections */
+  section {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+  .section-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #6b7c3e;
+    margin: 16px auto 0;
+    border-radius: 2px;
+  }
+
+  /* Details */
+  .details-section {
+    background: #fff;
+    border-radius: 16px;
+    padding: 60px 40px;
+    margin-top: 20px;
+  }
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .detail-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #efe9dc;
+  }
+  .detail-item h4 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #6b7c3e;
+    margin-bottom: 8px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+  }
+  .detail-item p {
+    color: #444;
+    font-size: 15px;
+  }
+
+  /* Features */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .feature-card {
+    background: #fff;
+    padding: 36px 28px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid #efe9dc;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(107, 124, 62, 0.12);
+  }
+  .feature-icon {
+    width: 60px;
+    height: 60px;
+    background: #f3eede;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: #6b7c3e;
+  }
+  .feature-icon svg { width: 28px; height: 28px; }
+  .feature-card h3 {
+    font-size: 18px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+  }
+  .feature-card p {
+    font-size: 14px;
+    color: #666;
+  }
+
+  /* Gallery */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .gallery-grid img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.4s;
+    background: #e8e3d8;
+  }
+  .gallery-grid img:hover { transform: scale(1.02); }
+
+  /* Testimonials */
+  .testimonials-section {
+    background: #fff;
+    border-radius: 16px;
+    padding: 60px 40px;
+  }
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .testimonials-header h2 {
+    font-size: 32px;
+    color: #2c3e50;
+    margin-bottom: 12px;
+  }
+  .testimonials-header h2::after { display: none; }
+  .avg-rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #666;
+    font-size: 15px;
+  }
+  .avg-rating .stars-inline { color: #d4a017; letter-spacing: 2px; }
+  .savings {
+    background: #f3eede;
+    color: #6b7c3e;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 32px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .savings strong { font-size: 20px; }
+  .testimonials-wrapper {
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+  .testimonials-wrapper::-webkit-scrollbar { width: 8px; }
+  .testimonials-wrapper::-webkit-scrollbar-track { background: #f0f0f0; border-radius: 4px; }
+  .testimonials-wrapper::-webkit-scrollbar-thumb { background: #4a90d9; border-radius: 4px; }
+  .testimonials-wrapper::-webkit-scrollbar-thumb:hover { background: #357ab8; }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testimonial-card {
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e8e8e8;
+    border-left: 4px solid #4a90d9;
+    background: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+  .testimonial-stars { color: #d4a017; margin-bottom: 10px; letter-spacing: 2px; }
+  .testimonial-text {
+    color: #444;
+    font-size: 14px;
+    line-height: 1.6;
+    max-height: 4.8em;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    position: relative;
+  }
+  .testimonial-card.expanded .testimonial-text {
+    max-height: 1000px;
+  }
+  .read-more {
+    display: inline-block;
+    margin-top: 8px;
+    color: #4a90d9;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: inherit;
+    padding: 0;
+  }
+  .read-more:hover { text-decoration: underline; }
+  .testimonial-author {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #f0f0f0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2c3e50;
+  }
+  .testimonial-author span {
+    display: block;
+    font-weight: 400;
+    color: #888;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .load-more-btn {
+    display: none;
+    margin: 24px auto 0;
+    padding: 12px 28px;
+    background: #6b7c3e;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* Footer */
+  footer {
+    background: #2c3e50;
+    color: #d4c5a9;
+    padding: 60px 40px 30px;
+    margin-top: 40px;
+  }
+  .footer-grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+    gap: 40px;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+  .footer-col h4 {
+    color: #fff;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    font-size: 14px;
+    color: #d4c5a9;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: #fff; }
+  .newsletter-form {
+    display: flex;
+    margin-top: 12px;
+  }
+  .newsletter-form input {
+    flex: 1;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  .newsletter-form button {
+    padding: 12px 18px;
+    background: #6b7c3e;
+    color: #fff;
+    border: none;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .footer-bottom {
+    max-width: 1300px;
+    margin: 40px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    font-size: 13px;
+    color: #8a95a0;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    header { padding: 16px 20px; }
+    nav ul { gap: 18px; }
+    nav a { font-size: 13px; }
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 30px 20px;
+      gap: 30px;
+    }
+    .hero-right h1 { font-size: 30px; }
+    .price-sale { font-size: 22px; }
+    .sale-badge { font-size: 11px; }
+    section { padding: 50px 20px; }
+    .details-section, .testimonials-section { padding: 40px 24px; }
+    .details-grid { grid-template-columns: 1fr; gap: 0; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .testimonials-wrapper { max-height: none; overflow-y: visible; }
+    .buttons { flex-direction: column; }
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  }
+  @media (max-width: 480px) {
+    .brand { font-size: 18px; letter-spacing: 1px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .testimonials-wrapper { max-height: none; overflow-y: visible; }
+    .testimonial-card.hidden-mobile { display: none; }
+    .load-more-btn { display: block; }
+  }
+  @media (orientation: portrait) and (max-width: 768px) {
+    .testimonial-card { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">TERRA &amp; LOOM</div>
+  <nav>
+    <ul>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">Our Story</a></li>
+      <li><a href="#">Journal</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-left">
+    <img class="main-image" src="source_images/11.jpg" alt="Handwoven natural beige sisal storage basket with leather handles, artisan crafted eco-friendly home organizer, displayed on coarse woven sisal rug with tufted olive green sofa blurred in background">
+    <div class="thumbnails">
+      <img src="assets/showcase_angle.png" alt="Side angle view of handwoven natural beige sisal basket showing woven texture detail and braided leather handle, placed on coarse woven sisal rug with out-of-focus tufted olive green tufted sofa in background">
+      <img src="assets/showcase_topdown.png" alt="Top-down overhead view of artisan handwoven sisal basket interior revealing tight weave pattern and natural beige fibers, resting on coarse woven sisal rug with edge of olive green tufted sofa visible">
+      <img src="assets/showcase_lifestyle.png" alt="Lifestyle setting of natural beige woven sisal basket used as home decor storage on coarse woven sisal rug beside tufted olive green sofa, warm natural lighting showcasing eco-friendly craftsmanship">
+      <img src="assets/showcase_detail.png" alt="Close-up detail shot of handwoven natural sisal basket texture showing individual coarse fibers and artisan weaving technique, basket sitting on natural beige sisal rug with blurred olive green sofa background">
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <h1>Artisan Handwoven Sisal Basket</h1>
+
+    <div class="price-container">
+      <span class="sale-badge">SALE</span>
+      <span class="price-original">$249.99</span>
+      <span class="price-sale">$199.99</span>
+    </div>
+
+    <div class="stars">★★★★★ <span class="rating-num">4.6 (5 reviews)</span></div>
+
+    <p class="short-desc">A timeless, handcrafted storage piece woven from 100% natural sisal fiber. Finished with supple leather handles, it brings warmth, texture, and sustainable charm to any room.</p>
+
+    <div class="selector-group">
+      <label>Color</label>
+      <div class="options">
+        <button class="option active"><span class="color-swatch" style="background:#d4c5a9"></span>Natural Beige</button>
+        <button class="option"><span class="color-swatch" style="background:#c9b38a"></span>Sand</button>
+        <button class="option"><span class="color-swatch" style="background:#e6d9b8"></span>Wheat</button>
+      </div>
+    </div>
+
+    <div class="selector-group">
+      <label>Size</label>
+      <div class="options">
+        <button class="option">Small</button>
+        <button class="option active">Medium</button>
+        <button class="option">Large</button>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-outline">Buy Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- Details -->
+<section>
+  <div class="details-section">
+    <h2 class="section-title">Product Details &amp; Specifications</h2>
+    <div class="details-grid">
+      <div class="detail-item">
+        <h4>Material</h4>
+        <p>100% natural sisal fiber, handwoven by skilled artisans. Finished with vegetable-tanned leather handles.</p>
+      </div>
+      <div class="detail-item">
+        <h4>Dimensions</h4>
+        <p>Small: 10" × 10" × 8" · Medium: 14" × 14" × 10" · Large: 18" × 18" × 12"</p>
+      </div>
+      <div class="detail-item">
+        <h4>Care Instructions</h4>
+        <p>Dust with a soft, dry cloth. Avoid prolonged exposure to direct sunlight or moisture. Spot clean with a damp cloth if needed.</p>
+      </div>
+      <div class="detail-item">
+        <h4>Eco-Friendly Credentials</h4>
+        <p>Sustainably harvested sisal, biodegradable materials, low-impact natural dyes, and fair-trade artisan craftsmanship.</p>
+      </div>
+      <div class="detail-item">
+        <h4>Weight</h4>
+        <p>Small: 1.2 lb · Medium: 2.1 lb · Large: 3.4 lb</p>
+      </div>
+      <div class="detail-item">
+        <h4>Origin</h4>
+        <p>Handcrafted in small workshops by artisan cooperatives committed to traditional weaving techniques.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section>
+  <h2 class="section-title">Crafted With Intention</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 6.5L21 9l-5 5 1.5 7L12 17.5 6.5 21 8 14l-5-5 6.5-.5z"/></svg>
+      </div>
+      <h3>Handcrafted Artistry</h3>
+      <p>Each basket is woven by hand using time-honored techniques passed down through generations.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8 6 6 10 6 14a6 6 0 0012 0c0-4-2-8-6-12z"/></svg>
+      </div>
+      <h3>Sustainable Materials</h3>
+      <p>Made from 100% natural, biodegradable sisal fiber — kind to your home and to the earth.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a4 4 0 018 0v2"/></svg>
+      </div>
+      <h3>Versatile Storage</h3>
+      <p>Perfect for blankets, toys, magazines, or plants — adapts beautifully to any room in your home.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h3>Timeless Design</h3>
+      <p>Neutral tones and organic texture blend effortlessly into any interior, from modern to rustic.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section>
+  <h2 class="section-title">Gallery Showcase</h2>
+  <div class="gallery-grid">
+    <img src="assets/showcase_angle.png" alt="Side angle view of handwoven natural beige sisal basket showing woven texture detail and braided leather handle, placed on coarse woven sisal rug with out-of-focus tufted olive green tufted sofa in background">
+    <img src="assets/showcase_topdown.png" alt="Top-down overhead view of artisan handwoven sisal basket interior revealing tight weave pattern and natural beige fibers, resting on coarse woven sisal rug with edge of olive green tufted sofa visible">
+    <img src="assets/showcase_lifestyle.png" alt="Lifestyle setting of natural beige woven sisal basket used as home decor storage on coarse woven sisal rug beside tufted olive green sofa, warm natural lighting showcasing eco-friendly craftsmanship">
+    <img src="assets/showcase_detail.png" alt="Close-up detail shot of handwoven natural sisal basket texture showing individual coarse fibers and artisan weaving technique, basket sitting on natural beige sisal rug with blurred olive green sofa background">
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section>
+  <div class="testimonials-section">
+    <div class="testimonials-header">
+      <h2>What Our Customers Say</h2>
+      <div class="avg-rating">
+        <span class="stars-inline">★★★★★</span>
+        <span>4.6 average · 5 reviews</span>
+      </div>
+    </div>
+
+    <div class="savings">🌿 You save <strong>$50.00</strong> on this purchase</div>
+
+    <div class="testimonials-wrapper">
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">Absolutely stunning craftsmanship. The weave is tight and even, the leather handles feel luxurious, and it looks beautiful beside our olive sofa. A true heirloom piece that brings warmth and texture to our living room — worth every penny and more.</div>
+          <button class="read-more">Read more</button>
+          <div class="testimonial-author">Amelia R. <span>Verified Buyer · 2 weeks ago</span></div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★☆</div>
+          <div class="testimonial-text">Beautiful basket, very well made. Took one star off only because shipping took a bit longer than expected, but the quality more than makes up for it. Love the natural tones.</div>
+          <button class="read-more">Read more</button>
+          <div class="testimonial-author">Marcus T. <span>Verified Buyer · 1 month ago</span></div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">I bought the medium size to hold throw blankets and it's perfect. The sisal has a lovely natural scent when it first arrives, and the leather handles are supple and strong. Exactly the earthy, artisan feel I was looking for in our home.</div>
+          <button class="read-more">Read more</button>
+          <div class="testimonial-author">Priya K. <span>Verified Buyer · 3 weeks ago</span></div>
+        </div>
+
+        <div class="testimonial-card hidden-mobile">
+          <div class="testimonial-stars">★★★★☆</div>
+          <div class="testimonial-text">Really lovely piece. The weave detail is impressive up close — you can tell it's genuinely handmade. Slightly smaller than I pictured but still a gorgeous addition to our entryway.</div>
+          <button class="read-more">Read more</button>
+          <div class="testimonial-author">Jonas W. <span>Verified Buyer · 1 month ago</span></div>
+        </div>
+
+        <div class="testimonial-card hidden-mobile">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">This is my third purchase from Terra &amp; Loom and they never disappoint. The basket is sturdy, beautifully woven, and the natural beige color pairs perfectly with our neutral decor. I use it for magazines and it's become a centerpiece in the room. Highly recommend to anyone who values sustainable, artisan-made home goods.</div>
+          <button class="read-more">Read more</button>
+          <div class="testimonial-author">Elena S. <span>Verified Buyer · 2 months ago</span></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="load-more-btn" id="loadMoreBtn">Load More Reviews</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-brand">TERRA &amp; LOOM</div>
+      <p style="font-size:14px;line-height:1.7;color:#b8b1a0;">Thoughtfully crafted, sustainably sourced home goods — made by artisans, for mindful living.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">All Products</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Artisans</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Stay in Touch</h4>
+      <p style="font-size:14px;color:#b8b1a0;margin-bottom:10px;">Join our newsletter for stories, new launches, and 10% off your first order.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Join</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Terra &amp; Loom. Crafted with care. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  // Read more toggle
+  document.querySelectorAll('.read-more').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.testimonial-card');
+      card.classList.toggle('expanded');
+      btn.textContent = card.classList.contains('expanded') ? 'Show less' : 'Read more';
+    });
+  });
+
+  // Selector toggle
+  document.querySelectorAll('.options').forEach(group => {
+    group.addEventListener('click', e => {
+      if (e.target.classList.contains('option') || e.target.closest('.option')) {
+        const opt = e.target.classList.contains('option') ? e.target : e.target.closest('.option');
+        group.querySelectorAll('.option').forEach(o => o.classList.remove('active'));
+        opt.classList.add('active');
+      }
+    });
+  });
+
+  // Load more on mobile
+  const loadMoreBtn = document.getElementById('loadMoreBtn');
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', () => {
+      document.querySelectorAll('.testimonial-card.hidden-mobile').forEach(c => c.classList.remove('hidden-mobile'));
+      loadMoreBtn.style.display = 'none';
+    });
+  }
+</script>
+
+</body>
+</html>

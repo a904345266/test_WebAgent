@@ -1,0 +1,15 @@
+{
+    "average_score": 5.0,
+    "detailed_scores": [
+        {
+            "index": 10,
+            "score": 4,
+            "type": "model"
+        },
+        {
+            "index": 11,
+            "score": 6,
+            "type": "background"
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+  "num_evaluated": 2,
+  "model": "gemini-3.1-pro-preview",
+  "WCA_avg": 6.5,
+  "WDQ_avg": 8.1,
+  "WIF_avg": 0.6167,
+  "VCIF_avg": 5.0,
+  "IPQ_avg": 9.33,
+  "DDQ_avg": 9.5,
+  "WIF_by_type": {
+    "precise_visual": 3.0,
+    "compound": 3.0,
+    "conditional": 2.0,
+    "cross_element": 1.0,
+    "image_text_coherence": 2.0
+  }
+}

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TERRA — Handwoven Sisal Storage Basket</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#faf8f5;color:#2c3e50;line-height:1.6}
+h1,h2,h3,h4,.serif{font-family:'Playfair Display',serif}
+a{color:inherit;text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 0;transition:all .3s ease;background:transparent}
+header.scrolled{background:#faf8f5;box-shadow:0 2px 20px rgba(0,0,0,.06);padding:14px 0}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:3px;font-weight:600}
+nav ul{display:flex;list-style:none;gap:32px}
+nav a{font-size:12px;text-transform:uppercase;letter-spacing:2px;font-variant:small-caps;position:relative;padding:4px 0}
+nav a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:#2c3e50;transition:width .3s ease}
+nav a:hover::after{width:100%}
+
+/* HERO */
+.hero{padding:120px 0 80px}
+.hero-grid{display:grid;grid-template-columns:55% 45%;gap:60px;align-items:start}
+.hero-img-wrap img{width:100%;max-width:640px;height:auto;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.08);display:block}
+.breadcrumb{font-size:13px;color:#999;margin-bottom:16px}
+.product-title{font-size:36px;color:#2c3e50;margin-bottom:12px;font-weight:600;line-height:1.2}
+.rating{display:flex;align-items:center;gap:6px;margin-bottom:20px}
+.stars{color:#d4a017;font-size:16px;letter-spacing:2px}
+.rating a{font-size:13px;color:#8b7d6b;text-decoration:underline}
+.price-block{margin-bottom:20px}
+.original-price{font-size:14px;color:#999;text-decoration:line-through}
+.sale-row{display:flex;align-items:center;gap:12px;margin-top:8px}
+.sale-price{font-family:'Playfair Display',serif;font-size:28px;color:#2c3e50;font-weight:600}
+.save-badge{background:#6b7c5e;color:#fff;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:500}
+.short-desc{font-size:16px;color:#555;line-height:1.7;margin-bottom:24px}
+.selector-label{font-size:13px;font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px}
+.color-swatches{display:flex;gap:12px;margin-bottom:24px}
+.swatch{width:32px;height:32px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .3s ease}
+.swatch.active{border-color:#2c3e50;box-shadow:0 0 0 2px #fff,0 0 0 4px #2c3e50}
+.swatch:hover{transform:scale(1.1)}
+.swatch-beige{background:#d4c5a9}
+.swatch-sage{background:#8a9a7b}
+.swatch-terra{background:#c47a5a}
+.size-options{display:flex;gap:10px;margin-bottom:24px}
+.size-btn{width:80px;height:36px;border-radius:6px;border:1.5px solid #e8e8e8;background:#fff;cursor:pointer;font-size:13px;font-weight:500;transition:all .3s ease}
+.size-btn.active{border-color:#2c3e50;color:#2c3e50;background:#f8f7f5}
+.size-btn:hover{border-color:#2c3e50}
+.qty-selector{display:flex;align-items:center;gap:0;margin-bottom:24px;border:1.5px solid #e8e8e8;border-radius:6px;width:fit-content;overflow:hidden}
+.qty-btn{width:40px;height:40px;border:none;background:#f8f7f5;cursor:pointer;font-size:18px;transition:background .2s}
+.qty-btn:hover{background:#e8e8e8}
+.qty-input{width:50px;height:40px;border:none;border-left:1px solid #e8e8e8;border-right:1px solid #e8e8e8;text-align:center;font-size:14px;font-weight:500;-moz-appearance:textfield}
+.qty-input::-webkit-outer-spin-button,.qty-input::-webkit-inner-spin-button{-webkit-appearance:none}
+.cta-group{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.btn-cart{width:100%;height:48px;background:#2c3e50;color:#fff;border:none;font-size:14px;text-transform:uppercase;letter-spacing:2px;cursor:pointer;border-radius:6px;transition:background .3s ease;font-weight:500}
+.btn-cart:hover{background:#6b7c5e}
+.btn-now{width:100%;height:48px;background:transparent;color:#2c3e50;border:2px solid #2c3e50;font-size:14px;text-transform:uppercase;letter-spacing:2px;cursor:pointer;border-radius:6px;transition:all .3s ease;font-weight:500}
+.btn-now:hover{background:#2c3e50;color:#fff}
+.trust-badges{display:flex;gap:24px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:12px;color:#8b7d6b}
+.trust-item svg{width:18px;height:18px;stroke:#6b7c5e;fill:none;stroke-width:1.5}
+
+/* FEATURES */
+.features{padding:80px 0}
+.section-heading{text-align:center;font-size:28px;margin-bottom:48px;font-weight:600}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.feature-card{background:#fff;border-radius:12px;padding:32px 24px;text-align:center;transition:all .3s ease;border:1px solid #f0ede8}
+.feature-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.06)}
+.feature-icon{width:64px;height:64px;border-radius:50%;background:#f0ede8;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.feature-icon svg{width:28px;height:28px;stroke:#6b7c5e;fill:none;stroke-width:1.5}
+.feature-card h4{font-size:16px;font-weight:600;margin-bottom:8px;font-family:'Playfair Display',serif}
+.feature-card p{font-size:14px;color:#777;line-height:1.5}
+
+/* ACCORDION */
+.accordion-section{padding:40px 0 80px}
+.accordion{max-width:800px;margin:0 auto}
+.accordion-item{border-bottom:1px solid #e8e8e8}
+.accordion-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;cursor:pointer;font-size:16px;font-weight:600;transition:color .3s}
+.accordion-header:hover{color:#6b7c5e}
+.accordion-chevron{width:20px;height:20px;transition:transform .3s ease;stroke:#8b7d6b;fill:none;stroke-width:2}
+.accordion-item.active .accordion-chevron{transform:rotate(180deg)}
+.accordion-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.accordion-content{padding:0 0 24px;font-size:15px;color:#555;line-height:1.7}
+.accordion-content table{width:100%;border-collapse:collapse;margin-top:12px}
+.accordion-content td{padding:8px 12px;border-bottom:1px solid #f0ede8;font-size:14px}
+.accordion-content td:first-child{font-weight:600;color:#2c3e50;width:40%}
+
+/* GALLERY */
+.gallery{padding:80px 0}
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gallery-item{position:relative;overflow:hidden;border-radius:8px;height:300px}
+.gallery-item img{width:100%;height:300px;object-fit:cover;transition:transform .4s ease;display:block}
+.gallery-item:hover img{transform:scale(1.03)}
+.gallery-item::after{content:'';position:absolute;inset:0;background:rgba(44,62,80,0);transition:background .4s ease;pointer-events:none}
+.gallery-item:hover::after{background:rgba(44,62,80,.08)}
+
+/* TESTIMONIALS */
+.testimonials{padding:80px 0}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testimonial-card{background:#fff;border:1px solid #e8e8e8;border-left:4px solid #4a90d9;border-radius:12px;padding:20px;transition:box-shadow .3s ease}
+.testimonial-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.testimonial-stars{color:#d4a017;font-size:14px;letter-spacing:2px;margin-bottom:12px}
+.testimonial-text{font-size:15px;color:#444;line-height:1.6;margin-bottom:16px}
+.read-more{color:#4a90d9;font-size:13px;cursor:pointer;font-weight:500;border:none;background:none;padding:0}
+.read-more:hover{text-decoration:underline}
+.testimonial-name{font-size:14px;font-weight:600;color:#2c3e50}
+.testimonial-date{font-size:12px;color:#999;margin-top:4px}
+
+/* NEWSLETTER */
+.newsletter{padding:80px 0;background:#f0ede8}
+.newsletter-inner{max-width:500px;margin:0 auto;text-align:center}
+.newsletter h2{font-size:28px;margin-bottom:12px;font-weight:600}
+.newsletter p{font-size:15px;color:#8b7d6b;margin-bottom:24px;line-height:1.6}
+.newsletter-form{display:flex;gap:0}
+.newsletter-form input{flex:1;height:48px;border:1.5px solid #e8e8e8;border-right:none;border-radius:6px 0 0 6px;padding:0 16px;font-size:14px;outline:none;background:#fff;transition:border-color .3s}
+.newsletter-form input:focus{border-color:#6b7c5e}
+.newsletter-form button{height:48px;padding:0 24px;background:#2c3e50;color:#fff;border:none;border-radius:0 6px 6px 0;font-size:14px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:background .3s;font-weight:500}
+.newsletter-form button:hover{background:#6b7c5e}
+
+/* FOOTER */
+footer{background:#2c3e50;color:#fff;padding:60px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand{font-family:'Playfair Display',serif;font-size:22px;letter-spacing:3px;margin-bottom:16px}
+.footer-about{font-size:14px;color:rgba(255,255,255,.7);line-height:1.7}
+.footer-col h4{font-size:13px;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:10px}
+.footer-col a{font-size:14px;color:rgba(255,255,255,.7);transition:color .3s}
+.footer-col a:hover{color:#fff}
+.social-icons{display:flex;gap:12px;margin-top:8px}
+.social-icons a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;transition:all .3s}
+.social-icons a:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.social-icons svg{width:16px;height:16px;fill:rgba(255,255,255,.8)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:13px;color:rgba(255,255,255,.5)}
+.payment-icons{display:flex;gap:8px}
+.payment-icons span{background:rgba(255,255,255,.1);padding:4px 10px;border-radius:4px;font-size:11px;color:rgba(255,255,255,.6)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.hero-grid{grid-template-columns:1fr;gap:32px}
+.hero-img-wrap img{max-width:100%}
+.features-grid{grid-template-columns:repeat(2,1fr)}
+.testimonials-grid{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+nav ul{gap:20px}
+.product-title{font-size:28px}
+}
+@media(max-width:480px){
+.features-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+.trust-badges{flex-direction:column;gap:12px}
+.newsletter-form{flex-direction:column;gap:10px}
+.newsletter-form input{border-radius:6px;border-right:1.5px solid #e8e8e8}
+.newsletter-form button{border-radius:6px}
+nav ul{display:none}
+}
+</style>
+</head>
+<body>
+
+<header id="mainHeader">
+<div class="container header-inner">
+<a href="#" class="brand">TERRA</a>
+<nav>
+<ul>
+<li><a href="#">Shop</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Journal</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<div class="hero-grid">
+<div class="hero-img-wrap">
+<img src="source_images/11.jpg" alt="Handwoven sisal storage basket photographed from a three-quarter elevated angle on a warm linen surface, showing the natural beige fiber weave texture with visible crosshatch pattern, reinforced tan leather handles visible on both sides, soft natural window light casting gentle shadows to the lower right, styled with a small dried pampas grass arrangement peeking from the top opening">
+</div>
+<div class="hero-content">
+<div class="breadcrumb">Home &gt; Living &gt; Handwoven Sisal Storage Basket</div>
+<h1 class="product-title">Handwoven Sisal Storage Basket</h1>
+<div class="rating">
+<span class="stars">★★★★★</span>
+<a href="#reviews">(127 reviews)</a>
+</div>
+<div class="price-block">
+<div class="original-price">$249.99</div>
+<div class="sale-row">
+<span class="sale-price">$199.99</span>
+<span class="save-badge">Save 20%</span>
+</div>
+</div>
+<p class="short-desc">Each basket is meticulously handwoven by skilled artisans using sustainably harvested sisal fiber, creating a timeless piece that brings warmth and organic texture to any room in your home.</p>
+
+<div class="selector-label">Color</div>
+<div class="color-swatches">
+<div class="swatch swatch-beige active" data-color="Natural Beige" title="Natural Beige"></div>
+<div class="swatch swatch-sage" data-color="Sage Green" title="Sage Green"></div>
+<div class="swatch swatch-terra" data-color="Warm Terracotta" title="Warm Terracotta"></div>
+</div>
+
+<div class="selector-label">Size</div>
+<div class="size-options">
+<button class="size-btn" data-size="Small">Small</button>
+<button class="size-btn active" data-size="Medium">Medium</button>
+<button class="size-btn" data-size="Large">Large</button>
+</div>
+
+<div class="selector-label">Quantity</div>
+<div class="qty-selector">
+<button class="qty-btn" id="qtyMinus">−</button>
+<input type="number" class="qty-input" id="qtyInput" value="1" min="1" max="10">
+<button class="qty-btn" id="qtyPlus">+</button>
+</div>
+
+<div class="cta-group">
+<button class="btn-cart">Add to Cart</button>
+<button class="btn-now">Buy Now</button>
+</div>
+
+<div class="trust-badges">
+<div class="trust-item">
+<svg viewBox="0 0 24 24"><path d="M5 12h14M5 12l4-4M5 12l4 4M19 12l-4-4M19 12l-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>Free Shipping</span>
+</div>
+<div class="trust-item">
+<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM12 8v4l3 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>30-Day Returns</span>
+</div>
+<div class="trust-item">
+<svg viewBox="0 0 24 24"><path d="M12 2L3 7v6c0 5.25 3.75 10.14 9 11.25C17.25 23.14 21 18.25 21 13V7l-9-5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>Sustainably Made</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="features">
+<div class="container">
+<h2 class="section-heading">Crafted with Care</h2>
+<div class="features-grid">
+<div class="feature-card">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<h4>Handwoven Artisan Craft</h4>
+<p>Each piece is woven by hand over 3 days by master craftspeople using traditional techniques passed through generations.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24"><path d="M12 22c4-4 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8 8 12z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3"/></svg>
+</div>
+<h4>100% Natural Sisal Fiber</h4>
+<p>Sourced from sustainably managed agave plantations, our sisal is biodegradable and naturally durable.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24"><path d="M4 20h16M6 16l2-12h8l2 12M9 8h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<h4>Reinforced Leather Handles</h4>
+<p>Vegetable-tanned leather handles are riveted securely for lasting strength and an elevated finish.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+</div>
+<h4>Multi-Purpose Design</h4>
+<p>Perfect for blankets, toys, laundry, or as a striking planter cover — adapts beautifully to any need.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="accordion-section">
+<div class="container">
+<div class="accordion">
+<div class="accordion-item active">
+<div class="accordion-header">
+<span>Description</span>
+<svg class="accordion-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+</div>
+<div class="accordion-body">
+<div class="accordion-content">
+<p>Born from a collaboration with a women's weaving cooperative in coastal Kenya, the Handwoven Sisal Storage Basket celebrates the beauty of imperfection and the art of slow making. Each basket takes approximately three days to complete, with artisans hand-twisting and coiling sustainably harvested sisal fiber into the distinctive spiral pattern that defines the TERRA collection.</p>
+<br>
+<p>The natural variations in fiber color and weave density mean no two baskets are exactly alike — each carries the subtle signature of its maker. Over time, the sisal softens and develops a gentle patina that only enhances its character. Whether used to corral throw blankets in the living room, organize toys in a child's space, or serve as a sculptural planter cover, this basket brings an unmistakable warmth and tactile richness to your home.</p>
+</div>
+</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-header">
+<span>Materials & Dimensions</span>
+<svg class="accordion-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+</div>
+<div class="accordion-body">
+<div class="accordion-content">
+<p><strong>Materials:</strong> 100% natural sisal fiber, vegetable-tanned leather handles, cotton lining (interior).</p>
+<br>
+<p><strong>Care:</strong> Spot clean with damp cloth. Avoid prolonged exposure to direct sunlight. Shake out debris regularly. Do not machine wash.</p>
+<table>
+<tr><td>Small</td><td>12" W × 10" H</td></tr>
+<tr><td>Medium</td><td>16" W × 14" H</td></tr>
+<tr><td>Large</td><td>20" W × 18" H</td></tr>
+<tr><td>Weight</td><td>1.8 – 3.2 lbs depending on size</td></tr>
+</table>
+</div>
+</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-header">
+<span>Shipping & Returns</span>
+<svg class="accordion-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+</div>
+<div class="accordion-body">
+<div class="accordion-content">
+<p><strong>Shipping:</strong> Free standard shipping on all orders over $75. Orders ship within 1–2 business days. Standard delivery takes 5–7 business days. Express shipping available at checkout.</p>
+<br>
+<p><strong>Returns:</strong> We offer a 30-day return policy for all unworn, unused items in original packaging. Return shipping is complimentary for domestic orders. Items must be in resalable condition. Please allow 5–7 business days for refund processing after we receive your return.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="gallery">
+<div class="container">
+<h2 class="section-heading">Styled in Your Space</h2>
+<div class="gallery-grid">
+<div class="gallery-item">
+<img src="assets/gallery_1.png" alt="Handwoven sisal basket placed on a light oak hardwood floor beside a cream linen sofa, containing folded ivory throw blankets, warm afternoon sunlight streaming through sheer curtains creating soft directional shadows across the basket's textured weave surface">
+</div>
+<div class="gallery-item">
+<img src="assets/gallery_2.png" alt="Top-down overhead view of a medium sisal storage basket on a white marble countertop holding rolled white towels and a small ceramic soap dish, styled in a minimalist Scandinavian bathroom with matte black fixtures visible in the blurred background">
+</div>
+<div class="gallery-item">
+<img src="assets/gallery_3.png" alt="Large handwoven sisal basket used as a planter cover containing a lush green fiddle leaf fig plant, positioned in the corner of a bright living room with white walls, a woven jute rug beneath, and natural rattan furniture accents creating a cohesive boho-natural aesthetic">
+</div>
+<div class="gallery-item">
+<img src="assets/gallery_4.png" alt="Close-up detail shot at a 45-degree angle showing the intricate crosshatch weave pattern of the sisal fiber and the reinforced vegetable-tanned leather handle attachment point, shallow depth of field with the basket resting on a rustic reclaimed wood surface with dried eucalyptus sprigs">
+</div>
+</div>
+</div>
+</section>
+
+<section class="testimonials" id="reviews">
+<div class="container">
+<h2 class="section-heading">What Our Customers Say</h2>
+<div class="testimonials-grid">
+<div class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<div class="testimonial-text">
+<span class="review-full">Absolutely stunning quality. The weave is tight and even, the leather handles are beautifully finished, and it looks even better in person than in the photos. I bought the medium size for our living room blankets and it's perfect.</span>
+</div>
+<div class="testimonial-name">Sarah M.</div>
+<div class="testimonial-date">November 12, 2024</div>
+</div>
+<div class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<div class="testimonial-text">
+<span class="review-full">I've purchased many storage baskets over the years but nothing compares to this. The natural sisal has such a wonderful texture and smell — you can tell it's genuinely handmade. Worth every penny and I'm already eyeing the large size.</span>
+</div>
+<div class="testimonial-name">James K.</div>
+<div class="testimonial-date">October 28, 2024</div>
+</div>
+<div class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<div class="testimonial-text">
+<span class="review-full">Bought this as a gift for my mother who appreciates artisan crafts. She was thrilled. The packaging was also beautifully done with a handwritten note about the cooperative that made it. Such a thoughtful brand experience from start to finish. The basket itself is sturdy yet lightweight and the sage green color is gorgeous.</span>
+</div>
+<div class="testimonial-name">Elena R.</div>
+<div class="testimonial-date">October 15, 2024</div>
+</div>
+<div class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<div class="testimonial-text">
+<span class="review-full">Perfect for organizing our nursery. It holds all the baby toys beautifully and adds such a warm natural element to the room. Easy to clean too — just shake it out. Highly recommend for any parent looking for stylish storage solutions that are also safe and non-toxic.</span>
+</div>
+<div class="testimonial-name">David & Priya T.</div>
+<div class="testimonial-date">September 30, 2024</div>
+</div>
+<div class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<div class="testimonial-text">
+<span class="review-full">The craftsmanship is exceptional. You can see the care in every row of weaving. I use it as a planter cover for my monstera and it elevates the whole corner of my apartment. Guests always ask where I got it.</span>
+</div>
+<div class="testimonial-name">Michelle L.</div>
+<div class="testimonial-date">September 18, 2024</div>
+</div>
+<div class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<div class="testimonial-text">
+<span class="review-full">Finally a storage solution that doesn't look like storage. This basket is genuinely beautiful furniture. The terracotta color is rich and warm, and it pairs perfectly with my mid-century modern pieces. Fast shipping and excellent customer service when I had a question about sizing. Will definitely be a repeat customer.</span>
+</div>
+<div class="testimonial-name">Robert A.</div>
+<div class="testimonial-date">September 2, 2024</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="newsletter">
+<div class="container">
+<div class="newsletter-inner">
+<h2>Join Our Community</h2>
+<p>Be the first to know about new collections, sustainability stories, and exclusive offers. We share thoughtfully, never more than twice a month.</p>
+<form class="newsletter-form" onsubmit="event.preventDefault()">
+<input type="email" placeholder="Your email address" required>
+<button type="submit">Subscribe</button>
+</form>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<div class="footer-brand">TERRA</div>
+<p class="footer-about">Rooted in nature, crafted by hand. We partner with artisan communities worldwide to bring you timeless home goods made with integrity and care for the planet.</p>
+</div>
+<div class="footer-col">
+<h4>Shop</h4>
+<ul>
+<li><a href="#">All Products</a></li>
+<li><a href="#">Baskets</a></li>
+<li><a href="#">Textiles</a></li>
+<li><a href="#">Ceramics</a></li>
+<li><a href="#">New Arrivals</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Company</h4>
+<ul>
+<li><a href="#">Our Story</a></li>
+<li><a href="#">Artisan Partners</a></li>
+<li><a href="#">Sustainability</a></li>
+<li><a href="#">Journal</a></li>
+<li><a href="#">Careers</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Connect</h4>
+<ul>
+<li><a href="#">Contact Us</a></li>
+<li><a href="#">FAQ</a></li>
+</ul>
+<div class="social-icons">
+<a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
+<a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.08 2.46 7.58 5.97 9.12-.08-.72-.15-1.82.03-2.6.17-.72 1.09-4.63 1.09-4.63s-.28-.56-.28-1.38c0-1.29.75-2.26 1.68-2.26.79 0 1.18.6 1.18 1.31 0 .8-.51 1.99-.77 3.1-.22.92.46 1.67 1.37 1.67 1.65 0 2.91-1.74 2.91-4.24 0-2.22-1.59-3.77-3.87-3.77-2.64 0-4.19 1.98-4.19 4.02 0 .8.3 1.65.68 2.11.08.09.09.17.07.26-.07.29-.23.92-.26 1.05-.04.17-.13.2-.31.12-1.15-.54-1.87-2.22-1.87-3.58 0-2.92 2.12-5.6 6.11-5.6 3.21 0 5.71 2.29 5.71 5.35 0 3.19-2.01 5.76-4.8 5.76-.94 0-1.82-.49-2.12-1.07l-.58 2.21c-.21.81-.78 1.82-1.16 2.44.87.27 1.79.41 2.75.41 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg></a>
+<a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2024 TERRA. All rights reserved.</p>
+<div class="payment-icons">
+<span>Visa</span>
+<span>Mastercard</span>
+<span>Amex</span>
+<span>PayPal</span>
+</div>
+</div>
+</div>
+</footer>
+
+<script>
+// Sticky header
+const header = document.getElementById('mainHeader');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Accordion
+document.querySelectorAll('.accordion-header').forEach(h => {
+  h.addEventListener('click', () => {
+    const item = h.parentElement;
+    const body = item.querySelector('.accordion-body');
+    const content = body.querySelector('.accordion-content');
+    if (item.classList.contains('active')) {
+      item.classList.remove('active');
+      body.style.maxHeight = '0';
+    } else {
+      document.querySelectorAll('.accordion-item').forEach(i => {
+        i.classList.remove('active');
+        i.querySelector('.accordion-body').style.maxHeight = '0';
+      });
+      item.classList.add('active');
+      body.style.maxHeight = content.scrollHeight + 'px';
+    }
+  });
+});
+// Init first accordion
+(function(){
+  const first = document.querySelector('.accordion-item.active .accordion-body');
+  if(first) first.style.maxHeight = first.querySelector('.accordion-content').scrollHeight + 'px';
+})();
+
+// Quantity
+const qtyInput = document.getElementById('qtyInput');
+document.getElementById('qtyMinus').addEventListener('click', () => {
+  let v = parseInt(qtyInput.value) || 1;
+  if (v > 1) qtyInput.value = v - 1;
+});
+document.getElementById('qtyPlus').addEventListener('click', () => {
+  let v = parseInt(qtyInput.value) || 1;
+  if (v < 10) qtyInput.value = v + 1;
+});
+
+// Color swatches
+document.querySelectorAll('.swatch').forEach(s => {
+  s.addEventListener('click', () => {
+    document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
+    s.classList.add('active');
+  });
+});
+
+// Size buttons
+document.querySelectorAll('.size-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.size-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+  });
+});
+
+// Review truncation
+document.querySelectorAll('.review-full').forEach(el => {
+  const text = el.textContent;
+  if (text.length > 150) {
+    const short = text.substring(0, 150) + '...';
+    el.textContent = short;
+    const btn = document.createElement('button');
+    btn.className = 'read-more';
+    btn.textContent = 'Read more';
+    btn.addEventListener('click', () => {
+      if (btn.textContent === 'Read more') {
+        el.textContent = text;
+        btn.textContent = 'Show less';
+      } else {
+        el.textContent = short;
+        btn.textContent = 'Read more';
+      }
+    });
+    el.parentNode.insertBefore(btn, el.nextSibling);
+  }
+});
+</script>
+</body>
+</html>

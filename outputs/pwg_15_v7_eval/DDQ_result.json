@@ -1,0 +1,21 @@
+{
+    "average_score": 9.5,
+    "detailed_scores": [
+        {
+            "index": 10,
+            "score": 9,
+            "design_goal_score": 3,
+            "conflict_resolution_score": 2,
+            "adaptive_design_score": 4,
+            "reasoning": "The design perfectly captures the 'urban streetwear' vibe using a dark theme, bold red accents, and heavy, edgy typography (Anton/Oswald). For conflict resolution, it employs a sticky gallery on desktop and a fixed CTA bar on mobile to keep actions accessible; however, it misses a perfect score because the mobile gallery uses a stacked thumbnail grid instead of a space-saving swipeable carousel to truly minimize scrolling. The adaptive design is excellent, correctly identifying the product as 'premium streetwear' and applying a sleek, high-contrast, structured layout that elevates the basic t-shirt."
+        },
+        {
+            "index": 11,
+            "score": 10,
+            "design_goal_score": 3,
+            "conflict_resolution_score": 3,
+            "adaptive_design_score": 4,
+            "reasoning": "The design perfectly achieves the 'natural and authentic' goal through an earthy color palette (olive greens, warm beiges) and a fitting typography pairing (Playfair Display and Inter). It successfully balances comprehensive information with minimalism by utilizing clean grids, card layouts, and generous whitespace to organize specs, features, and reviews without clutter. Finally, the design accurately adapts to the 'eco-friendly natural' product characteristic, applying appropriate visual treatments like soft borders and organic colors that match the artisan basket theme."
+        }
+    ]
+}

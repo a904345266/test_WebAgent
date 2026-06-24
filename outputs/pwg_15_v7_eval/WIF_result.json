@@ -1,0 +1,42 @@
+{
+    "average_score": 0.6166666666666667,
+    "by_type": {
+        "precise_visual": 3.0,
+        "compound": 3.0,
+        "conditional": 2.0,
+        "cross_element": 1.0,
+        "image_text_coherence": 2.0
+    },
+    "detailed_scores": [
+        {
+            "index": 10,
+            "overall": 0.8666666666666667,
+            "hard_check_accuracy": 1.0,
+            "hard_difficulty_avg_0_3": 2.2,
+            "by_type_avg": {
+                "precise_visual": 3.0,
+                "compound": 3.0,
+                "conditional": 2.0,
+                "cross_element": 2.0,
+                "image_text_coherence": 1.0
+            },
+            "yesno_count": 1,
+            "score_0_3_count": 5
+        },
+        {
+            "index": 11,
+            "overall": 0.36666666666666664,
+            "hard_check_accuracy": 0.0,
+            "hard_difficulty_avg_0_3": 2.2,
+            "by_type_avg": {
+                "precise_visual": 3.0,
+                "compound": 3.0,
+                "conditional": 2.0,
+                "cross_element": 0.0,
+                "image_text_coherence": 3.0
+            },
+            "yesno_count": 1,
+            "score_0_3_count": 5
+        }
+    ]
+}

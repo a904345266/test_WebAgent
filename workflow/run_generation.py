@@ -2,6 +2,7 @@ import os
 import sys
 import json
 import yaml
+import shutil
 import argparse
 from pathlib import Path
 
@@ -14,9 +15,11 @@ if REPO_ROOT not in sys.path:
 from planner import GenerationManager
 from planner.config import API_CONFIG
 
-def _load_jsonl_inputs(path: str) -> list[str]:
+def _load_jsonl_inputs(path: str):
+    """Load JSONL inputs, returning prompts, file_ids, and source_image paths."""
     out: list[str] = []
     file_ids = []
+    source_images = []
     with open(path, "r", encoding="utf-8") as f:
         for line in f:
             if not line.strip():
@@ -24,7 +27,38 @@ def _load_jsonl_inputs(path: str) -> list[str]:
             obj = json.loads(line)
             out.append(str(obj.get("input", obj.get("instruction", ""))).strip())
             file_ids.append(str(obj.get("file_id", obj.get("id", ""))).strip())
-    return out, file_ids
+            source_images.append(str(obj.get("source_image", "")).strip())
+    return out, file_ids, source_images
+
+
+def _copy_source_images(save_dir: str, file_ids: list[str], source_images: list[str]):
+    """Copy source product images into each project's source_images/ directory.
+
+    Source images are located under ProductWebGen-main/source_images/ relative
+    to the MM-WebAgent repo root.  Each project directory gets its own
+    source_images/ subdirectory so that HTML <img src="source_images/xx.jpg">
+    references resolve correctly.
+    """
+    repo_root = Path(__file__).resolve().parents[1]
+    pwg_source_root = repo_root.parent / "ProductWebGen-main" / "source_images"
+    copied = 0
+    for fid, src_rel in zip(file_ids, source_images):
+        if not src_rel:
+            continue
+        # src_rel looks like "source_images/10.jpg"
+        src_filename = os.path.basename(src_rel)
+        src_path = pwg_source_root / src_filename
+        if not src_path.exists():
+            print(f"  [WARN] Source image not found: {src_path}")
+            continue
+        dst_dir = Path(save_dir) / fid / "source_images"
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        dst_path = dst_dir / src_filename
+        if not dst_path.exists():
+            shutil.copy2(src_path, dst_path)
+            copied += 1
+            print(f"  [source] {fid}: copied {src_filename} -> {dst_path}")
+    print(f"[source] Copied {copied} source image(s)")
 
 
 def main() -> None:
@@ -65,7 +99,7 @@ def main() -> None:
         api_config = API_CONFIG
 
     data_path = str(Path(args.data_path).expanduser())
-    user_prompts, loaded_filed_ids = _load_jsonl_inputs(data_path)
+    user_prompts, loaded_filed_ids, source_images = _load_jsonl_inputs(data_path)
     if loaded_filed_ids and loaded_filed_ids[0]:
         print(f"[data] Loaded {len(loaded_filed_ids)} cases from {data_path}")
         file_ids = loaded_filed_ids
@@ -119,6 +153,10 @@ def main() -> None:
     manager._summerize_task_queue()
     manager.run_all_tasks()
     print(f"[done] Generation finished. Outputs saved under {args.save_dir}")
+
+    # --- Post-generation: copy source product images ---
+    print(f"\n[source] Copying source product images...")
+    _copy_source_images(args.save_dir, file_ids, source_images)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,36 @@
+{
+    "average_score": 1.0,
+    "by_type": {
+        "precise_visual": 3.0,
+        "compound": 3.0,
+        "conditional": 3.0
+    },
+    "detailed_scores": [
+        {
+            "index": 10,
+            "overall": 1.0,
+            "hard_check_accuracy": 1.0,
+            "hard_difficulty_avg_0_3": 3.0,
+            "by_type_avg": {
+                "precise_visual": 3.0,
+                "compound": 3.0,
+                "conditional": 3.0
+            },
+            "yesno_count": 1,
+            "score_0_3_count": 3
+        },
+        {
+            "index": 11,
+            "overall": 1.0,
+            "hard_check_accuracy": 1.0,
+            "hard_difficulty_avg_0_3": 3.0,
+            "by_type_avg": {
+                "precise_visual": 3.0,
+                "compound": 3.0,
+                "conditional": 3.0
+            },
+            "yesno_count": 1,
+            "score_0_3_count": 3
+        }
+    ]
+}

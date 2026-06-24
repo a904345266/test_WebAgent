@@ -1,0 +1,155 @@
+{
+  "10": {
+    "index": 10,
+    "timestamp": "2026-06-24T13:37:36.168094",
+    "wca": 6,
+    "wdq": {
+      "average_score": 5.0,
+      "sub_scores": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "wif": {
+      "overall": 1.0,
+      "hard_check_accuracy": 1.0,
+      "hard_difficulty_avg_0_3": 3.0,
+      "by_type_avg": {
+        "precise_visual": 3.0,
+        "compound": 3.0,
+        "conditional": 3.0
+      },
+      "yesno_details": [
+        {
+          "instruction": "\"LHHOMME Classic Comfort Tee\" is prominently displayed in the main product showcase.",
+          "type": "hard_check",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score_0_3_details": [
+        {
+          "instruction": "The 'Add to Cart' button uses solid red #c0392b, 16px white bold text, 12px 28px padding, 8px border-radius, hover darkens to #a93226 and scales to 1.02x with 0.2s ease transition.",
+          "type": "precise_visual",
+          "score": 3,
+          "max_score": 3,
+          "raw": "3\n\n"
+        },
+        {
+          "instruction": "The header is fixed at top, 64px tall, rgba(255,255,255,0.95) background with backdrop-filter blur(10px), flex layout with logo left and nav right, 1px bottom border #e0e0e0.",
+          "type": "compound",
+          "score": 3,
+          "max_score": 3,
+          "raw": "3"
+        },
+        {
+          "instruction": "At viewport <=768px, the two-column product layout collapses to single column. If the product has more than 3 color options, display them as clickable swatches instead of a dropdown.",
+          "type": "conditional",
+          "score": 3,
+          "max_score": 3,
+          "raw": "3"
+        }
+      ]
+    },
+    "vcif": {
+      "score": 8,
+      "type": "model",
+      "instruction": "For every image in the series, the exact same photo-realistic model is featured, and each image shares an identical background featuring a dark wooden room divider, an antique-style table with a lamp, and a brown upholstered chair."
+    },
+    "ipq": {
+      "average_score": 5.5,
+      "per_image_scores": [
+        6,
+        6,
+        10,
+        0
+      ]
+    },
+    "ddq": {
+      "score": 10,
+      "design_goal_score": 3,
+      "conflict_resolution_score": 3,
+      "adaptive_design_score": 4,
+      "reasoning": "The design perfectly achieves the 'urban streetwear' goal using a dark theme with neon accents, heavy Impact typography, and a glitch animation. It resolves the mobile scroll conflict by bounding the mobile hero image to 60vh and utilizing a horizontal scroll for thumbnails, balancing visual impact with information density. It correctly identifies the T-shirt as 'premium designer' streetwear (evidenced by the $89 price tag and premium copy) and applies high-end interactions like glassmorphism and parallax scrolling to match the product's personality."
+    }
+  },
+  "11": {
+    "index": 11,
+    "timestamp": "2026-06-24T13:40:48.981404",
+    "wca": 2,
+    "wdq": {
+      "average_score": 5.0,
+      "sub_scores": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "wif": {
+      "overall": 1.0,
+      "hard_check_accuracy": 1.0,
+      "hard_difficulty_avg_0_3": 3.0,
+      "by_type_avg": {
+        "precise_visual": 3.0,
+        "compound": 3.0,
+        "conditional": 3.0
+      },
+      "yesno_details": [
+        {
+          "instruction": "The product details section quotes the text \"$199.99\" as the product price.",
+          "type": "hard_check",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score_0_3_details": [
+        {
+          "instruction": "The price text \"$199.99\" uses 28px Playfair Display font, color #2c3e50, with a 14px strikethrough original price in #999 above it and 8px margin between them.",
+          "type": "precise_visual",
+          "score": 3,
+          "max_score": 3,
+          "raw": "3"
+        },
+        {
+          "instruction": "The testimonials section is a 3-column grid with 24px gap, each card has 20px padding, 12px border-radius, 1px solid #e8e8e8 border, and a 4px left accent border in #4a90d9.",
+          "type": "compound",
+          "score": 3,
+          "max_score": 3,
+          "raw": "3"
+        },
+        {
+          "instruction": "At viewport <=768px, the testimonials grid becomes a single column. When a review exceeds 150 characters, truncate with \"...\" and add a \"Read more\" expandable link.",
+          "type": "conditional",
+          "score": 3,
+          "max_score": 3,
+          "raw": "3"
+        }
+      ]
+    },
+    "vcif": {
+      "score": 0,
+      "type": "background",
+      "instruction": "Across all images, the product is consistently placed on a woven, coarse sisal rug in a natural beige tone, with a portion of a tufted, vibrant olive green sofa visible and out of focus in the background."
+    },
+    "ipq": {
+      "average_score": 9.0,
+      "per_image_scores": [
+        10,
+        7,
+        10
+      ]
+    },
+    "ddq": {
+      "score": 6,
+      "design_goal_score": 3,
+      "conflict_resolution_score": 3,
+      "adaptive_design_score": 0,
+      "reasoning": "The design successfully achieves the 'natural and authentic' aesthetic through earthy colors, elegant serif typography, and generous spacing. It also effectively balances the need for comprehensive information with a minimalist look by utilizing progressive disclosure (accordions) and clean grid layouts. However, the agent completely failed to analyze the actual product in the provided image (a digital camera) and instead hallucinated a completely different product (a handwoven sisal basket), resulting in a total failure in adaptive design matching."
+    }
+  }
+}
