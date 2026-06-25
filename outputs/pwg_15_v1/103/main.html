@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Rhythm & Grace Latin Dance Dress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    color: #333;
+    background: #FFFFFF;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+  a { text-decoration: none; color: inherit; }
+
+  /* Header */
+  header {
+    background: #4A2C7A;
+    color: #FFFFFF;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+  }
+  nav a {
+    color: #FFFFFF;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: #E6E0F3; }
+
+  /* Hero / Product */
+  .product-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    padding: 70px 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .product-image img {
+    width: 500px;
+    height: 650px;
+    object-fit: cover;
+    border: 4px solid #E6E0F3;
+    box-shadow: 0 10px 30px rgba(74, 44, 122, 0.15);
+    border-radius: 4px;
+  }
+  .product-details h1 {
+    font-size: 2.6rem;
+    color: #4A2C7A;
+    margin-bottom: 15px;
+    line-height: 1.2;
+  }
+  .price {
+    font-size: 1.8rem;
+    color: #4A2C7A;
+    background: #E6E0F3;
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    font-weight: 600;
+  }
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: #4A2C7A;
+  }
+  .stars { color: #e0b000; font-size: 1.1rem; }
+  .rating-text { font-size: 0.9rem; color: #666; }
+  .description {
+    font-size: 0.98rem;
+    color: #555;
+    margin-bottom: 25px;
+    line-height: 1.7;
+  }
+  .selector-label {
+    font-weight: 600;
+    color: #4A2C7A;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+  }
+  .color-selector { margin-bottom: 20px; }
+  .color-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 2px solid #4A2C7A;
+    border-radius: 4px;
+    background: #E6E0F3;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .color-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(#222 0 25%, #d4a017 0 50%) 50% / 8px 8px;
+    border: 1px solid #4A2C7A;
+  }
+  .size-selector { margin-bottom: 25px; }
+  .size-buttons {
+    display: flex;
+    gap: 10px;
+  }
+  .size-btn {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #4A2C7A;
+    background: #FFFFFF;
+    color: #4A2C7A;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .size-btn:hover, .size-btn.active {
+    background: #4A2C7A;
+    color: #FFFFFF;
+  }
+  .cta-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+  .btn {
+    padding: 14px 30px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .btn-primary {
+    background: #4A2C7A;
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: #3a2260; }
+  .btn-secondary {
+    background: #E6E0F3;
+    color: #4A2C7A;
+  }
+  .btn-secondary:hover { background: #d4c9e8; }
+  .features-row {
+    display: flex;
+    gap: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #E6E0F3;
+  }
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #4A2C7A;
+    font-weight: 500;
+  }
+  .feature-icon { font-size: 1.3rem; }
+
+  /* Gallery */
+  .gallery-section {
+    background: #E6E0F3;
+    padding: 80px 60px;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 2.4rem;
+    color: #4A2C7A;
+    margin-bottom: 50px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .gallery-card {
+    background: #FFFFFF;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(74, 44, 122, 0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .gallery-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(74, 44, 122, 0.25);
+  }
+  .gallery-card img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+  }
+  .gallery-caption {
+    padding: 18px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: #4A2C7A;
+    font-weight: 600;
+  }
+
+  /* Features */
+  .features-section {
+    padding: 80px 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .feature-card {
+    text-align: center;
+    padding: 40px 25px;
+    border: 1px solid #E6E0F3;
+    border-radius: 8px;
+    transition: all 0.3s;
+  }
+  .feature-card:hover {
+    border-color: #4A2C7A;
+    box-shadow: 0 8px 20px rgba(74, 44, 122, 0.1);
+  }
+  .feature-emoji {
+    font-size: 3rem;
+    margin-bottom: 15px;
+  }
+  .feature-card h3 {
+    color: #4A2C7A;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+  }
+  .feature-card p {
+    color: #666;
+    font-size: 0.95rem;
+  }
+
+  /* Reviews */
+  .reviews-section {
+    background: #FFFFFF;
+    padding: 80px 60px;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .review-card {
+    background: #E6E0F3;
+    padding: 30px;
+    border-radius: 8px;
+  }
+  .reviewer {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    color: #4A2C7A;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .review-stars {
+    color: #e0b000;
+    margin-bottom: 12px;
+  }
+  .review-text {
+    color: #444;
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+
+  /* Footer */
+  footer {
+    background: #4A2C7A;
+    color: #FFFFFF;
+    padding: 50px 60px 25px;
+  }
+  .footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    max-width: 1300px;
+    margin: 0 auto 30px;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .footer-col h4 {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+  }
+  .footer-col ul {
+    list-style: none;
+  }
+  .footer-col li {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+  }
+  .footer-col a:hover { color: #E6E0F3; }
+  .copyright {
+    text-align: center;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-size: 0.85rem;
+    color: #E6E0F3;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Rhythm & Grace</div>
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Collection</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="product-section">
+  <div class="product-image">
+    <img src="source_images/103.jpg" alt="Full-length front view of the Rhythm & Grace Latin dance dress featuring a bold leopard-print velvet fabric in deep black and golden-brown tones, with a halter neckline tied at the back, 3/4 fitted sleeves, and an asymmetrical hemline that falls shorter on one side, showcasing the dancer's legs in a dramatic pose against a clean studio background, highlighting the rich texture and luxurious sheen of the velvet material.">
+  </div>
+  <div class="product-details">
+    <h1>The 'Rhythm & Grace' Latin Dance Dress</h1>
+    <div class="price">$189.00</div>
+    <div class="rating">
+      <span class="stars">★★★★★</span>
+      <span class="rating-text">4.8 / 5 (127 reviews)</span>
+    </div>
+    <p class="description">
+      Command the dance floor with the 'Rhythm & Grace' Latin Dance Dress — a stunning leopard-print velvet wrap dress designed for movement, drama, and unforgettable presence. Featuring a sultry halter neckline that elegantly frames the shoulders, 3/4 fitted sleeves that move fluidly with every step, and a bold asymmetrical hemline that creates dynamic silhouettes as you spin. Crafted from premium velvet that catches the light with every motion, this dress blends fierce style with dance-ready comfort.
+    </p>
+
+    <div class="color-selector">
+      <div class="selector-label">Color: Leopard Black</div>
+      <div class="color-option">
+        <span class="color-swatch"></span>
+        <span>Leopard Black</span>
+      </div>
+    </div>
+
+    <div class="size-selector">
+      <div class="selector-label">Size</div>
+      <div class="size-buttons">
+        <button class="size-btn">XS</button>
+        <button class="size-btn active">S</button>
+        <button class="size-btn">M</button>
+        <button class="size-btn">L</button>
+        <button class="size-btn">XL</button>
+      </div>
+    </div>
+
+    <div class="cta-buttons">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-secondary">Buy Now</button>
+    </div>
+
+    <div class="features-row">
+      <div class="feature-item"><span class="feature-icon">🚚</span> Free Shipping</div>
+      <div class="feature-item"><span class="feature-icon">↩️</span> 30-Day Returns</div>
+      <div class="feature-item"><span class="feature-icon">✨</span> Premium Quality</div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <h2 class="section-title">See It In Motion</h2>
+  <div class="gallery-grid">
+    <div class="gallery-card">
+      <img src="assets/gallery_spin.png" alt="Dynamic side-angle capture of the leopard-print velvet Latin dance dress mid-spin, the asymmetrical hemline fanning outward in a sweeping arc, the halter neckline and 3/4 sleeves flowing with centrifugal motion, golden-brown leopard spots catching stage lighting against a blurred ballroom floor.">
+      <div class="gallery-caption">The Spin</div>
+    </div>
+    <div class="gallery-card">
+      <img src="assets/gallery_dramatic.png" alt="Dramatic full-body pose of the dancer wearing the Rhythm & Grace Latin dress, arms extended in a classic Latin stance, the deep black velvet fabric with golden leopard print catching rim lighting, the asymmetrical hemline creating a striking diagonal line, photographed from a low angle against a dark studio backdrop.">
+      <div class="gallery-caption">The Dramatic Pose</div>
+    </div>
+    <div class="gallery-card">
+      <img src="assets/gallery_detail.png" alt="Extreme close-up macro shot of the leopard-print velvet fabric detailing the rich texture of the deep black velvet base with intricate golden-brown rosette patterns, visible halter neckline stitching, and the luxurious sheen of the material under soft directional lighting.">
+      <div class="gallery-caption">Texture & Detail</div>
+    </div>
+    <div class="gallery-card">
+      <img src="assets/gallery_movement.png" alt="Action shot of the Latin dance dress captured during fluid movement, the 3/4 sleeves trailing gracefully behind, the leopard-print velvet catching motion blur, the asymmetrical hemline in mid-flow revealing the dynamic cut of the garment, photographed in a sunlit dance studio with warm ambient tones.">
+      <div class="gallery-caption">In Motion</div>
+    </div>
+  </div>
+</section>
+
+<section class="features-section">
+  <h2 class="section-title">Why You'll Love It</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-emoji">💎</div>
+      <h3>Premium Velvet Fabric</h3>
+      <p>Luxuriously soft velvet that catches the light beautifully, offering both elegance and durability for every performance.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-emoji">✂️</div>
+      <h3>Asymmetrical Design</h3>
+      <p>A striking hemline that creates movement and drama, making every step and turn a visual statement on the dance floor.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-emoji">💃</div>
+      <h3>Dance-Ready Fit</h3>
+      <p>Tailored for freedom of movement with a flattering silhouette that stays secure through spins, dips, and every Latin rhythm.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews-section">
+  <h2 class="section-title">What Dancers Are Saying</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="reviewer">Isabella M.</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Absolutely stunning! The velvet catches the stage lights perfectly and the fit is incredible for Latin competitions. I've received so many compliments."</p>
+    </div>
+    <div class="review-card">
+      <div class="reviewer">Sofia R.</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The asymmetrical hemline creates such beautiful movement when I dance. The quality is exceptional — worth every penny."</p>
+    </div>
+    <div class="review-card">
+      <div class="reviewer">Camila T.</div>
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"Gorgeous dress! The leopard print is bold and elegant. Runs slightly small, so I'd recommend sizing up. The velvet is so luxurious."</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-col">
+      <div class="footer-brand">Rhythm & Grace</div>
+      <p>Elegant dancewear crafted for performers who move with passion and style.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Collection</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Best Sellers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">© 2025 Rhythm & Grace. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

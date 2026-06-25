@@ -108,6 +108,7 @@ def main() -> None:
 
     user_prompts = user_prompts[args.start_idx :]
     file_ids = file_ids[args.start_idx :]
+    source_images = source_images[args.start_idx :]
 
     if args.eval_ids is not None:
         with open(args.eval_ids, "r") as f:
@@ -126,8 +127,21 @@ def main() -> None:
     if args.limit is not None:
         user_prompts = user_prompts[: args.limit]
         file_ids = file_ids[: args.limit]
+        source_images = source_images[: args.limit]
     if not user_prompts:
         raise SystemExit(f"No prompts loaded from {data_path}")
+
+    # Resolve source image paths to absolute paths for multimodal planner
+    repo_root = Path(__file__).resolve().parents[1]
+    pwg_source_root = repo_root.parent / "ProductWebGen-main" / "source_images"
+    resolved_source_images = []
+    for src_rel in source_images:
+        if src_rel:
+            src_filename = os.path.basename(src_rel)
+            abs_path = str(pwg_source_root / src_filename)
+            resolved_source_images.append(abs_path if os.path.exists(abs_path) else None)
+        else:
+            resolved_source_images.append(None)
 
     print(
         f"[run] Starting generation for {len(user_prompts)} case(s) "
@@ -138,6 +152,7 @@ def main() -> None:
         save_dir=args.save_dir,
         user_prompts=user_prompts,
         file_ids=file_ids,
+        source_images=resolved_source_images,
         api_config=api_config,
         main_name=args.main_name,
         planner_api_model=args.planner_model,

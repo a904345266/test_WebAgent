@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML page for a tablet case product called 'GuardianGrip Elite Tablet Case'. The page must contain EXACTLY five <img> tags total: one for source_images/21.jpg and four for additional showcase images (assets/gallery_kickstand.png, assets/gallery_corner_protection.png, assets/gallery_slim_profile.png, assets/gallery_texture.png). Every <img> tag MUST include an exceptionally detailed alt attribute describing the product's appearance, texture, color, angle, and context. A solid white circular icon must be consistently placed in the top-right corner of all images.\n\nDESIGN: Minimalist, professional, sophisticated. Navy blue (#1a237e) and gold (#d4af37) color palette. Clean sans-serif typography (system fonts: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto). The product is a rugged-yet-sleek blue tablet case with kickstand, corner protection, and textured back.\n\nLAYOUT SECTIONS:\n1. HEADER: Flex container, 24px padding, navy blue (#1a237e) background, logo text 'GuardianGrip' on left (32px height equivalent), navigation links on right (Home, Products, Reviews, Contact) with 20px gap, separated by 1px gold (#d4af37) bottom border. On scroll, add box-shadow 0 4px 12px rgba(0,0,0,0.15). Active nav link has gold text. At <=768px: padding 16px, nav links hide into hamburger menu (gold colored, 3 bars) opening full-width dropdown with navy background and 12px padding per link.\n\n2. HERO/PRODUCT SECTION: Two-column layout on desktop. Left column: main product image (source_images/21.jpg, width 100%, max-width 600px). Right column: Product title 'GuardianGrip Elite Tablet Case', price '$49.99', star rating (4.8/5 with gold stars), brief description emphasizing both protection and slim design, color selector (Blue, Black, Red), size selector (10.2\", 11\", 12.9\"), 'Add to Cart' button (navy background, gold text) and 'Buy Now' button (gold background, navy text).\n\n3. FEATURES SECTION: Grid of 4 feature cards highlighting: Drop Resistance (military-grade MIL-STD-810G), Shock Absorption (multi-layer TPU), Slim Profile (only 8mm thick), Built-in Kickstand. Each card has an icon, title, and short description.\n\n4. PRODUCT GALLERY: 2-column grid with 16px gap. Each image card has 8px border-radius, box-shadow 0 2px 8px rgba(0,0,0,0.1), hover shadow deepens to 0 4px 16px rgba(0,0,0,0.2) with 0.3s transition. :active state adds 2px solid #1a237e outline. Images use object-fit: cover with aspect-ratio 4:3 on desktop, 1:1 on mobile. The four gallery images are: assets/gallery_kickstand.png, assets/gallery_corner_protection.png, assets/gallery_slim_profile.png, assets/gallery_texture.png.\n\n5. REVIEWS SECTION: Overall rating summary showing 4.8/5 stars (gold #d4af37), 'Based on 4 reviews', with breakdown. Individual review cards with consistent star styling. Must include Jessica L.'s review as a <blockquote>: 'This case is an absolute lifesaver!' with <cite>Jessica L.</cite> below. Include 3 other reviews to total 4 reviews matching the summary count.\n\n6. FOOTER: Navy background, gold accents, copyright text.\n\nRESPONSIVE: At <=1024px, gallery becomes single column max-width 600px centered. At <=768px, landscape images span full width, portrait images 60% width centered, grid gap 8px, border-radius 4px. At <=480px, all images full width. @media (hover: none): disable hover shadow, add persistent 1px solid #d4af37 border on all image cards.\n\nInclude JavaScript for: scroll header shadow, hamburger menu toggle, color/size selector interaction, add to cart button feedback."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/gallery_kickstand.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "minimalist professional with navy blue and gold accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "vibrant blue with clean white background",
+                "composition": "centered object, three-quarter rear view showing kickstand deployed",
+                "lighting": "studio lighting with soft reflections"
+            },
+            "prompt": "A royal blue rugged tablet case photographed from the rear three-quarter angle on a pure white background. The case features a deployed kickstand propping up the back, showing a diamond-textured rubber surface for grip. The kickstand is integrated into the case body in matching blue. Corner bumpers are visible with reinforced edges. A solid white circular icon/badge is placed in the top-right corner of the image. The case looks protective yet streamlined. Studio lighting creates subtle reflections on the glossy blue surface. The tablet case is the sole focus with no other objects.",
+            "size": "1024x768"
+        },
+        {
+            "save_path": "assets/gallery_corner_protection.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - durability feature",
+                "page_style": "minimalist professional with navy blue and gold accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography with macro detail",
+                "color_tone": "vibrant blue with clean white background",
+                "composition": "close-up cropped detail of corner protection",
+                "lighting": "studio lighting highlighting texture and depth"
+            },
+            "prompt": "Extreme close-up macro photograph of the corner of a royal blue rugged tablet case on a pure white background. The corner shows reinforced drop-resistant bumper with layered TPU material, air-cushion technology visible in the corner design, and textured grip pattern. The blue rubber material shows fine detail and depth. A solid white circular icon/badge is placed in the top-right corner of the image. Studio lighting emphasizes the protective structure and material quality. The image conveys military-grade drop protection and shock absorption. The tablet case corner is the sole focus.",
+            "size": "1024x768"
+        },
+        {
+            "save_path": "assets/gallery_slim_profile.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - slim design feature",
+                "page_style": "minimalist professional with navy blue and gold accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "vibrant blue with clean white background",
+                "composition": "side profile view showing thin profile",
+                "lighting": "studio lighting with edge highlights"
+            },
+            "prompt": "Side profile photograph of a royal blue rugged tablet case on a pure white background, showing the slim 8mm thin profile despite its protective design. The case is viewed edge-on, revealing the layered construction with a hard polycarbonate shell and soft TPU inner layer. The blue color is consistent throughout. Port cutouts and button covers are visible along the edge. A solid white circular icon/badge is placed in the top-right corner of the image. Clean studio lighting creates a subtle shadow beneath the case. The image emphasizes that the tablet case is protective yet not bulky. The tablet case side profile is the sole focus.",
+            "size": "1024x768"
+        },
+        {
+            "save_path": "assets/gallery_texture.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - material quality",
+                "page_style": "minimalist professional with navy blue and gold accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography with macro detail",
+                "color_tone": "vibrant blue with clean white background",
+                "composition": "close-up centered on textured back surface",
+                "lighting": "studio lighting emphasizing texture pattern"
+            },
+            "prompt": "Close-up photograph of the back surface of a royal blue rugged tablet case on a pure white background, showing the diamond cross-hatch textured pattern in detail. The rubber TPU material has a matte finish with raised geometric grip pattern covering the entire back. The texture provides anti-slip functionality and durability. A solid white circular icon/badge is placed in the top-right corner of the image. Studio lighting from above creates subtle shadows within the texture grooves, emphasizing the material quality and craftsmanship. The tablet case back texture is the sole focus, conveying premium material strength and attention to detail.",
+            "size": "1024x768"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/21.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, an identical solid white circular icon is consistently placed in the top-right corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page.\n\n[Design Brief — you must make design decisions, not just follow specifications]:\nDesign a minimalist yet professional visual identity conveying 'sophistication and attention to detail'. Decide on a color palette, typography, and micro-interactions that feel premium and refined.\nBalance: the page must showcase the tablet case's protective features (drop resistance, durability tests, material strength) BUT also present it as slim and aesthetically appealing. Decide how to highlight protection without making it look bulky.\nAnalyze whether this tablet case leans 'rugged outdoor' or 'sleek professional'. Choose layout and visual treatment accordingly — rugged might emphasize durability tests and military-grade specs, while sleek might focus on slim profile and premium materials.\n\n[Precise Implementation Requirements — implement exactly as specified]:\nThe product gallery uses a 2-column grid with 16px gap, each image card has 8px border-radius, box-shadow of 0 2px 8px rgba(0,0,0,0.1), and on hover the shadow deepens to 0 4px 16px rgba(0,0,0,0.2) with 0.3s transition. The :active state on image cards adds a 2px solid #1a237e outline. At viewport <=768px, the grid gap reduces to 8px and the border-radius reduces to 4px. Images use object-fit: cover with a fixed aspect-ratio of 4:3 on desktop and 1:1 on mobile.\nThe header is a flex container with 24px padding, navy blue (#1a237e) background, logo on left at 32px height, and navigation links on right with 20px gap, separated by a 1px gold (#d4af37) bottom border. On scroll, the header adds a box-shadow of 0 4px 12px rgba(0,0,0,0.15). The active nav link has gold (#d4af37) text color. At viewport <=768px, the header padding reduces to 16px and nav links hide into a hamburger menu (gold colored, 3 bars) that opens a full-width dropdown panel with navy background and 12px padding per link.\nAt viewport <=1024px, the gallery becomes single column with max-width 600px centered. At viewport <=768px, if a product image is in landscape orientation, it spans full width; portrait images are constrained to 60% width centered. At viewport <=480px, all images span full width regardless of orientation. If the device supports touch (@media hover: none), disable the hover shadow effect and replace with a persistent 1px solid #d4af37 border on all image cards.\n\n[Cross-Element Consistency — elements must be internally consistent]:\nThe star rating display must be consistent across the page: the same star icon style (filled/empty/half) and color (#d4af37 or equivalent) must be used in both the individual review cards and the overall rating summary. The number of reviews shown in the summary (e.g., 'Based on 24 reviews') must match the actual count of individual review cards rendered in the reviews section.\n\n[Image-Text Coherence — image alt text must align with page text content]:\nThe product name (e.g., 'GuardianGrip Elite Tablet Case') must appear in the main product image's alt attribute. Any protective feature mentioned in the product description (e.g., 'drop resistance', 'shock absorption', 'military-grade') must be referenced in at least one image's alt text. The word 'tablet case' or 'case' must appear in every gallery image's alt attribute.\n\n[Required Content]:\nThe review from Jessica L. containing \"This case is an absolute lifesaver!\" appears in the reviews section as a blockquote element. The reviewer name 'Jessica L.' is displayed as a <cite> or bold element below the quote, AND the same reviewer name 'Jessica L.' also appears in a star rating summary section with their individual rating.\n\nOutput only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

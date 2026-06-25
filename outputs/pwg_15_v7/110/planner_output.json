@@ -1,0 +1,74 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Create a complete, single-file HTML page for 'Dice Emporium' showcasing a Dragon Scale Dice Set. The page must have exactly 5 <img> tags total.\n\n**HEADER**: Dark purple (#4a148c) background, 16px padding, flex layout. Left side: 'Dice Emporium' in Pacifico font, 28px, white. Right side: nav links (Home, Shop All, About Us, Contact) in Merriweather 13px, 20px gap, white. Active link has gold (#d4af37) underline. On scroll: adds rgba(74,20,140,0.95) overlay, padding reduces to 12px. Mobile (<=768px): hamburger menu (white, 3 bars) opens full-screen purple overlay with centered links (18px Merriweather, 40px gap).\n\n**HERO SECTION**: Main product image (path: source_images/110.jpg, width: 100%, max-width: 800px, height: auto) showing colorful translucent dice set. Product title 'Dragon Scale Dice Set' in large decorative font, price '$49.99', brief description emphasizing mystical gaming atmosphere, color selector (Purple, Blue, Red, Green, Black, Clear), size selector (Standard, Premium), 'Add to Cart' and 'Buy Now' CTAs with gold accents.\n\n**GALLERY SECTION**: Heading 'Glimpse the Brilliance: Detailed Views' as <h2> in decorative font. CSS grid with repeat(auto-fill, minmax(200px, 1fr)), 12px gap. Each image: 6px border-radius, hover rotates 2deg and scales 1.03x with 0.4s cubic-bezier(0.25,0.46,0.45,0.94) transition, :active removes rotation scales 0.98x. Container has purple gradient overlay (linear-gradient(180deg, rgba(74,20,140,0.02), rgba(74,20,140,0.05))). Responsive: <=1024px fixed 3 columns, <=768px 2 columns (minmax 140px, no hover rotation), <=480px single column max-width 320px centered. Touch devices: disable hover rotate, add 1px solid rgba(212,175,55,0.3) border. Images show dragon scale pattern background with subtle purple tint rgba(74,20,140,0.1).\n\nGallery images (all on dark faux-leather gaming mat with embossed dragon scale pattern, antique brass dice tray in upper left):\n- Image 1 (path: assets/dice_top_view.png, width: 100%, height: auto): Top-down view of dice scattered on mat\n- Image 2 (path: assets/dice_closeup.png, width: 100%, height: auto): Close-up detail of dice texture and dragon scale pattern\n- Image 3 (path: assets/dice_angle_view.png, width: 100%, height: auto): Side angle showing depth and brass tray\n- Image 4 (path: assets/dice_dramatic.png, width: 100%, height: auto): Artistic arrangement with dramatic lighting\n\n**REVIEWS SECTION**: Customer reviews with star ratings, testimonials about quality and gaming experience.\n\n**FOOTER**: Dark purple background, 'Dice Emporium' in Pacifico 14px white, copyright text.\n\n**STYLING**: Mystical immersive atmosphere with purple/gold color scheme, dramatic lighting effects, fantasy gaming aesthetic. Product remains clearly visible and well-lit. Use Pacifico for headings, Merriweather for body text. Gold (#d4af37) accents throughout for visual cohesion."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/dice_top_view.png",
+            "context": {
+                "section": "gallery",
+                "role": "product showcase",
+                "page_style": "mystical immersive fantasy gaming"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "vibrant with dark background",
+                "composition": "top-down flat lay",
+                "lighting": "dramatic studio lighting with purple accents"
+            },
+            "prompt": "Top-down flat lay photograph of a colorful translucent dice set scattered artistically on a dark faux-leather gaming mat. The mat has a subtly embossed, repeating dragon scale pattern in deep charcoal black. In the upper left corner, a small antique brass dice tray is partially visible with ornate detailing. The dice are vibrant translucent colors: purple, blue, red, green, orange, yellow, pink, clear, and black with white pips. Dramatic lighting creates subtle shadows and highlights the glossy resin texture of the dice. Purple ambient lighting enhances the mystical gaming atmosphere. Professional product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/dice_closeup.png",
+            "context": {
+                "section": "gallery",
+                "role": "product detail showcase",
+                "page_style": "mystical immersive fantasy gaming"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro",
+                "color_tone": "rich vibrant with dark tones",
+                "composition": "close-up detail shot",
+                "lighting": "focused studio lighting with purple rim light"
+            },
+            "prompt": "Extreme close-up macro photograph of translucent gaming dice on a dark faux-leather gaming mat with embossed dragon scale pattern. Focus on 2-3 dice showing the glossy resin texture, white pips, and light refraction through the translucent material. The dragon scale pattern of the mat is clearly visible in sharp detail. Upper left corner shows partial view of antique brass dice tray with weathered patina. Purple and gold accent lighting creates mystical atmosphere. Shallow depth of field blurs background slightly. Professional product photography emphasizing quality and craftsmanship.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/dice_angle_view.png",
+            "context": {
+                "section": "gallery",
+                "role": "product showcase",
+                "page_style": "mystical immersive fantasy gaming"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "dramatic with purple highlights",
+                "composition": "45-degree angle perspective",
+                "lighting": "directional studio lighting with purple accents"
+            },
+            "prompt": "45-degree angle perspective photograph of a colorful translucent dice set arranged on a dark faux-leather gaming mat with embossed dragon scale pattern. The angle shows depth and dimension of the dice, with light catching the glossy surfaces. Antique brass dice tray prominently visible in upper left corner with detailed metalwork and aged patina. Dice in purple, blue, red, green, and black colors with white pips. Purple ambient lighting creates mystical gaming atmosphere. Shadows add depth to the composition. Professional product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/dice_dramatic.png",
+            "context": {
+                "section": "gallery",
+                "role": "artistic product showcase",
+                "page_style": "mystical immersive fantasy gaming"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic artistic",
+                "color_tone": "dramatic high contrast with purple and gold",
+                "composition": "artistic arrangement with negative space",
+                "lighting": "dramatic chiaroscuro with purple and gold accents"
+            },
+            "prompt": "Artistic dramatic photograph of translucent gaming dice arranged in an aesthetically pleasing composition on a dark faux-leather gaming mat with embossed dragon scale pattern. Dramatic chiaroscuro lighting with purple and gold accent lights creating mystical atmosphere. Antique brass dice tray in upper left corner with ornate detailing. Dice scattered in dynamic arrangement showing various colors: purple, blue, red, green, clear, black. Light rays and subtle lens flare effects enhance the magical gaming theme. Professional artistic product photography with high contrast and rich colors.",
+            "size": "1024x1024"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/110.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, the product is consistently displayed on a meticulously crafted, dark faux-leather gaming mat with a subtly embossed, repeating dragon scale pattern, with an identically placed, small, antique brass dice tray partially visible in the upper left corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page.\n\n[Design Brief — you must make design decisions, not just follow specifications]:\nDesign a visual style conveying 'mystical and immersive' atmosphere. Choose colors, lighting effects, and typography that transport the viewer into a fantasy gaming world.\nBalance: the page must create an immersive gaming atmosphere with thematic visuals and mood-setting design, BUT also ensure the product (dice) remains clearly visible and well-lit for purchase decisions. Decide how to balance atmosphere with product clarity.\nAnalyze whether these dice lean 'tabletop gaming' or 'collectible display'. Choose layout accordingly — tabletop gaming might emphasize playability and stats, while collectible display might use museum-style presentation with premium materials focus.\n\n[Precise Implementation Requirements — implement exactly as specified]:\nThe gallery grid uses CSS grid with repeat(auto-fill, minmax(200px, 1fr)), 12px gap, each image has 6px border-radius, and on hover the image rotates 2deg and scales to 1.03x with 0.4s cubic-bezier(0.25,0.46,0.45,0.94) transition. The :active state removes the rotation and scales to 0.98x. At viewport <=768px, the minmax reduces to 140px and the hover rotation is disabled (only scale remains). The grid has a purple gradient background overlay (linear-gradient(180deg, rgba(74,20,140,0.02), rgba(74,20,140,0.05))) on the container.\nThe header has a dark purple (#4a148c) background, 16px padding, flex layout with \"Dice Emporium\" in Pacifico 28px white on the left, and nav links (Home, Shop All, About Us, Contact) in Merriweather 13px with 20px gap on the right. On scroll, the header adds a darker overlay (rgba(74,20,140,0.95)) and reduces padding to 12px. The active nav link has a gold (#d4af37) underline. At viewport <=768px, the nav collapses into a hamburger icon (white, 3 bars) that opens a full-screen purple overlay menu with centered links (18px Merriweather, 40px gap).\nAt viewport <=1024px, the gallery adapts from auto-fill to fixed 3 columns. At viewport <=768px, the gallery becomes 2 columns. If a product image has a dragon scale pattern background, overlay a subtle purple tint rgba(74,20,140,0.1) to enhance theme cohesion. At viewport <=480px, the gallery becomes single column with max-width 320px centered. If the device is touch-enabled, disable the hover rotate effect and add a persistent 1px solid rgba(212,175,55,0.3) border on all gallery images.\n\n[Cross-Element Consistency — elements must be internally consistent]:\nThe header brand name 'Dice Emporium' must use the same Pacifico font and white color in both the desktop header and the mobile overlay menu. The gold accent color (#d4af37) used for the active nav underline must also appear in at least one gallery decorative element (e.g., border, icon, or heading accent) to maintain visual cohesion. The nav link labels in the header must exactly match the nav link labels in the mobile overlay menu.\n\n[Image-Text Coherence — image alt text must align with page text content]:\nThe product name (e.g., 'Dragon Scale Dice Set' or similar) and the word 'dice' must appear in the main product image's alt attribute. The dragon scale pattern and gaming mat described in the visual content instruction must be referenced in each image's alt text. Any color or material mentioned in the product description (e.g., 'purple', 'resin', 'etched numbers') must appear in at least one image's alt text.\n\n[Required Content]:\nThe gallery section heading \"Glimpse the Brilliance: Detailed Views\" appears as an <h2> element above the image gallery, AND the brand name \"Dice Emporium\" appears in the header as a logo (Pacifico 28px) and in the footer copyright text (14px). The heading uses the same decorative font as specified in the compound instruction.\n\nOutput only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

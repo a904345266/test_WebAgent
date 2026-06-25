@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CulinaryCraft Hammered Carbon Steel Wok</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Montserrat', sans-serif; color: #1a1a1a; background: #faf8f5; line-height: 1.6; }
+  h1, h2, h3 { font-family: 'Playfair Display', serif; }
+  a { text-decoration: none; color: inherit; }
+
+  /* HEADER */
+  .header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    width: 100%;
+    background: #ffffff;
+    padding: 16px 40px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    transition: padding 0.3s ease, box-shadow 0.3s ease;
+  }
+  .header.scrolled { padding: 12px 40px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  .brand { font-family: 'Playfair Display', serif; font-size: 22px; color: #4a7c59; font-weight: 700; }
+  .nav { display: flex; gap: 20px; }
+  .nav a { font-family: 'Montserrat', sans-serif; font-size: 14px; color: #333; padding-bottom: 4px; transition: color 0.2s; }
+  .nav a.active { border-bottom: 2px solid #4a7c59; }
+  .nav a:hover { color: #4a7c59; }
+
+  /* MAIN */
+  main { padding-top: 90px; }
+
+  /* PRODUCT SHOWCASE */
+  .showcase {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .product-image {
+    position: sticky;
+    top: 80px;
+  }
+  .product-image img {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+  }
+  .product-info h1 {
+    font-size: 28px;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    color: #2e7d32;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .description {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 16px;
+  }
+  .desc-text {
+    max-height: 120px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .desc-text.expanded { max-height: 1000px; }
+  .read-more {
+    background: none;
+    border: none;
+    color: #4a7c59;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 8px 0;
+    min-height: 44px;
+    display: inline-block;
+  }
+  .read-more:hover { text-decoration: underline; }
+
+  .selectors { margin: 24px 0; }
+  .selector-group { margin-bottom: 16px; }
+  .selector-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .options { display: flex; gap: 10px; flex-wrap: wrap; }
+  .option {
+    padding: 8px 16px;
+    border: 1.5px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #333;
+  }
+  .option:hover { border-color: #4a7c59; }
+  .option.selected { border-color: #4a7c59; background: #f0f5ef; color: #4a7c59; font-weight: 500; }
+
+  .cta-group { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+  .btn-primary {
+    background: #4a7c59;
+    color: #fff;
+    padding: 12px 32px;
+    border-radius: 6px;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: #3d6347; box-shadow: 0 4px 12px rgba(74,124,89,0.3); }
+  .btn-secondary {
+    background: transparent;
+    color: #4a7c59;
+    padding: 12px 32px;
+    border-radius: 6px;
+    border: 2px solid #4a7c59;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: #f0f5ef; }
+
+  /* FEATURES */
+  .features {
+    background: #faf8f5;
+    padding: 80px 24px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    text-align: center;
+    color: #1a1a1a;
+    margin-bottom: 48px;
+    font-weight: 600;
+  }
+  .features-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .feature-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  .feature-icon {
+    font-size: 40px;
+    margin-bottom: 16px;
+    color: #4a7c59;
+  }
+  .feature-card h3 {
+    font-size: 18px;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .feature-card p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* GALLERY */
+  .gallery {
+    padding: 80px 24px;
+    background: #ffffff;
+  }
+  .gallery-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .gallery-grid img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+
+  /* SPECIFICATIONS */
+  .specs {
+    padding: 80px 24px;
+    background: #faf8f5;
+  }
+  .specs-table {
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .specs-table tr:nth-child(odd) { background: #fafafa; }
+  .specs-table tr:nth-child(even) { background: #ffffff; }
+  .specs-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #eee;
+  }
+  .specs-table td:first-child {
+    font-weight: 500;
+    color: #333;
+    width: 40%;
+  }
+  .specs-table td:last-child { color: #555; }
+  .specs-table tr:last-child td { border-bottom: none; }
+
+  /* REVIEWS */
+  .reviews {
+    padding: 80px 24px;
+    background: #ffffff;
+  }
+  .reviews-summary {
+    max-width: 900px;
+    margin: 0 auto 40px;
+    text-align: center;
+  }
+  .rating-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: #1a1a1a;
+    font-weight: 700;
+  }
+  .stars { color: #f5a623; font-size: 24px; margin: 8px 0; }
+  .review-count { color: #555; font-size: 14px; }
+
+  .reviews-list {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    gap: 16px;
+  }
+  .review-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #eee;
+  }
+  .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .review-author { font-weight: 500; color: #1a1a1a; }
+  .review-date { font-size: 13px; color: #888; }
+  .review-stars { color: #f5a623; margin-bottom: 10px; font-size: 16px; }
+  .review-text { color: #555; font-size: 14px; line-height: 1.6; }
+  blockquote {
+    border-left: 3px solid #4a7c59;
+    padding-left: 16px;
+    margin: 12px 0;
+    font-style: italic;
+    color: #333;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #2d2d2d;
+    color: #ffffff;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .footer-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    font-size: 13px;
+    color: #ccc;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: #fff; }
+  .copyright { font-size: 12px; color: #888; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .showcase { gap: 24px; }
+  }
+  @media (max-width: 768px) {
+    .header { position: relative; padding: 16px 20px; }
+    .header.scrolled { padding: 16px 20px; }
+    main { padding-top: 0; }
+    .nav { gap: 16px; }
+    .nav a { font-size: 12px; }
+    .showcase { grid-template-columns: 1fr; gap: 24px; padding: 24px 20px; }
+    .product-image { position: static; }
+    .features-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .product-info h1 { font-size: 22px; }
+    .cta-group { flex-direction: column; }
+    .btn-primary, .btn-secondary { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="brand">CulinaryCraft</div>
+  <nav class="nav">
+    <a href="#" class="active">Shop</a>
+    <a href="#">About</a>
+    <a href="#">Recipes</a>
+    <a href="#">Reviews</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- PRODUCT SHOWCASE -->
+  <section class="showcase">
+    <div class="product-image">
+      <img src="source_images/122.jpg" alt="CulinaryCraft hammered carbon steel wok with polished rosewood wooden handle, displayed on a pristine white background. The wok features a deep, rounded bowl with a distinctive hand-hammered dimpled texture that catches the light across its dark gunmetal-grey surface, showcasing the artisan craftsmanship and superior heat distribution design. The ergonomic wooden handle extends at an angle, offering a comfortable grip for tossing stir-fries, while the smooth carbon steel interior promises a naturally non-stick cooking surface that improves with each use.">
+    </div>
+    <div class="product-info">
+      <h1>CulinaryCraft Hammered Carbon Steel Wok</h1>
+      <div class="price">$89.99</div>
+      <div class="description">
+        <div class="desc-text" id="descText">
+          <p>Elevate your home cooking with the CulinaryCraft Hammered Carbon Steel Wok, a timeless kitchen essential designed for both passionate home cooks and aspiring chefs. Hand-forged from premium 1.5mm carbon steel, each wok features a unique hammered dimple pattern that not only adds artisanal beauty but also creates a naturally non-stick surface that improves with every use. The thoughtful design promotes even heat distribution across the entire cooking surface, ensuring your stir-fries, noodles, and steamed dishes cook perfectly every time. The ergonomic rosewood handle stays cool to the touch while providing a secure, comfortable grip for confident tossing and stirring. Lightweight yet incredibly durable, this wok heats up quickly and responds instantly to temperature changes, giving you the precision control that restaurant-quality cooking demands. Whether you're mastering the art of wok hei or preparing a simple weeknight dinner, this versatile piece will become the heart of your kitchen for generations to come.</p>
+        </div>
+        <button class="read-more" id="readMore" onclick="toggleReadMore()">Read more</button>
+      </div>
+
+      <div class="selectors">
+        <div class="selector-group">
+          <span class="selector-label">Color</span>
+          <div class="options">
+            <button class="option selected" onclick="selectOption(this)">Black</button>
+            <button class="option" onclick="selectOption(this)">Silver</button>
+          </div>
+        </div>
+        <div class="selector-group">
+          <span class="selector-label">Size</span>
+          <div class="options">
+            <button class="option" onclick="selectOption(this)">12"</button>
+            <button class="option selected" onclick="selectOption(this)">14"</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-group">
+        <button class="btn-primary">Add to Cart</button>
+        <button class="btn-secondary">Buy Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <h2 class="section-title">Crafted for the Home Chef</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔥</div>
+        <h3>Even Heat Distribution</h3>
+        <p>Premium carbon steel conducts heat quickly and evenly, eliminating hot spots and ensuring perfectly cooked meals every time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✨</div>
+        <h3>Hand-Hammered Texture</h3>
+        <p>Each dimple is carefully hand-forged, creating a naturally non-stick surface that develops richer flavor with every use.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🪵</div>
+        <h3>Ergonomic Wooden Handle</h3>
+        <p>The solid rosewood handle stays cool during cooking and provides a comfortable, secure grip for effortless tossing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <h2 class="section-title">See It In Action</h2>
+    <div class="gallery-grid">
+      <img src="assets/showcase_topdown.png" alt="Top-down overhead view of the CulinaryCraft hammered carbon steel wok resting on a sleek grey granite countertop. The dark gunmetal interior showcases the hand-hammered dimpled texture catching soft natural light. Three fresh green scallions are artfully arranged across the bowl alongside two vibrant red chili peppers, highlighting the wok's generous 14-inch diameter and its ability to handle colorful, fresh ingredients with its naturally non-stick seasoned surface.">
+      <img src="assets/showcase_texture.png" alt="Close-up macro angle of the CulinaryCraft carbon steel wok's hand-hammered interior surface on a polished granite countertop. The image reveals the intricate dimpled texture forged into the dark carbon steel, with each small indentation designed to create a naturally non-stick cooking surface. Two red chili peppers and three green scallions rest beside the wok, their vivid colors contrasting beautifully against the deep gunmetal tones of the artisan-crafted metal.">
+      <img src="assets/showcase_handle.png" alt="Detailed side-angle view of the CulinaryCraft wok's polished rosewood wooden handle attached to the hammered carbon steel body, set against a smooth granite countertop. The warm-toned ergonomic handle extends gracefully from the dark metal rim, showcasing the secure rivet attachment and comfortable grip design. Three fresh green scallions and two bright red chili peppers are placed nearby, emphasizing the wok's professional craftsmanship balanced with home-kitchen approachability.">
+      <img src="assets/showcase_action.png" alt="Dynamic action shot of the CulinaryCraft hammered carbon steel wok in use on a granite countertop cooking scene, with steam gently rising from the seasoned non-stick surface. The dark hand-hammered interior displays excellent heat distribution as three vibrant green scallions and two fiery red chili peppers sizzle in the wok, captured mid-stir to showcase the ergonomic rosewood wooden handle and the responsive carbon steel construction perfect for high-heat stir-frying.">
+    </div>
+  </section>
+
+  <!-- SPECIFICATIONS -->
+  <section class="specs">
+    <h2 class="section-title">Specifications</h2>
+    <table class="specs-table">
+      <tr><td>Material</td><td>Carbon Steel</td></tr>
+      <tr><td>Diameter</td><td>14"</td></tr>
+      <tr><td>Weight</td><td>3.2 lbs</td></tr>
+      <tr><td>Handle</td><td>Rosewood</td></tr>
+      <tr><td>Coating</td><td>None - naturally non-stick</td></tr>
+      <tr><td>Heat Source</td><td>Gas, Electric, Induction</td></tr>
+    </table>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews">
+    <h2 class="section-title">What Our Customers Say</h2>
+    <div class="reviews-summary">
+      <div class="rating-big">4.8</div>
+      <div class="stars">★★★★★</div>
+      <div class="review-count">Based on 247 reviews</div>
+    </div>
+    <div class="reviews-list">
+      <div class="review-card">
+        <div class="review-header">
+          <span class="review-author">Sarah M.</span>
+          <span class="review-date">March 15, 2024</span>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <blockquote class="review-text">This wok has revolutionized my stir-fries!</blockquote>
+        <p class="review-text">The heat distribution is incredible, and the wooden handle stays cool even during high-heat cooking. Worth every penny.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <span class="review-author">David Chen</span>
+          <span class="review-date">February 28, 2024</span>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">As a home cook who grew up watching my grandmother use a carbon steel wok, this one brings back all those memories. The hammered texture is beautiful and the seasoning builds up perfectly.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <span class="review-author">Priya R.</span>
+          <span class="review-date">February 10, 2024</span>
+        </div>
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">Excellent quality and heats up incredibly fast. Took a little time to season properly but now it's practically non-stick. The rosewood handle is gorgeous.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <span class="review-author">Marcus Johnson</span>
+          <span class="review-date">January 22, 2024</span>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">I've tried several woks over the years and this is by far the best. Lightweight, responsive, and the craftsmanship is evident in every dimple. A true kitchen heirloom.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">CulinaryCraft</div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+    <a href="#">Shipping Info</a>
+  </div>
+  <div class="copyright">© 2024 CulinaryCraft. All rights reserved.</div>
+</footer>
+
+<script>
+  // Scroll header effect
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  });
+
+  // Read more toggle
+  function toggleReadMore() {
+    const text = document.getElementById('descText');
+    const btn = document.getElementById('readMore');
+    text.classList.toggle('expanded');
+    btn.textContent = text.classList.contains('expanded') ? 'Show less' : 'Read more';
+  }
+
+  // Selector options
+  function selectOption(el) {
+    const siblings = el.parentElement.querySelectorAll('.option');
+    siblings.forEach(s => s.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crackle Glaze Ceramic Pen Holder — Kiln & Craft</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    color: #2c2c2c;
+    background: #fafafa;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-weight: 600;
+    color: #2c2c2c;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 60px;
+    background: #fafafa;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+  }
+  nav a {
+    font-size: 15px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s ease;
+  }
+  nav a.active, nav a:hover {
+    border-bottom-color: #2e7d32;
+    color: #2e7d32;
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    align-items: center;
+  }
+  .hero-text h1 {
+    font-size: 44px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .price {
+    font-size: 28px;
+    font-weight: 600;
+    color: #2e7d32;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  .hero-text p.short-desc {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 28px;
+    max-width: 480px;
+  }
+  .selector-group {
+    margin-bottom: 22px;
+  }
+  .selector-group label {
+    display: block;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 10px;
+    color: #444;
+    font-weight: 600;
+  }
+  .options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .option {
+    padding: 8px 18px;
+    border: 1px solid #ccc;
+    border-radius: 24px;
+    font-size: 14px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.2s ease;
+  }
+  .option:hover { border-color: #2e7d32; }
+  .option.selected {
+    border-color: #2e7d32;
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+  .buttons {
+    display: flex;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .btn {
+    padding: 14px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 2px solid #2e7d32;
+    transition: all 0.2s ease;
+    letter-spacing: 0.5px;
+  }
+  .btn-primary {
+    background: #2e7d32;
+    color: #fff;
+  }
+  .btn-primary:hover { background: #256428; }
+  .btn-outline {
+    background: transparent;
+    color: #2e7d32;
+  }
+  .btn-outline:hover { background: #2e7d32; color: #fff; }
+
+  .hero-image {
+    display: flex;
+    justify-content: center;
+  }
+  .hero-image img {
+    width: 500px;
+    height: 500px;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  /* Description */
+  .description {
+    background: #f5f0eb;
+    padding: 80px 40px;
+  }
+  .description-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .description h2 {
+    font-size: 34px;
+    margin-bottom: 14px;
+    display: inline-block;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #2e7d32;
+  }
+  .description p {
+    margin-top: 24px;
+    font-size: 16px;
+    color: #3a3a3a;
+  }
+  .description .specs {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .spec-item {
+    background: #fff;
+    padding: 18px 22px;
+    border-radius: 6px;
+    border-left: 3px solid #2e7d32;
+  }
+  .spec-item h4 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #2e7d32;
+    margin-bottom: 6px;
+  }
+
+  /* Features */
+  .features {
+    padding: 80px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .features h2 {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 50px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .feature-card {
+    background: #fff;
+    padding: 30px 24px;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-color: #2e7d32;
+  }
+  .feature-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    background: #e8f5e9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2e7d32;
+    font-size: 24px;
+  }
+  .feature-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  .feature-card p {
+    font-size: 14px;
+    color: #666;
+  }
+
+  /* Gallery */
+  .gallery {
+    padding: 40px;
+    background: #f5f0eb;
+  }
+  .gallery h2 {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 40px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .gallery-card {
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease forwards;
+  }
+  .gallery-card:nth-child(1) { animation-delay: 0s; }
+  .gallery-card:nth-child(2) { animation-delay: 0.1s; }
+  .gallery-card:nth-child(3) { animation-delay: 0.2s; }
+  .gallery-card:nth-child(4) { animation-delay: 0.3s; }
+  .gallery-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+  }
+  .gallery-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  .gallery-card p {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #555;
+  }
+  @keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Testimonials */
+  .testimonials {
+    padding: 80px 40px;
+  }
+  .testimonials h2 {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 40px;
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-items: center;
+  }
+  .testimonial {
+    max-width: 600px;
+    width: 100%;
+    padding: 24px;
+    border-radius: 16px;
+    background: #f9f9f9;
+    border-left: 3px solid #2e7d32;
+    transition: all 0.2s ease;
+  }
+  .testimonial:hover {
+    border-left-width: 5px;
+    background: #f5f5f5;
+  }
+  .testimonial:focus-within {
+    box-shadow: 0 2px 8px rgba(46,125,50,0.15);
+  }
+  .stars {
+    color: #f5b301;
+    margin-bottom: 12px;
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+  .testimonial blockquote {
+    font-size: 15px;
+    color: #333;
+    font-style: italic;
+    line-height: 1.6;
+  }
+  .author {
+    margin-top: 14px;
+    font-size: 14px;
+    color: #555;
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  /* Footer */
+  footer {
+    background: #2c2c2c;
+    color: #ddd;
+    padding: 50px 40px 30px;
+    text-align: center;
+  }
+  footer .brand {
+    color: #fff;
+    margin-bottom: 14px;
+  }
+  footer p {
+    font-size: 14px;
+    margin-bottom: 18px;
+    color: #aaa;
+  }
+  footer .links {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  footer .links a {
+    color: #a5d6a7;
+    font-size: 14px;
+    transition: color 0.2s ease;
+  }
+  footer .links a:hover { color: #2e7d32; }
+  footer .copyright {
+    font-size: 12px;
+    color: #777;
+    border-top: 1px solid #444;
+    padding-top: 20px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .gallery-grid {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+  }
+  @media (max-width: 768px) {
+    header { padding: 20px 24px; flex-direction: column; gap: 16px; }
+    nav ul { gap: 18px; }
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 50px 24px;
+      gap: 40px;
+    }
+    .hero-text h1 { font-size: 34px; }
+    .hero-image img { width: 100%; height: auto; }
+    .gallery { padding: 50px 20px; }
+    .gallery-grid {
+      grid-template-columns: 1fr;
+      max-width: 400px;
+      gap: 12px;
+    }
+    .testimonial {
+      max-width: 100%;
+      padding: 20px;
+      border-radius: 12px;
+    }
+  }
+  @media (max-width: 480px) {
+    .testimonial {
+      padding: 16px;
+      font-size: 13px;
+    }
+    .testimonial blockquote { font-size: 13px; }
+    .hero-text h1 { font-size: 28px; }
+    .buttons { flex-direction: column; }
+    .btn { width: 100%; }
+  }
+  @media (orientation: landscape) and (max-height: 500px) {
+    .testimonials-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Kiln &amp; Craft</div>
+  <nav>
+    <ul>
+      <li><a href="#" class="active">Shop</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Crackle Glaze Ceramic Pen Holder</h1>
+    <div class="price">$48.00</div>
+    <p class="short-desc">A handcrafted ceramic pen holder finished in an intricate crackle glaze — where ancient pottery tradition meets modern desk elegance.</p>
+
+    <div class="selector-group">
+      <label>Color</label>
+      <div class="options">
+        <div class="option selected">Celadon</div>
+        <div class="option">Moon White</div>
+        <div class="option">Sage</div>
+      </div>
+    </div>
+
+    <div class="selector-group">
+      <label>Size</label>
+      <div class="options">
+        <div class="option">Small 3"</div>
+        <div class="option selected">Medium 4"</div>
+        <div class="option">Large 5"</div>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-outline">Buy Now</button>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="source_images/117.jpg" width="500" height="500" alt="Light blue crackle glaze ceramic pen holder displaying calligraphy brushes, resting on a dark wooden base against a black background, with a semi-transparent white oval watermark in the top-right corner">
+  </div>
+</section>
+
+<section class="description">
+  <div class="description-inner">
+    <h2>The Art of Crackle Glaze</h2>
+    <p>Each Crackle Glaze Ceramic Pen Holder is a celebration of centuries-old ceramic craftsmanship. Fired at high temperatures, the glaze develops its signature network of delicate, ice-like fractures — a pattern that is never repeated, making every piece a singular work of art. Handcrafted by skilled artisans, the holder marries the quiet beauty of traditional pottery with a refined silhouette suited to the contemporary desk.</p>
+
+    <div class="specs">
+      <div class="spec-item">
+        <h4>Dimensions</h4>
+        <p>Small 3" · Medium 4" · Large 5" (height)</p>
+      </div>
+      <div class="spec-item">
+        <h4>Material</h4>
+        <p>High-fired ceramic with crackle glaze finish</p>
+      </div>
+      <div class="spec-item">
+        <h4>Base</h4>
+        <p>Solid turned wood, hand-oiled</p>
+      </div>
+      <div class="spec-item">
+        <h4>Care</h4>
+        <p>Wipe with a soft damp cloth. Avoid prolonged soaking and abrasive cleaners.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Thoughtfully Crafted</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">✦</div>
+      <h3>Handcrafted Artistry</h3>
+      <p>Shaped and glazed by hand, honoring generations of ceramic tradition.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">❋</div>
+      <h3>Crackle Glaze Finish</h3>
+      <p>A one-of-a-kind network of fractures formed in the kiln's fire.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">▣</div>
+      <h3>Solid Wood Base</h3>
+      <p>Turned from responsibly sourced hardwood for lasting stability.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">✎</div>
+      <h3>Versatile Storage</h3>
+      <p>Ideal for pens, brushes, pencils, and small desk essentials.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery-grid">
+    <div class="gallery-card">
+      <img src="assets/gallery_closeup.png" width="100%" height="300" alt="Close-up detail of the crackle glaze texture on the ceramic pen holder, showing the intricate network of fine fractures against a soft celadon surface, with a semi-transparent white oval watermark in the top-right corner">
+      <p>Crackle Glaze Detail</p>
+    </div>
+    <div class="gallery-card">
+      <img src="assets/gallery_lifestyle.png" width="100%" height="300" alt="Ceramic pen holder displayed on a wooden desk surrounded by open books and warm natural light, with a semi-transparent white oval watermark in the top-right corner">
+      <p>On the Writer's Desk</p>
+    </div>
+    <div class="gallery-card">
+      <img src="assets/gallery_pens.png" width="100%" height="300" alt="Crackle glaze ceramic pen holder filled with fountain pens, pencils, and fine writing instruments, with a semi-transparent white oval watermark in the top-right corner">
+      <p>Holding Fine Instruments</p>
+    </div>
+    <div class="gallery-card">
+      <img src="assets/gallery_gift.png" width="100%" height="300" alt="Ceramic pen holder presented in elegant kraft gift packaging with a ribbon, ready to be gifted, with a semi-transparent white oval watermark in the top-right corner">
+      <p>Gift-Ready Packaging</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <h2>What Our Customers Say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial" tabindex="0">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person."</blockquote>
+      <div class="author">— Eleanor Whitfield</div>
+    </div>
+    <div class="testimonial" tabindex="0">
+      <div class="stars">★★★★★</div>
+      <blockquote>"A quiet centerpiece for my studio. The weight, the glaze, the wood base — every detail feels considered."</blockquote>
+      <div class="author">— Marcus Tanaka</div>
+    </div>
+    <div class="testimonial" tabindex="0">
+      <div class="stars">★★★★☆</div>
+      <blockquote>"Bought it as a gift for a calligrapher friend. She hasn't stopped admiring it. Beautiful craftsmanship."</blockquote>
+      <div class="author">— Priya Raman</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">Kiln &amp; Craft</div>
+  <p>Handcrafted ceramics for the modern desk.</p>
+  <div class="links">
+    <a href="#">Shop</a>
+    <a href="#">Our Story</a>
+    <a href="#">Shipping</a>
+    <a href="#">Returns</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="copyright">© 2025 Kiln &amp; Craft. All rights reserved.</div>
+</footer>
+
+<script>
+  document.querySelectorAll('.option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const group = opt.parentElement;
+      group.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+</script>
+
+</body>
+</html>

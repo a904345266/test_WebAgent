@@ -1,0 +1,74 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Create a complete, single-file HTML page for a cozy home furniture product showcase featuring a light beige upholstered sofa with light-grained wooden frame. The page must contain exactly 5 <img> tags total: one using source_images/101.jpg as the main product image, and four additional images (assets/sofa_front.png, assets/sofa_angle.png, assets/sofa_detail.png, assets/sofa_lifestyle.png) showing the same sofa from different perspectives, all with the large green tropical plant in natural wooden planter box to the left.\n\nDesign style: Warm and inviting 'cozy home' aesthetic with soft, comfortable feel. Use warm color palette (cream #faf8f5, warm beige #e8dfd5, soft brown #8b7355, accent pink #e91e63). Typography: Playfair Display for headings, Source Sans Pro for body text. Generous whitespace, rounded corners, soft shadows.\n\nLayout structure:\n- Header with logo and navigation\n- Promotional banner 'Save 33% today!' (20px Source Sans Pro bold, white on #e91e63, 8px 16px padding, 6px border-radius, pulse animation scaling 1.0 to 1.05 over 2s infinite, hover pauses animation and adds box-shadow 0 4px 12px rgba(233,30,99,0.4))\n- Hero section with main product image (source_images/101.jpg, width: 100%, max-width: 800px) and product title 'Nordic Comfort Sofa'\n- Product gallery section with 4 additional images in a grid (2x2 layout on desktop, stacked on mobile)\n- Product details section with price display showing original price $299 crossed out, sale price $199, and 'Save 33% today!' text\n- Product description emphasizing comfort, light beige upholstery, wooden frame, cozy home feel\n- Features list with icons\n- Color/size selectors\n- CTA buttons (Add to Cart, Buy Now)\n- Review section with customer testimonials\n- Footer: 4-column grid with 40px padding, #2c3e50 background, white text, Playfair Display 16px uppercase headings, social icons in flex row with 12px gap. Fade in animation on scroll (opacity 0 to 1 over 0.5s). Social icons hover: scale 1.2x with 0.2s ease, color #e91e63. At <=768px: 2-column grid with 24px padding. At <=480px: single column. If screen height <600px: accordion with 0.3s max-height transition. If touch-enabled (@media hover: none): persistent 1.1x scale with 32x32px background circle rgba(233,30,99,0.15).\n\nEvery <img> tag must have exceptionally detailed alt attributes describing the product appearance, texture, color, angle, and context. The main image alt must include 'sofa' or 'couch' and the product name. All images must reference the light beige upholstery, wooden frame, and green tropical plant.\n\nResponsive design with mobile-first approach. Clean, elegant layout that showcases rich content without clutter."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/sofa_front.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "warm cozy home aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle photography",
+                "color_tone": "warm, soft, natural",
+                "composition": "centered product, straight-on front view",
+                "lighting": "soft natural daylight"
+            },
+            "prompt": "Front view of a light beige upholstered sofa with light-grained wooden frame, photographed straight-on in a cozy living room setting. The sofa has soft, plush cushions in warm beige fabric with visible texture. To the immediate left of the sofa is a large, vibrant green tropical plant (bird of paradise or similar) in a natural wooden planter box. The scene is well-lit with soft natural daylight, creating a warm and inviting atmosphere. Clean, minimal background with warm neutral tones.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/sofa_angle.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "warm cozy home aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle photography",
+                "color_tone": "warm, soft, natural",
+                "composition": "three-quarter angle view, showing depth",
+                "lighting": "soft natural daylight"
+            },
+            "prompt": "Three-quarter angle view of a light beige upholstered sofa with light-grained wooden frame, showing the depth and proportions of the furniture. The sofa is positioned at a 45-degree angle to showcase both the front and side. To the immediate left is a large, vibrant green tropical plant in a natural wooden planter box. The wooden frame details are clearly visible, showing the light grain pattern. Warm, cozy living room setting with soft natural lighting and neutral background tones.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/sofa_detail.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product detail showcase",
+                "page_style": "warm cozy home aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic detail photography",
+                "color_tone": "warm, soft, natural",
+                "composition": "close-up cropped detail shot",
+                "lighting": "soft natural daylight"
+            },
+            "prompt": "Close-up detail shot of a light beige upholstered sofa showing the texture of the fabric upholstery and the light-grained wooden frame joint. The image focuses on the corner where the armrest meets the seat, highlighting the quality craftsmanship. The beige fabric shows subtle weave texture. To the left edge of the frame, partially visible, is a large green tropical plant leaf in a natural wooden planter box. Soft natural lighting emphasizes the material quality and warm tones.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/sofa_lifestyle.png",
+            "context": {
+                "section": "product gallery",
+                "role": "lifestyle context showcase",
+                "page_style": "warm cozy home aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle photography",
+                "color_tone": "warm, soft, natural",
+                "composition": "wide shot showing room context",
+                "lighting": "soft natural daylight"
+            },
+            "prompt": "Wide lifestyle shot of a light beige upholstered sofa with light-grained wooden frame in a cozy, warm living room setting. The sofa is the focal point, positioned against a warm neutral wall. To the immediate left is a large, vibrant green tropical plant (bird of paradise) in a natural wooden planter box, adding life and color to the scene. The room has warm lighting, soft textures, and a lived-in, comfortable feel. The image conveys a sense of home, comfort, and relaxation. Natural daylight streams in, creating a welcoming atmosphere.",
+            "size": "1536x1024"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/101.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. In every image, the product is consistently presented on the exact same light beige upholstered sofa with a light-grained wooden frame, with a large, vibrant green tropical plant in a natural wooden planter box positioned immediately to its left. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page.\n\n[Design Brief — you must make design decisions, not just follow specifications]:\nDesign a visual style conveying 'warm and inviting' aesthetics. Choose colors, spacing, and typography that make the product feel cozy, comfortable, and homely.\nBalance: the page needs rich product display with multiple images and detailed descriptions to showcase the sofa, BUT must maintain a clean, elegant layout that doesn't feel cluttered. Decide how to present rich content with elegance.\nAnalyze whether this sofa product leans 'cozy home' or 'design showroom'. Choose layout accordingly — cozy home might use warm lifestyle imagery and comfort-focused copy, while design showroom might use editorial photography and minimalist presentation.\n\n[Precise Implementation Requirements — implement exactly as specified]:\nThe promotional banner \"Save 33% today!\" uses 20px Source Sans Pro bold, white text on #e91e63 background, 8px 16px padding, 6px border-radius, with a subtle pulse animation scaling from 1.0 to 1.05 over 2s infinite. The :hover state pauses the animation and adds box-shadow 0 4px 12px rgba(233,30,99,0.4). At viewport <=768px, the banner font reduces to 16px, padding reduces to 6px 12px, and the pulse animation is disabled to reduce mobile battery drain.\nThe footer is a 4-column grid with 40px padding, #2c3e50 background, white text, each column has a heading in Playfair Display 16px uppercase, and social icons in a flex row with 12px gap at the bottom. On scroll into view (IntersectionObserver or CSS animation), the footer fades in from opacity 0 to 1 over 0.5s. The social icons have :hover states that scale to 1.2x with 0.2s ease and change color to #e91e63. At viewport <=768px, the footer becomes a 2-column grid with 24px padding.\nAt viewport <=768px, the footer becomes a 2-column grid. At viewport <=480px, it becomes a single column. If the screen height is less than 600px, collapse the footer into an accordion with clickable section headings that expand/collapse with 0.3s max-height transition. If the device is touch-enabled (@media hover: none), replace the social icon hover scale with a persistent 1.1x scale and a colored background circle (32x32px, rgba(233,30,99,0.15)).\n\n[Cross-Element Consistency — elements must be internally consistent]:\nThe discount percentage shown in the promotional banner ('33%') must be mathematically consistent with the prices shown in the product pricing section. If the original price is $X and the sale price is $Y, then the discount percentage must equal (X-Y)/X * 100, rounded to the nearest integer. The banner percentage and the actual price difference must not contradict each other.\n\n[Image-Text Coherence — image alt text must align with page text content]:\nThe product name (e.g., sofa name or model) and the word 'sofa' or 'couch' must appear in the main product image's alt attribute. Any color or material mentioned in the product description (e.g., 'light beige', 'upholstered', 'wooden frame', 'green tropical plant') must be referenced in at least one image's alt text to maintain semantic alignment between the visual content and textual descriptions.\n\n[Required Content]:\nThe promotional text \"Save 33% today!\" appears both in a banner near the top of the page (below header, full-width or centered) AND in the product pricing section next to the price display. Both instances use the same text exactly, and the banner version is visually more prominent (larger font or background color).\n\nOutput only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

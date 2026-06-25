@@ -1,0 +1,74 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML page for 'LHHOMME Classic Comfort Tee'.\n\n**Global Styles:**\n- Primary color palette: gray (#f4f4f4, #333333), white (#ffffff), yellow (#f1c40f), and red (#e74c3c).\n- Headings font: 'Roboto Slab' (import from Google Fonts).\n- Body text font: 'Noto Sans' (import from Google Fonts).\n- Reset margins/padding, box-sizing border-box.\n\n**Header:**\n- Flex layout containing: Logo ('LHHOMME' in Roboto Slab, bold, red), Navigation links (Home, Shop, About, Contact), and a Search bar (input field with yellow border).\n- Background: white. Box-shadow: 0 2px 10px rgba(0,0,0,0.1). Sticky top.\n\n**Main Product Section:**\n- Two-column layout (flex or grid).\n- Left column: Main product image. `<img src=\"source_images/10.jpg\" alt=\"A photorealistic medium shot of a male model wearing a crisp white crew-neck T-shirt with a relaxed fit, paired with light blue denim jeans and a silver chain necklace with a black pendant. The model stands with hands in pockets against a backdrop featuring a dark wooden room divider, an antique-style wooden table with a lit classic lamp, and a brown upholstered armchair.\" style=\"width:100%; border-radius:8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);\">`\n- Right column: Product details.\n  - Title: 'LHHOMME Classic Comfort Tee' (Roboto Slab, large, dark gray).\n  - Price: '$29.99' (Red, bold, large).\n  - Description: 'Experience ultimate comfort with our Classic Comfort Tee. Crafted from premium breathable cotton, this relaxed-fit shirt is perfect for everyday wear.'\n  - Color Selectors: Labels 'Midnight Black', 'Sky Blue', 'Golden Mustard', 'Classic White' with small colored circles.\n  - Size Selectors: Buttons for S, M, L, XL, XXL.\n  - CTAs: 'Add to Cart' button (Yellow background, black text, bold), 'Buy Now' button (Red background, white text, bold).\n\n**Product Gallery Section:**\n- Title: 'Explore Color Options' (Roboto Slab).\n- Grid layout (2x2 or 4 columns) showing the 4 additional showcase images.\n- Image 1: `<img src=\"assets/showcase_black.png\" alt=\"A photorealistic medium shot of the same male model wearing a Midnight Black crew-neck T-shirt with a relaxed fit, paired with light blue denim jeans and a silver chain necklace. The background features a dark wooden room divider, an antique-style table with a lit lamp, and a brown upholstered chair.\" style=\"width:100%; border-radius:8px;\">`\n- Image 2: `<img src=\"assets/showcase_blue.png\" alt=\"A photorealistic medium shot of the same male model wearing a Sky Blue crew-neck T-shirt with a relaxed fit, paired with light blue denim jeans and a silver chain necklace. The background features a dark wooden room divider, an antique-style table with a lit lamp, and a brown upholstered chair.\" style=\"width:100%; border-radius:8px;\">`\n- Image 3: `<img src=\"assets/showcase_mustard.png\" alt=\"A photorealistic medium shot of the same male model wearing a Golden Mustard crew-neck T-shirt with a relaxed fit, paired with light blue denim jeans and a silver chain necklace. The background features a dark wooden room divider, an antique-style table with a lit lamp, and a brown upholstered chair.\" style=\"width:100%; border-radius:8px;\">`\n- Image 4: `<img src=\"assets/showcase_detail.png\" alt=\"A detailed close-up photorealistic shot focusing on the fabric texture and stitching of the T-shirt collar and sleeve, showcasing the high-quality cotton material. The background is slightly blurred but reveals the dark wooden room divider and antique lamp.\" style=\"width:100%; border-radius:8px;\">`\n\n**Features Section:**\n- 3-column grid with icons (using simple CSS shapes or emojis) and text: 'Premium Cotton', 'Relaxed Fit', 'Breathable Fabric'. Background: light gray.\n\n**Reviews Section:**\n- Title: 'Customer Reviews' (Roboto Slab).\n- 2 review cards with star ratings (yellow stars), reviewer name, and comment text. Background: white, border: light gray.\n\n**Footer:**\n- Background: dark gray (#333). Text: white. Simple copyright text and links."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_black.png",
+            "context": {
+                "section": "product_gallery",
+                "role": "showcase_image",
+                "page_style": "modern_minimal_ecommerce"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "dark_contrast",
+                "composition": "medium_shot_centered",
+                "lighting": "soft_natural"
+            },
+            "prompt": "A photorealistic medium shot of a male model wearing a Midnight Black crew-neck T-shirt with a relaxed fit, paired with light blue denim jeans and a silver chain necklace with a black pendant. The model stands with hands in pockets. The background features a dark wooden room divider, an antique-style wooden table with a lit classic lamp, and a brown upholstered armchair. High quality, fashion photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_blue.png",
+            "context": {
+                "section": "product_gallery",
+                "role": "showcase_image",
+                "page_style": "modern_minimal_ecommerce"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "bright_fresh",
+                "composition": "medium_shot_centered",
+                "lighting": "soft_natural"
+            },
+            "prompt": "A photorealistic medium shot of a male model wearing a Sky Blue crew-neck T-shirt with a relaxed fit, paired with light blue denim jeans and a silver chain necklace with a black pendant. The model stands with hands in pockets. The background features a dark wooden room divider, an antique-style wooden table with a lit classic lamp, and a brown upholstered armchair. High quality, fashion photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_mustard.png",
+            "context": {
+                "section": "product_gallery",
+                "role": "showcase_image",
+                "page_style": "modern_minimal_ecommerce"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "warm_vibrant",
+                "composition": "medium_shot_centered",
+                "lighting": "soft_natural"
+            },
+            "prompt": "A photorealistic medium shot of a male model wearing a Golden Mustard crew-neck T-shirt with a relaxed fit, paired with light blue denim jeans and a silver chain necklace with a black pendant. The model stands with hands in pockets. The background features a dark wooden room divider, an antique-style wooden table with a lit classic lamp, and a brown upholstered armchair. High quality, fashion photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_detail.png",
+            "context": {
+                "section": "product_gallery",
+                "role": "showcase_image",
+                "page_style": "modern_minimal_ecommerce"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "neutral_detailed",
+                "composition": "close_up_macro",
+                "lighting": "soft_natural"
+            },
+            "prompt": "A detailed close-up photorealistic shot focusing on the fabric texture and stitching of a white T-shirt collar and sleeve, showcasing the high-quality cotton material. The background is slightly blurred but clearly reveals a dark wooden room divider and an antique lamp, maintaining the same setting as the main product shots. High quality, macro photography style.",
+            "size": "1024x1024"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/10.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For every image in the series, the exact same photo-realistic model is featured, and each image shares an identical background featuring a dark wooden room divider, an antique-style table with a lamp, and a brown upholstered chair. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of gray white yellow and red with 'Roboto Slab' for headings and 'Noto Sans' for body text. The product image gallery highlights various color options of the T-shirt, including Midnight Black, Sky Blue, and Golden Mustard, displayed with descriptive text. The header has a shadow effect and uses a flex layout to arrange the logo, navigation, and search bar. \"LHHOMME Classic Comfort Tee\" is prominently displayed in the main product showcase. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

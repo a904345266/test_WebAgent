@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRICKET HAVEN - Pro-Series Bamboo Bat Stand</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #faf8f4;
+  color: #333;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Diagonal Accents */
+.diagonal-accent {
+  position: relative;
+}
+.diagonal-accent::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(135deg, rgba(210,105,30,0.08) 0%, transparent 60%);
+  transform: rotate(15deg);
+  pointer-events: none;
+  z-index: 0;
+}
+.diagonal-accent::after {
+  content: '';
+  position: absolute;
+  bottom: -30px;
+  left: -20px;
+  width: 150px;
+  height: 150px;
+  background: linear-gradient(-45deg, rgba(139,69,19,0.06) 0%, transparent 60%);
+  transform: rotate(-10deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: #fff;
+  border-bottom: 2px solid #f0e6d6;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 12px rgba(139,69,19,0.06);
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #8b4513;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  gap: 32px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #5a3a1a;
+  font-weight: 500;
+  font-size: 15px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #d2691e;
+  transition: width 0.3s ease;
+}
+
+nav a:hover {
+  color: #d2691e;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Section Headings */
+.section-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  color: #8b4513;
+  border-bottom: 3px solid #d2691e;
+  padding-bottom: 16px;
+  margin-bottom: 40px;
+  transition: border-width 0.3s ease;
+  display: inline-block;
+  position: relative;
+}
+
+.section-heading:hover {
+  border-bottom-width: 5px;
+}
+
+.section-heading:focus {
+  outline: 2px solid #8b4513;
+  outline-offset: 4px;
+}
+
+/* Hero Section */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding: 60px;
+  max-width: 1300px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.gallery {
+  position: relative;
+}
+
+.gallery .main-image {
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(139,69,19,0.12);
+  border: 2px solid #f0e6d6;
+  object-fit: cover;
+}
+
+.thumbnails {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.thumbnails img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #e8dcc8;
+  cursor: pointer;
+  transition: border-color 0.3s ease, transform 0.2s ease;
+}
+
+.thumbnails img:hover {
+  border-color: #d2691e;
+  transform: scale(1.05);
+}
+
+.product-info {
+  padding: 20px 0;
+}
+
+.product-info h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: #3a2410;
+  margin-bottom: 8px;
+}
+
+.product-info .price {
+  font-size: 28px;
+  font-weight: 700;
+  color: #d2691e;
+  margin-bottom: 28px;
+}
+
+.selector-group {
+  margin-bottom: 20px;
+}
+
+.selector-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  color: #5a3a1a;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.selector-group select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e0d5c5;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  color: #333;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b4513' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.selector-group select:focus {
+  outline: none;
+  border-color: #d2691e;
+}
+
+.btn-group {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.btn-cart {
+  padding: 16px 36px;
+  background: #d2691e;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-cart:hover {
+  background: #b8571a;
+  transform: translateY(-2px);
+}
+
+.btn-buy {
+  padding: 16px 36px;
+  background: transparent;
+  color: #d2691e;
+  border: 2px solid #d2691e;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-buy:hover {
+  background: #d2691e;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Features Section */
+.features-section {
+  padding: 60px;
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.feature-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+  border: 1px solid #f0e6d6;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #d2691e, #8b4513);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover::before {
+  transform: scaleX(1);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(139,69,19,0.1);
+}
+
+.feature-icon {
+  font-size: 36px;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.feature-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  color: #8b4513;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  font-size: 13px;
+  color: #6b5a4a;
+  line-height: 1.5;
+}
+
+/* Specifications Section */
+.specs-section {
+  padding: 60px;
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(139,69,19,0.06);
+}
+
+.specs-table tr {
+  border-bottom: 1px solid #f0e6d6;
+  transition: background 0.2s ease;
+}
+
+.specs-table tr:last-child {
+  border-bottom: none;
+}
+
+.specs-table tr:hover {
+  background: #fdf9f3;
+}
+
+.specs-table td {
+  padding: 18px 24px;
+  font-size: 15px;
+}
+
+.specs-table td:first-child {
+  font-weight: 600;
+  color: #8b4513;
+  width: 260px;
+  background: #faf5ee;
+}
+
+.specs-table td:last-child {
+  color: #4a3a2a;
+}
+
+/* Testimonials Section */
+.testimonials-section {
+  padding: 60px;
+  max-width: 1300px;
+  margin: 0 auto;
+  position: sticky;
+  top: 80px;
+  z-index: 10;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 280px);
+  gap: 24px;
+  justify-content: center;
+}
+
+.testimonial-card {
+  width: 280px;
+  padding: 16px;
+  background: #f5f0e6;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.testimonial-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 20px rgba(139,69,19,0.15);
+}
+
+.stars {
+  color: #f39c12;
+  font-size: 18px;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.testimonial-card .reviewer {
+  font-weight: 700;
+  color: #5a3a1a;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.testimonial-card .quote {
+  font-size: 14px;
+  color: #5a4a3a;
+  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.testimonial-card .date {
+  font-size: 12px;
+  color: #9a8a7a;
+}
+
+.testimonials-hidden {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  display: grid;
+  grid-template-columns: repeat(3, 280px);
+  gap: 24px;
+  justify-content: center;
+  margin-top: 0;
+}
+
+.testimonials-hidden.expanded {
+  max-height: 600px;
+  margin-top: 24px;
+}
+
+.btn-reviews {
+  display: block;
+  margin: 32px auto 0;
+  padding: 14px 32px;
+  background: transparent;
+  color: #d2691e;
+  border: 2px solid #d2691e;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-reviews:hover {
+  background: #d2691e;
+  color: #fff;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 40px 60px;
+  border-top: 2px solid #f0e6d6;
+  background: #fff;
+  margin-top: 40px;
+}
+
+footer .brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8b4513;
+  margin-bottom: 6px;
+}
+
+footer .copyright {
+  font-size: 12px;
+  color: #9a8a7a;
+}
+
+/* Energy Accents */
+.energy-stripe {
+  height: 6px;
+  background: linear-gradient(90deg, #d2691e 0%, #f39c12 30%, #8b4513 60%, #d2691e 100%);
+  background-size: 200% 100%;
+  animation: energySlide 4s linear infinite;
+}
+
+@keyframes energySlide {
+  0% { background-position: 0% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .testimonials-grid,
+  .testimonials-hidden {
+    grid-template-columns: repeat(2, 280px);
+  }
+  .hero {
+    gap: 40px;
+    padding: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-heading {
+    font-size: 20px;
+    padding-bottom: 12px;
+  }
+  header {
+    padding: 16px 24px;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 30px;
+  }
+  .gallery .main-image {
+    width: 100% !important;
+    height: auto !important;
+  }
+  .features-section,
+  .specs-section,
+  .testimonials-section {
+    padding: 40px 24px;
+  }
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  .testimonials-section {
+    position: static;
+  }
+  .testimonials-grid,
+  .testimonials-hidden {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .testimonial-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+  }
+  .stars {
+    font-size: 16px;
+  }
+  .specs-table td:first-child {
+    width: 140px;
+  }
+  .btn-group {
+    flex-direction: column;
+  }
+  nav {
+    gap: 20px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .testimonials-section {
+    position: static;
+  }
+  .testimonials-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding-bottom: 12px;
+    grid-template-columns: unset;
+  }
+  .testimonials-grid .testimonial-card {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    width: 280px;
+  }
+  .testimonials-hidden {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding-bottom: 12px;
+    grid-template-columns: unset;
+  }
+  .testimonials-hidden .testimonial-card {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    width: 280px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="energy-stripe"></div>
+
+<header>
+  <h1>CRICKET HAVEN</h1>
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="shop">
+  <div class="gallery">
+    <img class="main-image" src="source_images/100.jpg" width="500" height="500" alt="CRICKET HAVEN Pro-Series Bamboo Cricket Bat Storage Stand - front view showing natural bamboo construction with vertical rod slots and brass flower-shaped handle on top, light wood grain texture against neutral gray background">
+    <div class="thumbnails">
+      <img src="assets/angle_45.png" width="100" height="100" alt="CRICKET HAVEN bamboo cricket bat holder at 45-degree angle showing depth of dual-cavity design with brass handle and natural bamboo color, sporty equipment storage">
+      <img src="assets/side_profile.png" width="100" height="100" alt="CRICKET HAVEN cricket bat stand side profile view revealing vertical bamboo rod spacing and oval base platform, natural wood texture with brass accent hardware">
+      <img src="assets/angle_135.png" width="100" height="100" alt="CRICKET HAVEN bamboo bat storage rack at 135-degree rear-quarter angle showing back structure and brass handle detail, premium cricket equipment accessory">
+      <img src="assets/rear_view.png" width="100" height="100" alt="CRICKET HAVEN cricket bat holder rear view showing symmetrical bamboo rod arrangement and oval base, natural bamboo material with brass flower handle visible from behind">
+    </div>
+  </div>
+  <div class="product-info">
+    <h2>Pro-Series Bamboo Bat Stand</h2>
+    <div class="price">$149.99</div>
+    <div class="selector-group">
+      <label for="color-select">Color</label>
+      <select id="color-select">
+        <option>Natural Bamboo</option>
+        <option>Dark Oak</option>
+      </select>
+    </div>
+    <div class="selector-group">
+      <label for="size-select">Size</label>
+      <select id="size-select">
+        <option>Single Bat</option>
+        <option>Double Bat</option>
+        <option>Triple Bat</option>
+      </select>
+    </div>
+    <div class="btn-group">
+      <button class="btn-cart">Add to Cart</button>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+  </div>
+</section>
+
+<div class="energy-stripe"></div>
+
+<section class="features-section diagonal-accent">
+  <h2 class="section-heading" tabindex="0">Key Features</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🎋</span>
+      <h3>Premium Bamboo Construction</h3>
+      <p>Crafted from sustainably sourced, high-density bamboo for exceptional durability and a refined natural aesthetic that elevates any space.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🛡️</span>
+      <h3>Anti-Scratch Finish</h3>
+      <p>Multi-layer protective coating prevents scratches and scuffs, keeping your cricket bats in pristine condition during storage.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🏏</span>
+      <h3>Pro Grip Handle</h3>
+      <p>Brass-finished flower-shaped top handle provides a secure, comfortable grip for easy repositioning and a premium tactile feel.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">✅</span>
+      <h3>Compliance Certified</h3>
+      <p>Meets ICC compliance standards for cricket equipment accessories, ensuring professional-grade quality and performance.</p>
+    </div>
+  </div>
+</section>
+
+<section class="specs-section diagonal-accent">
+  <h2 class="section-heading" tabindex="0">Technical Specifications</h2>
+  <table class="specs-table">
+    <tr>
+      <td>Material</td>
+      <td>Premium Bamboo</td>
+    </tr>
+    <tr>
+      <td>Dimensions</td>
+      <td>45cm x 30cm x 35cm</td>
+    </tr>
+    <tr>
+      <td>Weight</td>
+      <td>2.8kg</td>
+    </tr>
+    <tr>
+      <td>Handle</td>
+      <td>Brass-finished Pro Grip</td>
+    </tr>
+    <tr>
+      <td>Capacity</td>
+      <td>3 cricket bats</td>
+    </tr>
+    <tr>
+      <td>Finish</td>
+      <td>Anti-Scratch Natural</td>
+    </tr>
+    <tr>
+      <td>Certification</td>
+      <td>ICC Compliance Certified</td>
+    </tr>
+    <tr>
+      <td>Construction</td>
+      <td>Premium Bamboo Construction — sustainably sourced high-density bamboo</td>
+    </tr>
+    <tr>
+      <td>Surface Protection</td>
+      <td>Anti-Scratch Finish — multi-layer protective coating</td>
+    </tr>
+    <tr>
+      <td>Handle Design</td>
+      <td>Pro Grip Handle — brass-finished flower-shaped ergonomic top</td>
+    </tr>
+    <tr>
+      <td>Quality Assurance</td>
+      <td>Compliance Certified — meets ICC standards for cricket equipment accessories</td>
+    </tr>
+  </table>
+</section>
+
+<div class="energy-stripe"></div>
+
+<section class="testimonials-section">
+  <h2 class="section-heading" tabindex="0">What Players Say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="reviewer">Rahul Sharma</div>
+      <div class="quote">"Absolutely brilliant craftsmanship. My bats have never looked so organized. The bamboo finish is gorgeous and the brass handle is a stunning touch."</div>
+      <div class="date">March 15, 2025</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="reviewer">James Mitchell</div>
+      <div class="quote">"Worth every penny. The anti-scratch finish really works — no marks on my bats after months of use. Premium quality all around."</div>
+      <div class="date">February 28, 2025</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="reviewer">Priya Patel</div>
+      <div class="quote">"Bought this for my husband's birthday. He was thrilled! The natural bamboo looks beautiful in our home gym. Excellent build quality."</div>
+      <div class="date">January 10, 2025</div>
+    </div>
+  </div>
+  <div class="testimonials-hidden" id="moreReviews">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="reviewer">David O'Brien</div>
+      <div class="quote">"As a club coach, I recommended this to all my players. The triple bat capacity is perfect and it's rock solid. ICC certified — that says it all."</div>
+      <div class="date">December 5, 2024</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="reviewer">Anika Desai</div>
+      <div class="quote">"The Pro Grip handle makes it so easy to move around. Light enough at 2.8kg but feels incredibly sturdy. Love the dark oak option too!"</div>
+      <div class="date">November 22, 2024</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="reviewer">Chris Thompson</div>
+      <div class="quote">"Finally a bat stand that matches the quality of my bats. The bamboo construction is top-notch and it's become a centerpiece in my gear room."</div>
+      <div class="date">October 8, 2024</div>
+    </div>
+  </div>
+  <button class="btn-reviews" id="toggleReviews" onclick="toggleReviews()">View all reviews</button>
+</section>
+
+<footer>
+  <div class="brand">CRICKET HAVEN</div>
+  <div class="copyright">&copy; 2025 Cricket Haven. All rights reserved.</div>
+</footer>
+
+<script>
+function toggleReviews() {
+  const hidden = document.getElementById('moreReviews');
+  const btn = document.getElementById('toggleReviews');
+  if (hidden.classList.contains('expanded')) {
+    hidden.classList.remove('expanded');
+    btn.textContent = 'View all reviews';
+  } else {
+    hidden.classList.add('expanded');
+    btn.textContent = 'Show fewer reviews';
+  }
+}
+</script>
+
+</body>
+</html>

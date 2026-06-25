@@ -1,72 +1,72 @@
 {
     "code_generation": [
         {
-            "prompt": "Create a complete single-file HTML product showcase page with a 'natural and authentic' eco-friendly aesthetic. The page uses earthy tones (warm beiges, olive greens, soft creams), organic shapes, generous whitespace, and clean minimalist typography. Use Playfair Display for headings/price and a clean sans-serif (Inter or similar) for body text.\n\n**Page Structure:**\n\n1. **Header/Navigation:** Simple top bar with brand logo text (e.g., 'TERRA & LOOM') in earthy green, minimal nav links.\n\n2. **Hero/Product Section (two-column layout on desktop):**\n   - Left: Main product image using the source image (img tag 1: src='source_images/11.jpg', alt='Handwoven natural beige sisal storage basket with leather handles, artisan crafted eco-friendly home organizer, displayed on coarse woven sisal rug with tufted olive green sofa blurred in background'). Below it, a row of 4 thumbnail images (img tags 2-5) for the gallery.\n   - Right: Product title 'Artisan Handwoven Sisal Basket', price container with: strikethrough original price '$249.99' (14px, #999, 8px margin below), sale price '$199.99' (28px Playfair Display, bold, #2c3e50), SALE badge (14px bold uppercase white on #e74c3c, 4px 8px padding, 4px border-radius, absolute top-right of price container). Below: star rating display, short description, color selector (Natural Beige, Sand, Wheat), size selector (Small, Medium, Large), Add to Cart button (earthy green background), Buy Now button (outline style).\n\n3. **Product Details Section:** A distinct <section> with heading 'Product Details & Specifications'. Include material info (100% natural sisal fiber, handwoven), dimensions, care instructions, eco-friendly credentials. Use a clean two-column spec layout.\n\n4. **Features Section:** 3-4 feature cards with icons highlighting: Handcrafted Artistry, Sustainable Materials, Versatile Storage, Timeless Design.\n\n5. **Image Gallery Showcase Section:** Display the 4 additional showcase images (img tags 2-5) in a grid layout:\n   - img tag 2: src='assets/showcase_angle.png', alt='Side angle view of handwoven natural beige sisal basket showing woven texture detail and braided leather handle, placed on coarse woven sisal rug with out-of-focus tufted olive green tufted sofa in background'\n   - img tag 3: src='assets/showcase_topdown.png', alt='Top-down overhead view of artisan handwoven sisal basket interior revealing tight weave pattern and natural beige fibers, resting on coarse woven sisal rug with edge of olive green tufted sofa visible'\n   - img tag 4: src='assets/showcase_lifestyle.png', alt='Lifestyle setting of natural beige woven sisal basket used as home decor storage on coarse woven sisal rug beside tufted olive green sofa, warm natural lighting showcasing eco-friendly craftsmanship'\n   - img tag 5: src='assets/showcase_detail.png', alt='Close-up detail shot of handwoven natural sisal basket texture showing individual coarse fibers and artisan weaving technique, basket sitting on natural beige sisal rug with blurred olive green sofa background'\n\n6. **Testimonials Section:** Heading with average star rating (4.6 stars calculated from 5 reviews: 5+4+5+4+5=23/5=4.6). 3-column grid (24px gap), each card: 20px padding, 12px border-radius, 1px solid #e8e8e8 border, 4px left accent border #4a90d9. Hover: translateY(-4px), box-shadow 0 8px 24px rgba(0,0,0,0.12), 0.3s ease. Max-height 600px, overflow-y auto, custom scrollbar (8px wide, #4a90d9 thumb, #f0f0f0 track). Reviews with >150 chars truncated with '...' and 'Read more' link (0.3s max-height transition). Include 5 reviews with ratings 5,4,5,4,5 stars. Savings display showing 'You save $50.00' with $ symbol.\n\n7. **Footer:** Simple footer with brand info, links, newsletter signup.\n\n**Responsive breakpoints:**\n- <=1024px: testimonials grid becomes 2 columns\n- <=768px: price font 22px, badge 11px, testimonials single column with max-height removed, hero becomes single column\n- <=480px: if >4 testimonials show only first 2 with 'Load more' button\n- @media orientation portrait: testimonial card padding 24px\n\n**Total img tags: exactly 5 (1 source + 4 showcase). No other img tags permitted.**\n\n**Color palette:** Primary #2c3e50, accent olive #6b7c3e, warm beige #d4c5a9, sale red #e74c3c, accent blue #4a90d9 (testimonials), background #faf8f5, card bg #ffffff, text #333333."
+            "prompt": "Generate a complete single-file HTML product showcase page for a black 4K digital camera with shotgun microphone. The page uses a 'natural and authentic' aesthetic with earthy tones (warm beige, olive green, soft browns) complementing the product's natural setting on a woven sisal rug.\n\nPage structure:\n1. **Header/Nav**: Minimal navigation bar with brand name 'TerraView' in Playfair Display, earthy green accent (#5a7247). Clean, generous whitespace.\n\n2. **Hero/Product Section**: Two-column layout (image left, details right). Left side shows the main product image (path: source_images/11.jpg, width: 100%, max-width: 600px). Right side contains:\n   - Product title: 'TerraView 4K Digital Camera with Shotgun Microphone'\n   - Price container (position: relative): Original price '$249.99' (14px, #999, text-decoration: line-through, margin-bottom: 8px), Sale price '$199.99' (28px, Playfair Display, #2c3e50, font-weight: bold). SALE badge (position: absolute, top: 0, right: 0, 14px bold uppercase white text on #e74c3c, padding: 4px 8px, border-radius: 4px). Responsive: at <=768px, price font-size 22px, badge font-size 11px.\n   - Color selector (Black, Silver)\n   - Add to Cart / Buy Now CTAs with hover feedback\n   - Brief product description mentioning woven sisal, natural beige, olive green sofa context\n\n3. **Image Gallery Section**: 4 additional product showcase images in a grid:\n   - assets/img_camera_side.png (width: 100%, height: 300px, object-fit: cover) - side profile view\n   - assets/img_camera_top.png (width: 100%, height: 300px, object-fit: cover) - top-down view\n   - assets/img_camera_detail.png (width: 100%, height: 300px, object-fit: cover) - close-up detail\n   - assets/img_camera_lifestyle.png (width: 100%, height: 300px, object-fit: cover) - lifestyle context\n   All images show the camera on woven coarse sisal rug in natural beige with tufted vibrant olive green sofa out of focus in background.\n\n4. **Details/Specifications Section**: Distinct <section> element with heading 'Product Details & Specifications'. Include features, specs, material details in a clean grid layout. Mention price savings: 'Save $50.00 — Now only $199.99' (ensuring $ appears here too).\n\n5. **Testimonials Section**: 3-column grid, 24px gap. Each card: 20px padding, 12px border-radius, 1px solid #e8e8e8 border, 4px left accent border in #4a90d9. Hover: transform: translateY(-4px), box-shadow: 0 8px 24px rgba(0,0,0,0.12), transition: 0.3s ease. Section: max-height: 600px, overflow-y: auto, custom scrollbar (8px wide, #4a90d9 thumb, #f0f0f0 track).\n   - Average rating displayed at top: 4.6 stars (calculated from 5 reviews: 5,4,5,4,5 = 23/5 = 4.6)\n   - Reviews with 'Read more' for text >150 chars, 0.3s max-height transition\n   - Responsive: <=1024px becomes 2 columns, <=768px becomes single column with max-height removed\n   - <=480px: show only first 2 testimonials with 'Load more' button\n   - @media orientation: portrait: card padding increases to 24px\n\n6. **Footer**: Simple footer with brand info.\n\nTypography: Playfair Display for headings, system sans-serif for body. Colors: #2c3e50 (text), #5a7247 (accent green), #f5f0eb (background), #e8e8e8 (borders). All interactive elements have clear hover visual feedback. Generous whitespace throughout. Exactly 5 img tags total, no more."
         }
     ],
     "image_generation": [
         {
-            "save_path": "assets/showcase_angle.png",
+            "save_path": "assets/img_camera_side.png",
             "context": {
                 "section": "product gallery",
-                "role": "product showcase image showing side angle",
-                "page_style": "natural and authentic eco-friendly aesthetic with earthy tones"
+                "role": "product showcase",
+                "page_style": "natural and authentic, earthy tones, minimalist"
             },
             "compiled_attributes": {
-                "visual_style": "photorealistic product photography",
-                "color_tone": "warm earthy tones, natural beige, olive green accents",
-                "composition": "three-quarter side angle view, product centered with negative space",
-                "lighting": "soft natural window lighting, warm tones"
+                "visual_style": "photorealistic",
+                "color_tone": "warm earthy, natural beige and olive green",
+                "composition": "side profile, centered object, shallow depth of field",
+                "lighting": "soft natural daylight"
             },
-            "prompt": "A handwoven natural beige sisal basket with braided leather handles, photographed from a three-quarter side angle showing the woven texture detail and handle attachment. The basket sits on a coarse woven sisal rug in natural beige tone. In the background, a portion of a tufted vibrant olive green sofa is visible but out of focus with beautiful bokeh. The lighting is soft and natural, creating warm shadows that highlight the artisan craftsmanship and natural fiber texture. Clean, minimal styling consistent with eco-friendly home decor aesthetic.",
+            "prompt": "A black 4K digital camera with a shotgun microphone mounted on top, photographed from a side profile angle. The camera sits on a woven coarse sisal rug in natural beige tone. In the background, a portion of a tufted vibrant olive green sofa is visible but out of focus. The camera body shows side ports including USB and HD labels. Soft natural lighting, photorealistic product photography style, shallow depth of field emphasizing the camera while the rug texture is visible and the sofa is blurred.",
             "size": "1024x1024"
         },
         {
-            "save_path": "assets/showcase_topdown.png",
+            "save_path": "assets/img_camera_top.png",
             "context": {
                 "section": "product gallery",
-                "role": "product showcase image showing top-down overhead view",
-                "page_style": "natural and authentic eco-friendly aesthetic with earthy tones"
+                "role": "product showcase",
+                "page_style": "natural and authentic, earthy tones, minimalist"
             },
             "compiled_attributes": {
-                "visual_style": "photorealistic overhead product photography",
-                "color_tone": "warm natural beige, olive green, cream whites",
-                "composition": "top-down bird's eye view, product centered showing interior",
-                "lighting": "even soft natural light from above, minimal shadows"
+                "visual_style": "photorealistic",
+                "color_tone": "warm earthy, natural beige and olive green",
+                "composition": "top-down view, centered object, negative space",
+                "lighting": "soft natural daylight"
             },
-            "prompt": "Top-down overhead view of an artisan handwoven sisal basket in natural beige, revealing the tight concentric weave pattern and interior of the basket showing individual natural fibers. The basket rests on a coarse woven sisal rug in natural beige tone. At the edge of the frame, part of a tufted olive green sofa is visible, slightly out of focus. The overhead perspective showcases the circular weaving technique and craftsmanship. Soft even lighting reveals texture details of the natural sisal material.",
+            "prompt": "A black 4K digital camera with a shotgun microphone mounted on top, photographed from a top-down overhead angle. The camera sits on a woven coarse sisal rug in natural beige tone showing the rug's coarse weave texture clearly. In the background upper portion, a tufted vibrant olive green sofa is visible but softly out of focus. The top of the camera shows the mic mount bracket, hot shoe, and coiled cable connection. Soft natural lighting, photorealistic product photography, clean composition.",
             "size": "1024x1024"
         },
         {
-            "save_path": "assets/showcase_lifestyle.png",
+            "save_path": "assets/img_camera_detail.png",
             "context": {
                 "section": "product gallery",
-                "role": "lifestyle product showcase showing product in home setting",
-                "page_style": "natural and authentic eco-friendly aesthetic with earthy tones"
+                "role": "product showcase detail",
+                "page_style": "natural and authentic, earthy tones, minimalist"
             },
             "compiled_attributes": {
-                "visual_style": "photorealistic lifestyle interior photography",
-                "color_tone": "warm earthy palette, beige, olive green, cream, natural wood tones",
-                "composition": "lifestyle scene with product as focal point, environmental context",
-                "lighting": "warm golden hour natural lighting, soft directional light"
+                "visual_style": "photorealistic",
+                "color_tone": "warm earthy, natural beige and olive green",
+                "composition": "close-up cropped detail, macro-style",
+                "lighting": "soft natural daylight with subtle highlights"
             },
-            "prompt": "A lifestyle interior photograph showing a handwoven natural beige sisal basket used as decorative home storage, placed on a coarse woven sisal rug in natural beige tone. The basket is positioned beside a tufted vibrant olive green sofa, with the sofa slightly out of focus creating depth. The scene includes warm natural lighting suggesting a cozy living room setting. Small dried botanical elements or a linen throw may be subtly visible nearby. The overall mood is serene, natural, and authentically eco-friendly with a modern organic aesthetic.",
-            "size": "1536x1024"
+            "prompt": "A close-up macro detail shot of a black 4K digital camera's lens and control buttons. The lens shows 'ZOOM' and 'FOCUS' text rings. The camera body shows '4K Ultra HD' branding. The camera rests on a woven coarse sisal rug in natural beige, with the rug's fibrous texture visible in the foreground. A blurred tufted vibrant olive green sofa appears in the distant background. Photorealistic, shallow depth of field, soft natural lighting highlighting the matte black finish of the camera.",
+            "size": "1024x1024"
         },
         {
-            "save_path": "assets/showcase_detail.png",
+            "save_path": "assets/img_camera_lifestyle.png",
             "context": {
                 "section": "product gallery",
-                "role": "close-up detail texture showcase",
-                "page_style": "natural and authentic eco-friendly aesthetic with earthy tones"
+                "role": "lifestyle context showcase",
+                "page_style": "natural and authentic, earthy tones, minimalist"
             },
             "compiled_attributes": {
-                "visual_style": "photorealistic macro detail photography",
-                "color_tone": "warm natural beige, tan, cream fiber tones",
-                "composition": "close-up cropped detail focusing on texture, shallow depth of field",
-                "lighting": "soft directional side lighting emphasizing texture and fiber detail"
+                "visual_style": "photorealistic",
+                "color_tone": "warm earthy, natural beige and olive green",
+                "composition": "wide shot, environmental context, rule of thirds",
+                "lighting": "soft natural daylight, warm ambient"
             },
-            "prompt": "An extreme close-up detail shot of a handwoven natural sisal basket showing the individual coarse natural fibers and artisan weaving technique in sharp focus. The tight interlocking weave pattern is clearly visible with natural variations in the beige and tan sisal fibers. The basket sits on a natural beige sisal rug surface. In the softly blurred background, hints of an olive green tufted sofa are visible. The macro perspective highlights the handcrafted quality, natural material texture, and sustainable craftsmanship of the product.",
+            "prompt": "A lifestyle product photograph of a black 4K digital camera with shotgun microphone placed on a woven coarse sisal rug in natural beige tone. The camera is positioned slightly off-center following rule of thirds. A large portion of a tufted vibrant olive green sofa fills the background, slightly out of focus. The scene evokes a cozy, natural home interior. Warm ambient natural lighting, photorealistic style, the sisal rug texture is prominent in the foreground, creating an authentic organic aesthetic.",
             "size": "1024x1024"
         }
     ],

@@ -14,6 +14,7 @@
 import json
 import os
 import sys
+import io
 import base64
 import argparse
 import time
@@ -21,6 +22,12 @@ import re
 import requests as req_lib
 from pathlib import Path
 from datetime import datetime
+
+try:
+    from PIL import Image
+    HAS_PIL = True
+except ImportError:
+    HAS_PIL = False
 
 # ============================================================
 # Routify API config
@@ -171,9 +178,29 @@ def call_api(messages, max_retries=3, timeout=120, max_tokens=512):
     return None
 
 
-def encode_image(path):
-    with open(path, "rb") as f:
-        return base64.b64encode(f.read()).decode("utf-8")
+def encode_image(path, max_size=500_000):
+    """Encode image to base64, compressing if too large.
+    Returns: tuple (base64_str, mime_type)
+    """
+    raw_size = os.path.getsize(path)
+    ext = os.path.splitext(path)[1].lower()
+    orig_mime = "image/jpeg" if ext in (".jpg", ".jpeg") else "image/png"
+    if raw_size <= max_size or not HAS_PIL:
+        with open(path, "rb") as f:
+            return base64.b64encode(f.read()).decode("utf-8"), orig_mime
+    # Compress with PIL -> always JPEG, so mime must be image/jpeg
+    img = Image.open(path)
+    w, h = img.size
+    while raw_size > max_size and w > 400:
+        w = int(w * 0.8)
+        h = int(h * 0.8)
+        img = img.resize((w, h), Image.LANCZOS)
+        buf = io.BytesIO()
+        img.save(buf, format="JPEG", quality=85)
+        raw_size = buf.tell()
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=85)
+    return base64.b64encode(buf.getvalue()).decode("utf-8"), "image/jpeg"
 
 
 def call_text(prompt, max_tokens=512):
@@ -189,9 +216,7 @@ def call_multimodal(prompt, image_paths, timeout=180, max_tokens=512):
         if not os.path.exists(path):
             print(f"      [WARN] Image not found: {path}")
             continue
-        b64 = encode_image(path)
-        ext = os.path.splitext(path)[1].lower()
-        mime = "image/jpeg" if ext in (".jpg", ".jpeg") else "image/png"
+        b64, mime = encode_image(path)
         content.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}})
     messages = [{"role": "user", "content": content}]
     return call_api(messages, timeout=timeout, max_tokens=max_tokens)

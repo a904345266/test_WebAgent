@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for 'Premium Assorted Color Safety Pins – 100 Pieces'. The page must contain exactly 5 <img> tags total: one using source_images/113.jpg as the main hero product image (width: 100%, max-width: 560px, height: auto), and four additional product showcase images (assets/showcase_overview.png, assets/showcase_detail.png, assets/showcase_sizes.png, assets/showcase_quantity.png) each displayed at width: 100%, max-width: 560px, height: auto. Every <img> tag MUST have an exceptionally detailed alt attribute.\n\nLAYOUT STRUCTURE:\n- Top navigation bar: white background, 1px solid #e0e0e0 bottom border, logo text 'PinCraft Supply Co.' in Playfair Display 20px navy (#1a237e), nav links in 14px sans-serif.\n- Hero section: 2-column layout (product info left, image right) with 32px gap, max-width 1200px centered, 40px padding. Product info column has position: sticky; top: 80px. Title 'Premium Assorted Color Safety Pins – 100 Pieces' in Playfair Display 26px navy (#1a237e). Price $12.99 with strikethrough $18.99. 'Bulk pricing available' badge (orange #e67e22, 10px bold, 2px 6px padding, 4px border-radius). Color selector showing 5 color swatches (red, orange, blue, white, gray). Size selector (25mm, 32mm, 45mm, 53mm). 'Add to Cart' button (#e67e22 bg, white 13px bold, 6px 12px padding, hover #d35400, disabled #bdc3c7) and 'Buy Now' button (navy outline). Navy-to-orange gradient divider (linear-gradient(90deg, #1a237e, #e67e22)) at 3px height that animates width from 0 to 100% over 0.8s ease on scroll into viewport.\n- Product description section: detailed text about rust-resistant steel construction, assorted colors for crafting and utility use.\n- Product grid section: 4-column layout on desktop (>1024px), 3 columns at <=1024px, 2 columns at <=768px, 1 column at <=480px. Each card: 12px padding (8px at <=480px), white bg, 4px border-radius, 1px solid #e0e0e0 border. Cards show different size variants (25mm, 32mm, 45mm, 53mm) each with 100 pieces. Each card has 'Bulk pricing available' badge (orange #e67e22, 10px bold 9px at <=480px, 2px 6px padding, 4px border-radius) since quantity > 50. 'Add to Cart' button in each card: #e67e22 bg, white 13px bold, 6px 12px padding (8px 16px at <=768px), hover #d35400, disabled #bdc3c7. Touch-enabled devices: button min-height 44px.\n- Specifications table: shows 100 pieces quantity matching title, material (rust-resistant steel), assorted sizes, 5 colors.\n- Reviews section: Review summary showing 4.8/5 stars with breakdown. Blockquote review by Jessica L.: 'These safety pins are absolutely amazing!' with 5-star rating. Reviewer name 'Jessica L.' displayed with visible avatar circle (40x40px, navy bg, white 'J' initial) next to review. Additional 2-3 reviews.\n- Footer: simple, navy background.\n\nRESPONSIVE: At <=768px, inner layout becomes single column, divider spans full width, grid becomes 2 columns. At <=480px, card padding 8px, badge font 9px.\n\nCOLOR PALETTE: Navy #1a237e, Orange #e67e22, White #ffffff, Light gray #e0e0e0, Text #333333, Muted sage green #9caf88 (accent).\nTYPOGRAPHY: Playfair Display for headings, system sans-serif for body.\n\nAll 5 img tags must have detailed alt attributes describing product appearance, texture, color, angle, and context. The main product image alt must include 'safety pins' and product name. At least one alt must reference '100 pieces'. At least one alt must reference 'rust-resistant' and 'steel' and 'assorted sizes'."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_overview.png",
+            "context": {
+                "section": "product gallery",
+                "role": "illustration",
+                "page_style": "practical and reliable, clean product showcase"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "muted, natural with vibrant product colors",
+                "composition": "top-down flat lay, centered arrangement",
+                "lighting": "soft natural diffused lighting"
+            },
+            "prompt": "A top-down flat lay photograph of five small clear plastic storage boxes filled with assorted color safety pins (red, orange, blue, white, and gray), each box containing approximately 20 rust-resistant steel safety pins. The boxes are neatly arranged in a slight fan pattern on a uniform textured craft paper surface in muted sage green color. In the upper left corner, a single perfectly coiled natural twine loop rests subtly on the paper. The safety pins are clearly visible through the transparent boxes, showing their metallic sheen and colorful plastic coatings. Clean, well-lit product photography style with soft shadows.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_detail.png",
+            "context": {
+                "section": "product gallery",
+                "role": "illustration",
+                "page_style": "practical and reliable, clean product showcase"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro product photography",
+                "color_tone": "muted natural with metallic accents",
+                "composition": "close-up centered detail shot",
+                "lighting": "soft studio lighting with subtle highlights"
+            },
+            "prompt": "A close-up macro photograph showing individual rust-resistant steel safety pins in assorted colors (red, orange, blue, white, gray) scattered artfully on a uniform textured craft paper surface in muted sage green. The safety pins show fine detail - the smooth metallic spring mechanism, the sharp point, and the secure clasp. The colorful plastic-coated bodies contrast beautifully against the sage green paper. In the upper left corner, a single perfectly coiled natural twine loop rests subtly. The image emphasizes the quality craftsmanship and durability of each pin. Shallow depth of field with the center pins in sharp focus.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_sizes.png",
+            "context": {
+                "section": "product gallery",
+                "role": "illustration",
+                "page_style": "practical and reliable, clean product showcase"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "muted natural with varied product colors",
+                "composition": "organized linear arrangement showing size progression",
+                "lighting": "even soft natural lighting"
+            },
+            "prompt": "A product photograph showing four different sizes of safety pins (25mm, 32mm, 45mm, 53mm) laid out side by side in a neat row to demonstrate size comparison, each in a different color (red, orange, blue, gray). The rust-resistant steel safety pins with colorful plastic coatings are arranged on a uniform textured craft paper surface in muted sage green. In the upper left corner, a single perfectly coiled natural twine loop rests subtly. The progression from smallest to largest is clearly visible, emphasizing the assorted sizes available. Clean, organized layout suitable for a product specification display.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_quantity.png",
+            "context": {
+                "section": "product gallery",
+                "role": "illustration",
+                "page_style": "practical and reliable, clean product showcase"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "muted natural with vibrant product colors",
+                "composition": "slightly angled overhead shot showing volume",
+                "lighting": "bright soft natural lighting"
+            },
+            "prompt": "An angled overhead photograph showing an open clear plastic storage box overflowing with 100 pieces of assorted color safety pins (red, orange, blue, white, gray) spilling slightly onto a uniform textured craft paper surface in muted sage green. The rust-resistant steel safety pins with colorful plastic coatings create a vibrant, abundant display emphasizing the bulk quantity value. The pins are densely packed showing the generous 100-piece count. In the upper left corner, a single perfectly coiled natural twine loop rests subtly on the sage green paper. The image communicates value and quantity while maintaining a clean, organized aesthetic.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/113.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. In every image, the product is consistently presented on a uniform, textured craft paper surface in a muted sage green, with a single, perfectly coiled, natural twine loop positioned subtly in the upper left corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page.\n\n[Design Brief — you must make design decisions, not just follow specifications]:\nDesign a visual style conveying 'practical and reliable' aesthetics. Choose colors, layout, and typography that make the product feel dependable, well-organized, and value-for-money.\nBalance: the page must show bulk quantity display to communicate value (100 pieces), BUT also present each safety pin with enough individual detail to convey quality. Decide how to balance quantity emphasis with individual product refinement.\nAnalyze whether these safety pins lean 'utility hardware' or 'craft supply'. Choose layout accordingly — utility hardware might emphasize durability and industrial specs, while craft supply might focus on creative possibilities and color variety.\n\n[Precise Implementation Requirements — implement exactly as specified]:\nThe product grid uses a 4-column layout on desktop, each card has 12px padding, white background, 4px border-radius, 1px solid #e0e0e0 border, and the \"Add to Cart\" button inside each card uses #e67e22 background with white 13px bold text and 6px 12px padding. The :hover state on the button darkens to #d35400. The :disabled state (out of stock) uses #bdc3c7 background. At viewport <=768px, the grid becomes 2 columns and the button padding increases to 8px 16px for better tap targets.\nThe main section has a max-width of 1200px centered, 40px padding, with the product title in Playfair Display 26px navy (#1a237e), a 2-column inner layout (product info left, grid right) separated by 32px gap, and a navy-to-orange gradient divider (linear-gradient(90deg, #1a237e, #e67e22)) at 3px height. On scroll, the divider animates its width from 0 to 100% over 0.8s ease when it enters the viewport. The product info column has position: sticky; top: 80px. At viewport <=768px, the inner layout becomes single column with the divider spanning full width.\nAt viewport <=1024px, the 4-column grid becomes 3 columns. At viewport <=768px, the 4-column grid becomes single column. If the product set contains more than 50 pieces, display a \"Bulk pricing available\" badge (orange #e67e22, 10px bold, 2px 6px padding, 4px border-radius) on each card; otherwise show standard pricing. At viewport <=480px, the card padding reduces to 8px and the badge font reduces to 9px. If the device is touch-enabled, the 'Add to Cart' button tap target increases to minimum 44px height.\n\n[Cross-Element Consistency — elements must be internally consistent]:\nThe quantity stated in the product title or description (e.g., '100 pieces') must match the quantity shown in the product specifications table. The 'Bulk pricing available' badge logic must be consistent: if the badge appears on one card, it must appear on all cards that meet the same quantity threshold. The navy color (#1a237e) used in the product title must also be used in the section headings and the gradient divider, creating a consistent color identity.\n\n[Image-Text Coherence — image alt text must align with page text content]:\nThe product name and the word 'safety pins' must appear in the main product image's alt attribute. The quantity (e.g., '100 pieces') mentioned in the product description must be referenced in at least one image's alt text. Any material or color detail mentioned in the product description (e.g., 'rust-resistant', 'steel', 'assorted sizes') must appear in at least one image's alt text.\n\n[Required Content]:\nThe customer review by Jessica L. containing the text 'These safety pins are absolutely amazing!' appears in the reviews section as a blockquote, AND the reviewer name 'Jessica L.' is displayed with a visible avatar or initial circle (40x40px) next to the review. The same review must also be referenced in the review summary section with its star rating.\n\nOutput only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

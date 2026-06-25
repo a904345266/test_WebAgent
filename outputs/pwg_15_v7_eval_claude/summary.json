@@ -1,0 +1,17 @@
+{
+  "num_evaluated": 15,
+  "model": "claude-opus-4-7",
+  "WCA_avg": 7.53,
+  "WDQ_avg": 7.85,
+  "WIF_avg": 0.5911,
+  "VCIF_avg": 5.6,
+  "IPQ_avg": 7.81,
+  "DDQ_avg": 7.4,
+  "WIF_by_type": {
+    "precise_visual": 2.6667,
+    "compound": 2.8,
+    "conditional": 2.2667,
+    "cross_element": 2.5333,
+    "image_text_coherence": 2.4667
+  }
+}

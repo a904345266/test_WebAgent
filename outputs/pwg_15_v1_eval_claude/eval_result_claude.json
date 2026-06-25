@@ -1,0 +1,873 @@
+{
+  "10": {
+    "index": 10,
+    "timestamp": "2026-06-25T11:09:07.838862",
+    "wca": 7,
+    "wdq": {
+      "average_score": 6.8,
+      "sub_scores": [
+        7,
+        7,
+        6,
+        7,
+        7
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of gray white yellow and red with 'Roboto Slab' for headings and 'Noto Sans' for body text.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The product image gallery highlights various color options of the T-shirt, including Midnight Black, Sky Blue, and Golden Mustard, displayed with descriptive text.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The header has a shadow effect and uses a flex layout to arrange the logo, navigation, and search bar.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "\"LHHOMME Classic Comfort Tee\" is prominently displayed in the main product showcase.",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 4,
+      "type": "model",
+      "instruction": "For every image in the series, the exact same photo-realistic model is featured, and each image shares an identical background featuring a dark wooden room divider, an antique-style table with a lamp, and a brown upholstered chair."
+    },
+    "ipq": {
+      "average_score": 7.5,
+      "per_image_scores": [
+        8,
+        8,
+        7,
+        7
+      ]
+    }
+  },
+  "11": {
+    "index": 11,
+    "timestamp": "2026-06-25T11:10:13.919001",
+    "wca": 7,
+    "wdq": {
+      "average_score": 7.0,
+      "sub_scores": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette includes light grey blue and dark navy with Montserrat used for body text and Playfair Display for headings.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The customer testimonials section contains reviews from users like Jessica L., Samuel T., and Emily R. with star ratings and review dates.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The header layout has a flexbox structure that arranges content in a column on smaller screens and a row on larger screens.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The product details section quotes the text \"$199.99\" as the product price.",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 8,
+      "type": "background",
+      "instruction": "Across all images, the product is consistently placed on a woven, coarse sisal rug in a natural beige tone, with a portion of a tufted, vibrant olive green sofa visible and out of focus in the background."
+    },
+    "ipq": {
+      "average_score": 7.75,
+      "per_image_scores": [
+        8,
+        8,
+        7,
+        8
+      ]
+    }
+  },
+  "17": {
+    "index": 17,
+    "timestamp": "2026-06-25T11:10:45.868641",
+    "wca": 8,
+    "wdq": {
+      "average_score": 7.0,
+      "sub_scores": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of red and white, with headings in a sans-serif font and body text in the font family sans.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The header region prominently features the brand name 'Audio Ascent' along with navigation links such as Home, Audio Devices, Accessories, and Cables.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The header contains a flexbox layout with the brand logo on the left and navigation links on the right.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "One of the product features listed is 'Universal Compatibility: Seamlessly connects with a wide range of devices.",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 8,
+      "type": "background",
+      "instruction": "For each image, the product is consistently presented on the exact same surface of a sleek, dark gray brushed metal desktop, accompanied by a single, identical, out-of-focus, minimalist black wireless charging pad positioned to the left."
+    },
+    "ipq": {
+      "average_score": 8.0,
+      "per_image_scores": [
+        8,
+        8,
+        8,
+        8
+      ]
+    }
+  },
+  "21": {
+    "index": 21,
+    "timestamp": "2026-06-25T11:11:17.304951",
+    "wca": 7,
+    "wdq": {
+      "average_score": 8.0,
+      "sub_scores": [
+        8,
+        8,
+        7,
+        9,
+        8
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage includes navy blue and gold, with fonts Futura for headings and Lato for body text.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The main product showcase section presents the GuardianGrip™ Elite Tablet Case, highlighting its price and stock availability.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The image gallery section utilizes a grid layout, arranging images in a two-column format for larger screens.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The review from Jessica L. states, \"This case is an absolute lifesaver!\\",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 0,
+      "type": "watermark",
+      "instruction": "Across all images, an identical solid white circular icon is consistently placed in the top-right corner."
+    },
+    "ipq": {
+      "average_score": 7.25,
+      "per_image_scores": [
+        7,
+        8,
+        7,
+        7
+      ]
+    }
+  },
+  "100": {
+    "index": 100,
+    "timestamp": "2026-06-25T11:12:53.000278",
+    "wca": 8,
+    "wdq": {
+      "average_score": 9.0,
+      "sub_scores": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage consists of sienna brown and beige, with 'Playfair Display' used for headings and 'Open Sans' for body text.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The customer testimonials section presents reviews from users, highlighting their satisfaction and experiences with the product.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The image gallery features a grid layout with images and descriptions arranged in a two-column format for easy viewing.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The header includes the quoted text \"CRICKET HAVEN\" as the brand name.",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 4,
+      "type": "viewpoint",
+      "instruction": "A series of images creating a uniform rotational view of the product on its vertical axis, smoothly turning 180 degrees from front to back."
+    },
+    "ipq": {
+      "average_score": 7.75,
+      "per_image_scores": [
+        8,
+        8,
+        8,
+        7
+      ]
+    }
+  },
+  "101": {
+    "index": 101,
+    "timestamp": "2026-06-25T11:13:24.700394",
+    "wca": 8,
+    "wdq": {
+      "average_score": 8.2,
+      "sub_scores": [
+        8,
+        8,
+        8,
+        9,
+        8
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage includes pink, purple, and gray, with the font family 'Source Sans Pro' for body text and 'Playfair Display' for headings.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The header region includes a logo, navigation links for sections like New Arrivals and Dresses, and a search bar with icons for account, wishlist, and cart.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The footer is organized in a grid layout with responsive columns for different informational sections.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The promotional text highlights \"Save 33% today!\".",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 8,
+      "type": "background",
+      "instruction": "In every image, the product is consistently presented on the exact same light beige upholstered sofa with a light-grained wooden frame, with a large, vibrant green tropical plant in a natural wooden planter box positioned immediately to its left."
+    },
+    "ipq": {
+      "average_score": 7.75,
+      "per_image_scores": [
+        8,
+        7,
+        8,
+        8
+      ]
+    }
+  },
+  "103": {
+    "index": 103,
+    "timestamp": "2026-06-25T11:14:03.602286",
+    "wca": 8,
+    "wdq": {
+      "average_score": 8.0,
+      "sub_scores": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the page includes lavender, white, and deep purple, with fonts 'Montserrat' for body text and 'Playfair Display' for headings.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "In the main product display section, there is a featured image of the 'Rhythm & Grace' Latin Dance Dress alongside its details and pricing.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The gallery section arranges images and descriptions in a grid format, with a hover effect that slightly scales up the cards.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "In the product details, the phrase \"The 'Rhythm & Grace' Latin Dance Dress\" is prominently displayed as the product title.",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 6,
+      "type": "model",
+      "instruction": "The same live model demonstrates this clothing item with different movements and poses."
+    },
+    "ipq": {
+      "average_score": 7.5,
+      "per_image_scores": [
+        8,
+        8,
+        7,
+        7
+      ]
+    }
+  },
+  "106": {
+    "index": 106,
+    "timestamp": "2026-06-25T11:14:30.858906",
+    "wca": 7,
+    "wdq": {
+      "average_score": 8.0,
+      "sub_scores": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage is gray and amber with fonts Roboto for body text and Playfair Display for headings.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The header region contains the logo ArtistryCrafts and a navigation menu with links to Home Shop All Collections and About Us.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The product gallery section uses a grid layout to display images and descriptions in a structured manner.",
+          "passed": false,
+          "raw": "no"
+        },
+        {
+          "instruction": "The main product area prominently features the quoted text \"$59.99\" for the product price.",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 7.5,
+      "passed": 3,
+      "total": 4
+    },
+    "vcif": {
+      "score": 4,
+      "type": "viewpoint",
+      "instruction": "A continuous sequence of images showing a single intricately carved, spherical object uniformly rotating 180 degrees from its current front view to a direct back view against a simple, neutral background."
+    },
+    "ipq": {
+      "average_score": 8.0,
+      "per_image_scores": [
+        8,
+        8,
+        8,
+        8
+      ]
+    }
+  },
+  "107": {
+    "index": 107,
+    "timestamp": "2026-06-25T11:15:08.016658",
+    "wca": 8,
+    "wdq": {
+      "average_score": 8.0,
+      "sub_scores": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage includes shades of purple, white, and gray, using 'Playfair Display' for headings and 'Open Sans' for body text.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The product details section provides in-depth information on size, material, and care instructions for the ZenFlow™ Linen Tai Chi Pants.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The main product section is arranged in a two-column layout with the image on the left and text information on the right for larger screens.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The page features the quoted text: \"ZenFlow™ Linen Tai Chi Pants for Women: Ultimate Comfort & Style\".",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 6,
+      "type": "background",
+      "instruction": "In every image, the product hangs from the exact same rustic wooden clothes hanger, positioned consistently against a backdrop of dark, vertically aligned reclaimed barn wood planks with visible grain and knots."
+    },
+    "ipq": {
+      "average_score": 7.25,
+      "per_image_scores": [
+        7,
+        8,
+        7,
+        7
+      ]
+    }
+  },
+  "110": {
+    "index": 110,
+    "timestamp": "2026-06-25T11:15:37.221572",
+    "wca": 7,
+    "wdq": {
+      "average_score": 7.0,
+      "sub_scores": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of purple, white, and gray, with 'Pacifico' font family for headings and 'Merriweather' for body text.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The header prominently features the site name 'Dice Emporium' with navigation links such as Home, Shop All, About Us, and Contact.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The product image gallery is arranged in a grid layout that adapts from one to four columns depending on screen size.",
+          "passed": false,
+          "raw": "no"
+        },
+        {
+          "instruction": "\"Glimpse the Brilliance: Detailed Views\\",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 7.5,
+      "passed": 3,
+      "total": 4
+    },
+    "vcif": {
+      "score": 6,
+      "type": "background",
+      "instruction": "Across all images, the product is consistently displayed on a meticulously crafted, dark faux-leather gaming mat with a subtly embossed, repeating dragon scale pattern, with an identically placed, small, antique brass dice tray partially visible in the upper left corner."
+    },
+    "ipq": {
+      "average_score": 7.5,
+      "per_image_scores": [
+        8,
+        7,
+        7,
+        8
+      ]
+    }
+  },
+  "113": {
+    "index": 113,
+    "timestamp": "2026-06-25T11:17:49.698576",
+    "wca": 7,
+    "wdq": {
+      "average_score": 6.8,
+      "sub_scores": [
+        7,
+        7,
+        6,
+        7,
+        7
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of navy, orange, and white with Playfair Display for headings and Roboto for body text.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The main section highlights the product 'Vibrant Visions: Premium Assorted Safety Pins - 100 Piece Set' with a detailed description and price information.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The product grid section uses a four-column layout on larger screens and adjusts to a single column on smaller screens.",
+          "passed": false,
+          "raw": "no"
+        },
+        {
+          "instruction": "The customer review by Jessica L. includes the text 'These safety pins are absolutely amazing!",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 7.5,
+      "passed": 3,
+      "total": 4
+    },
+    "vcif": {
+      "score": 8,
+      "type": "background",
+      "instruction": "In every image, the product is consistently presented on a uniform, textured craft paper surface in a muted sage green, with a single, perfectly coiled, natural twine loop positioned subtly in the upper left corner."
+    },
+    "ipq": {
+      "average_score": 7.5,
+      "per_image_scores": [
+        8,
+        7,
+        8,
+        7
+      ]
+    }
+  },
+  "117": {
+    "index": 117,
+    "timestamp": "2026-06-25T11:18:19.809545",
+    "wca": 7,
+    "wdq": {
+      "average_score": 8.2,
+      "sub_scores": [
+        8,
+        8,
+        8,
+        9,
+        8
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of green, white, and black, with 'Playfair Display' for headings and 'Raleway' for body text.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The footer region invites users to join an artisan community, offering exclusive offers and featuring subscription and navigation links.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The image gallery is organized in a grid layout with each image and description card centered and evenly spaced.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The testimonials section includes the quoted text \"Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person.\".",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 6,
+      "type": "watermark",
+      "instruction": "Across all images in the series, an identical semi-transparent white oval shape is consistently placed in the top-right corner."
+    },
+    "ipq": {
+      "average_score": 7.5,
+      "per_image_scores": [
+        8,
+        7,
+        7,
+        8
+      ]
+    }
+  },
+  "122": {
+    "index": 122,
+    "timestamp": "2026-06-25T11:19:00.087049",
+    "wca": 7,
+    "wdq": {
+      "average_score": 6.8,
+      "sub_scores": [
+        7,
+        7,
+        6,
+        7,
+        7
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of white, black, and sage green with the font families Montserrat for body text and Playfair Display for headings.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The header prominently features the brand name 'CulinaryCraft' and includes navigation links such as Home, Shop All, Recipes, Contact, and Cart.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The header is fixed at the top of the page and spans the full width, providing a consistent navigation experience.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "One of the customer reviews includes the quoted text \"This wok has revolutionized my stir-fries!\" which is part of a testimonial.",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 6,
+      "type": "background",
+      "instruction": "For each image, the wok is consistently placed on a rustic, dark gray granite countertop, with a scattering of three fresh, vibrant green scallions and two small, bright red chili peppers always visible next to its base."
+    },
+    "ipq": {
+      "average_score": 8.0,
+      "per_image_scores": [
+        8,
+        8,
+        8,
+        8
+      ]
+    }
+  },
+  "148": {
+    "index": 148,
+    "timestamp": "2026-06-25T11:21:11.331252",
+    "wca": 8,
+    "wdq": {
+      "average_score": 8.2,
+      "sub_scores": [
+        8,
+        8,
+        8,
+        9,
+        8
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette consists of coral gray and white with Source Sans Pro used for body text and Didot Decor for headings",
+          "passed": false,
+          "raw": "no"
+        },
+        {
+          "instruction": "The footer contains sections for brand information quick links and a subscription form for updates",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The quoted text 'MODERN STYLES' appears in the header as the brand name",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The footer includes the quoted text '&copy; 2023 MODERN STYLES. All rights reserved.'",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 7.5,
+      "passed": 3,
+      "total": 4
+    },
+    "vcif": {
+      "score": 8,
+      "type": "model",
+      "instruction": "Each image features a real-life model, showing his face and wearing these jeans, posing in different positions to showcase it."
+    },
+    "ipq": {
+      "average_score": 7.75,
+      "per_image_scores": [
+        7,
+        8,
+        8,
+        8
+      ]
+    }
+  },
+  "220": {
+    "index": 220,
+    "timestamp": "2026-06-25T11:22:15.207418",
+    "wca": 7,
+    "wdq": {
+      "average_score": 6.8,
+      "sub_scores": [
+        7,
+        7,
+        6,
+        7,
+        7
+      ]
+    },
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage includes yellow white and gray with the fonts Futura for headings and Lato for body text.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The main section provides a detailed description of 阿绒源男士羊绒裤 highlighting its luxury high-waist design and warmth.",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The navigation menu in the header region contains the link \"首页\".",
+          "passed": true,
+          "raw": "yes"
+        },
+        {
+          "instruction": "The customer reviews section contains the quoted review \"这羊绒裤简直是冬天救星！极为舒适和温暖，贴身设计完美无瑕，一点也不臃肿。\"",
+          "passed": true,
+          "raw": "yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 8,
+      "type": "model",
+      "instruction": "Each image features a real-life model, showing his face and wearing the leggings, posing in different positions to showcase it."
+    },
+    "ipq": {
+      "average_score": 7.0,
+      "per_image_scores": [
+        7,
+        8,
+        6
+      ]
+    },
+    "summary": {
+      "wca": {
+        "avg": 7.4,
+        "n": 15,
+        "min": 7,
+        "max": 8
+      },
+      "wdq": {
+        "avg": 7.59,
+        "n": 15,
+        "min": 6.8,
+        "max": 9.0
+      },
+      "wif": {
+        "avg": 9.33,
+        "n": 15,
+        "min": 7.5,
+        "max": 10.0
+      },
+      "vcif": {
+        "avg": 6.0,
+        "n": 15,
+        "min": 0,
+        "max": 8
+      },
+      "ipq": {
+        "avg": 7.6,
+        "n": 15,
+        "min": 7.0,
+        "max": 8.0
+      }
+    }
+  }
+}

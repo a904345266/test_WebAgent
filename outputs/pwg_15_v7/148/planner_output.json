@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for 'Modern Styles Premium Denim Jeans' with a contemporary and bold fashion aesthetic. The page must contain EXACTLY five <img> tags total — no more, no less.\n\n**Page Structure:**\n1. **Header**: Clean flex layout, 20px padding, white background, 1px solid #eee bottom border. Left side: 'MODERN STYLES' logo in Didot Decor 24px coral (#e57373). Right side: minimal nav links (Shop, Collections, About, Contact) in Source Sans Pro 14px gray (#666) with 20px gap. On scroll, header gains box-shadow 0 1px 4px rgba(0,0,0,0.06) and nav links darken to #333. Nav link :hover changes color to #e57373 with 0.2s ease transition.\n\n2. **Hero/Product Section**: Two-column layout. Left column: large product image (path: source_images/148.jpg, width: 100%, max-width: 600px, height: auto) showing the relaxed-fit blue denim jeans with elastic drawstring waistband and white graphic print on lower leg. Right column: Product title 'Modern Styles Premium Denim Jeans' in Didot Decor 36px, price '$89.99' in coral #e57373 bold 28px, detailed product description about the relaxed tapered fit, medium blue wash, soft cotton-blend denim, elastic waistband with drawstring. Color selector (Medium Blue, Dark Indigo, Light Wash) and size selector (S, M, L, XL). Two CTAs: 'Add to Cart' (coral #e57373 bg, white text) and 'Buy Now' (outlined coral border). Include a small gallery thumbnail row below showing the 4 model images.\n\n3. **Model Showcase Gallery**: Full-width section with 4 model images in a grid (2x2 on desktop, 1 column mobile):\n   - Image 1 (path: assets/model_front.png, width: 100%, height: 500px): Model wearing jeans, front view, standing pose\n   - Image 2 (path: assets/model_side.png, width: 100%, height: 500px): Model in jeans, side profile, walking\n   - Image 3 (path: assets/model_back.png, width: 100%, height: 500px): Model wearing jeans, back view, casual stance\n   - Image 4 (path: assets/model_detail.png, width: 100%, height: 500px): Model in jeans, close-up detail of fabric texture and tapered leg fit\n\n4. **Features Section**: 3-column grid highlighting features: 'Relaxed Tapered Fit', 'Elastic Drawstring Waist', 'Premium Cotton Denim' with icons and short descriptions.\n\n5. **Reviews Section**: Customer reviews with star ratings, reviewer names, and review text. Average rating display.\n\n6. **Footer**: 3-column grid with 40px padding, #2c3e50 background. Column 1: 'About Us' heading in Didot Decor 16px coral #e57373, body text Source Sans Pro 13px white. Column 2: 'Quick Links' heading same style, links list. Column 3: 'Subscribe' heading same style, email subscription form with input (8px padding, 4px border-radius, 1px solid #e57373 border, :focus state 2px solid #e57373 with box-shadow 0 0 8px rgba(229,115,115,0.3)), submit button (coral #e57373 bg, white bold text, 8px 16px padding, 4px border-radius). Below grid: copyright '<p>© 2023 MODERN STYLES. All rights reserved.</p>' in Source Sans Pro 13px white centered.\n\n**Responsive Breakpoints:**\n- <=1024px: Footer becomes 2 columns\n- <=768px: Header padding 16px, nav links 12px with 16px gap, footer single column with 24px padding, gallery 1 column\n- <=480px: Header brand name 20px, subscription input full-width\n- Touch devices: form submit button tap target 44px height\n\n**Email Validation**: JavaScript validates email format on submit, shows inline error message in coral #e57373 below input.\n\n**Typography**: Import Didot Decor (or fallback to 'Didot', 'Bodoni MT', serif) and Source Sans Pro from Google Fonts.\n\n**Color Palette**: Primary coral #e57373, dark footer #2c3e50, white #ffffff, text gray #666/#333, light gray #f5f5f5 for backgrounds.\n\nEvery <img> tag MUST have an exceptionally detailed alt attribute describing the product appearance, texture, color, angle, model pose, and context."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/model_front.png",
+            "context": {
+                "section": "model showcase gallery",
+                "role": "product demonstration",
+                "page_style": "contemporary bold fashion, street-meets-premium denim aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "vibrant with medium blue denim tones, warm skin tones, neutral background",
+                "composition": "full body centered shot, model facing camera directly",
+                "lighting": "studio lighting with soft shadows, high contrast"
+            },
+            "prompt": "A photorealistic fashion photograph of a young male model standing front-facing, wearing relaxed-fit medium blue denim jeans with an elastic drawstring waistband and a small white graphic text print on the lower right leg. The jeans have a tapered leg fit with cuffed hems. The model's face is clearly visible, confident expression, wearing a simple white t-shirt tucked in to showcase the jeans. Clean neutral light gray studio background. High fashion editorial style, sharp focus on the denim texture and fit. The jeans are the focal point, showing the relaxed yet tapered silhouette from the front view.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_side.png",
+            "context": {
+                "section": "model showcase gallery",
+                "role": "product demonstration",
+                "page_style": "contemporary bold fashion, street-meets-premium denim aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "vibrant with medium blue denim tones, natural skin tones, urban background",
+                "composition": "full body side profile, model in motion walking",
+                "lighting": "natural outdoor lighting, golden hour warmth"
+            },
+            "prompt": "A photorealistic fashion photograph of a young male model captured in side profile while walking, wearing relaxed-fit medium blue denim jeans with elastic drawstring waistband and white graphic print on lower right leg. The jeans show their tapered silhouette and natural drape in motion. Model's face is visible in profile, confident stride, wearing a fitted black crew-neck sweater. Urban street background with soft bokeh. The image captures the jeans' movement and fit from the side angle, showing how they look during everyday wear. Editorial street fashion style.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_back.png",
+            "context": {
+                "section": "model showcase gallery",
+                "role": "product demonstration",
+                "page_style": "contemporary bold fashion, street-meets-premium denim aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "vibrant with medium blue denim tones, warm ambient lighting",
+                "composition": "full body back view, model in casual relaxed stance",
+                "lighting": "soft studio lighting with subtle rim light"
+            },
+            "prompt": "A photorealistic fashion photograph of a young male model from the back, standing in a casual relaxed stance with hands in pockets, wearing relaxed-fit medium blue denim jeans with elastic drawstring waistband. The back view shows the jeans' fit through the seat and tapered legs, with the drawstring visible at the waist. Model's head is turned slightly showing partial face profile. Wearing a loose oversized cream-colored hoodie. Clean minimalist studio background in warm beige tones. The image showcases the jeans' back silhouette and how the relaxed fit drapes naturally.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_detail.png",
+            "context": {
+                "section": "model showcase gallery",
+                "role": "product detail demonstration",
+                "page_style": "contemporary bold fashion, street-meets-premium denim aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography with macro detail",
+                "color_tone": "vibrant medium blue denim, high detail texture visibility",
+                "composition": "mid-shot close-up focusing on lower body and fabric detail",
+                "lighting": "directional studio lighting highlighting fabric texture"
+            },
+            "prompt": "A photorealistic close-up fashion photograph focusing on the lower body of a male model wearing relaxed-fit medium blue denim jeans. The shot captures from mid-thigh to ankle, showing the tapered leg fit, cuffed hem detail, and the distinctive white graphic text print on the lower right leg. The denim fabric texture is highly visible — showing the weave, slight fading, and quality stitching. Model's face is partially visible at the top of frame, looking down casually. Wearing white minimalist sneakers. Clean white studio background. The image emphasizes the premium denim quality, fabric texture, and tapered silhouette detail.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/148.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Each image features a real-life model, showing his face and wearing these jeans, posing in different positions to showcase it. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page.\n\n[Design Brief — you must make design decisions, not just follow specifications]:\nDesign a visual style conveying 'contemporary and bold' fashion aesthetics. Choose colors, typography, and interactions that feel fashion-forward, confident, and trend-setting.\nBalance: the page must present the jeans as fashion-forward and trend-setting with bold visuals, BUT also communicate their classic versatility and everyday wearability. Decide how to balance avant-garde presentation with mainstream appeal.\nAnalyze whether these jeans lean 'street fashion' or 'premium denim'. Choose layout accordingly — street fashion might use edgy photography and urban styling, while premium denim might focus on fit details and fabric quality.\n\n[Precise Implementation Requirements — implement exactly as specified]:\nThe footer uses a 3-column grid with 40px padding, #2c3e50 background, coral (#e57373) accent headings in Didot Decor 16px, body text in Source Sans Pro 13px white, and the subscription form input has 8px padding, 4px border-radius, 1px solid #e57373 border. The :focus state on the input changes border to 2px solid #e57373 and adds a subtle box-shadow 0 0 8px rgba(229,115,115,0.3). The submit button uses coral (#e57373) background, white bold text, 8px 16px padding, 4px border-radius. At viewport <=768px, the grid becomes single column with 24px padding.\nThe header has a clean flex layout, 20px padding, white background with 1px bottom border #eee, \"MODERN STYLES\" in Didot Decor 24px coral (#e57373) on the left, and minimal nav links in Source Sans Pro 14px gray (#666) on the right with 20px gap. On scroll, the header adds a subtle box-shadow 0 1px 4px rgba(0,0,0,0.06) and the nav link color darkens to #333. The :hover state on nav links changes color to #e57373 with 0.2s ease. At viewport <=768px, the header padding reduces to 16px and nav links reduce to 12px with 16px gap.\nAt viewport <=1024px, the footer 3-column grid becomes 2 columns. At viewport <=768px, the footer becomes single column. If the subscription form is present, validate email format on submit and show inline error message in coral (#e57373) below the input. At viewport <=480px, the header brand name reduces to 20px and the subscription form input becomes full-width. If the device is touch-enabled, the form submit button tap target increases to 44px height.\n\n[Cross-Element Consistency — elements must be internally consistent]:\nThe coral accent color (#e57373) must be used consistently across all interactive elements: footer headings, nav link hover color, subscription form border, and error messages must all use this same shade. The brand name 'MODERN STYLES' in the header must use the same text as in the footer copyright (case-sensitive). The Didot Decor font used in the header logo must also be used in the footer headings, creating a typographic link between header and footer.\n\n[Image-Text Coherence — image alt text must align with page text content]:\nThe product name (e.g., 'Modern Styles Premium Jeans' or similar) and the word 'jeans' or 'denim' must appear in the main product image's alt attribute. The model and posing described in the visual content instruction (real-life model, face visible, different positions) must be reflected in each image's alt text (e.g., 'model wearing jeans, front view, standing pose', 'model in jeans, side profile, walking'). Any fit or style detail mentioned in the product description must appear in at least one image's alt text.\n\n[Required Content]:\nThe copyright text \"© 2023 MODERN STYLES. All rights reserved.\" appears in the footer as a <p> or <small> element, AND the brand name \"MODERN STYLES\" also appears in the header as a logo (Didot Decor 24px coral). The copyright symbol (©) must be present in the footer text.\n\nOutput only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

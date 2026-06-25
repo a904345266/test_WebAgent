@@ -1,0 +1,80 @@
+{
+  "average_score": 5.6,
+  "detailed_scores": [
+    {
+      "index": 10,
+      "score": 6,
+      "type": "model"
+    },
+    {
+      "index": 11,
+      "score": 8,
+      "type": "background"
+    },
+    {
+      "index": 17,
+      "score": 6,
+      "type": "background"
+    },
+    {
+      "index": 21,
+      "score": 4,
+      "type": "watermark"
+    },
+    {
+      "index": 100,
+      "score": 4,
+      "type": "viewpoint"
+    },
+    {
+      "index": 101,
+      "score": 6,
+      "type": "background"
+    },
+    {
+      "index": 103,
+      "score": 4,
+      "type": "model"
+    },
+    {
+      "index": 106,
+      "score": 4,
+      "type": "viewpoint"
+    },
+    {
+      "index": 107,
+      "score": 6,
+      "type": "background"
+    },
+    {
+      "index": 110,
+      "score": 6,
+      "type": "background"
+    },
+    {
+      "index": 113,
+      "score": 8,
+      "type": "background"
+    },
+    {
+      "index": 117,
+      "score": 6,
+      "type": "watermark"
+    },
+    {
+      "index": 122,
+      "score": 8,
+      "type": "background"
+    },
+    {
+      "index": 148,
+      "score": 4,
+      "type": "model"
+    },
+    {
+      "index": 220,
+      "score": 4,
+      "type": "model"
+    }
+  ]
+}

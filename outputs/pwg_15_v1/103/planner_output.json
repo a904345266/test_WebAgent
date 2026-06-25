@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for 'The Rhythm & Grace Latin Dance Dress' with the following structure:\n\n**Global Styles:**\n- Color palette: lavender (#E6E0F3), white (#FFFFFF), deep purple (#4A2C7A)\n- Body font: 'Montserrat' (Google Fonts), Headings: 'Playfair Display' (Google Fonts)\n- Clean, elegant, modern e-commerce layout\n\n**Header/Navigation:**\n- Minimal navigation bar with logo text 'Rhythm & Grace' in Playfair Display, deep purple background, white text\n- Nav links: Home, Collection, About, Contact\n\n**Hero / Main Product Section (two-column layout):**\n- Left column: Featured product image (path: source_images/103.jpg, width: 500px, height: 650px, object-fit: cover, with subtle lavender border and shadow)\n- Right column: Product details including:\n  - Product title: \"The 'Rhythm & Grace' Latin Dance Dress\" in Playfair Display, deep purple, large\n  - Price: $189.00 in lavender accent\n  - Star rating (4.8/5 with 127 reviews)\n  - Detailed product description paragraph about the leopard print velvet wrap dress with halter neck, 3/4 sleeves, asymmetrical hem\n  - Color selector (showing 'Leopard Black' as selected)\n  - Size selector (XS, S, M, L, XL) as clickable buttons\n  - Two CTA buttons: 'Add to Cart' (deep purple bg, white text) and 'Buy Now' (lavender bg, deep purple text)\n  - Feature icons: Free Shipping, 30-Day Returns, Premium Quality\n\n**Gallery Section:**\n- Section title: 'See It In Motion' in Playfair Display\n- 4-column CSS grid layout with equal cards\n- Each card contains an image and a short caption below\n- Card 1: (path: assets/gallery_spin.png, width: 100%, height: 400px) - caption: 'The Spin'\n- Card 2: (path: assets/gallery_dramatic.png, width: 100%, height: 400px) - caption: 'The Dramatic Pose'\n- Card 3: (path: assets/gallery_detail.png, width: 100%, height: 400px) - caption: 'Texture & Detail'\n- Card 4: (path: assets/gallery_movement.png, width: 100%, height: 400px) - caption: 'In Motion'\n- Hover effect: cards scale up slightly (transform: scale(1.05)) with smooth transition, subtle shadow\n- Background: soft lavender\n\n**Product Features Section:**\n- Three-column feature cards with icons (use emoji or CSS shapes)\n- Features: 'Premium Velvet Fabric', 'Asymmetrical Design', 'Dance-Ready Fit'\n- Each with short description\n\n**Reviews Section:**\n- 3 review cards in a row\n- Each with reviewer name, star rating, and review text\n- Lavender background cards on white section\n\n**Footer:**\n- Deep purple background, white text\n- Links and copyright info\n\n**Important constraints:**\n- EXACTLY 5 <img> tags total in the entire HTML\n- 1st img: source_images/103.jpg (main product)\n- 2nd img: assets/gallery_spin.png\n- 3rd img: assets/gallery_dramatic.png\n- 4th img: assets/gallery_detail.png\n- 5th img: assets/gallery_movement.png\n- Every img must have an exceptionally detailed alt attribute describing the product appearance, texture, color, angle, and context\n- No other img tags permitted\n- Output only the complete HTML code"
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/gallery_spin.png",
+            "context": {
+                "section": "gallery",
+                "role": "product showcase",
+                "page_style": "elegant e-commerce, lavender and deep purple palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "neutral white background with black and silver leopard print",
+                "composition": "full body shot, dynamic spinning pose, centered",
+                "lighting": "bright studio lighting, soft shadows"
+            },
+            "prompt": "A young Asian female dance model wearing a black and silver leopard print velvet Latin dance dress with halter neck, 3/4 sleeves, and asymmetrical wrap hem. She is captured mid-spin in a dynamic dance pose, one arm extended gracefully, dress fabric flowing with movement. Her hair is pulled back in a sleek bun, wearing dark drop earrings and red lipstick. Full body shot against a clean white studio background. Professional fashion photography, high detail on the velvet texture and leopard print pattern.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/gallery_dramatic.png",
+            "context": {
+                "section": "gallery",
+                "role": "product showcase",
+                "page_style": "elegant e-commerce, lavender and deep purple palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "neutral white background with black and silver leopard print",
+                "composition": "full body shot, dramatic extended arm pose, slightly angled",
+                "lighting": "bright studio lighting, dramatic contrast"
+            },
+            "prompt": "A young Asian female dance model wearing a black and silver leopard print velvet Latin dance dress with halter neck, 3/4 sleeves, and asymmetrical wrap hem. She is in a dramatic dance pose with one arm stretched high above her head and the other arm extended to the side, body slightly arched back, showcasing the dress silhouette. Her hair is in a sleek bun, dark drop earrings, red lipstick. Full body shot against a clean white studio background. Professional fashion photography with emphasis on the dramatic pose and dress drape.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/gallery_detail.png",
+            "context": {
+                "section": "gallery",
+                "role": "product showcase",
+                "page_style": "elegant e-commerce, lavender and deep purple palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "neutral white background with black and silver leopard print close-up",
+                "composition": "medium close-up shot, upper body and dress detail, centered",
+                "lighting": "soft studio lighting highlighting fabric texture"
+            },
+            "prompt": "A close-up medium shot of a young Asian female dance model wearing a black and silver leopard print velvet Latin dance dress. The shot focuses on the upper body showing the halter neck detail, the wrap V-neckline, the 3/4 sleeve with flared cuff, and the rich velvet texture of the leopard print fabric. Her hand rests on her hip showing the wrap tie detail. Hair pulled back in sleek bun, dark drop earring visible, red lipstick. White studio background. Professional fashion photography emphasizing fabric texture, velvet sheen, and garment construction details.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/gallery_movement.png",
+            "context": {
+                "section": "gallery",
+                "role": "product showcase",
+                "page_style": "elegant e-commerce, lavender and deep purple palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "neutral white background with black and silver leopard print",
+                "composition": "full body shot, dynamic forward movement pose, slightly off-center",
+                "lighting": "bright studio lighting with motion blur effect on dress hem"
+            },
+            "prompt": "A young Asian female dance model wearing a black and silver leopard print velvet Latin dance dress with halter neck, 3/4 sleeves, and asymmetrical wrap hem. She is captured in a dynamic forward dance movement, one leg stepping forward with the asymmetrical hem showing movement, arms in a graceful Latin dance position. The dress shows slight motion blur at the hem suggesting speed and energy. Her hair is in a sleek bun, dark drop earrings, red lipstick, confident expression. Full body shot against a clean white studio background. Professional fashion photography capturing dance energy and movement.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/103.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. The same live model demonstrates this clothing item with different movements and poses. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the page includes lavender, white, and deep purple, with fonts 'Montserrat' for body text and 'Playfair Display' for headings. In the main product display section, there is a featured image of the 'Rhythm & Grace' Latin Dance Dress alongside its details and pricing. The gallery section arranges images and descriptions in a grid format, with a hover effect that slightly scales up the cards. In the product details, the phrase \"The 'Rhythm & Grace' Latin Dance Dress\" is prominently displayed as the product title. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

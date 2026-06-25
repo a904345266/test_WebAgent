@@ -21,6 +21,7 @@ from utils import (
     request_chatgpt_t2i_until_success,
     request_chatgpt_t2t,
     request_chatgpt_t2t_until_success,
+    request_chatgpt_i2t,
     request_chatgpt_i2t_until_success,
     get_openai_request_config
 )
@@ -81,6 +82,7 @@ class GenerationManager:
         plan_strs: list | None = None,
         user_prompts: list | None = None,
         file_ids: list | None = None,
+        source_images: list | None = None,
         planner_api_model: str = "5.2",
         planner_max_workers: int = 8,
         planner_max_retries: int = 3,
@@ -126,6 +128,7 @@ class GenerationManager:
             else:
                 file_ids = []
         self.file_ids = file_ids
+        self.source_images = source_images or []
 
         if has_user_prompts and len(self.file_ids) != len(user_prompts):
             raise ValueError(f"file_ids length {len(self.file_ids)} must match user_prompts length {len(user_prompts)}.")
@@ -146,6 +149,7 @@ class GenerationManager:
             resolved_plan_strs = self._plan_all(
                 user_prompts=user_prompts,
                 file_ids=self.file_ids,
+                source_images=self.source_images,
                 planner_api_model=planner_api_model,
                 planner_max_workers=planner_max_workers,
                 planner_max_retries=planner_max_retries,
@@ -253,6 +257,7 @@ class GenerationManager:
         logger: _JsonlRunLogger | None,
         run_id: str,
         debug: bool,
+        source_image_path: str | None = None,
     ) -> str:
         prompt = user_prompt
         for attempt in range(max(1, int(planner_max_retries))):
@@ -267,17 +272,31 @@ class GenerationManager:
                     }
                 )
             try:
-                out, success = request_chatgpt_t2t(
-                    user_prompt=prompt,
-                    system_prompt=planner_system_prompt,
-                    url=url,
-                    api_key=api_key,
-                    model=model,
-                    max_tokens=int(planner_max_tokens),
-                    debug=debug,
-                    timeout=int(planner_timeout),
-                    log_path=(logger.path if logger else None),
-                )
+                if source_image_path and os.path.exists(source_image_path):
+                    out, success = request_chatgpt_i2t(
+                        paths_or_urls=source_image_path,
+                        user_prompt=prompt,
+                        system_prompt=planner_system_prompt,
+                        url=url,
+                        api_key=api_key,
+                        model=model,
+                        max_tokens=int(planner_max_tokens),
+                        debug=debug,
+                        timeout=int(planner_timeout),
+                        log_path=(logger.path if logger else None),
+                    )
+                else:
+                    out, success = request_chatgpt_t2t(
+                        user_prompt=prompt,
+                        system_prompt=planner_system_prompt,
+                        url=url,
+                        api_key=api_key,
+                        model=model,
+                        max_tokens=int(planner_max_tokens),
+                        debug=debug,
+                        timeout=int(planner_timeout),
+                        log_path=(logger.path if logger else None),
+                    )
                 if not success:
                     if logger:
                         logger.log(
@@ -348,6 +367,7 @@ class GenerationManager:
         *,
         user_prompts: list,
         file_ids: list,
+        source_images: list | None = None,
         planner_api_model: str,
         planner_max_workers: int,
         planner_max_retries: int,
@@ -372,6 +392,8 @@ class GenerationManager:
 
         plan_strs: list[str] = [""] * len(user_prompts)
 
+        _src_imgs = source_images or [None] * len(user_prompts)
+
         def _job(i: int):
             plan_strs[i] = cls._plan_one(
                 file_id=str(file_ids[i]),
@@ -387,6 +409,7 @@ class GenerationManager:
                 logger=logger,
                 run_id=run_id,
                 debug=debug,
+                source_image_path=_src_imgs[i] if i < len(_src_imgs) else None,
             )
 
         max_workers = max(1, int(planner_max_workers))

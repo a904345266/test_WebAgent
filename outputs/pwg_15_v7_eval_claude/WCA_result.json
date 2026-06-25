@@ -1,0 +1,65 @@
+{
+    "average_score": 7.533333333333333,
+    "detailed_scores": [
+        {
+            "index": 10,
+            "score": 8
+        },
+        {
+            "index": 11,
+            "score": 8
+        },
+        {
+            "index": 17,
+            "score": 8
+        },
+        {
+            "index": 21,
+            "score": 7
+        },
+        {
+            "index": 100,
+            "score": 7
+        },
+        {
+            "index": 101,
+            "score": 8
+        },
+        {
+            "index": 103,
+            "score": 8
+        },
+        {
+            "index": 106,
+            "score": 7
+        },
+        {
+            "index": 107,
+            "score": 7
+        },
+        {
+            "index": 110,
+            "score": 7
+        },
+        {
+            "index": 113,
+            "score": 8
+        },
+        {
+            "index": 117,
+            "score": 7
+        },
+        {
+            "index": 122,
+            "score": 8
+        },
+        {
+            "index": 148,
+            "score": 8
+        },
+        {
+            "index": 220,
+            "score": 7
+        }
+    ]
+}

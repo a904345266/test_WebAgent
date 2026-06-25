@@ -1,7 +1,7 @@
 {
     "code_generation": [
         {
-            "prompt": "Generate a complete single-file HTML product page for 'LHHOMME Classic Comfort Tee' with an urban streetwear energy aesthetic. The page uses a dark, bold color scheme with deep blacks (#0d0d0d), charcoal grays (#1a1a1a, #2d2d2d), and accent red (#c0392b) for CTAs. Typography uses a bold condensed sans-serif for headings (like Oswald or Anton via Google Fonts) and a clean sans-serif for body text (like Inter). The overall mood is edgy, youth-oriented, and premium streetwear.\n\nSTRUCTURE:\n\n1. FIXED HEADER (64px tall, rgba(255,255,255,0.95) background, backdrop-filter blur(10px), 1px bottom border #e0e0e0): Logo 'LHHOMME' top-left at 24px bold. Navigation links top-right. On scroll past 100px, header shrinks to 48px with box-shadow 0 2px 8px rgba(0,0,0,0.08). Active nav link has 2px solid #c0392b bottom border. At <=768px, nav collapses to hamburger icon (3 bars, 20x2px each, 4px gap) toggling slide-down menu with 200ms ease transition.\n\n2. HERO / PRODUCT SHOWCASE SECTION: Two-column layout on desktop. LEFT: Product image gallery with main large image and 4 thumbnail images below. The gallery contains exactly 5 <img> tags total:\n   - img 1 (main/hero): src='source_images/10.jpg', alt='LHHOMME Classic Comfort Tee in Midnight Black, premium cotton T-shirt front view, male model standing confidently in dark wooden room with antique table lamp and brown upholstered chair, streetwear fashion photography'\n   - img 2 (thumbnail): src='assets/showcase_side.png', alt='LHHOMME Classic Comfort Tee in Sky Blue, premium cotton T-shirt three-quarter angle view, male model turned slightly showing tee fit and drape, dark wooden room divider background with antique table lamp and brown upholstered chair, streetwear style'\n   - img 3 (thumbnail): src='assets/showcase_back.png', alt='LHHOMME Classic Comfort Tee in Golden Mustard, premium cotton T-shirt back view showing relaxed streetwear silhouette, male model facing away, dark wooden room divider with antique-style table and lamp, brown upholstered chair visible, urban fashion photography'\n   - img 4 (thumbnail): src='assets/showcase_detail.png', alt='LHHOMME Classic Comfort Tee in Midnight Black, premium cotton T-shirt close-up detail of fabric texture and stitching on male model, dark wooden room divider background with antique table lamp and brown upholstered chair, streetwear aesthetic'\n   - img 5 (thumbnail): src='assets/showcase_lifestyle.png', alt='LHHOMME Classic Comfort Tee in Sky Blue, premium cotton T-shirt lifestyle pose, male model leaning casually against dark wooden room divider, antique-style table with warm lamp glow, brown upholstered chair, urban streetwear energy'\n   At <=1024px thumbnails reduce from 4 columns to 3. Clicking a thumbnail swaps the main image.\n   RIGHT: Product info panel with:\n   - <h1>LHHOMME Classic Comfort Tee</h1> in bold condensed type, large size\n   - Price: $49.99\n   - Star rating (4.8/5 with 2,341 reviews)\n   - Detailed description mentioning Midnight Black, Sky Blue, and Golden Mustard color options, premium cotton material, relaxed streetwear fit\n   - Feature list with icons (100% Premium Cotton, Relaxed Streetwear Fit, Pre-Shrunk Fabric, Reinforced Stitching)\n   - Color selector: 3 clickable swatches (32x32px circles) for Midnight Black (#1a1a1a), Sky Blue (#5dade2), Golden Mustard (#d4a017) with active state ring\n   - Size selector: S, M, L, XL, XXL as clickable pill buttons\n   - CTA BUTTONS (all sharing identical base styling: background #c0392b, font-size 16px white bold, padding 12px 28px, border-radius 8px, hover darkens to #a93226 and scales 1.02x with 0.2s ease, :active scales 0.98x, :disabled uses #bdc3c7 with cursor not-allowed):\n     * 'ADD TO CART' button with .loading class showing CSS spinner (border-top 2px solid white, border-radius 50%, 16x16px, animation spin 0.8s linear infinite)\n     * 'BUY NOW' button\n     * 'ADD TO WISHLIST' outlined variant (transparent background, 2px solid #c0392b border, #c0392b text)\n   At <=480px, Add to Cart becomes fixed bottom bar, full-width, 56px height, 14px font-size. Swatches wrap to second row.\n   At <=768px, two-column layout collapses to single column, gallery on top.\n\n3. FEATURES SECTION: Dark background (#1a1a1a), 4 feature cards in a grid with bold icons and streetwear-themed copy. Subtle hover lift effect.\n\n4. REVIEWS SECTION: Customer review cards with star ratings, reviewer names, and review text. Clean layout on dark background.\n\n5. FOOTER: Dark background, 'LHHOMME' brand name bottom-center at 14px regular weight, same font family as header. Navigation links, social icons, copyright.\n\nRESPONSIVE: At <=1024px gallery thumbnails 4→3 columns. At <=768px single column layout, gallery on top, hamburger nav. At <=480px full-width CTA bar, swatches wrap. @media(hover:none) replaces hover with active states.\n\nInclude all JavaScript for: header scroll shrink, hamburger toggle, thumbnail-to-main image swap, color swatch selection, size selection, add-to-cart loading state, smooth scroll."
+            "prompt": "Generate a complete single-file HTML product page for 'LHHOMME Classic Comfort Tee' with urban streetwear energy design. The page must contain exactly 5 <img> tags total.\n\n**Page Structure:**\n1. Fixed header (64px tall, rgba(255,255,255,0.95), backdrop-filter blur(10px), 1px bottom border #e0e0e0, flex layout with 'LHHOMME' logo 24px bold left, nav links right). On scroll >100px, shrinks to 48px with box-shadow 0 2px 8px rgba(0,0,0,0.08). Active nav link has 2px solid #c0392b bottom border. At <=768px, nav collapses to hamburger (3 bars 20x2px, 4px gap) with slide-down menu 200ms ease.\n\n2. Hero/Product Section - Two-column layout (gallery left 55%, details right 45%):\n   - Gallery: Main large image (source_images/10.jpg, width:100%, max-height:600px, object-fit:cover) with 4 thumbnail images below in a 4-column grid (reduce to 3 cols at <=1024px). Thumbnails: assets/showcase_side.png, assets/showcase_detail.png, assets/showcase_back.png, assets/showcase_black.png (each 120x120px, cursor:pointer, active state border 2px solid #c0392b).\n   - Details: <h1> 'LHHOMME Classic Comfort Tee' (bold, 32px, dark), price '$49.99' (24px, #c0392b), short description, color swatches (4 colors: White, Midnight Black, Sky Blue, Golden Mustard - 32x32px circles, clickable), size selector (S/M/L/XL/XXL buttons), 'Add to Cart' button, 'Buy Now' button, 'Add to Wishlist' button (outlined variant).\n\n3. Features section: 3-column grid with icons for 'Premium Cotton', 'Relaxed Fit', 'Streetwear Style'\n\n4. Reviews section: Star rating display with sample reviews\n\n5. Footer: 'LHHOMME' centered 14px regular, same font family as header\n\n**Button Styling (all CTAs identical):**\n- Background: #c0392b, color: white, font-size: 16px bold, padding: 12px 28px, border-radius: 8px\n- Hover: background #a93226, transform scale(1.02), transition 0.2s ease\n- Active: transform scale(0.98)\n- Disabled: background #bdc3c7, cursor: not-allowed\n- .loading class: CSS spinner (border-top: 2px solid white, border-radius 50%, 16x16px, animation spin 0.8s linear infinite) replacing text\n- Add to Wishlist: transparent background, 2px solid #c0392b border, #c0392b text\n\n**Responsive:**\n- <=1024px: thumbnails 3 columns\n- <=768px: single column layout, gallery on top, hamburger nav\n- <=480px: button full-width 14px font, swatches wrap to second row, Add to Cart becomes fixed bottom bar full-width 56px height\n- @media (hover: none): replace hover effects with active states\n\n**Design Theme:** Dark urban streetwear - use dark charcoal (#1a1a1a) background accents, bold condensed typography (font-family: 'Bebas Neue' or similar for headings, 'Inter' for body), red #c0392b as primary accent, high contrast, edgy feel with sharp edges and bold statements.\n\n**Image Alt Requirements:**\n- Main image alt: 'LHHOMME Classic Comfort Tee white cotton T-shirt front view on male model wearing silver chain necklace standing in room with dark wooden room divider antique table with lamp and brown upholstered chair'\n- Side image alt: 'LHHOMME Classic Comfort Tee white T-shirt three-quarter side angle view on male model showing relaxed fit and dropped shoulders with dark wooden room divider and brown upholstered chair background'\n- Detail image alt: 'LHHOMME Classic Comfort Tee white T-shirt close-up detail of crew neck collar and cotton fabric texture with antique lamp and dark wooden room divider in background'\n- Back image alt: 'LHHOMME Classic Comfort Tee white T-shirt back view on male model showing relaxed silhouette with dark wooden room divider antique table with lamp and brown upholstered chair'\n- Black variant alt: 'LHHOMME Classic Comfort Tee Midnight Black T-shirt front view on male model wearing silver chain necklace with dark wooden room divider antique table with lamp and brown upholstered chair background'\n\n**Color options in description must reference:** Midnight Black, Sky Blue, Golden Mustard (plus the shown White)\n\nAll 5 images share identical background: dark wooden room divider, antique-style table with lamp, brown upholstered chair. Same photorealistic male model in all images."
         }
     ],
     "image_generation": [
@@ -9,65 +9,65 @@
             "save_path": "assets/showcase_side.png",
             "context": {
                 "section": "product gallery thumbnail",
-                "role": "product showcase - three-quarter angle view",
-                "page_style": "urban streetwear energy, bold and edgy, premium designer aesthetic"
+                "role": "product showcase - side angle view",
+                "page_style": "urban streetwear energy, bold, edgy, youth-oriented"
             },
             "compiled_attributes": {
-                "visual_style": "photorealistic fashion photography",
-                "color_tone": "dark, moody, warm amber accents from lamp light",
-                "composition": "three-quarter angle, model turned slightly, full upper body visible",
-                "lighting": "warm directional lamp light from antique table, ambient dark room, dramatic shadows"
+                "visual_style": "photorealistic",
+                "color_tone": "warm with high contrast",
+                "composition": "three-quarter angle, medium shot, model centered",
+                "lighting": "soft natural with warm lamp glow"
             },
-            "prompt": "Photorealistic fashion photography of a male model wearing a Sky Blue premium cotton T-shirt (LHHOMME Classic Comfort Tee), three-quarter angle view showing the tee's fit and drape. The model stands turned slightly to the side in a confident streetwear pose. Identical background: dark wooden room divider panels, an antique-style wooden table with a warm-glowing vintage lamp, and a brown upholstered chair. Dark moody atmosphere with warm amber lighting from the lamp creating dramatic shadows. Urban streetwear editorial style, high-end fashion photography quality.",
-            "size": "1024x1280"
+            "prompt": "Photorealistic fashion product photo of a young male model wearing a plain white oversized T-shirt with dropped shoulders and relaxed fit, silver chain necklace with black pendant visible. Model shown from three-quarter side angle, hands in pockets of light blue jeans. Background features a dark carved wooden room divider/screen, an antique wooden side table with a classic pleated-shade table lamp emitting warm golden light, and a brown tufted upholstered armchair. Same model and identical background as front-view shot. Professional product photography, clean composition, streetwear aesthetic.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/showcase_detail.png",
+            "context": {
+                "section": "product gallery thumbnail",
+                "role": "product showcase - fabric detail close-up",
+                "page_style": "urban streetwear energy, bold, edgy, youth-oriented"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "warm with high contrast",
+                "composition": "close-up cropped detail, centered on collar",
+                "lighting": "soft natural with warm lamp glow"
+            },
+            "prompt": "Photorealistic close-up detail shot of a white cotton T-shirt crew neck collar and upper chest area on a male model. Shows fine cotton fabric texture, ribbed collar construction, and a silver chain necklace with small black circular pendant resting on the chest. Slightly cropped to focus on neckline and fabric quality. Background softly blurred but shows dark carved wooden room divider and warm antique lamp glow. Professional product photography, shallow depth of field, streetwear aesthetic.",
+            "size": "1024x1536"
         },
         {
             "save_path": "assets/showcase_back.png",
             "context": {
                 "section": "product gallery thumbnail",
                 "role": "product showcase - back view",
-                "page_style": "urban streetwear energy, bold and edgy, premium designer aesthetic"
+                "page_style": "urban streetwear energy, bold, edgy, youth-oriented"
             },
             "compiled_attributes": {
-                "visual_style": "photorealistic fashion photography",
-                "color_tone": "dark, moody, warm golden tones from mustard tee and lamp",
-                "composition": "rear view, model facing away, showing full back of T-shirt",
-                "lighting": "warm lamp light from side, soft ambient fill, dramatic dark background"
+                "visual_style": "photorealistic",
+                "color_tone": "warm with high contrast",
+                "composition": "back view, medium shot, model centered",
+                "lighting": "soft natural with warm lamp glow"
             },
-            "prompt": "Photorealistic fashion photography of a male model wearing a Golden Mustard premium cotton T-shirt (LHHOMME Classic Comfort Tee), back view showing the relaxed streetwear silhouette from behind. The model faces away from camera, standing naturally. Identical background: dark wooden room divider panels, an antique-style wooden table with a warm-glowing vintage lamp, and a brown upholstered chair visible to the side. Dark moody atmosphere, warm golden tones from the mustard-colored tee complementing the lamp glow. Premium streetwear editorial photography.",
-            "size": "1024x1280"
+            "prompt": "Photorealistic fashion product photo showing the back view of a young male model wearing a plain white oversized T-shirt with relaxed fit and slightly dropped shoulders. Model standing with hands in pockets of light blue jeans, facing away from camera. Background features identical setting: dark carved wooden room divider/screen, antique wooden side table with classic pleated-shade table lamp emitting warm golden light on the right, and brown tufted upholstered armchair on the left. Same model, same background as front view. Professional product photography, clean composition, streetwear aesthetic.",
+            "size": "1024x1536"
         },
         {
-            "save_path": "assets/showcase_detail.png",
+            "save_path": "assets/showcase_black.png",
             "context": {
                 "section": "product gallery thumbnail",
-                "role": "product showcase - close-up detail shot",
-                "page_style": "urban streetwear energy, bold and edgy, premium designer aesthetic"
+                "role": "product showcase - color variant",
+                "page_style": "urban streetwear energy, bold, edgy, youth-oriented"
             },
             "compiled_attributes": {
-                "visual_style": "photorealistic product detail photography",
-                "color_tone": "dark, high contrast, focused on fabric texture",
-                "composition": "close-up cropped to torso area, emphasizing fabric texture and stitching details",
-                "lighting": "soft directional light highlighting fabric weave texture, dark background"
+                "visual_style": "photorealistic",
+                "color_tone": "dark with warm accents",
+                "composition": "front view, medium shot, model centered",
+                "lighting": "soft natural with warm lamp glow"
             },
-            "prompt": "Photorealistic close-up detail shot of a Midnight Black premium cotton T-shirt (LHHOMME Classic Comfort Tee) on a male model, focusing on fabric texture, stitching quality, and material craftsmanship. The frame is cropped to show the torso and shoulder area of the tee. Identical background visible but softly blurred: dark wooden room divider panels, an antique-style wooden table with a warm-glowing vintage lamp, and a brown upholstered chair. Dark moody atmosphere with soft directional lighting that highlights the premium cotton weave texture. Streetwear product detail photography.",
-            "size": "1024x1280"
-        },
-        {
-            "save_path": "assets/showcase_lifestyle.png",
-            "context": {
-                "section": "product gallery thumbnail",
-                "role": "product showcase - lifestyle/posed shot",
-                "page_style": "urban streetwear energy, bold and edgy, premium designer aesthetic"
-            },
-            "compiled_attributes": {
-                "visual_style": "photorealistic lifestyle fashion photography",
-                "color_tone": "dark, moody, warm ambient tones, cinematic",
-                "composition": "medium shot, model leaning casually, dynamic relaxed pose",
-                "lighting": "warm lamp glow as key light, dark ambient fill, cinematic streetwear mood"
-            },
-            "prompt": "Photorealistic lifestyle fashion photography of a male model wearing a Sky Blue premium cotton T-shirt (LHHOMME Classic Comfort Tee), leaning casually against a dark wooden room divider in a relaxed, confident streetwear pose. The model has one hand in pocket, body angled naturally. Identical background: dark wooden room divider panels, an antique-style wooden table with a warm-glowing vintage lamp, and a brown upholstered chair nearby. Dark cinematic atmosphere with warm amber lamp light creating an urban, edgy mood. Premium streetwear lifestyle editorial photography.",
-            "size": "1024x1280"
+            "prompt": "Photorealistic fashion product photo of a young male model wearing a plain black oversized T-shirt with dropped shoulders and relaxed fit, silver chain necklace with black pendant visible. Model standing front-facing with hands in pockets of light blue jeans. Background features identical setting: dark carved wooden room divider/screen, antique wooden side table with classic pleated-shade table lamp emitting warm golden light on the right, and brown tufted upholstered armchair on the left. Same model and identical background as white T-shirt shots, only the shirt color is different (Midnight Black). Professional product photography, clean composition, streetwear aesthetic.",
+            "size": "1024x1536"
         }
     ],
     "video_generation": [],

@@ -173,8 +173,30 @@ def generate_screenshot(html_path, screenshot_path):
         with sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width": 1280, "height": 900})
-            page.goto(f"file://{os.path.abspath(html_path)}", wait_until="networkidle", timeout=15000)
+            # Use 'load' instead of 'networkidle' to avoid timeout on pages with external resources
+            page.goto(f"file://{os.path.abspath(html_path)}", wait_until="load", timeout=30000)
             page.wait_for_timeout(2000)
+            # Inject JS to reveal hidden elements (fade-in animations, IntersectionObserver-based sections)
+            page.evaluate("""
+                () => {
+                    // Force all fade-section / opacity:0 elements to be visible
+                    document.querySelectorAll('*').forEach(el => {
+                        const style = window.getComputedStyle(el);
+                        if (style.opacity === '0') {
+                            el.style.opacity = '1';
+                            el.style.transform = 'none';
+                        }
+                    });
+                    // Also add 'visible' class to common fade-in patterns
+                    document.querySelectorAll('.fade-section, .fade-in, .hidden, .invisible').forEach(el => {
+                        el.classList.add('visible', 'show', 'active');
+                        el.style.opacity = '1';
+                        el.style.transform = 'none';
+                        el.style.display = el.style.display || 'block';
+                    });
+                }
+            """)
+            page.wait_for_timeout(1000)
             page.screenshot(path=screenshot_path, full_page=True)
             browser.close()
         return True
@@ -286,7 +308,7 @@ def eval_vcif(source_image, gen_images, vci_type, vci_instruction):
     return None, response
 
 
-def eval_ipq(gen_images):
+def eval_ipq(gen_images, max_retries=3):
     ipq_prompt = (
         "Evaluate the perceptual quality of this AI-generated product image. "
         "Consider: sharpness, color accuracy, realism, absence of artifacts, "
@@ -297,11 +319,22 @@ def eval_ipq(gen_images):
     scores = []
     for img_path in gen_images:
         if not os.path.exists(img_path):
+            print(f"      [IPQ SKIP] Image not found: {img_path}")
             continue
-        response = call_multimodal(ipq_prompt, [img_path])
-        score = parse_int_score(response, 0, 10)
+        img_name = os.path.basename(img_path)
+        score = None
+        for attempt in range(max_retries):
+            response = call_multimodal(ipq_prompt, [img_path])
+            score = parse_int_score(response, 0, 10)
+            if score is not None:
+                break
+            print(f"      [IPQ RETRY] {img_name} attempt {attempt+1}/{max_retries}: no valid score")
+            if attempt < max_retries - 1:
+                time.sleep(5)
         if score is not None:
             scores.append(score)
+        else:
+            print(f"      [IPQ FAILED] {img_name}: all {max_retries} retries exhausted, skipping")
         time.sleep(0.3)
     if scores:
         return sum(scores) / len(scores), scores

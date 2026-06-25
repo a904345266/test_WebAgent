@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotus Blossom Carved Sphere | ArtistryCrafts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #2c2c2c;
+            background-color: #faf8f5;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            transition: background 0.3s ease, backdrop-filter 0.3s ease;
+        }
+
+        .header.scrolled {
+            backdrop-filter: blur(8px);
+            background: rgba(255,255,255,0.9);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #555;
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav a {
+            font-family: 'Roboto', sans-serif;
+            font-size: 14px;
+            color: #2c2c2c;
+            text-decoration: none;
+            padding-bottom: 4px;
+            transition: color 0.3s;
+        }
+
+        .nav a.active {
+            border-bottom: 2px solid #d4a017;
+            color: #d4a017;
+        }
+
+        .nav a:hover {
+            color: #d4a017;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: #555;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 62px;
+            right: 0;
+            background: #ffffff;
+            box-shadow: -2px 4px 8px rgba(0,0,0,0.1);
+            border-radius: 0 0 0 8px;
+            z-index: 999;
+        }
+
+        .mobile-nav.open {
+            display: block;
+        }
+
+        .mobile-nav a {
+            display: block;
+            padding: 8px 20px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 14px;
+            color: #2c2c2c;
+            text-decoration: none;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .mobile-nav a:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-nav a.active {
+            color: #d4a017;
+        }
+
+        /* Hero / Product Section */
+        .product-section {
+            margin-top: 80px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .product-image-col {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .product-image-col img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+        }
+
+        .product-details-col {
+            flex: 1;
+            padding: 20px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            font-family: 'Playfair Display', serif;
+            font-size: 12px;
+            font-style: italic;
+            color: #d4a017;
+            background: rgba(212,160,23,0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #2c2c2c;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #d4a017;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            margin-bottom: 16px;
+        }
+
+        .product-desc-short {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .selector-group {
+            margin-bottom: 18px;
+        }
+
+        .selector-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #2c2c2c;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .selector-group select {
+            width: 100%;
+            max-width: 280px;
+            padding: 10px 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 14px;
+            background: #fff;
+            color: #2c2c2c;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23555' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            max-width: 140px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .quantity-selector button {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: #f5f5f5;
+            font-size: 18px;
+            cursor: pointer;
+            color: #2c2c2c;
+            transition: background 0.2s;
+        }
+
+        .quantity-selector button:hover {
+            background: #e8e8e8;
+        }
+
+        .quantity-selector input {
+            width: 50px;
+            height: 40px;
+            border: none;
+            text-align: center;
+            font-size: 14px;
+            font-family: 'Roboto', sans-serif;
+            color: #2c2c2c;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .btn-add-cart {
+            padding: 14px 32px;
+            background: #d4a017;
+            color: #fff;
+            border: 2px solid #d4a017;
+            border-radius: 6px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-add-cart:hover {
+            background: #b8890f;
+            transform: translateY(-1px);
+        }
+
+        .btn-buy-now {
+            padding: 14px 32px;
+            background: transparent;
+            color: #d4a017;
+            border: 2px solid #d4a017;
+            border-radius: 6px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s, transform 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-buy-now:hover {
+            background: #d4a017;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        /* Carousel */
+        .carousel-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+        }
+
+        .carousel-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c2c2c;
+        }
+
+        .carousel-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .carousel-track {
+            overflow: hidden;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 8px;
+        }
+
+        .carousel-slides {
+            display: flex;
+            transition: transform 0.4s ease;
+        }
+
+        .carousel-slides img {
+            width: 100%;
+            max-width: 500px;
+            min-width: 100%;
+            flex-shrink: 0;
+            border-radius: 8px;
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background: rgba(212,160,23,0.7);
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.3s;
+        }
+
+        .carousel-arrow:hover {
+            background: rgba(212,160,23,1);
+        }
+
+        .carousel-arrow.prev {
+            left: -48px;
+        }
+
+        .carousel-arrow.next {
+            right: -48px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .carousel-dots .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ddd;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .carousel-dots .dot.active {
+            background: #d4a017;
+        }
+
+        /* Description Section */
+        .description-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .description-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #2c2c2c;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .description-section p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .description-divider {
+            width: 60px;
+            height: 2px;
+            background: #d4a017;
+            margin: 0 auto 30px;
+        }
+
+        /* Features Section */
+        .features-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .features-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c2c2c;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-top: 3px solid #d4a017;
+            border-radius: 8px;
+            padding: 30px 24px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212,160,23,0.1);
+            border-radius: 50%;
+        }
+
+        .feature-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: #d4a017;
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #2c2c2c;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .reviews-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c2c2c;
+        }
+
+        .review-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: box-shadow 0.3s;
+        }
+
+        .review-card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .reviewer-name {
+            font-weight: 500;
+            font-size: 15px;
+            color: #2c2c2c;
+        }
+
+        .stars {
+            color: #d4a017;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .review-date {
+            font-size: 12px;
+            color: #999;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #fff;
+            border-top: 2px solid #d4a017;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .footer p {
+            font-family: 'Playfair Display', serif;
+            font-size: 12px;
+            color: #555;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .product-section {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+
+            .product-details-col {
+                width: 100%;
+            }
+
+            .product-price {
+                font-size: 24px;
+            }
+
+            .badge {
+                font-size: 10px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .carousel-arrow {
+                display: none;
+            }
+
+            .carousel-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .carousel-mobile-arrows {
+                display: flex;
+            }
+
+            .carousel-arrow {
+                display: none;
+            }
+
+            .carousel-mobile-prev,
+            .carousel-mobile-next {
+                display: flex;
+                width: 100%;
+                height: 24px;
+                background: #d4a017;
+                border: none;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                color: #fff;
+                font-size: 14px;
+            }
+
+            .carousel-mobile-prev {
+                border-radius: 8px 8px 0 0;
+            }
+
+            .carousel-mobile-next {
+                border-radius: 0 0 8px 8px;
+            }
+        }
+
+        .carousel-mobile-arrows {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 480px) {
+            .carousel-mobile-arrows {
+                display: flex;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .carousel-mobile-arrows {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <a href="#" class="logo">ArtistryCrafts</a>
+        <nav>
+            <ul class="nav">
+                <li><a href="#">Home</a></li>
+                <li><a href="#" class="active">Shop</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- Mobile Nav -->
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="#">Home</a>
+        <a href="#" class="active">Shop</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <!-- Hero / Product Section -->
+    <section class="product-section">
+        <div class="product-image-col">
+            <img src="source_images/106.jpg" alt="A hand-carved spherical decorative ball featuring an intricate lotus blossom pattern in deep burgundy lacquer finish, displayed on a dark slate stone surface. The sphere showcases detailed floral petals radiating from a central medallion with fine geometric line work, revealing layers of carved craftsmanship with warm amber undertones visible through the translucent lacquer coating. The artisanal piece is photographed from a slightly elevated three-quarter angle against a soft neutral background, highlighting the three-dimensional depth of the carved relief patterns and the rich, lustrous surface texture.">
+        </div>
+        <div class="product-details-col">
+            <span class="badge">Handcrafted</span>
+            <h1 class="product-title">Lotus Blossom Carved Sphere</h1>
+            <p class="product-price">$59.99</p>
+            <p class="product-desc-short">An exquisite hand-carved sphere adorned with traditional lotus blossom motifs, finished in deep burgundy lacquer. Each piece is a unique testament to generations of artisanal craftsmanship.</p>
+
+            <div class="selector-group">
+                <label for="color-select">Color</label>
+                <select id="color-select">
+                    <option value="burgundy">Burgundy</option>
+                    <option value="ebony">Ebony</option>
+                    <option value="ivory">Ivory</option>
+                </select>
+            </div>
+
+            <div class="selector-group">
+                <label for="size-select">Size</label>
+                <select id="size-select">
+                    <option value="small">Small 3"</option>
+                    <option value="medium" selected>Medium 4"</option>
+                    <option value="large">Large 5"</option>
+                </select>
+            </div>
+
+            <div class="selector-group">
+                <label>Quantity</label>
+                <div class="quantity-selector">
+                    <button type="button" id="qty-minus">−</button>
+                    <input type="number" id="qty-input" value="1" min="1" max="10" readonly>
+                    <button type="button" id="qty-plus">+</button>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-add-cart">Add to Cart</button>
+                <button class="btn-buy-now">Buy Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carousel Section -->
+    <section class="carousel-section">
+        <h2>Gallery</h2>
+        <div class="carousel-mobile-arrows" id="carouselMobileArrows">
+            <button class="carousel-mobile-prev" id="mobilePrev" aria-label="Previous image">&#9650; Previous</button>
+        </div>
+        <div class="carousel-container" id="carouselContainer">
+            <button class="carousel-arrow prev" id="carouselPrev" aria-label="Previous image">&#10094;</button>
+            <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-slides" id="carouselSlides">
+                    <img src="assets/carved_ball_0deg.png" alt="Front-facing view of the hand-carved lotus blossom sphere at 0 degrees rotation, revealing the symmetrical central medallion with radiating lotus petals in deep burgundy lacquer. The intricate floral pattern is perfectly centered, showcasing the masterful precision of the hand-carved relief work against the smooth polished surface, displayed on a dark slate stone base with soft directional lighting emphasizing the depth of each carved petal.">
+                    <img src="assets/carved_ball_45deg.png" alt="Forty-five degree rotated view of the artisanal carved sphere, showing the transitional curvature of the lotus blossom pattern as it wraps around the spherical form. The deep burgundy lacquer finish catches ambient light at this angle, revealing subtle gradient shifts from dark mahogany to warm amber in the recessed carved channels. The geometric precision of the radiating lines creates a mesmerizing spiral effect as the pattern flows across the curved surface.">
+                    <img src="assets/carved_ball_90deg.png" alt="Ninety degree side profile view of the hand-carved decorative sphere, displaying the perpendicular cross-section of the lotus petal arrangement. This angle highlights the three-dimensional depth of the carved relief, with shadows falling into the intricate grooves creating dramatic contrast against the glossy burgundy surface. The spherical silhouette is perfectly round, demonstrating the artisan's skill in maintaining geometric precision throughout the carving process.">
+                    <img src="assets/carved_ball_180deg.png" alt="Rear-facing view at 180 degrees rotation of the carved lotus sphere, presenting the reverse side of the floral medallion pattern. This perspective reveals the complementary design elements on the opposite hemisphere, featuring mirrored lotus motifs and continuation of the radiating line work. The deep burgundy lacquer shows rich tonal variations in this lighting, with the carved textures creating a tapestry of light and shadow across the perfectly spherical form resting on its slate presentation stone.">
+                </div>
+            </div>
+            <button class="carousel-arrow next" id="carouselNext" aria-label="Next image">&#10095;</button>
+        </div>
+        <div class="carousel-mobile-arrows" id="carouselMobileArrowsBottom">
+            <button class="carousel-mobile-next" id="mobileNext" aria-label="Next image">Next &#9660;</button>
+        </div>
+        <div class="carousel-dots" id="carouselDots">
+            <button class="dot active" data-index="0" aria-label="Go to image 1"></button>
+            <button class="dot" data-index="1" aria-label="Go to image 2"></button>
+            <button class="dot" data-index="2" aria-label="Go to image 3"></button>
+            <button class="dot" data-index="3" aria-label="Go to image 4"></button>
+        </div>
+    </section>
+
+    <!-- Product Description Section -->
+    <section class="description-section">
+        <h2>The Art of Carving</h2>
+        <div class="description-divider"></div>
+        <p>Each Lotus Blossom Carved Sphere is a masterpiece of traditional artisanal craftsmanship, meticulously hand-carved from a single block of premium hardwood by skilled artisans whose techniques have been passed down through generations. The intricate floral patterns adorning the surface feature delicate lotus petals that appear to bloom across the sphere, each one individually shaped and refined with precision tools that require years of mastery to wield.</p>
+        <p>At the heart of the design lies a central medallion from which radiating lines extend outward in perfect symmetry, creating a visual rhythm that draws the eye around the sphere's curved surface. These lines are not merely decorative—they represent the interconnected nature of all living things, a philosophical concept deeply embedded in the heritage of this craft tradition.</p>
+        <p>The deep burgundy lacquer finish is applied in multiple thin coats, each hand-polished to achieve a lustrous depth that reveals the carved textures beneath. This traditional finishing technique, developed over centuries, protects the wood while enhancing the natural grain patterns that give each sphere its unique character. The lacquer's warm translucency allows the intricate carving details to remain visible even in the deepest recesses of the design.</p>
+        <p>Presented on a carefully selected slate stone base, the sphere is displayed as the treasured object it is—elevated and honored. The cool, dark slate provides a striking contrast to the warm burgundy tones, grounding the piece while allowing its sculptural beauty to command attention. This presentation reflects the traditional practice of honoring handcrafted objects as works of art worthy of dedicated display.</p>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <h2>Why Choose ArtistryCrafts</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <h3>Hand-Carved</h3>
+                <p>Every sphere is individually carved by master artisans using traditional hand tools, ensuring each piece is unique and carries the unmistakable touch of human craftsmanship.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+                </div>
+                <h3>Natural Materials</h3>
+                <p>Crafted from sustainably sourced premium hardwood and finished with natural lacquer, our spheres celebrate the beauty of organic materials in their purest form.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+                </div>
+                <h3>Heritage Design</h3>
+                <p>Rooted in centuries-old carving traditions, each design element carries cultural significance and represents the enduring legacy of artisanal craftsmanship.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+        <h2>Customer Reviews</h2>
+
+        <div class="review-card">
+            <div class="review-header">
+                <span class="reviewer-name">Margaret Chen</span>
+                <span class="stars">★★★★★</span>
+            </div>
+            <p class="review-text">"The craftsmanship on this sphere is absolutely breathtaking. Every petal of the lotus design is carved with such precision and care—you can feel the artistry in every curve. It sits on my display shelf and catches the light beautifully. Worth every penny."</p>
+            <p class="review-date">November 12, 2024</p>
+        </div>
+
+        <div class="review-card">
+            <div class="review-header">
+                <span class="reviewer-name">James Whitfield</span>
+                <span class="stars">★★★★★</span>
+            </div>
+            <p class="review-text">"I purchased the burgundy medium size as a gift for my wife, and she was moved to tears. The lacquer finish has this incredible depth to it, and the way the carved patterns create shadows is mesmerizing. A true work of art."</p>
+            <p class="review-date">October 28, 2024</p>
+        </div>
+
+        <div class="review-card">
+            <div class="review-header">
+                <span class="reviewer-name">Sophia Ramirez</span>
+                <span class="stars">★★★★☆</span>
+            </div>
+            <p class="review-text">"Beautiful piece with incredible detail. The slate base adds a nice touch of elegance. My only wish is that it came in a larger size—the 4-inch is lovely but I'd love to see a 6-inch option. The craftsmanship heritage really shines through in this piece."</p>
+            <p class="review-date">October 15, 2024</p>
+        </div>
+
+        <div class="review-card">
+            <div class="review-header">
+                <span class="reviewer-name">David Thornton</span>
+                <span class="stars">★★★★★</span>
+            </div>
+            <p class="review-text">"As a collector of handcrafted decorative objects, I can say this sphere exceeds my expectations. The lotus pattern is perfectly symmetrical yet retains that organic quality that only hand-carving can achieve. The burgundy lacquer is rich and deep. Outstanding quality."</p>
+            <p class="review-date">September 30, 2024</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 ArtistryCrafts. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            mobileNav.classList.toggle('open');
+        });
+
+        // Quantity selector
+        const qtyMinus = document.getElementById('qty-minus');
+        const qtyPlus = document.getElementById('qty-plus');
+        const qtyInput = document.getElementById('qty-input');
+
+        qtyMinus.addEventListener('click', () => {
+            let val = parseInt(qtyInput.value);
+            if (val > 1) qtyInput.value = val - 1;
+        });
+
+        qtyPlus.addEventListener('click', () => {
+            let val = parseInt(qtyInput.value);
+            if (val < 10) qtyInput.value = val + 1;
+        });
+
+        // Carousel
+        const slides = document.getElementById('carouselSlides');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = 4;
+        let currentSlide = 0;
+
+        function goToSlide(index) {
+            if (index < 0) index = totalSlides - 1;
+            if (index >= totalSlides) index = 0;
+            currentSlide = index;
+            slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        document.getElementById('carouselPrev').addEventListener('click', () => goToSlide(currentSlide - 1));
+        document.getElementById('carouselNext').addEventListener('click', () => goToSlide(currentSlide + 1));
+
+        document.getElementById('mobilePrev').addEventListener('click', () => goToSlide(currentSlide - 1));
+        document.getElementById('mobileNext').addEventListener('click', () => goToSlide(currentSlide + 1));
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                goToSlide(parseInt(dot.dataset.index));
+            });
+        });
+
+        // Swipe gestures
+        const carouselTrack = document.getElementById('carouselTrack');
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        carouselTrack.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        carouselTrack.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) {
+                    goToSlide(currentSlide + 1);
+                } else {
+                    goToSlide(currentSlide - 1);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

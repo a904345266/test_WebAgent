@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Styles Premium Denim Jeans</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Didot Decor';
+  src: local('Didot'), local('Bodoni MT');
+  font-display: swap;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Source Sans Pro', sans-serif;
+  color: #333;
+  background: #ffffff;
+  line-height: 1.6;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: box-shadow 0.3s ease;
+}
+
+.header.scrolled {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.header .logo {
+  font-family: 'Didot Decor', 'Didot', 'Bodoni MT', serif;
+  font-size: 24px;
+  color: #e57373;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.header nav {
+  display: flex;
+  gap: 20px;
+}
+
+.header nav a {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 14px;
+  color: #666;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.header.scrolled nav a {
+  color: #333;
+}
+
+.header nav a:hover {
+  color: #e57373;
+}
+
+/* Hero/Product Section */
+.product-section {
+  display: flex;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.product-image-col {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.product-image-col img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 4px;
+}
+
+.product-info-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.product-info-col h1 {
+  font-family: 'Didot Decor', 'Didot', 'Bodoni MT', serif;
+  font-size: 36px;
+  color: #333;
+  line-height: 1.2;
+}
+
+.product-price {
+  font-size: 28px;
+  font-weight: 700;
+  color: #e57373;
+}
+
+.product-description {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.7;
+}
+
+.selector-group {
+  margin-top: 8px;
+}
+
+.selector-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.color-options, .size-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.color-options button {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fff;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.color-options button:hover, .color-options button.active {
+  border-color: #e57373;
+  color: #e57373;
+}
+
+.size-options button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fff;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.size-options button:hover, .size-options button.active {
+  border-color: #e57373;
+  color: #e57373;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.btn-add-cart {
+  padding: 14px 32px;
+  background: #e57373;
+  color: #ffffff;
+  border: 2px solid #e57373;
+  border-radius: 4px;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-add-cart:hover {
+  background: #d46363;
+  border-color: #d46363;
+}
+
+.btn-buy-now {
+  padding: 14px 32px;
+  background: transparent;
+  color: #e57373;
+  border: 2px solid #e57373;
+  border-radius: 4px;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-buy-now:hover {
+  background: #e57373;
+  color: #ffffff;
+}
+
+.thumbnail-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.thumbnail-row .thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 4px;
+  background: #f5f5f5;
+  border: 2px solid #eee;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #999;
+}
+
+.thumbnail-row .thumb:hover, .thumbnail-row .thumb.active {
+  border-color: #e57373;
+}
+
+/* Model Showcase Gallery */
+.gallery-section {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.gallery-section h2 {
+  font-family: 'Didot Decor', 'Didot', 'Bodoni MT', serif;
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* Features Section */
+.features-section {
+  background: #f5f5f5;
+  padding: 60px 20px;
+}
+
+.features-section h2 {
+  font-family: 'Didot Decor', 'Didot', 'Bodoni MT', serif;
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  text-align: center;
+  padding: 30px 20px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px;
+  background: #e57373;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.feature-card h3 {
+  font-family: 'Didot Decor', 'Didot', 'Bodoni MT', serif;
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.feature-card p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Reviews Section */
+.reviews-section {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.reviews-section h2 {
+  font-family: 'Didot Decor', 'Didot', 'Bodoni MT', serif;
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.average-rating {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 16px;
+  color: #666;
+}
+
+.average-rating .stars {
+  color: #e57373;
+  font-size: 22px;
+  margin-right: 8px;
+}
+
+.review-card {
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.review-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: #333;
+}
+
+.review-stars {
+  color: #e57373;
+  font-size: 16px;
+}
+
+.review-text {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.7;
+}
+
+/* Footer */
+.footer {
+  background: #2c3e50;
+  padding: 40px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-col h3 {
+  font-family: 'Didot Decor', 'Didot', 'Bodoni MT', serif;
+  font-size: 16px;
+  color: #e57373;
+  margin-bottom: 16px;
+}
+
+.footer-col p {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 13px;
+  color: #ffffff;
+  line-height: 1.7;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.footer-col ul li a {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 13px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #e57373;
+}
+
+.subscribe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subscribe-form input[type="email"] {
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #e57373;
+  background: transparent;
+  color: #ffffff;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.subscribe-form input[type="email"]:focus {
+  border: 2px solid #e57373;
+  box-shadow: 0 0 8px rgba(229,115,115,0.3);
+}
+
+.subscribe-form input[type="email"]::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+.subscribe-form button {
+  padding: 8px 16px;
+  background: #e57373;
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  min-height: 44px;
+}
+
+.subscribe-form button:hover {
+  background: #d46363;
+}
+
+.email-error {
+  color: #e57373;
+  font-size: 12px;
+  display: none;
+  margin-top: -4px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-bottom p {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 16px;
+  }
+
+  .header nav {
+    gap: 16px;
+  }
+
+  .header nav a {
+    font-size: 12px;
+  }
+
+  .product-section {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid img {
+    height: 400px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    padding: 24px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .header .logo {
+    font-size: 20px;
+  }
+
+  .subscribe-form input[type="email"] {
+    width: 100%;
+  }
+
+  .product-info-col h1 {
+    font-size: 28px;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+  }
+
+  .btn-add-cart, .btn-buy-now {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (pointer: coarse) {
+  .subscribe-form button {
+    min-height: 44px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header" id="siteHeader">
+  <a href="#" class="logo">MODERN STYLES</a>
+  <nav>
+    <a href="#">Shop</a>
+    <a href="#">Collections</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<!-- Hero/Product Section -->
+<section class="product-section">
+  <div class="product-image-col">
+    <img src="source_images/148.jpg" alt="Modern Styles Premium Denim Jeans featuring a relaxed-fit silhouette in medium blue wash denim, displayed flat-lay style showing the elastic drawstring waistband with white cord ties at the top, soft cotton-blend fabric with subtle fading and whiskering through the thighs, tapered leg narrowing toward the ankle, and a bold white graphic print design on the lower left leg depicting abstract geometric shapes, with visible stitching details and five-pocket styling including two front slash pockets and two back patch pockets">
+  </div>
+  <div class="product-info-col">
+    <h1>Modern Styles Premium Denim Jeans</h1>
+    <div class="product-price">$89.99</div>
+    <p class="product-description">Elevate your everyday wardrobe with these Modern Styles Premium Denim Jeans. Crafted from a luxuriously soft cotton-blend denim, these jeans feature a relaxed tapered fit that offers both comfort and contemporary style. The medium blue wash provides versatile styling options, while the elastic waistband with adjustable drawstring ensures a customized, secure fit all day long. The tapered leg creates a modern silhouette that pairs effortlessly with sneakers or boots. Finished with a striking white graphic print on the lower leg for a bold, fashion-forward statement.</p>
+
+    <div class="selector-group">
+      <label>Color</label>
+      <div class="color-options">
+        <button class="active">Medium Blue</button>
+        <button>Dark Indigo</button>
+        <button>Light Wash</button>
+      </div>
+    </div>
+
+    <div class="selector-group">
+      <label>Size</label>
+      <div class="size-options">
+        <button>S</button>
+        <button class="active">M</button>
+        <button>L</button>
+        <button>XL</button>
+      </div>
+    </div>
+
+    <div class="cta-buttons">
+      <button class="btn-add-cart">Add to Cart</button>
+      <button class="btn-buy-now">Buy Now</button>
+    </div>
+
+    <div class="thumbnail-row">
+      <div class="thumb active">Front</div>
+      <div class="thumb">Side</div>
+      <div class="thumb">Back</div>
+      <div class="thumb">Detail</div>
+    </div>
+  </div>
+</section>
+
+<!-- Model Showcase Gallery -->
+<section class="gallery-section">
+  <h2>Model Showcase</h2>
+  <div class="gallery-grid">
+    <img src="assets/model_front.png" alt="Male model standing in a confident front-facing pose wearing the Modern Styles Premium Denim Jeans in medium blue wash, showcasing the full relaxed tapered fit from waist to ankle, the elastic drawstring waistband visible at the natural waistline with white cord ties hanging loosely, the white graphic print clearly visible on the lower left leg, paired with a simple white crew-neck t-shirt and white sneakers, photographed against a clean light gray studio backdrop with soft even lighting highlighting the denim texture and cotton-blend fabric drape">
+    <img src="assets/model_side.png" alt="Male model captured in a dynamic side-profile walking pose wearing the Modern Styles Premium Denim Jeans in medium blue wash, demonstrating the relaxed tapered leg silhouette in motion with natural fabric movement and subtle knee articulation, the elastic drawstring waistband sitting comfortably at the waist, the white graphic print on the lower leg partially visible from the side angle, wearing a fitted black long-sleeve top and minimal white low-top sneakers, photographed outdoors on an urban sidewalk with natural daylight creating soft shadows that accentuate the denim wash variations and tapered leg shape">
+    <img src="assets/model_back.png" alt="Male model photographed from behind in a relaxed casual stance with hands in pockets wearing the Modern Styles Premium Denim Jeans in medium blue wash, clearly displaying the back construction including two welt back pockets with subtle branded stitching, the elastic drawstring waistband circumference visible from the rear, the tapered leg silhouette narrowing from thigh to ankle creating a clean modern line, the medium blue denim showing natural fading patterns and subtle whiskering at the seat area, paired with a gray hoodie and canvas shoes, standing against a minimalist white studio wall with directional lighting emphasizing the fabric texture and garment construction details">
+    <img src="assets/model_detail.png" alt="Extreme close-up detail shot of the Modern Styles Premium Denim Jeans focusing on the lower leg area showing the premium cotton-blend denim fabric texture with visible twill weave pattern, the tapered leg fit narrowing precisely at the ankle cuff, the bold white graphic print design with its abstract geometric shapes rendered in crisp screen-print detail against the medium blue washed denim background, subtle fabric draping and natural creasing around the ankle demonstrating the soft hand-feel and flexible drape of the cotton-blend material, with shallow depth of field blurring the model's leg and background to emphasize the textile quality and print craftsmanship">
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+  <h2>Key Features</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">✂</div>
+      <h3>Relaxed Tapered Fit</h3>
+      <p>Designed with a relaxed cut through the seat and thigh that gradually tapers toward the ankle, providing effortless comfort with a modern, streamlined silhouette that flatters every body type.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">◯</div>
+      <h3>Elastic Drawstring Waist</h3>
+      <p>Features a fully elasticized waistband with an adjustable internal drawstring for a personalized, secure fit that moves with you throughout the day without digging in or losing shape.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">◆</div>
+      <h3>Premium Cotton Denim</h3>
+      <p>Crafted from a luxuriously soft cotton-blend denim fabric that offers superior breathability, lasting durability, and a comfortable broken-in feel from the very first wear.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews Section -->
+<section class="reviews-section">
+  <h2>Customer Reviews</h2>
+  <div class="average-rating">
+    <span class="stars">★★★★★</span> 4.7 out of 5 based on 128 reviews
+  </div>
+
+  <div class="review-card">
+    <div class="review-header">
+      <span class="review-name">James T.</span>
+      <span class="review-stars">★★★★★</span>
+    </div>
+    <p class="review-text">These are hands down the most comfortable jeans I've ever owned. The elastic waistband is a game-changer — I can wear them all day without any discomfort. The tapered fit looks really sharp and the graphic print gets compliments every time. Highly recommend!</p>
+  </div>
+
+  <div class="review-card">
+    <div class="review-header">
+      <span class="review-name">Sarah M.</span>
+      <span class="review-stars">★★★★☆</span>
+    </div>
+    <p class="review-text">Bought these for my husband and he absolutely loves them. The denim is incredibly soft and the medium blue wash is versatile enough to dress up or down. Only giving 4 stars because I wish they came in more color options. Will definitely buy again!</p>
+  </div>
+
+  <div class="review-card">
+    <div class="review-header">
+      <span class="review-name">David K.</span>
+      <span class="review-stars">★★★★★</span>
+    </div>
+    <p class="review-text">Perfect fit right out of the box. The drawstring waist means no more worrying about sizing — it adjusts perfectly. The cotton-blend fabric is breathable and the tapered leg gives a clean modern look. These have become my go-to jeans for both casual and semi-casual occasions.</p>
+  </div>
+
+  <div class="review-card">
+    <div class="review-header">
+      <span class="review-name">Emily R.</span>
+      <span class="review-stars">★★★★★</span>
+    </div>
+    <p class="review-text">I'm so impressed with the quality at this price point. The denim feels premium and substantial without being stiff. The relaxed fit is true to description and the graphic print is well-done — not cheesy at all. Already ordered a second pair in Dark Indigo!</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3>About Us</h3>
+      <p>Modern Styles is a contemporary fashion brand dedicated to creating premium denim and casual wear that combines comfort with cutting-edge design. Founded in 2018, we believe that great style should never compromise on comfort. Every piece is crafted with attention to detail, quality materials, and a commitment to sustainable practices.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Shop All</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Collections</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Subscribe</h3>
+      <p style="margin-bottom: 12px;">Get 10% off your first order and stay updated on new collections and exclusive offers.</p>
+      <form class="subscribe-form" id="subscribeForm" novalidate>
+        <input type="email" id="emailInput" placeholder="Enter your email address" aria-label="Email address">
+        <span class="email-error" id="emailError">Please enter a valid email address.</span>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2023 MODERN STYLES. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// Header scroll effect
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', function() {
+  if (window.scrollY > 10) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+});
+
+// Color selector
+document.querySelectorAll('.color-options button').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.color-options button').forEach(function(b) { b.classList.remove('active'); });
+    this.classList.add('active');
+  });
+});
+
+// Size selector
+document.querySelectorAll('.size-options button').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.size-options button').forEach(function(b) { b.classList.remove('active'); });
+    this.classList.add('active');
+  });
+});
+
+// Thumbnail selector
+document.querySelectorAll('.thumbnail-row .thumb').forEach(function(thumb) {
+  thumb.addEventListener('click', function() {
+    document.querySelectorAll('.thumbnail-row .thumb').forEach(function(t) { t.classList.remove('active'); });
+    this.classList.add('active');
+  });
+});
+
+// Email validation
+const subscribeForm = document.getElementById('subscribeForm');
+const emailInput = document.getElementById('emailInput');
+const emailError = document.getElementById('emailError');
+
+subscribeForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const email = emailInput.value.trim();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailRegex.test(email)) {
+    emailError.style.display = 'block';
+    emailInput.style.borderColor = '#e57373';
+  } else {
+    emailError.style.display = 'none';
+    emailInput.style.borderColor = '#4caf50';
+    emailInput.value = '';
+    alert('Thank you for subscribing!');
+  }
+});
+
+emailInput.addEventListener('input', function() {
+  if (emailError.style.display === 'block') {
+    const email = this.value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (emailRegex.test(email)) {
+      emailError.style.display = 'none';
+    }
+  }
+});
+</script>
+
+</body>
+</html>

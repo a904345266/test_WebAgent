@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML page for a luxury cashmere leggings product showcase. The page must convey 'luxury and warmth' with premium, cozy, indulgent feel.\n\n**Page Structure:**\n1. **Header**: Minimal luxury navigation bar with brand name 'CASHMÈRE ATELIER' in Futura font, gold accent line (#d4a017) below, warm cream background (#fdfbf7).\n\n2. **Main Product Section** (2-column layout):\n   - Left column (40%): Product image using source_images/220.jpg at 100% width, 10px border-radius, decorative border 1px solid rgba(212,160,23,0.2). Alt text: 'Premium cashmere pants in warm taupe beige color, flat lay front view showing slim fit tapered leg design with ribbed elastic waistband, ultra-soft cashmere fabric texture visible, luxury winter loungewear product photography on white background'\n   - Right column (60%): Product title 'Premium Cashmere Leggings — 臻品羊绒修身裤' in Futura 24px, price '¥1,280' in gold #d4a017, description in Lato 15px #555 describing the cashmere quality, warmth, slim fit. CTA button 'Add to Cart — 加入购物车' with #d4a017 background, white bold text, 10px 24px padding, 6px border-radius. Color selector (Taupe, Charcoal, Cream) and size selector (S, M, L, XL).\n\n3. **Product Gallery Section**: 4-column grid showing the 4 additional model images:\n   - Image 1 (path: assets/model_front_pose.png, width: 100%, height: auto): Model facing front, full body shot\n   - Image 2 (path: assets/model_side_pose.png, width: 100%, height: auto): Model in side profile pose\n   - Image 3 (path: assets/model_seated_pose.png, width: 100%, height: auto): Model seated casually\n   - Image 4 (path: assets/model_walking_pose.png, width: 100%, height: auto): Model in walking motion\n   Each image has 10px border-radius and subtle shadow.\n\n4. **Features Section**: 3-column grid with icons showing '100% Pure Cashmere', 'Ultra-Warm & Lightweight', 'Slim Fit Design'. Gold icons on cream cards.\n\n5. **Customer Reviews Section**: Heading '客户评价 — Customer Reviews'. Review cards with 16px padding, 8px border-radius, #fff8e1 background. Review text in Lato 14px with 1.6 line-height. 5-star rating in #ffc107 above text. Chinese review: '这羊绒裤简直是冬天救星！极为舒适和温暖，贴身设计完美无瑕，一点也不臃肿。' in blockquote. Hover: box-shadow 0 2px 8px rgba(255,193,7,0.15). Focus-within: 2px solid #ffc107 border.\n\n6. **Footer**: Minimal footer with brand info, gold accent line.\n\n**Responsive Design:**\n- At <=1024px: 2-column ratio adjusts to 45%/55%\n- At <=768px: Layout stacks vertically, image on top full width, review card padding 12px, font-size 13px, line-height 1.5\n- At <=480px: CTA button full-width, product title 20px\n- Touch-enabled: CTA button tap target 48px height\n- Chinese text: font-family includes 'Noto Sans SC', 'PingFang SC', sans-serif, font-size >=14px, line-height >=1.8\n\n**Color Palette:**\n- Primary gold: #d4a017 (CTA, decorative borders)\n- Star rating gold: #ffc107\n- Warm yellow card: #fff8e1\n- Background cream: #fdfbf7\n- Text dark: #2c2c2c\n- Text body: #555\n\n**Typography:**\n- Titles: Futura (or fallback: 'Futura', 'Helvetica Neue', sans-serif)\n- Body: Lato (or fallback: 'Lato', 'Noto Sans SC', 'PingFang SC', sans-serif)\n- Chinese: 'Noto Sans SC', 'PingFang SC', sans-serif\n\n**Exactly 5 <img> tags total** — no more, no less. Each with detailed alt attributes."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/model_front_pose.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "luxury and warmth, premium cashmere"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "warm muted tones, beige and cream",
+                "composition": "full body shot, centered model",
+                "lighting": "soft natural studio lighting"
+            },
+            "prompt": "A photorealistic fashion photograph of an elegant East Asian female model with visible face, standing facing front in a full body shot. She is wearing premium taupe beige cashmere leggings that are slim-fit and tapered, paired with a cozy cream-colored oversized cashmere sweater. The model has a relaxed, confident pose with hands gently resting at her sides. The cashmere leggings show beautiful soft texture and drape. Background is a warm, minimal luxury interior with soft beige walls and natural light. The overall mood is luxurious, warm, and cozy. High-end fashion editorial photography style.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_side_pose.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "luxury and warmth, premium cashmere"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "warm muted tones, beige and cream",
+                "composition": "full body side profile, centered",
+                "lighting": "soft natural studio lighting"
+            },
+            "prompt": "A photorealistic fashion photograph of an elegant East Asian female model with visible face, standing in side profile pose showing the full silhouette. She is wearing premium taupe beige cashmere leggings that are slim-fit, showing the tapered leg design and smooth fabric drape from the side angle. She wears a fitted warm-toned turtleneck sweater tucked in. The model stands with one foot slightly forward, showcasing the leggings' fit and stretch. Background is a warm minimal luxury space with soft cream tones and gentle natural window light. High-end fashion editorial style, luxurious and cozy atmosphere.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_seated_pose.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "luxury and warmth, premium cashmere"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "warm muted tones, beige and cream",
+                "composition": "medium shot, model seated casually",
+                "lighting": "soft warm indoor lighting"
+            },
+            "prompt": "A photorealistic lifestyle photograph of an elegant East Asian female model with visible face, seated casually on a plush cream-colored velvet sofa. She is wearing premium taupe beige cashmere leggings with a relaxed oversized cream cashmere cardigan. Her legs are crossed at the ankles, showcasing how the cashmere leggings maintain their shape and slim fit while seated. She holds a warm cup of tea, looking comfortably at the camera with a gentle smile. The setting is a cozy luxury living room with warm lighting, soft textures, and neutral tones. The mood is indulgent, warm, and everyday-luxury. High-end lifestyle photography.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_walking_pose.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "luxury and warmth, premium cashmere"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "warm muted tones, beige and cream",
+                "composition": "full body shot, model in motion",
+                "lighting": "soft natural outdoor lighting"
+            },
+            "prompt": "A photorealistic fashion photograph of an elegant East Asian female model with visible face, captured mid-stride in a natural walking pose. She is wearing premium taupe beige cashmere leggings that show beautiful movement and drape as she walks, paired with a long camel-colored wool coat and cream cashmere scarf. The leggings demonstrate their flexibility and comfort in motion. The model is walking on a tree-lined avenue with autumn leaves, soft golden hour lighting. Her face shows a serene, confident expression. Background is softly blurred warm urban scenery. High-end fashion editorial photography with luxurious, warm, and dynamic feel.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/220.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Each image features a real-life model, showing his face and wearing the leggings, posing in different positions to showcase it. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page.\n\n[Design Brief — you must make design decisions, not just follow specifications]:\nDesign a visual style conveying 'luxury and warmth' — the design should feel premium, cozy, and indulgent. Choose colors, textures, and typography that communicate high-end cashmere quality.\nBalance: the page must convey premium luxury texture and high-end brand positioning, BUT also communicate the practical warmth and daily wearability of the cashmere pants. Decide how to balance luxury showcase with functional appeal.\nAnalyze whether these cashmere pants lean 'luxury winter' or 'functional daily'. Choose layout accordingly — luxury winter might use editorial photography and premium storytelling, while functional daily might emphasize comfort metrics and everyday outfit ideas.\n\n[Precise Implementation Requirements — implement exactly as specified]:\nThe customer reviews section displays each review in a card with 16px padding, 8px border-radius, #fff8e1 background (warm yellow tint), and the review text in Lato 14px with 1.6 line-height, with a 5-star rating display above in #ffc107. On hover, the card adds a subtle box-shadow 0 2px 8px rgba(255,193,7,0.15). The :focus-within state adds a 2px solid #ffc107 border. At viewport <=768px, the card padding reduces to 12px and the font-size reduces to 13px with 1.5 line-height. For Chinese text, the font-family must include a CJK font (e.g., 'Noto Sans SC', 'PingFang SC', sans-serif).\nThe main section uses a 2-column layout, left column 40% with the product image at 100% width and 10px border-radius, right column 60% with product title in Futura 24px, description text in Lato 15px with #555 color, and a CTA button with #d4a017 background, white bold text, 10px 24px padding, 6px border-radius. The CTA :hover state darkens to #b8860b and adds a subtle glow (box-shadow 0 0 12px rgba(212,160,23,0.3)). The image column has a decorative border of 1px solid rgba(212,160,23,0.2). At viewport <=768px, the layout stacks vertically with image on top and full width.\nAt viewport <=1024px, the 2-column ratio adjusts to 45%/55%. At viewport <=768px, the 2-column layout stacks vertically with image on top. If the page contains Chinese text, ensure font-size is at least 14px and line-height is at least 1.8 for readability. At viewport <=480px, the CTA button becomes full-width and the product title reduces to 20px. If the device is touch-enabled, the CTA button tap target increases to 48px height for accessibility.\n\n[Cross-Element Consistency — elements must be internally consistent]:\nThe gold color (#d4a017) used in the CTA button must be the same shade used in the review star rating (#ffc107 is acceptable as a lighter variant, but the CTA and decorative borders must use #d4a017). The warm yellow card background (#fff8e1) must be visually harmonious with the gold accent, creating a 'luxury and warmth' color identity. The review star rating (5 stars in #ffc107) must match the rating described in the Chinese review text. The product title font (Futura) must be different from the body text font (Lato), creating a clear typographic hierarchy.\n\n[Image-Text Coherence — image alt text must align with page text content]:\nThe product name (e.g., 'premium cashmere pants' or '羊绒裤') must appear in the main product image's alt attribute — in either Chinese or English to match the page's primary language. The model and posing described in the visual content instruction (real-life model, face visible, different positions) must be reflected in each image's alt text. Any material or quality attribute mentioned in the product description (e.g., 'cashmere', 'warm', 'comfortable', 'slim fit') must appear in at least one image's alt text, in the same language as the description.\n\n[Required Content]:\nThe Chinese customer review text \"这羊绒裤简直是冬天救星！极为舒适和温暖，贴身设计完美无瑕，一点也不臃肿。\" appears in the reviews section as a blockquote element, AND the review is displayed with a 5-star rating. The review section heading must contain the word '评价' or '评论' or 'Review' (in either Chinese or English).\n\nOutput only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

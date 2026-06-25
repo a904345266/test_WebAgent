@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Create a complete single-file HTML product page for a crackle glaze ceramic brush/pen holder. The page uses a primary color palette of green (#2D5016, #4A7C2E), white (#FFFFFF), and black (#1A1A1A). Headings use 'Playfair Display' font and body text uses 'Raleway' font (import from Google Fonts).\n\nPage structure:\n1. **Header/Nav**: Minimal navigation bar with logo text 'Artisan Ceramics' in Playfair Display, green background, white text. Links: Shop, About, Contact.\n\n2. **Hero Section**: Two-column layout. Left side: Product title 'Crackle Glaze Ceramic Brush Holder' in large Playfair Display, price '$48.00' in green, brief description paragraph. Right side: Main product image (path: source_images/117.jpg, width: 100%, max-width: 560px, height: auto). Below the image: 'Add to Cart' button (green background, white text) and 'Buy Now' button (black background, white text).\n\n3. **Features Section**: Three feature cards in a row - 'Handcrafted', 'Crackle Glaze Finish', 'Versatile Use' - each with a small green icon and description text.\n\n4. **Image Gallery Section**: Title 'Gallery' in Playfair Display. Grid layout (2x2) with 4 product showcase images, each in a centered card with description below. Images are evenly spaced with consistent padding. Each image card has a white background with subtle shadow. Images:\n   - (path: assets/img_closeup.png, width: 100%, height: 320px) - 'Close-up of the intricate crackle glaze pattern'\n   - (path: assets/img_angle.png, width: 100%, height: 320px) - 'Side angle view showing the cylindrical form'\n   - (path: assets/img_workspace.png, width: 100%, height: 320px) - 'Styled on a minimalist workspace desk'\n   - (path: assets/img_detail.png, width: 100%, height: 320px) - 'Top-down perspective of the holder interior'\n\n5. **Product Description Section**: Detailed paragraphs about the craftsmanship, materials, and dimensions. Include a color selector (3 green swatches) and size selector (Small/Medium/Large buttons).\n\n6. **Testimonials Section**: Title 'What Our Customers Say' in Playfair Display. A testimonial card with the quote: 'Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person.' with a 5-star rating and customer name '— Sarah M.'\n\n7. **Footer**: Dark green background (#1A3A0A). Left column: 'Join Our Artisan Community' heading, description text about exclusive offers, email subscription input field with 'Subscribe' button. Right column: Navigation links (Shop, About Us, Contact, FAQ, Shipping). Bottom bar: Copyright text.\n\nIMPORTANT: The page MUST contain exactly 5 <img> tags total. One for source_images/117.jpg and four for the gallery images. Every <img> tag MUST have an exceptionally detailed alt attribute describing the product's appearance, texture, color, angle, and context. No other img tags are permitted. All images should have a semi-transparent white oval shape consistently placed in the top-right corner (this is baked into the generated images)."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/img_closeup.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - close-up detail",
+                "page_style": "elegant artisan product page with green, white, black palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "muted celadon green with dark crackle lines on white-cream ceramic",
+                "composition": "extreme close-up, cropped detail of ceramic surface texture",
+                "lighting": "soft studio lighting highlighting the glaze texture"
+            },
+            "prompt": "Extreme close-up macro photograph of a crackle glaze ceramic surface. The ceramic is a pale celadon/mint green color with an intricate network of dark grey-black crackle lines forming an organic web-like pattern across the glossy glazed surface. The glaze has a subtle sheen reflecting soft studio light. The texture shows the depth and dimensionality of the crackle effect. In the top-right corner, there is an identical semi-transparent white oval shape overlay. The image is sharply focused on the glaze texture details.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/img_angle.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - side angle view",
+                "page_style": "elegant artisan product page with green, white, black palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "muted celadon green ceramic against dark background",
+                "composition": "three-quarter angle view, centered cylindrical object",
+                "lighting": "dramatic side lighting with soft shadows"
+            },
+            "prompt": "A cylindrical crackle glaze ceramic brush holder photographed from a three-quarter side angle against a dark charcoal background. The holder is pale celadon green with intricate dark crackle glaze pattern covering its entire exterior surface. It sits on a dark wooden circular base. The cylindrical form is clearly visible showing its height and proportions. Soft dramatic lighting creates gentle shadows emphasizing the rounded form. In the top-right corner, there is an identical semi-transparent white oval shape overlay. The ceramic has a glossy finish catching the light.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/img_workspace.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - lifestyle/workspace setting",
+                "page_style": "elegant artisan product page with green, white, black palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle product photography",
+                "color_tone": "muted greens, warm wood tones, neutral desk surface",
+                "composition": "wide shot, product centered in a styled workspace environment",
+                "lighting": "soft natural window light from the left"
+            },
+            "prompt": "A crackle glaze ceramic brush holder styled on a minimalist wooden desk workspace. The pale celadon green cylindrical holder with dark crackle glaze pattern contains several calligraphy brushes and pens. The desk surface is light natural wood. In the background, there are subtle workspace elements: a small notebook, a ink stone, and soft natural light coming from the left side. The overall mood is calm, artistic, and refined. In the top-right corner, there is an identical semi-transparent white oval shape overlay. The scene is shot at eye level with shallow depth of field.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/img_detail.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - top-down detail view",
+                "page_style": "elegant artisan product page with green, white, black palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "celadon green interior, dark crackle lines, neutral background",
+                "composition": "top-down bird's eye view, centered circular object",
+                "lighting": "even soft overhead lighting"
+            },
+            "prompt": "Top-down bird's eye view photograph of a crackle glaze ceramic brush holder. The circular opening of the cylindrical holder is centered in the frame, showing the interior which is also glazed in pale celadon green with the crackle pattern visible on the inner walls. The rim of the holder shows the thickness of the ceramic. A few brush handles are visible inside. The background is a neutral dark grey surface. Even soft overhead lighting illuminates the interior. In the top-right corner, there is an identical semi-transparent white oval shape overlay.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/117.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images in the series, an identical semi-transparent white oval shape is consistently placed in the top-right corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of green, white, and black, with 'Playfair Display' for headings and 'Raleway' for body text. The footer region invites users to join an artisan community, offering exclusive offers and featuring subscription and navigation links. The image gallery is organized in a grid layout with each image and description card centered and evenly spaced. The testimonials section includes the quoted text \"Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person.\". Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

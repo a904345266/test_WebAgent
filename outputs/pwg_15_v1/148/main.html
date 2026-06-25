@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relaxed Drawstring Denim Jeans - MODERN STYLES</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Sans Pro', sans-serif;
+    color: #333;
+    background: #FFFFFF;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4, .brand, .didot {
+    font-family: 'Didot Decor', 'Didot', 'Bodoni MT', 'Playfair Display', serif;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+  .coral { color: #A89080; }
+  .bg-coral { background-color: #A89080; }
+
+  /* Header */
+  header {
+    width: 100%;
+    background: #FFFFFF;
+    border-bottom: 1px solid #A89080;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .brand {
+    font-size: 28px;
+    color: #A89080;
+    letter-spacing: 3px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 36px;
+  }
+  nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+  }
+  nav a:hover { color: #A89080; }
+  .cart-icon {
+    font-size: 22px;
+    color: #A89080;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .cart-icon:hover { transform: scale(1.1); }
+
+  /* Hero */
+  .hero {
+    max-width: 1300px;
+    margin: 60px auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: start;
+  }
+  .hero-image img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+  }
+  .product-info h1 {
+    font-size: 42px;
+    color: #222;
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+  .price {
+    font-size: 32px;
+    color: #A89080;
+    font-weight: 600;
+    margin-bottom: 14px;
+    font-family: 'Source Sans Pro', sans-serif;
+  }
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #666;
+  }
+  .stars { color: #A89080; letter-spacing: 2px; }
+  .short-desc {
+    color: #555;
+    margin-bottom: 28px;
+    font-size: 15px;
+  }
+  .selector-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .selector-group { margin-bottom: 22px; }
+  .options { display: flex; gap: 10px; flex-wrap: wrap; }
+  .option {
+    padding: 10px 18px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    background: #FFFFFF;
+    transition: all 0.3s ease;
+  }
+  .option:hover { border-color: #A89080; }
+  .option.active {
+    border-color: #A89080;
+    background: #A89080;
+    color: #FFFFFF;
+  }
+  .quantity {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: fit-content;
+  }
+  .qty-btn {
+    background: none;
+    border: none;
+    padding: 10px 16px;
+    font-size: 18px;
+    cursor: pointer;
+    color: #A89080;
+  }
+  .qty-val {
+    padding: 10px 14px;
+    min-width: 40px;
+    text-align: center;
+    font-size: 15px;
+  }
+  .buttons {
+    display: flex;
+    gap: 14px;
+    margin: 28px 0;
+  }
+  .btn {
+    padding: 16px 32px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Source Sans Pro', sans-serif;
+    font-weight: 600;
+    flex: 1;
+  }
+  .btn-primary {
+    background: #A89080;
+    color: #FFFFFF;
+    border: 1px solid #A89080;
+  }
+  .btn-primary:hover {
+    background: #8f6e60;
+    border-color: #8f6e60;
+  }
+  .btn-secondary {
+    background: #FFFFFF;
+    color: #A89080;
+    border: 1px solid #A89080;
+  }
+  .btn-secondary:hover {
+    background: #A89080;
+    color: #FFFFFF;
+  }
+  .features {
+    list-style: none;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+  }
+  .features li {
+    padding: 8px 0;
+    font-size: 14px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .features li::before {
+    content: "✓";
+    color: #A89080;
+    font-weight: bold;
+  }
+
+  /* Gallery */
+  .gallery-section {
+    padding: 80px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 40px;
+    color: #222;
+    margin-bottom: 50px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .gallery-grid img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .gallery-grid img:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.15);
+  }
+
+  /* Product Details */
+  .details-section {
+    padding: 80px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+  }
+  .detail-card {
+    padding: 30px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+  }
+  .detail-card h3 {
+    font-size: 22px;
+    color: #A89080;
+    margin-bottom: 16px;
+  }
+  .detail-card p, .detail-card li {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px;
+  }
+  .detail-card ul { list-style: none; }
+
+  /* Reviews */
+  .reviews-section {
+    padding: 80px 40px;
+    background: #faf7f5;
+  }
+  .reviews-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .review-card {
+    background: #FFFFFF;
+    padding: 28px;
+    border-radius: 8px;
+    border-left: 4px solid #A89080;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .review-card h4 {
+    font-size: 18px;
+    color: #222;
+    margin-bottom: 6px;
+  }
+  .review-meta {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 12px;
+  }
+  .review-card p {
+    font-size: 14px;
+    color: #555;
+  }
+
+  /* Footer */
+  footer {
+    background: #A89080;
+    color: #FFFFFF;
+    padding: 60px 40px 20px;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 50px;
+  }
+  .footer-grid h3 {
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: #FFFFFF;
+  }
+  .footer-grid p, .footer-grid a {
+    font-size: 14px;
+    color: #FFFFFF;
+    text-decoration: none;
+    line-height: 2;
+    display: block;
+    transition: opacity 0.3s;
+  }
+  .footer-grid a:hover { opacity: 0.7; }
+  .footer-brand {
+    font-family: 'Didot Decor', 'Didot', serif;
+    font-size: 26px;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+  }
+  .subscribe-form {
+    display: flex;
+    margin-top: 14px;
+  }
+  .subscribe-form input {
+    flex: 1;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    font-family: 'Source Sans Pro', sans-serif;
+    font-size: 14px;
+  }
+  .subscribe-form button {
+    padding: 12px 20px;
+    background: #FFFFFF;
+    color: #A89080;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: background 0.3s;
+  }
+  .subscribe-form button:hover { background: #f0e6e0; }
+  .footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    font-size: 13px;
+    color: #FFFFFF;
+  }
+
+  @media (max-width: 900px) {
+    .hero, .details-grid, .gallery-grid, .reviews-grid, .footer-grid {
+      grid-template-columns: 1fr;
+    }
+    header { flex-wrap: wrap; gap: 14px; padding: 16px 20px; }
+    nav ul { gap: 18px; }
+    .hero { padding: 0 20px; gap: 40px; }
+    .gallery-grid img { height: 380px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">MODERN STYLES</div>
+  <nav>
+    <ul>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="cart-icon" aria-label="Shopping cart">🛒</div>
+</header>
+
+<section class="hero">
+  <div class="hero-image">
+    <img src="source_images/148.jpg" alt="Flat-lay photograph of blue denim jeans with elastic drawstring waistband, relaxed tapered fit, featuring small white text print on the left thigh, shown from above on a neutral background highlighting the soft indigo wash and casual construction">
+  </div>
+  <div class="product-info">
+    <h1>Relaxed Drawstring Denim Jeans</h1>
+    <div class="price">$89.00</div>
+    <div class="rating">
+      <span class="stars">★★★★½</span>
+      <span>4.5 / 5 &nbsp;·&nbsp; (128 reviews)</span>
+    </div>
+    <p class="short-desc">Effortlessly relaxed denim jeans featuring a soft elastic waistband with adjustable drawstring, a tapered fit that moves with you, and a subtle white text print on the left thigh for a modern, understated finish.</p>
+
+    <div class="selector-group">
+      <div class="selector-label">Color</div>
+      <div class="options">
+        <div class="option active">Blue Denim</div>
+        <div class="option">Light Wash</div>
+        <div class="option">Dark Wash</div>
+      </div>
+    </div>
+
+    <div class="selector-group">
+      <div class="selector-label">Size</div>
+      <div class="options">
+        <div class="option">S</div>
+        <div class="option active">M</div>
+        <div class="option">L</div>
+        <div class="option">XL</div>
+        <div class="option">XXL</div>
+      </div>
+    </div>
+
+    <div class="selector-group">
+      <div class="selector-label">Quantity</div>
+      <div class="quantity">
+        <button class="qty-btn">−</button>
+        <div class="qty-val">1</div>
+        <button class="qty-btn">+</button>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-secondary">Buy Now</button>
+    </div>
+
+    <ul class="features">
+      <li>Free shipping on all orders</li>
+      <li>30-day hassle-free returns</li>
+      <li>Premium denim craftsmanship</li>
+    </ul>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <h2 class="section-title">Style It Your Way</h2>
+  <div class="gallery-grid">
+    <img src="assets/model_front.png" alt="Full-body front-facing shot of a male model wearing blue drawstring denim jeans, standing upright with relaxed posture, showcasing the elastic waistband with drawstring, tapered leg silhouette, and small white text print on the left thigh against a clean studio backdrop">
+    <img src="assets/model_side.png" alt="Side profile photograph of a male model wearing the blue drawstring denim jeans, capturing the relaxed tapered fit from the side angle, highlighting the soft drape of the denim and the drawstring detail at the elastic waist">
+    <img src="assets/model_back.png" alt="Back view of a male model wearing the blue drawstring denim jeans, showing the rear construction of the relaxed tapered fit, back pockets, and the way the soft denim falls from the elastic waistband down to the ankles">
+    <img src="assets/model_casual.png" alt="Casual relaxed pose of a male model wearing the blue drawstring denim jeans, captured mid-stride with hands in pockets, demonstrating the comfortable movement and effortless style of the relaxed tapered fit in a lifestyle setting">
+  </div>
+</section>
+
+<section class="details-section">
+  <h2 class="section-title">Product Details</h2>
+  <div class="details-grid">
+    <div class="detail-card">
+      <h3>Features</h3>
+      <ul>
+        <li>• Elastic waistband with adjustable drawstring</li>
+        <li>• Relaxed tapered fit through the leg</li>
+        <li>• Small white text print on left thigh</li>
+        <li>• Classic five-pocket styling</li>
+        <li>• Soft, breathable denim construction</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h3>Fabric & Care</h3>
+      <p><strong>Composition:</strong> 98% Cotton, 2% Elastane</p>
+      <p><strong>Weight:</strong> Mid-weight denim</p>
+      <p><strong>Care:</strong></p>
+      <ul>
+        <li>• Machine wash cold</li>
+        <li>• Tumble dry low</li>
+        <li>• Do not bleach</li>
+        <li>• Iron on low heat</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h3>Fit Guide</h3>
+      <p><strong>Rise:</strong> Mid rise</p>
+      <p><strong>Fit:</strong> Relaxed through hip and thigh, tapered from knee to ankle</p>
+      <p><strong>Inseam:</strong> 30"</p>
+      <p>Model is 6'1" and wearing size M. For a looser fit, size up.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews-section">
+  <div class="reviews-wrap">
+    <h2 class="section-title">Customer Reviews</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <h4>Perfect everyday jeans</h4>
+        <div class="review-meta">— James T. · Verified Buyer</div>
+        <p>The drawstring waist is a game changer. Super comfortable and the tapered fit looks great with everything from sneakers to boots.</p>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★½</div>
+        <h4>Soft and stylish</h4>
+        <div class="review-meta">— Marcus L. · Verified Buyer</div>
+        <p>Denim feels premium without being stiff. The small text detail on the thigh is a nice subtle touch. Runs true to size.</p>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <h4>My new favorite pair</h4>
+        <div class="review-meta">— David R. · Verified Buyer</div>
+        <p>I've worn these three times this week already. The elastic waistband makes them feel like sweatpants but they look like proper denim.</p>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <h4>Great fit, runs slightly long</h4>
+        <div class="review-meta">— Alex K. · Verified Buyer</div>
+        <p>Quality is excellent and the relaxed fit is exactly as described. I'm 5'9" and had to cuff them, but otherwise perfect.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">MODERN STYLES</div>
+      <p>Crafting contemporary essentials that blend comfort with refined design. Timeless pieces for the modern wardrobe.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="#">Shop</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">FAQ</a>
+      <a href="#">Shipping</a>
+    </div>
+    <div>
+      <h3>Stay Updated</h3>
+      <p>Subscribe for new arrivals and exclusive offers.</p>
+      <form class="subscribe-form" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2023 MODERN STYLES. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.options').forEach(group => {
+    group.addEventListener('click', e => {
+      if (e.target.classList.contains('option')) {
+        group.querySelectorAll('.option').forEach(o => o.classList.remove('active'));
+        e.target.classList.add('active');
+      }
+    });
+  });
+  const qtyVal = document.querySelector('.qty-val');
+  document.querySelectorAll('.qty-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      let v = parseInt(qtyVal.textContent);
+      v += btn.textContent === '+' ? 1 : -1;
+      if (v < 1) v = 1;
+      qtyVal.textContent = v;
+    });
+  });
+</script>
+
+</body>
+</html>
