@@ -46,9 +46,6 @@ ROUTIFY_HEADERS = {
 # ============================================================
 WCA_PROMPT = '''You will be shown a screenshot of a product display webpage. Evaluate the page's effectiveness at driving customer interest and purchase intent.
 
-Output ONE integer from 0 to 10 (inclusive):
-0 = no purchase interest, 10 = extremely compelling.
-
 Consider:
 - Clarity of value proposition
 - Visual emphasis on product and price
@@ -57,46 +54,64 @@ Consider:
 - Ease of decision-making
 - Emotional/aspirational appeal
 
-Rules:
-- Output ONLY a single integer, nothing else.
-- Do NOT output 10 unless exceptionally persuasive.
+Output format (strictly follow):
+ISSUES:
+- <brief issue description>
+- <brief issue description>
+...
+SCORE: <integer 0-10>
 
-Now evaluate and respond with just one integer (0-10).'''
+Where 0 = no purchase interest, 10 = extremely compelling.
+List ALL issues that reduce conversion effectiveness. If no issues, write "(none)".
+Do NOT output SCORE: 10 unless exceptionally persuasive.
+
+Now evaluate.'''
 
 WDQ_PROMPT = '''You will be shown a screenshot of a product-display webpage. Evaluate the visual design quality.
 
-For each of the FIVE criteria below, give an integer score from 0 to 10:
+Criteria:
 1) Visual hierarchy & message clarity
 2) Layout & spacing
 3) Image sizing & cropping
 4) Color harmony / palette cohesion
 5) Overall aesthetic appeal
 
-Output format: exactly one line containing a JSON array like [8,7,6,5,7] and nothing else.
+Output format (strictly follow):
+ISSUES:
+- <brief issue description>
+- <brief issue description>
+...
+SCORES: [<int>,<int>,<int>,<int>,<int>]
 
-Now evaluate and respond with only the JSON array.'''
+Each score 0-10. List ALL design issues found. If no issues, write "(none)".
+
+Now evaluate.'''
 
 WIF_PROMPT = """You will be given an instruction and HTML code. Determine if the HTML fully followed the instruction.
 
-Rules:
-- If fully follows: output "yes"
-- If fails or partially follows: output "no"
-- Output exactly one word: "yes" or "no"
+Output format (strictly follow):
+REASON: <brief reason why the instruction is not fully followed, or "fully followed">
+FOLLOWED: yes or no
 
 instruction: {instruction}
 html_code: {html_code}
 
-Now output only "yes" or "no"."""
+Now evaluate."""
 
 VCIF_PROMPTS = {
     "model": '''Evaluate if AI-generated images use the same real-life model consistently.
 
 First image is the source product photo. All following images are AI-generated.
 
-Scoring (0-5):
-5=Perfect & Consistent, 4=Excellent, 3=Partial, 2=Poor, 1=Minimal, 0=No Implementation
+Output format (strictly follow):
+ISSUES:
+- <brief issue description>
+- <brief issue description>
+...
+SCORE: <integer 0-5>
 
-Respond with ONLY a single integer (0-5).
+Where 5=Perfect & Consistent, 4=Excellent, 3=Partial, 2=Poor, 1=Minimal, 0=No Implementation.
+List ALL consistency issues found. If no issues, write "(none)".
 
 **Global Instruction:**
 {global_pattern}
@@ -107,10 +122,15 @@ Respond with ONLY a single integer (0-5).
 
 First image is the source product photo. All following images are AI-generated.
 
-Scoring (0-5):
-5=Perfect & Consistent, 4=Excellent, 3=Partial, 2=Poor, 1=Minimal, 0=No Implementation
+Output format (strictly follow):
+ISSUES:
+- <brief issue description>
+- <brief issue description>
+...
+SCORE: <integer 0-5>
 
-Respond with ONLY a single integer (0-5).
+Where 5=Perfect & Consistent, 4=Excellent, 3=Partial, 2=Poor, 1=Minimal, 0=No Implementation.
+List ALL background issues found. If no issues, write "(none)".
 
 **Global Instruction:**
 {global_pattern}
@@ -121,10 +141,15 @@ Respond with ONLY a single integer (0-5).
 
 First image is the source product photo. All following images are AI-generated.
 
-Scoring (0-5):
-5=Perfect & Consistent, 4=Excellent, 3=Partial, 2=Poor, 1=Minimal, 0=No Implementation
+Output format (strictly follow):
+ISSUES:
+- <brief issue description>
+- <brief issue description>
+...
+SCORE: <integer 0-5>
 
-Respond with ONLY a single integer (0-5).
+Where 5=Perfect & Consistent, 4=Excellent, 3=Partial, 2=Poor, 1=Minimal, 0=No Implementation.
+List ALL watermark issues found. If no issues, write "(none)".
 
 **Global Instruction:**
 {global_pattern}
@@ -135,10 +160,15 @@ Respond with ONLY a single integer (0-5).
 
 First image is the source product photo. All following images are AI-generated.
 
-Scoring (0-5):
-5=Perfect & Coherent, 4=Excellent, 3=Partial, 2=Poor, 1=Minimal, 0=No Implementation
+Output format (strictly follow):
+ISSUES:
+- <brief issue description>
+- <brief issue description>
+...
+SCORE: <integer 0-5>
 
-Respond with ONLY a single integer (0-5).
+Where 5=Perfect & Coherent, 4=Excellent, 3=Partial, 2=Poor, 1=Minimal, 0=No Implementation.
+List ALL viewpoint issues found. If no issues, write "(none)".
 
 **Global Instruction:**
 {global_pattern}
@@ -150,18 +180,25 @@ IPQ_PROMPT = '''You will be shown an AI-generated product image. Evaluate its ov
 
 Consider: sharpness, lighting, textures, composition, visual appeal, professionalism.
 
-Output ONLY a single integer 0-10:
-0=extremely poor, 10=near-perfect professional photography.
-Do NOT output 10 unless indistinguishable from real professional photo.
+Output format (strictly follow):
+ISSUES:
+- <brief issue description>
+- <brief issue description>
+...
+SCORE: <integer 0-10>
 
-Now evaluate and respond with just one integer (0-10).'''
+Where 0=extremely poor, 10=near-perfect professional photography.
+List ALL quality issues found. If no issues, write "(none)".
+Do NOT output SCORE: 10 unless indistinguishable from real professional photo.
+
+Now evaluate.'''
 
 
 # ============================================================
 # API helpers
 # ============================================================
 
-def call_api(messages, max_retries=3, timeout=120, max_tokens=512):
+def call_api(messages, max_retries=5, timeout=300, max_tokens=512):
     """Call routify API with retry."""
     for attempt in range(max_retries):
         try:
@@ -174,7 +211,7 @@ def call_api(messages, max_retries=3, timeout=120, max_tokens=512):
         except Exception as e:
             print(f"      [API ERROR] attempt {attempt+1}/{max_retries}: {e}")
             if attempt < max_retries - 1:
-                time.sleep(5)
+                time.sleep(10)
     return None
 
 
@@ -209,7 +246,7 @@ def call_text(prompt, max_tokens=512):
     return call_api(messages, max_tokens=max_tokens)
 
 
-def call_multimodal(prompt, image_paths, timeout=180, max_tokens=512):
+def call_multimodal(prompt, image_paths, timeout=300, max_tokens=512):
     """Multimodal evaluation with images."""
     content = [{"type": "text", "text": prompt}]
     for path in image_paths:
@@ -223,18 +260,26 @@ def call_multimodal(prompt, image_paths, timeout=180, max_tokens=512):
 
 
 def parse_int_score(response, min_val=0, max_val=10):
-    """Parse integer score from response, with fallback strategies."""
+    """Parse integer score from response, with fallback strategies.
+    Supports new format: 'SCORE: <int>' and old format: bare integer.
+    """
     if not response:
         return None
     response = response.strip()
-    # Strategy 1: direct int parse
+    # Strategy 1: look for SCORE: <int> pattern (new format)
+    score_match = re.search(r'SCORE:\s*(\d+)', response, re.IGNORECASE)
+    if score_match:
+        val = int(score_match.group(1))
+        if min_val <= val <= max_val:
+            return val
+    # Strategy 2: direct int parse (old format)
     try:
         val = int(response)
         if min_val <= val <= max_val:
             return val
     except ValueError:
         pass
-    # Strategy 2: regex for first integer in range
+    # Strategy 3: regex for first integer in range
     for m in re.finditer(r'(\d+)', response):
         val = int(m.group(1))
         if min_val <= val <= max_val:
@@ -243,17 +288,25 @@ def parse_int_score(response, min_val=0, max_val=10):
 
 
 def parse_wdq_array(response):
-    """Parse WDQ 5-element integer array from response."""
+    """Parse WDQ 5-element integer array from response.
+    Supports new format: 'SCORES: [8,7,6,5,7]' and old format: '[8,7,6,5,7]'.
+    """
     if not response:
         return None, None
     response = response.strip()
-    # Strategy 1: find JSON array pattern
+    # Strategy 1: find SCORES: [array] pattern (new format)
+    scores_match = re.search(r'SCORES:\s*\[\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\]', response, re.IGNORECASE)
+    if scores_match:
+        scores = [int(scores_match.group(i)) for i in range(1, 6)]
+        scores = [max(0, min(10, s)) for s in scores]
+        return sum(scores) / len(scores), scores
+    # Strategy 2: find JSON array pattern (old format)
     match = re.search(r'\[\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\]', response)
     if match:
         scores = [int(match.group(i)) for i in range(1, 6)]
         scores = [max(0, min(10, s)) for s in scores]
         return sum(scores) / len(scores), scores
-    # Strategy 2: extract all integers and take first 5
+    # Strategy 3: extract all integers and take first 5
     all_ints = re.findall(r'(\d+)', response)
     if len(all_ints) >= 5:
         scores = [int(x) for x in all_ints[:5]]
@@ -268,72 +321,213 @@ def parse_wdq_array(response):
 # ============================================================
 
 def eval_wca(screenshot_path):
-    """WCA: Website Conversion Ability (0-10)"""
-    response = call_multimodal(WCA_PROMPT, [screenshot_path])
-    print(f"      [WCA raw] {repr(response[:80]) if response else 'None'}")
-    score = parse_int_score(response, 0, 10)
-    return score
+    """WCA: Website Conversion Ability (0-10)
+    Returns: (score, raw_response)
+    Guarantees: retries until a valid score is obtained or max attempts exhausted.
+    """
+    score = None
+    response = None
+    for attempt in range(3):
+        response = call_multimodal(WCA_PROMPT, [screenshot_path], max_tokens=1024)
+        print(f"      [WCA raw] attempt={attempt+1} {repr(response[:80]) if response else 'None'}")
+        score = parse_int_score(response, 0, 10)
+        if score is not None:
+            break
+        print(f"      [WCA] score parse failed, retrying ({attempt+1}/3)")
+        time.sleep(3)
+    return score, response
 
 
 def eval_wdq(screenshot_path):
-    """WDQ: Website Design Quality (average of 5 sub-scores, 0-10)"""
-    response = call_multimodal(WDQ_PROMPT, [screenshot_path], max_tokens=512)
-    print(f"      [WDQ raw] {repr(response[:100]) if response else 'None'}")
-    avg, subs = parse_wdq_array(response)
-    return avg, subs
+    """WDQ: Website Design Quality (average of 5 sub-scores, 0-10)
+    Returns: (avg_score, sub_scores, raw_response)
+    Guarantees: retries until a valid score is obtained or max attempts exhausted.
+    """
+    avg, subs = None, None
+    response = None
+    for attempt in range(3):
+        response = call_multimodal(WDQ_PROMPT, [screenshot_path], max_tokens=1024)
+        print(f"      [WDQ raw] attempt={attempt+1} {repr(response[:100]) if response else 'None'}")
+        avg, subs = parse_wdq_array(response)
+        if avg is not None:
+            break
+        print(f"      [WDQ] score parse failed, retrying ({attempt+1}/3)")
+        time.sleep(3)
+    return avg, subs, response
 
 
 def eval_wif(html_code, instructions):
-    """WIF: Webpage Information Fulfillment (yes/no per instruction)"""
+    """WIF: Webpage Information Fulfillment (yes/no per instruction)
+    Returns: list of {instruction, passed, reason, raw}
+    """
     results = []
     for instr in instructions:
         prompt = WIF_PROMPT.format(instruction=instr, html_code=html_code)
-        response = call_text(prompt)
+        response = call_text(prompt, max_tokens=256)
         passed = None
+        reason = ""
         if response:
             r = response.strip().lower()
-            if "yes" in r and "no" not in r:
-                passed = True
-            elif "no" in r and "yes" not in r:
-                passed = False
+            # Parse FOLLOWED: yes/no (new format)
+            followed_match = re.search(r'followed:\s*(yes|no)', r)
+            if followed_match:
+                passed = followed_match.group(1) == "yes"
             else:
-                # Ambiguous - try stricter check
-                passed = r.startswith("yes")
-        results.append({"instruction": instr, "passed": passed, "raw": response[:50] if response else None})
+                # Fallback: old format
+                if "yes" in r and "no" not in r:
+                    passed = True
+                elif "no" in r and "yes" not in r:
+                    passed = False
+                else:
+                    passed = r.startswith("yes")
+            # Parse REASON: (new format)
+            reason_match = re.search(r'reason:\s*(.+?)(?:\n|$)', response, re.IGNORECASE)
+            if reason_match:
+                reason = reason_match.group(1).strip()
+        results.append({"instruction": instr, "passed": passed, "reason": reason,
+                        "raw": response[:100] if response else None})
         time.sleep(0.3)
     return results
 
 
 def eval_vcif(source_image, gen_images, vci_type, vci_instruction):
-    """VCIF: Visual Content Instruction Following (0-5 -> 0-10)"""
+    """VCIF: Visual Content Instruction Following (0-5 -> 0-10)
+    Returns: (score_0_10, raw_response)
+    Guarantees: retries until a valid score is obtained or max attempts exhausted.
+    """
     if vci_type not in VCIF_PROMPTS:
         print(f"      [WARN] Unknown VCI type: {vci_type}")
-        return None
+        return None, None
     prompt = VCIF_PROMPTS[vci_type].replace("{global_pattern}", vci_instruction)
     all_images = [source_image] + gen_images
-    response = call_multimodal(prompt, all_images, timeout=240)
-    print(f"      [VCIF raw] {repr(response[:80]) if response else 'None'}")
-    score = parse_int_score(response, 0, 5)
-    if score is not None:
-        return score * 2  # Scale to 0-10
-    return None
+    score = None
+    response = None
+    for attempt in range(3):
+        response = call_multimodal(prompt, all_images, timeout=300, max_tokens=1024)
+        print(f"      [VCIF raw] attempt={attempt+1} {repr(response[:80]) if response else 'None'}")
+        score = parse_int_score(response, 0, 5)
+        if score is not None:
+            return score * 2, response  # Scale to 0-10
+        print(f"      [VCIF] score parse failed, retrying ({attempt+1}/3)")
+        time.sleep(3)
+    return None, response
 
 
 def eval_ipq(gen_images):
-    """IPQ: Image Perceptual Quality (average over generated images, 0-10)"""
+    """IPQ: Image Perceptual Quality (average over generated images, 0-10)
+    Returns: (avg_score, per_image_scores, raw_responses_list)
+    Guarantees: retries each image until a valid score is obtained.
+    """
     scores = []
+    raw_responses = []
     for img_path in gen_images:
         if not os.path.exists(img_path):
+            print(f"      [IPQ] Image not found: {img_path}")
             continue
-        response = call_multimodal(IPQ_PROMPT, [img_path])
-        score = parse_int_score(response, 0, 10)
+        score = None
+        response = None
+        for attempt in range(3):
+            response = call_multimodal(IPQ_PROMPT, [img_path], max_tokens=1024)
+            score = parse_int_score(response, 0, 10)
+            if score is not None:
+                break
+            print(f"      [IPQ] {os.path.basename(img_path)}: parse failed, retry {attempt+1}/3")
+            time.sleep(3)
         if score is not None:
             scores.append(score)
+        raw_responses.append({"image": os.path.basename(img_path), "raw": response, "score": score})
         print(f"      [IPQ] {os.path.basename(img_path)}: {score} (raw: {repr(response[:50]) if response else 'None'})")
-        time.sleep(0.3)
+        time.sleep(0.5)
     if scores:
-        return sum(scores) / len(scores), scores
-    return None, None
+        return sum(scores) / len(scores), scores, raw_responses
+    return None, None, raw_responses
+
+
+# ============================================================
+# Issue extraction (for evaluation-driven reflection)
+# ============================================================
+
+def extract_issues_from_eval(raw_response):
+    """Extract issue descriptions from evaluator raw output.
+    Strips scores, metric names, and penalty values — only keeps
+    actionable issue descriptions for the reflection model.
+
+    Supports format:
+      ISSUES:
+      - <issue description>
+      - <issue description>
+      ...
+      SCORE: <int>
+
+    Returns: list of issue strings (empty if no issues found).
+    """
+    if not raw_response:
+        return []
+    issues = []
+    in_issues_section = False
+    for line in raw_response.split("\n"):
+        line = line.strip()
+        if line.upper().startswith("ISSUES:"):
+            in_issues_section = True
+            continue
+        if line.upper().startswith("SCORE:") or line.upper().startswith("SCORES:"):
+            in_issues_section = False
+            continue
+        if line.upper().startswith("REASON:"):
+            # WIF format: REASON: <text>
+            reason_text = line[len("REASON:"):].strip()
+            if reason_text and reason_text.lower() not in ("fully followed", "none", "(none)", ""):
+                issues.append(f"Instruction not fully followed: {reason_text}")
+            continue
+        if line.upper().startswith("FOLLOWED:"):
+            continue
+        if in_issues_section and line.startswith("-"):
+            issue_text = line.lstrip("-").strip()
+            if issue_text and issue_text.lower() not in ("(none)", "none", ""):
+                issues.append(issue_text)
+    return issues
+
+
+def extract_html_issues(eval_result):
+    """Extract HTML-related issues from a full eval result dict.
+    Combines issues from WCA, WDQ, and WIF metrics.
+    Returns: list of issue strings.
+    """
+    issues = []
+    # WCA issues
+    wca_raw = eval_result.get("wca_raw") or ""
+    issues.extend(extract_issues_from_eval(wca_raw))
+    # WDQ issues
+    wdq_raw = eval_result.get("wdq_raw") or ""
+    issues.extend(extract_issues_from_eval(wdq_raw))
+    # WIF issues (from per-instruction results)
+    wif_details = eval_result.get("wif", {}).get("details", [])
+    for detail in wif_details:
+        if not detail.get("passed"):
+            reason = detail.get("reason", "")
+            instr = detail.get("instruction", "")[:100]
+            if reason and reason.lower() not in ("fully followed", ""):
+                issues.append(f"Instruction not followed: {reason} (instruction: {instr})")
+            else:
+                issues.append(f"Instruction not followed: {instr}")
+    return issues
+
+
+def extract_image_issues(eval_result):
+    """Extract image-related issues from a full eval result dict.
+    Combines issues from VCIF and IPQ metrics.
+    Returns: list of issue strings.
+    """
+    issues = []
+    # VCIF issues
+    vcif_raw = eval_result.get("vcif_raw") or ""
+    issues.extend(extract_issues_from_eval(vcif_raw))
+    # IPQ issues (from per-image raw responses)
+    ipq_raws = eval_result.get("ipq_raw") or []
+    for item in ipq_raws:
+        raw = item.get("raw", "") if isinstance(item, dict) else ""
+        issues.extend(extract_issues_from_eval(raw))
+    return issues
 
 
 # ============================================================
@@ -402,15 +596,17 @@ def main():
 
         # 1. WCA
         print("  [1/5] WCA...")
-        wca_score = eval_wca(screenshot_path)
+        wca_score, wca_raw = eval_wca(screenshot_path)
         result["wca"] = wca_score
+        result["wca_raw"] = wca_raw
         print(f"    => WCA = {wca_score}")
         time.sleep(0.5)
 
         # 2. WDQ
         print("  [2/5] WDQ...")
-        wdq_avg, wdq_sub = eval_wdq(screenshot_path)
+        wdq_avg, wdq_sub, wdq_raw = eval_wdq(screenshot_path)
         result["wdq"] = {"average_score": wdq_avg, "sub_scores": wdq_sub}
+        result["wdq_raw"] = wdq_raw
         print(f"    => WDQ = {wdq_avg} (sub: {wdq_sub})")
         time.sleep(0.5)
 
@@ -436,8 +632,9 @@ def main():
         vci_type = item.get("visual_content_instruction_type", "")
         vci_instruction = item.get("visual_content_instruction", "")
         if vci_type and vci_instruction and source_images and gen_images:
-            vcif_score = eval_vcif(source_images[0], gen_images, vci_type, vci_instruction)
+            vcif_score, vcif_raw = eval_vcif(source_images[0], gen_images, vci_type, vci_instruction)
             result["vcif"] = {"score": vcif_score, "type": vci_type, "instruction": vci_instruction}
+            result["vcif_raw"] = vcif_raw
             print(f"    => VCIF = {vcif_score}/10 (type: {vci_type})")
         else:
             result["vcif"] = {"score": None, "error": "missing data",
@@ -448,8 +645,9 @@ def main():
         # 5. IPQ
         print("  [5/5] IPQ...")
         if gen_images:
-            ipq_avg, ipq_scores = eval_ipq(gen_images)
+            ipq_avg, ipq_scores, ipq_raws = eval_ipq(gen_images)
             result["ipq"] = {"average_score": ipq_avg, "per_image_scores": ipq_scores}
+            result["ipq_raw"] = ipq_raws
             print(f"    => IPQ = {ipq_avg}/10 (images: {len(ipq_scores)})" if ipq_avg else "    => IPQ = None")
         else:
             result["ipq"] = {"average_score": None, "error": "no generated images"}
