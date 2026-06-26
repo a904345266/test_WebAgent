@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for a checkered blazer with the following structure and requirements:\n\n**Global Styles:**\n- Color palette: dark blue-gray (#2C3E50, #34495E) and white (#FFFFFF, #F8F9FA)\n- Body font: Noto Sans\n- Heading font: Roboto Slab\n- Clean, modern, professional e-commerce layout\n\n**Page Sections:**\n\n1. **Header/Navigation Bar** - Dark blue-gray background with white text. Logo 'LATTERLLUGAN' on left, navigation links (Home, Shop, About, Contact) on right. Minimal and elegant.\n\n2. **Product Overview Section** - Two-column layout (50/50 split):\n   - Left column: Image gallery with the main product image (path: source_images/132.jpg, width: 100%, max-width: 500px) displayed large, with 4 thumbnail model images below it in a row (each path: assets/model_front.png, assets/model_side.png, assets/model_back.png, assets/model_casual.png, width: 100px, height: 120px each). Clicking thumbnails swaps the main image.\n   - Right column: Product details including:\n     - Brand name 'LATTERLLUGAN' in small caps\n     - Product title 'Classic Checkered Blazer' in Roboto Slab, large\n     - Price '$189.00' prominently displayed\n     - Star rating (4.8/5, 127 reviews)\n     - Detailed description paragraph about the blazer's style, fabric, and fit\n     - Color selector (Black & White Check, Navy Check, Gray Check)\n     - Size selector (XS, S, M, L, XL)\n     - Quantity selector\n     - 'Add to Cart' button (dark blue-gray, white text) and 'Buy Now' button (white, dark blue-gray border)\n     - Features list: Premium wool blend, Single-button closure, Notched lapel, Fully lined, Dry clean only\n\n3. **Product Details Tabs Section** - Tabs for Description, Specifications, Shipping & Returns. Dark blue-gray tab headers with white content area.\n\n4. **Customer Reviews Section** - Heading 'What Our Customers Say' in Roboto Slab, large, centered. Contains 3 review cards with star ratings, reviewer names, dates, and review text. Overall rating summary showing 4.8 stars with breakdown.\n\n5. **Footer** - Dark blue-gray background, white text. Links, copyright, social media icons.\n\n**Image Requirements:**\n- Exactly 5 <img> tags total\n- Each <img> MUST have an exceptionally detailed alt attribute describing the product appearance, texture, color, angle, and context\n- Main image alt: 'Front view of a classic black and white houndstooth checkered blazer with notched lapels, single black button closure, two flap pockets at the hips, structured shoulders, and a tailored fit, displayed flat against a white background showing the full garment from collar to hem'\n- Model images each need detailed alt text describing the model's pose, the blazer's appearance on her, angle, and setting\n\n**Technical Requirements:**\n- Responsive design\n- Thumbnail click functionality to swap main image (inline JavaScript)\n- Tab switching functionality\n- No external CSS/JS files, all inline\n- Output ONLY the complete HTML code with no extra explanation"
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/model_front.png",
+            "context": {
+                "section": "product overview gallery",
+                "role": "product showcase",
+                "page_style": "modern minimal e-commerce, dark blue-gray and white"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "neutral with high contrast",
+                "composition": "centered full-body shot, clean white background",
+                "lighting": "soft studio lighting"
+            },
+            "prompt": "A professional fashion photograph of a young woman facing directly toward the camera, wearing a classic black and white houndstooth checkered blazer with notched lapels and a single button closure. She has a confident, elegant pose with hands at her sides. The blazer fits perfectly with structured shoulders and a tailored silhouette. Clean white studio background. High-end fashion editorial style. The model's face is clearly visible with natural makeup.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_side.png",
+            "context": {
+                "section": "product overview gallery",
+                "role": "product showcase",
+                "page_style": "modern minimal e-commerce, dark blue-gray and white"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "neutral with high contrast",
+                "composition": "three-quarter side angle, clean white background",
+                "lighting": "soft studio lighting"
+            },
+            "prompt": "A professional fashion photograph of a young woman turned at a three-quarter angle showing the side profile of a black and white houndstooth checkered blazer. The blazer's tailored fit, structured shoulder, and sleeve length are clearly visible from this angle. She has one hand slightly raised touching the lapel. Her face is partially visible in profile with an elegant expression. Clean white studio background. High-end fashion editorial style.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_back.png",
+            "context": {
+                "section": "product overview gallery",
+                "role": "product showcase",
+                "page_style": "modern minimal e-commerce, dark blue-gray and white"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "neutral with high contrast",
+                "composition": "back view with slight turn to show face, clean white background",
+                "lighting": "soft studio lighting"
+            },
+            "prompt": "A professional fashion photograph showing the back view of a black and white houndstooth checkered blazer on a young woman. She is turned slightly over her shoulder so her face is partially visible, looking back toward the camera with a subtle smile. The blazer's back construction, center vent, and tailored fit are clearly shown. Her hair is styled elegantly. Clean white studio background. High-end fashion editorial style.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_casual.png",
+            "context": {
+                "section": "product overview gallery",
+                "role": "product showcase",
+                "page_style": "modern minimal e-commerce, dark blue-gray and white"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "neutral with high contrast",
+                "composition": "dynamic casual pose, clean white background",
+                "lighting": "soft studio lighting"
+            },
+            "prompt": "A professional fashion photograph of a young woman in a relaxed, casual pose wearing a black and white houndstooth checkered blazer. She has one hand in her pocket and is slightly leaning, showing the blazer's movement and drape. Her face is clearly visible with a warm, confident smile. The blazer is styled with dark trousers underneath. The notched lapels, button closure, and flap pockets are all visible. Clean white studio background. High-end fashion editorial style.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/132.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Each image features a real-life model, showing her face and wearing this suit, posing in different positions to showcase it. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage is dark blue-gray and white with Noto Sans used for body text and Roboto Slab for headings. The product overview section features a large image of the checkered blazer along with a detailed description of its style and price. The product overview section is organized in a two-column layout with images on one side and text on the other. \"What Our Customers Say\" is a heading in the customer reviews section. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

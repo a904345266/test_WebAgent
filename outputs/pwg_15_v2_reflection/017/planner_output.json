@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product showcase page for an audio cable product. The page uses a red (#C41E3A) and white color palette. Headings use a sans-serif font (e.g., 'Helvetica Neue', Arial, sans-serif) and body text uses font-family: sans.\n\nHEADER: A fixed top header with flexbox layout. Left side: brand logo text 'Audio Ascent' in bold red sans-serif font. Right side: navigation links 'Home', 'Audio Devices', 'Accessories', 'Cables' in white text on red background, with hover effects. Header background is dark red (#8B0000).\n\nHERO SECTION: Full-width hero banner with a dark gradient background (dark gray to black). Contains the main product title 'Premium Braided IEM Upgrade Cable' in large white sans-serif heading, subtitle '2-Pin to 3.5mm | High-Fidelity Audio', and a price tag '$49.99' in red. Below the title, a large product image: (path: source_images/17.jpg, width: 100%, max-width: 800px, height: auto) showing the full braided cable coiled on a dark gray brushed metal desktop with a black wireless charging pad to the left. Include 'Add to Cart' (red button) and 'Buy Now' (white button with red border) CTAs.\n\nPRODUCT GALLERY SECTION: A 2x2 grid of four additional product showcase images, each with a caption:\n- Image 1: (path: assets/cable_connector_35mm.png, width: 100%, max-width: 500px, height: 400px) - close-up of the 3.5mm gold-plated connector\n- Image 2: (path: assets/cable_2pin_connector.png, width: 100%, max-width: 500px, height: 400px) - close-up of the 2-pin connector ends\n- Image 3: (path: assets/cable_clip_detail.png, width: 100%, max-width: 500px, height: 400px) - the cable clip accessory detail\n- Image 4: (path: assets/cable_braid_texture.png, width: 100%, max-width: 500px, height: 400px) - braided cable texture close-up\nEach image shows the product on the same dark gray brushed metal desktop with the black wireless charging pad to the left.\n\nPRODUCT DESCRIPTION SECTION: White background with dark text. Detailed description of the cable's build quality, materials, and sound improvement benefits.\n\nFEATURES SECTION: Red background with white text. Grid of feature cards including:\n- 'Universal Compatibility: Seamlessly connects with a wide range of devices.'\n- 'Premium Braided Design: Tangle-free, durable construction'\n- 'Gold-Plated 3.5mm Connector: Superior conductivity'\n- 'Ergonomic Cable Clip: Secure fit for active use'\n\nSELECTORS SECTION: Color selector (Black, Silver, Red) and length selector (1.2m, 1.5m, 2m) with radio buttons styled in red.\n\nREVIEWS SECTION: Customer review cards with star ratings, reviewer names, and review text. Average rating display with 4.8/5 stars.\n\nFOOTER: Dark background with white text, containing brand info, links, and copyright.\n\nEvery <img> tag MUST include an exceptionally detailed alt attribute describing the product appearance, texture, color, angle, and surrounding elements. Exactly 5 <img> tags total on the page."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/cable_connector_35mm.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase detail image",
+                "page_style": "modern minimal e-commerce with red and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark, metallic, high contrast",
+                "composition": "centered close-up with negative space",
+                "lighting": "studio lighting with soft highlights on metal"
+            },
+            "prompt": "A photorealistic close-up product photograph of a premium braided audio cable's 3.5mm gold-plated connector jack. The connector has a sleek black metal housing with a shiny gold-plated tip featuring three contact rings (TRS). The braided cable extends from the connector with a twisted rope-like texture in dark gray/black. The product rests on a sleek dark gray brushed metal desktop surface. To the left of the frame, a single out-of-focus minimalist black wireless charging pad is visible. The lighting is professional studio lighting creating subtle reflections on the gold and metal surfaces. Shot at a slight angle showing the connector profile. High detail, sharp focus on the connector.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/cable_2pin_connector.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase detail image",
+                "page_style": "modern minimal e-commerce with red and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark, metallic, high contrast",
+                "composition": "centered close-up with negative space",
+                "lighting": "studio lighting with soft highlights on metal"
+            },
+            "prompt": "A photorealistic close-up product photograph of a premium braided audio cable's dual 2-pin connector ends (0.78mm 2-pin connectors for IEM earphones). Two small cylindrical metal connectors with two tiny pins each, housed in dark gray/black metal shells. The braided cable splits into two strands leading to each connector. The product rests on a sleek dark gray brushed metal desktop surface. To the left of the frame, a single out-of-focus minimalist black wireless charging pad is visible. Professional studio lighting with soft metallic reflections. Shot from above at a slight angle. High detail, sharp focus on the connector pins.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/cable_clip_detail.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase detail image",
+                "page_style": "modern minimal e-commerce with red and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark, metallic, high contrast",
+                "composition": "centered close-up with negative space",
+                "lighting": "studio lighting with soft highlights"
+            },
+            "prompt": "A photorealistic close-up product photograph of a premium braided audio cable's cable clip/chin slider accessory. The clip is a small, sleek black matte plastic or metal piece that slides along the braided cable to secure it. The dark gray/black twisted braided cable threads through the clip. The product rests on a sleek dark gray brushed metal desktop surface. To the left of the frame, a single out-of-focus minimalist black wireless charging pad is visible. Professional studio lighting highlighting the texture of the braid and the smooth surface of the clip. Shot from above. High detail, sharp focus.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/cable_braid_texture.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase detail image",
+                "page_style": "modern minimal e-commerce with red and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark, metallic, high contrast",
+                "composition": "extreme close-up macro shot",
+                "lighting": "studio lighting emphasizing texture"
+            },
+            "prompt": "A photorealistic extreme close-up macro photograph of the braided texture of a premium audio upgrade cable. The cable features a tightly woven twisted rope-like braid pattern in dark gray and black tones, showing individual strands woven together in a helical pattern. The texture is highly detailed showing the craftsmanship of the braiding. A small portion of the cable curves gently across the frame. The product rests on a sleek dark gray brushed metal desktop surface with visible brushed grain. To the left of the frame, a single out-of-focus minimalist black wireless charging pad is barely visible. Professional studio lighting creating subtle highlights along the braid ridges. Very high detail, sharp focus on the braid texture.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/17.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For each image, the product is consistently presented on the exact same surface of a sleek, dark gray brushed metal desktop, accompanied by a single, identical, out-of-focus, minimalist black wireless charging pad positioned to the left. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of red and white, with headings in a sans-serif font and body text in the font family sans. The header region prominently features the brand name 'Audio Ascent' along with navigation links such as Home, Audio Devices, Accessories, and Cables. The header contains a flexbox layout with the brand logo on the left and navigation links on the right. One of the product features listed is 'Universal Compatibility: Seamlessly connects with a wide range of devices. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

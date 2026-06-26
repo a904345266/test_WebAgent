@@ -581,6 +581,20 @@ def main():
     print(f"Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"{'='*60}")
 
+    # === 预生成截图（评估前必须存在）===
+    print(f"\n{'='*60}")
+    print(f"Pre-generating screenshots for {len(samples)} samples")
+    print(f"{'='*60}")
+    for item, project_dir in samples:
+        index = item["index"]
+        html_path = os.path.join(project_dir, "main.html")
+        screenshot_path = os.path.join(project_dir, "screenshot.jpg")
+        if os.path.exists(screenshot_path):
+            print(f"  [{index}] Screenshot exists, skip")
+        else:
+            print(f"  [{index}] Generating screenshot...")
+            generate_screenshot(html_path, screenshot_path, force=True)
+
     all_rounds_eval = {}
     all_rounds_reflect = {}
     reflection_log = []

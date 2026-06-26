@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML page for a luxury handcrafted product showcase. The page uses a gray and amber color palette with Roboto for body text and Playfair Display for headings (imported via Google Fonts).\n\n**Header Region:**\n- Fixed top navigation bar with a dark gray background (#2d2d2d) and amber accent (#d4a017).\n- Logo text 'ArtistryCrafts' in Playfair Display, amber color, left-aligned.\n- Navigation menu with links: Home, Shop All, Collections, About Us — right-aligned, white text, amber hover underline.\n\n**Hero / Main Product Section:**\n- Two-column layout on desktop (grid: 1fr 1fr), stacking on mobile.\n- Left column: Large product image using the source image (path: source_images/106.jpg, width: 100%, max-width: 600px, height: auto, rounded corners, subtle shadow). This is the primary product image.\n- Right column: Product details including:\n  - Breadcrumb: Home > Shop All > Carved Spheres\n  - Product title: 'Hand-Carved Garnet Lotus Sphere' in Playfair Display, dark gray, large.\n  - Price prominently displayed as quoted text: '$59.99' in amber, large bold font, with a strikethrough original price '$89.99' in light gray.\n  - Star rating (4.8/5) with amber stars.\n  - Short description paragraph about the handcrafted nature.\n  - Color selector (Garnet Red, Obsidian Black, Amber Gold) as clickable swatches.\n  - Size selector (Small 60mm, Medium 80mm, Large 100mm) as pill buttons.\n  - Quantity selector with minus/plus buttons.\n  - Two CTA buttons: 'Add to Cart' (amber background, dark text) and 'Buy Now' (dark gray background, white text), full width.\n  - Feature icons row: Free Shipping, Handcrafted, 30-Day Returns.\n\n**Product Gallery Section:**\n- Section title: '360° Craftsmanship Detail' in Playfair Display.\n- Grid layout (2x2 on desktop, 1 column on mobile) displaying the four rotation sequence images:\n  - Image 1: (path: assets/product_rotation_45.png, width: 100%, max-width: 400px, height: 400px, object-fit: cover, rounded corners)\n  - Image 2: (path: assets/product_rotation_90.png, width: 100%, max-width: 400px, height: 400px, object-fit: cover, rounded corners)\n  - Image 3: (path: assets/product_rotation_135.png, width: 100%, max-width: 400px, height: 400px, object-fit: cover, rounded corners)\n  - Image 4: (path: assets/product_rotation_180.png, width: 100%, max-width: 400px, height: 400px, object-fit: cover, rounded corners)\n- Each image has a caption below describing the rotation angle.\n- The grid uses CSS Grid with gap: 24px, centered.\n\n**Detailed Description Section:**\n- Full-width section with light gray background (#f5f5f5).\n- Two-column layout: text on left, decorative amber accent line on right.\n- Heading: 'The Art of Precision Carving'\n- Multiple paragraphs describing the craftsmanship, material (natural garnet stone), lotus flower motif, and cultural significance.\n\n**Features Section:**\n- Three-column card layout with amber icons:\n  - 'Hand-Carved Detail' — describing the intricate floral patterns.\n  - 'Natural Stone' — describing the genuine garnet material.\n  - 'Unique Piece' — describing how each sphere is one-of-a-kind.\n\n**Review Section:**\n- Heading: 'Customer Reviews'\n- Overall rating display: 4.8 stars, 127 reviews.\n- Three review cards with reviewer name, star rating, date, and review text.\n- Amber star ratings, gray text.\n\n**Footer:**\n- Dark gray background (#2d2d2d), white text.\n- Four columns: About ArtistryCrafts, Customer Service, Quick Links, Newsletter signup.\n- Amber accent on links hover.\n- Copyright text at bottom.\n\n**Styling Notes:**\n- All images must have exceptionally detailed alt attributes.\n- Responsive design with media queries for tablet (768px) and mobile (480px).\n- Smooth transitions on hover states.\n- The page must contain exactly five <img> tags total: one for source_images/106.jpg and four for the rotation sequence images. No other <img> tags permitted.\n- Use CSS variables for the color palette: --gray-dark: #2d2d2d, --gray-medium: #6b6b6b, --gray-light: #f5f5f5, --amber: #d4a017, --amber-light: #f0d060."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/product_rotation_45.png",
+            "context": {
+                "section": "product_gallery",
+                "role": "product_showcase",
+                "page_style": "luxury minimal, gray and amber palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "deep garnet red with neutral gray background",
+                "composition": "centered single object, medium shot, slight angle",
+                "lighting": "soft studio lighting with subtle highlights on carved details"
+            },
+            "prompt": "A single intricately hand-carved spherical object made of deep garnet-red polished stone, rotated approximately 45 degrees from the front view. The sphere features elaborate lotus flower petal carvings radiating from a central raised circular medallion, with fine ridged detailing around the center disc. The carved petals show depth and texture with shadows in the grooves. The sphere rests on a dark gray slate stone surface. The background is a clean, neutral light gray gradient. Studio lighting creates soft highlights on the polished stone surface, emphasizing the three-dimensional carved details. The rotation reveals the side profile of the lotus petals beginning to curve away from view. Photorealistic product photography style, high detail, sharp focus.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_rotation_90.png",
+            "context": {
+                "section": "product_gallery",
+                "role": "product_showcase",
+                "page_style": "luxury minimal, gray and amber palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "deep garnet red with neutral gray background",
+                "composition": "centered single object, side profile view, medium shot",
+                "lighting": "soft studio lighting emphasizing side contours"
+            },
+            "prompt": "A single intricately hand-carved spherical object made of deep garnet-red polished stone, rotated exactly 90 degrees showing a pure side profile view. The sphere's lotus flower petal carvings are now seen from the side, revealing the depth and layering of the carved petals wrapping around the sphere's circumference. The central raised circular medallion is now viewed edge-on, appearing as a raised band around the sphere's equator. Fine ridged detailing is visible along the side. The sphere rests on a dark gray slate stone surface. The background is a clean, neutral light gray gradient. Studio lighting creates soft highlights along the curved side surface, emphasizing the three-dimensional carved relief. Photorealistic product photography style, high detail, sharp focus.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_rotation_135.png",
+            "context": {
+                "section": "product_gallery",
+                "role": "product_showcase",
+                "page_style": "luxury minimal, gray and amber palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "deep garnet red with neutral gray background",
+                "composition": "centered single object, three-quarter back view, medium shot",
+                "lighting": "soft studio lighting with highlights on rear carved details"
+            },
+            "prompt": "A single intricately hand-carved spherical object made of deep garnet-red polished stone, rotated approximately 135 degrees from the front view, showing a three-quarter back perspective. The sphere features elaborate lotus flower petal carvings now seen from behind, with the petals curving away and the reverse side of the carving becoming visible. The central raised circular medallion is partially visible from the back angle, showing the continuation of the ridged detailing. The carved petals show depth and texture with shadows in the grooves on this rear-facing side. The sphere rests on a dark gray slate stone surface. The background is a clean, neutral light gray gradient. Studio lighting creates soft highlights on the polished stone surface, emphasizing the three-dimensional carved details from this rear angle. Photorealistic product photography style, high detail, sharp focus.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_rotation_180.png",
+            "context": {
+                "section": "product_gallery",
+                "role": "product_showcase",
+                "page_style": "luxury minimal, gray and amber palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "deep garnet red with neutral gray background",
+                "composition": "centered single object, direct back view, medium shot",
+                "lighting": "soft studio lighting with even illumination on rear surface"
+            },
+            "prompt": "A single intricately hand-carved spherical object made of deep garnet-red polished stone, rotated exactly 180 degrees showing the direct back view. The sphere features elaborate lotus flower petal carvings seen from the reverse side, with the petals radiating outward from a central raised circular medallion that mirrors the front design. The back side shows the same level of intricate carved detail with fine ridged patterns around the center disc and layered petal textures. The carving depth and craftsmanship are equally visible from this rear perspective. The sphere rests on a dark gray slate stone surface. The background is a clean, neutral light gray gradient. Studio lighting creates soft, even highlights on the polished stone surface, emphasizing the three-dimensional carved details of the back face. Photorealistic product photography style, high detail, sharp focus.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/106.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. A continuous sequence of images showing a single intricately carved, spherical object uniformly rotating 180 degrees from its current front view to a direct back view against a simple, neutral background. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage is gray and amber with fonts Roboto for body text and Playfair Display for headings. The header region contains the logo ArtistryCrafts and a navigation menu with links to Home Shop All Collections and About Us. The product gallery section uses a grid layout to display images and descriptions in a structured manner. The main product area prominently features the quoted text \"$59.99\" for the product price. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

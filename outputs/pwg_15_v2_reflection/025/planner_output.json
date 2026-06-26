@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Create a complete, single-file HTML product page for 'Golden Delight Egg Pancake Biscuits'. The page uses a yellow (#F5C518), black (#1A1A1A), and white (#FFFFFF) color palette. Import Google Fonts 'Lato' for body text and 'Playfair Display' for headings.\n\n**Header/Navbar:** Fixed top navigation bar with black background, yellow accent line at bottom. Logo text 'Golden Delight Egg Pancake Biscuits' in Playfair Display, white text. Navigation links: Home, Products, About, Contact in Lato font.\n\n**Hero Section:** Two-column layout. Left column: Large product image (path: source_images/25.jpg, width: 100%, max-width: 560px, height: auto, aspect ratio ~1:1). Right column: Product title 'Golden Delight Egg Pancake Biscuits' in Playfair Display (2.5rem, black), price '$12.99' in large yellow bold text, star rating (4.8/5, 234 reviews), short description in Lato font, quantity selector (minus/number/plus buttons), 'Add to Cart' button (yellow background, black text, bold) and 'Buy Now' button (black background, white text). Both buttons rounded, full-width on mobile.\n\n**Image Gallery Section:** Title 'Product Gallery' in Playfair Display. Grid layout with 4 images per row on medium screens (CSS grid: repeat(4, 1fr), gap: 16px). On small screens: 2 per row. Images:\n- (path: assets/rotate_1.png, width: 100%, height: 280px, object-fit: cover)\n- (path: assets/rotate_2.png, width: 100%, height: 280px, object-fit: cover)\n- (path: assets/rotate_3.png, width: 100%, height: 280px, object-fit: cover)\n- (path: assets/rotate_4.png, width: 100%, height: 280px, object-fit: cover)\nEach image has a subtle hover zoom effect and yellow border on hover.\n\n**Product Description Section:** White background, centered content. Title 'About This Product' in Playfair Display. Two-column layout: left side has bullet-point features (Crispy golden texture, Rich egg flavor, Sprinkled with black sesame seeds, Perfect snack for any occasion, No artificial preservatives) with yellow checkmark icons. Right side has detailed paragraph description.\n\n**Features/Highlights Section:** Yellow background (#F5C518). Three cards in a row: 'Premium Ingredients', 'Handcrafted Quality', 'Perfectly Crispy' — each with a black icon circle and white text.\n\n**Reviews Section:** White background. Title 'Customer Reviews' in Playfair Display. Three review cards with star ratings, reviewer names, and review text. Each card has a subtle shadow and rounded corners.\n\n**Footer:** Black background, white text. Three columns: About, Quick Links, Contact. Yellow accent line at top.\n\nEvery <img> tag must have an exceptionally detailed alt attribute describing the product appearance, texture, color, angle, and context. The page must contain exactly 5 <img> tags total — no more, no less. Use CSS media queries for responsive design. All styling inline in <style> tag."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/rotate_1.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - rotation sequence frame 1",
+                "page_style": "modern minimal product page with yellow, black, white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm golden tones with black sesame accents on neutral background",
+                "composition": "centered object, slight left-angled perspective showing front-left face of biscuit stack",
+                "lighting": "soft studio lighting with gentle shadows"
+            },
+            "prompt": "A photorealistic product photograph of golden-yellow rectangular egg pancake biscuits stacked neatly, sprinkled with black sesame seeds on top. The stack is viewed from a front-left angled perspective at approximately 45 degrees, showing the left side and front face of the biscuits. The biscuits have a crispy, slightly textured golden surface with evenly distributed small black sesame seeds. The stack contains about 8-10 thin rectangular biscuits. Placed on a clean, simple neutral light gray or off-white background. Soft studio lighting creates gentle shadows. The image is the first frame in a 180-degree rotation sequence of the product on its vertical axis.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/rotate_2.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - rotation sequence frame 2",
+                "page_style": "modern minimal product page with yellow, black, white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm golden tones with black sesame accents on neutral background",
+                "composition": "centered object, more front-facing view as the product rotates toward the viewer",
+                "lighting": "soft studio lighting with gentle shadows"
+            },
+            "prompt": "A photorealistic product photograph of golden-yellow rectangular egg pancake biscuits stacked neatly, sprinkled with black sesame seeds on top. The stack is now rotated approximately 90 degrees from the starting position, showing a more direct front-facing view of the biscuits. The biscuits have a crispy, slightly textured golden surface with evenly distributed small black sesame seeds. The stack contains about 8-10 thin rectangular biscuits. Placed on a clean, simple neutral light gray or off-white background. Soft studio lighting creates gentle shadows. This is the second frame in a seamless 180-degree rotation sequence, showing the product mid-rotation on its vertical axis.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/rotate_3.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - rotation sequence frame 3",
+                "page_style": "modern minimal product page with yellow, black, white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm golden tones with black sesame accents on neutral background",
+                "composition": "centered object, rotated past center showing the right side beginning to emerge",
+                "lighting": "soft studio lighting with gentle shadows"
+            },
+            "prompt": "A photorealistic product photograph of golden-yellow rectangular egg pancake biscuits stacked neatly, sprinkled with black sesame seeds on top. The stack has rotated approximately 135 degrees from the starting position, now showing the right side and front-right face of the biscuits. The biscuits have a crispy, slightly textured golden surface with evenly distributed small black sesame seeds. The stack contains about 8-10 thin rectangular biscuits. Placed on a clean, simple neutral light gray or off-white background. Soft studio lighting creates gentle shadows. This is the third frame in a seamless 180-degree rotation sequence, showing the product continuing to rotate on its vertical axis toward the opposing angle.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/rotate_4.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - rotation sequence frame 4",
+                "page_style": "modern minimal product page with yellow, black, white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm golden tones with black sesame accents on neutral background",
+                "composition": "centered object, opposing angled perspective showing front-right face of biscuit stack (mirror of frame 1)",
+                "lighting": "soft studio lighting with gentle shadows"
+            },
+            "prompt": "A photorealistic product photograph of golden-yellow rectangular egg pancake biscuits stacked neatly, sprinkled with black sesame seeds on top. The stack has completed a 180-degree rotation from the starting position, now showing the opposing front-right angled perspective at approximately 45 degrees — the mirror image of the starting view. The biscuits have a crispy, slightly textured golden surface with evenly distributed small black sesame seeds. The stack contains about 8-10 thin rectangular biscuits. Placed on a clean, simple neutral light gray or off-white background. Soft studio lighting creates gentle shadows. This is the final frame in a seamless 180-degree rotation sequence, showing the product at its opposing angled view on its vertical axis.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/25.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. A seamless sequence of images showing the single product (cracker) smoothly rotating 180 degrees on its vertical axis, from its current angled view to its opposing angled view, against a simple, neutral background. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage primarily uses yellow black and white colors with 'Lato' font for body text and 'Playfair Display' for headings. The main product showcase includes a large image of the egg pancake biscuits and a detailed product description. The product image gallery is structured as a grid layout with four images per row on medium-sized screens. The webpage includes the distinct text 'Golden Delight Egg Pancake Biscuits' in the header. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

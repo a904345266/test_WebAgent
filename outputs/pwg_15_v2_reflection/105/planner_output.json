@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML product page for a white NY Yankees baseball cap. The page must contain EXACTLY five <img> tags total: one referencing 'source_images/105.jpg' as the main product image, and four referencing generated showcase images at paths 'assets/cap_side.png', 'assets/cap_back.png', 'assets/cap_top.png', and 'assets/cap_lifestyle.png'. Every <img> tag MUST have an exceptionally detailed alt attribute describing the product's appearance, texture, color, angle, and context. Each of the four generated images features a recurring identical solid black square (approximately 60x60px) consistently positioned in the bottom-left corner of the image.\n\nPage structure:\n1. Fixed header at top (full width, box-shadow) with brand name 'ELITEGUARD' in Didot Display font and navigation links: Home, Shop All, About Us, Contact, Cart. Header background: dark gray (#2D2D2D), text in white.\n2. Main product section: two-column layout. Left column shows the main product image (source_images/105.jpg, width: 100%, max-width: 600px). Right column contains: product title 'EliteGuard Classic NY Cap' in Didot Display, price '$49.99' in large bold text, detailed product description about the premium white cotton twill cap with embroidered NY logo, color selector (White, Black, Navy), size selector (S/M, L/XL), 'Add to Cart' button (sage green #8FA88E background) and 'Buy Now' button (dark gray #2D2D2D background).\n3. Features section: 4 feature cards with icons showing 'Premium Cotton Twill', 'Adjustable Fit', 'Embroidered Logo', 'UV Protection'.\n4. Image gallery section: horizontal row of 4 thumbnail images (assets/cap_side.png, assets/cap_back.png, assets/cap_top.png, assets/cap_lifestyle.png), each 250px wide, clickable to enlarge.\n5. Customer review section: contains the quoted review 'Absolutely love this cap! It's become my go-to for sunny days and quick errands.' with a 5-star rating display.\n6. Footer with dark gray background.\n\nColor palette: sage green (#8FA88E, #A8BFA7) and dark gray (#2D2D2D, #4A4A4A). Headings use 'Didot Display' font, body text uses 'Source Sans Pro' font. Overall mood: clean, premium, minimalist e-commerce."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/cap_side.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "clean, premium, minimalist e-commerce with sage green and dark gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "neutral, clean white with soft shadows",
+                "composition": "three-quarter side angle view of cap, centered with negative space, solid black square in bottom-left corner",
+                "lighting": "soft studio lighting with subtle shadow"
+            },
+            "prompt": "A photorealistic product photograph of a white NY Yankees baseball cap shown from a three-quarter side angle view. The cap is made of premium white cotton twill fabric with visible texture and stitching details. The iconic interlocking NY logo is embroidered in white thread on the front panel. The curved brim shows concentric stitching lines. The cap sits on a clean light gray background. In the bottom-left corner of the image, there is a solid black square approximately 60x60 pixels in size. Professional studio lighting with soft shadows beneath the cap.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/cap_back.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "clean, premium, minimalist e-commerce with sage green and dark gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "neutral, clean white with soft shadows",
+                "composition": "rear view of cap showing adjustable strap, centered with negative space, solid black square in bottom-left corner",
+                "lighting": "soft studio lighting with subtle shadow"
+            },
+            "prompt": "A photorealistic product photograph of a white NY Yankees baseball cap shown from the back/rear view. The cap is made of premium white cotton twill fabric. The back shows the adjustable metal buckle closure strap with white fabric. The curved panels converge at the top button. Visible stitching details throughout. The cap sits on a clean light gray background. In the bottom-left corner of the image, there is a solid black square approximately 60x60 pixels in size. Professional studio lighting with soft shadows beneath the cap.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/cap_top.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "clean, premium, minimalist e-commerce with sage green and dark gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "neutral, clean white with soft shadows",
+                "composition": "top-down overhead view of cap, centered with negative space, solid black square in bottom-left corner",
+                "lighting": "soft studio lighting, flat even illumination"
+            },
+            "prompt": "A photorealistic product photograph of a white NY Yankees baseball cap shown from a top-down overhead view. The cap is made of premium white cotton twill fabric. From above, you can see the six-panel construction with the fabric-covered button at the crown center, the embroidered white NY logo on the front panel, and the curved brim extending outward. Visible ventilation eyelets on the side panels. The cap sits on a clean light gray background. In the bottom-left corner of the image, there is a solid black square approximately 60x60 pixels in size. Professional studio lighting with even illumination.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/cap_lifestyle.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "clean, premium, minimalist e-commerce with sage green and dark gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle photography",
+                "color_tone": "neutral, clean white with soft shadows",
+                "composition": "cap placed on a minimalist surface with subtle lifestyle context, solid black square in bottom-left corner",
+                "lighting": "soft natural daylight"
+            },
+            "prompt": "A photorealistic lifestyle product photograph of a white NY Yankees baseball cap placed on a clean white marble surface. The cap is shown at a slight angle, showcasing the premium white cotton twill fabric texture, the embroidered white NY logo on the front, and the curved brim with stitching details. Soft natural daylight creates gentle shadows. The background is a clean minimalist white/gray setting suggesting a modern lifestyle aesthetic. In the bottom-left corner of the image, there is a solid black square approximately 60x60 pixels in size.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/105.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. In every image of the series, a recurring identical solid black square is consistently positioned in the bottom-left corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. Use a color palette of sage green and dark gray with 'Didot Display' for headings and 'Source Sans Pro' for body text. The header prominently features the brand name 'ELITEGUARD' and navigation links for Home, Shop All, About Us, Contact, and Cart. The header has a fixed position at the top with a shadow and spans the full width of the page. The customer review section contains the quoted review \"Absolutely love this cap! It's become my go-to for sunny days and quick errands.\\ Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

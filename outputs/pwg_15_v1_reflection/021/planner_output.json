@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for the GuardianGrip™ Elite Tablet Case. The page must use navy blue (#1a2a4a) and gold (#c9a84c) as the primary color palette, with Futura font for headings and Lato for body text. The page structure includes:\n\n1. **Header/Navigation Bar**: Navy blue background with gold logo text 'GuardianGrip™' and navigation links (Home, Products, Reviews, Contact) in white.\n\n2. **Hero Product Section**: Two-column layout. Left column shows the main product image (path: source_images/21.jpg, width: 500px, height: 500px) — a blue rugged tablet case with kickstand deployed at an angle on white background. Right column contains: product title 'GuardianGrip™ Elite Tablet Case' in Futura, price '$49.99' in gold, 'In Stock' indicator with green dot, color selector (Blue, Black, Red), size selector (7-inch, 10-inch, 12-inch), 'Add to Cart' button in navy blue, 'Buy Now' button in gold, and a brief product description.\n\n3. **Image Gallery Section**: Grid layout with 2 columns on larger screens. Contains 4 additional product showcase images:\n   - (path: assets/gallery_back_view.png, width: 400px, height: 400px) — back view of the case\n   - (path: assets/gallery_side_profile.png, width: 400px, height: 400px) — side profile showing ports\n   - (path: assets/gallery_corner_detail.png, width: 400px, height: 400px) — close-up corner protection\n   - (path: assets/gallery_tablet_inserted.png, width: 400px, height: 400px) — case with tablet inserted\n   Each image has a solid white circular icon (30px diameter) consistently placed in the top-right corner as a CSS overlay.\n\n4. **Features Section**: 4-column grid with icons showing: Shock-Absorbing, Kickstand, Port Access, Drop Protection. Navy blue cards with gold icons.\n\n5. **Review Section**: Navy blue background card with Jessica L.'s review: 'This case is an absolute lifesaver!' with 5 gold stars, reviewer name, and verified purchase badge.\n\n6. **Footer**: Navy blue background with gold accents, copyright text, and social links.\n\nEvery <img> tag must have an exceptionally detailed alt attribute describing the product's appearance, texture, color, angle, and context. The white circular icon overlay is applied via CSS ::after pseudo-element on each image container, not as a separate img tag. Exactly 5 img tags total on the page."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/gallery_back_view.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce product page with navy blue and gold palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "vibrant blue with clean white background",
+                "composition": "centered object, straight-on back view",
+                "lighting": "studio lighting with soft shadows"
+            },
+            "prompt": "Professional product photograph of the back view of a rugged blue tablet case (GuardianGrip Elite). The case is bright royal blue with a diamond-crosshatch textured grip pattern covering the entire back surface. A built-in adjustable kickstand is visible in the center, folded flat against the back. The four corners have reinforced shock-absorbing bumpers in slightly darker blue. Port cutouts are visible along the edges. The case is photographed straight-on against a pure white background with soft studio lighting creating subtle shadows beneath. The image is crisp, high-resolution, and suitable for an e-commerce product gallery.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_side_profile.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce product page with navy blue and gold palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "vibrant blue with clean white background",
+                "composition": "side profile view, centered object",
+                "lighting": "studio lighting with soft shadows"
+            },
+            "prompt": "Professional product photograph showing the side profile of a rugged blue tablet case (GuardianGrip Elite). The bright royal blue case is viewed from the side, revealing precise cutouts for the charging port, headphone jack, and volume buttons. The case has a thick protective bumper edge with a slightly raised lip around the screen area. The side shows the layered construction with a hard outer shell and soft inner lining visible at the edges. The kickstand hinge mechanism is visible as a small protrusion. Photographed against a pure white background with clean studio lighting, sharp focus, and subtle drop shadow.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_corner_detail.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce product page with navy blue and gold palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro product photography",
+                "color_tone": "vibrant blue with clean white background",
+                "composition": "cropped detail, close-up of corner",
+                "lighting": "studio lighting highlighting texture"
+            },
+            "prompt": "Professional macro product photograph showing an extreme close-up of one corner of a rugged blue tablet case (GuardianGrip Elite). The corner features a thick, reinforced shock-absorbing bumper in bright royal blue rubber with a rounded, bulbous shape designed to absorb impact. The texture of the rubber is visible with fine grain detail. The hard plastic inner shell meets the rubber bumper at a clean seam. A small portion of the diamond-crosshatch grip pattern is visible on the adjacent surface. The image is tightly cropped to focus on the corner protection detail, photographed against a pure white background with dramatic studio lighting that highlights the texture and three-dimensional form of the bumper.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_tablet_inserted.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce product page with navy blue and gold palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "vibrant blue with clean white background",
+                "composition": "three-quarter angle view, centered object",
+                "lighting": "studio lighting with soft reflections"
+            },
+            "prompt": "Professional product photograph of a rugged blue tablet case (GuardianGrip Elite) with a white tablet fully inserted. The case is bright royal blue with reinforced corners and a raised bezel protecting the screen edges. The tablet's screen is visible showing a generic home screen with app icons. The front-facing camera cutout is precisely aligned at the top. The home button is accessible through a circular cutout at the bottom. The case is shown at a three-quarter angle on a pure white background with soft studio lighting. The kickstand is folded flat. The image conveys protection and functionality, suitable for an e-commerce product gallery.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/21.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, an identical solid white circular icon is consistently placed in the top-right corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage includes navy blue and gold, with fonts Futura for headings and Lato for body text. The main product showcase section presents the GuardianGrip™ Elite Tablet Case, highlighting its price and stock availability. The image gallery section utilizes a grid layout, arranging images in a two-column format for larger screens. The review from Jessica L. states, \"This case is an absolute lifesaver!\\ Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

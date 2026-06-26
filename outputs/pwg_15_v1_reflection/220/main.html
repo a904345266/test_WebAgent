@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阿绒源男士羊绒裤 - A Rong Yuan Men's Cashmere Pants</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: #6B6B6B;
+            background-color: #FFFFFF;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Futura', 'Century Gothic', sans-serif;
+        }
+
+        /* Header */
+        .header {
+            background-color: #FFFFFF;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #F0F0F0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Futura', 'Century Gothic', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #333333;
+            letter-spacing: 2px;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #6B6B6B;
+            font-size: 16px;
+            font-weight: 400;
+            padding: 8px 16px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background-color: #F5C842;
+            transition: width 0.3s ease;
+        }
+
+        .nav a:hover {
+            color: #333333;
+        }
+
+        .nav a:hover::after {
+            width: 80%;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px;
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+        }
+
+        .hero-image {
+            flex-shrink: 0;
+        }
+
+        .hero-image img {
+            width: 500px;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-top: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 36px;
+            color: #333333;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .hero-content .subtitle {
+            font-size: 16px;
+            color: #999999;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: 700;
+            color: #F5C842;
+            margin-bottom: 30px;
+        }
+
+        .option-group {
+            margin-bottom: 24px;
+        }
+
+        .option-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: #333333;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .color-swatches {
+            display: flex;
+            gap: 12px;
+        }
+
+        .color-swatch {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: border-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.1);
+        }
+
+        .color-swatch.active {
+            border-color: #F5C842;
+            box-shadow: 0 0 0 2px #F5C842;
+        }
+
+        .color-swatch.gray {
+            background-color: #A0A0A0;
+        }
+
+        .color-swatch.oatmeal {
+            background-color: #D4C5A9;
+        }
+
+        .color-swatch.charcoal {
+            background-color: #4A4A4A;
+        }
+
+        .size-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .size-btn {
+            padding: 10px 20px;
+            border: 2px solid #E0E0E0;
+            background: #FFFFFF;
+            color: #6B6B6B;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .size-btn:hover,
+        .size-btn.active {
+            border-color: #F5C842;
+            color: #333333;
+            background-color: #FFF9E6;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        .btn-cart {
+            padding: 14px 36px;
+            background-color: #F5C842;
+            color: #FFFFFF;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-cart:hover {
+            background-color: #E0B530;
+            transform: translateY(-1px);
+        }
+
+        .btn-buy {
+            padding: 14px 36px;
+            background-color: transparent;
+            color: #6B6B6B;
+            border: 2px solid #6B6B6B;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-buy:hover {
+            background-color: #6B6B6B;
+            color: #FFFFFF;
+        }
+
+        .hero-description {
+            font-size: 15px;
+            color: #888888;
+            line-height: 1.8;
+            border-top: 1px solid #F0F0F0;
+            padding-top: 20px;
+        }
+
+        /* Detailed Description Section */
+        .description-section {
+            background-color: #F8F8F8;
+            padding: 80px 60px;
+        }
+
+        .description-section .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .description-section h2 {
+            font-size: 30px;
+            color: #333333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .description-section .section-line {
+            width: 60px;
+            height: 3px;
+            background-color: #F5C842;
+            margin: 0 auto 30px;
+        }
+
+        .description-text {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            text-align: center;
+            font-size: 16px;
+            line-height: 1.9;
+            color: #6B6B6B;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background-color: #FFFFFF;
+            padding: 36px 24px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 16px;
+            background-color: #FFF9E6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .feature-card h4 {
+            font-size: 15px;
+            color: #333333;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #999999;
+            line-height: 1.6;
+        }
+
+        /* Model Gallery Section */
+        .gallery-section {
+            padding: 80px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-section h2 {
+            font-size: 30px;
+            color: #333333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .gallery-section .section-line {
+            width: 60px;
+            height: 3px;
+            background-color: #F5C842;
+            margin: 0 auto 50px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            justify-items: center;
+        }
+
+        .gallery-grid img {
+            width: 450px;
+            height: 550px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Customer Reviews Section */
+        .reviews-section {
+            padding: 80px 60px;
+            background-color: #FFFFFF;
+        }
+
+        .reviews-section .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            border-left: 4px solid #F5C842;
+            padding: 40px 48px;
+            background-color: #FAFAFA;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .review-stars {
+            margin-bottom: 16px;
+            font-size: 22px;
+            color: #F5C842;
+            letter-spacing: 4px;
+        }
+
+        .review-quote {
+            font-size: 18px;
+            color: #444444;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .review-quote::before {
+            content: '"';
+            font-size: 40px;
+            color: #F5C842;
+            font-family: Georgia, serif;
+            line-height: 0;
+            vertical-align: -12px;
+            margin-right: 4px;
+        }
+
+        .review-quote::after {
+            content: '"';
+            font-size: 40px;
+            color: #F5C842;
+            font-family: Georgia, serif;
+            line-height: 0;
+            vertical-align: -12px;
+            margin-left: 4px;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .review-author-name {
+            font-weight: 700;
+            color: #333333;
+            font-size: 15px;
+        }
+
+        .review-author-date {
+            color: #AAAAAA;
+            font-size: 13px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #333333;
+            color: #FFFFFF;
+            padding: 50px 60px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-brand .footer-logo {
+            font-family: 'Futura', 'Century Gothic', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #FFFFFF;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: #AAAAAA;
+            line-height: 1.7;
+            max-width: 300px;
+        }
+
+        .footer-links h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            color: #F5C842;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            text-decoration: none;
+            color: #AAAAAA;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links ul li a:hover {
+            color: #F5C842;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #444444;
+            text-align: center;
+            font-size: 13px;
+            color: #777777;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header/Navigation -->
+    <header class="header">
+        <div class="logo">阿绒源</div>
+        <nav class="nav">
+            <a href="#">首页</a>
+        </nav>
+    </header>
+
+    <!-- Hero/Product Section -->
+    <section class="hero">
+        <div class="hero-image">
+            <img src="source_images/220.jpg" width="500" height="600" alt="Flat-lay photograph of gray men's cashmere pants laid flat on a pure white background, showing the full length of the pants from waist to ankle. The pants feature a high-waist design with an elastic waistband, slim tapered legs, and a soft brushed cashmere texture with a subtle heather gray color. The fabric appears luxuriously soft with a fine knit weave pattern visible under natural lighting. No wrinkles or folds, perfectly arranged to showcase the premium quality material and tailored silhouette of the 阿绒源 brand men's cashmere leggings.">
+        </div>
+        <div class="hero-content">
+            <h1>阿绒源男士羊绒裤</h1>
+            <p class="subtitle">Luxury High-Waist Cashmere Leggings</p>
+            <div class="price">¥599</div>
+
+            <div class="option-group">
+                <label>Color</label>
+                <div class="color-swatches">
+                    <div class="color-swatch gray active" title="Gray"></div>
+                    <div class="color-swatch oatmeal" title="Oatmeal"></div>
+                    <div class="color-swatch charcoal" title="Charcoal"></div>
+                </div>
+            </div>
+
+            <div class="option-group">
+                <label>Size</label>
+                <div class="size-buttons">
+                    <button class="size-btn">M</button>
+                    <button class="size-btn active">L</button>
+                    <button class="size-btn">XL</button>
+                    <button class="size-btn">XXL</button>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-cart">Add to Cart</button>
+                <button class="btn-buy">Buy Now</button>
+            </div>
+
+            <p class="hero-description">
+                Experience unparalleled luxury with our high-waist cashmere pants, crafted from 100% premium cashmere for exceptional warmth and comfort. The slim-fit design ensures a sleek, non-bulky silhouette while the high-waist construction provides all-day comfort and support. Perfect for layering under trousers or wearing as standalone loungewear during the colder months.
+            </p>
+        </div>
+    </section>
+
+    <!-- Detailed Description Section -->
+    <section class="description-section">
+        <div class="container">
+            <h2>Product Details</h2>
+            <div class="section-line"></div>
+            <p class="description-text">
+                阿绒源男士羊绒裤采用100%顶级羊绒面料精心制作，融合奢华高腰设计与卓越的保暖性能。每条裤子都经过严格的品质把控，确保柔软细腻的触感与持久的耐穿性。高腰剪裁不仅提供舒适的腰部支撑，更能有效锁住体温，在寒冷冬季为您带来全方位的温暖呵护。修身版型设计摒弃了传统保暖裤的臃肿感，以贴合身形的剪裁展现优雅利落的线条，让您在保持温暖的同时不失时尚风度。无论是日常通勤、居家休闲还是户外运动，这款羊绒裤都是您冬季衣橱中不可或缺的精品之选。
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🐐</div>
+                    <h4>100% Pure Cashmere</h4>
+                    <p>Premium grade cashmere fibers for ultimate softness and luxury feel against the skin.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h4>High-Waist Comfort</h4>
+                    <p>Ergonomic high-waist design provides secure fit and all-day wearing comfort.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔥</div>
+                    <h4>Thermal Insulation</h4>
+                    <p>Natural cashmere fibers trap body heat efficiently for superior warmth retention.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👔</div>
+                    <h4>Slim Fit Design</h4>
+                    <p>Streamlined silhouette eliminates bulk while maintaining freedom of movement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Model Gallery Section -->
+    <section class="gallery-section">
+        <h2>Real-Life Showcase</h2>
+        <div class="section-line"></div>
+        <div class="gallery-grid">
+            <img src="assets/model_front.png" width="450" height="550" alt="Male model photographed from the front in a full-body standing pose, wearing gray high-waist cashmere pants paired with a fitted black sweater. The model stands upright with feet shoulder-width apart, hands relaxed at sides, showcasing the slim tapered fit of the cashmere pants from waist to ankle. The gray cashmere fabric displays a soft matte texture with subtle heather tones, conforming smoothly to the legs without any bunching or bulk. Clean white studio background with even diffused lighting highlights the premium quality of the cashmere material and the tailored high-waist construction.">
+            <img src="assets/model_side.png" width="450" height="550" alt="Male model captured in a side profile standing pose, wearing gray high-waist cashmere pants with a dark navy long-sleeve top. The side angle reveals the streamlined silhouette of the pants, emphasizing the slim non-bulky fit from the high waistband down through the tapered leg. The cashmere texture appears smooth and refined with a consistent gray heather color throughout. The model stands naturally with one foot slightly forward, demonstrating the comfortable range of motion provided by the stretch cashmere fabric. Professional studio lighting against a neutral light gray backdrop accentuates the fabric's soft luster and the pants' clean lines.">
+            <img src="assets/model_back.png" width="450" height="550" alt="Male model photographed from behind in a standing pose, wearing gray high-waist cashmere pants with a charcoal gray casual jacket. The back view showcases the seamless construction and smooth fit of the cashmere pants across the seat and thighs, with no visible sagging or excess fabric. The high waistband sits comfortably at the natural waistline, and the tapered legs maintain a clean line from knee to ankle. The gray cashmere material shows its fine knit texture and consistent color depth under studio lighting. The model stands relaxed with weight evenly distributed, demonstrating the pants' flattering rear profile and premium craftsmanship.">
+            <img src="assets/model_sitting.png" width="450" height="550" alt="Male model captured in a relaxed sitting pose on a minimalist wooden stool, wearing gray high-waist cashmere pants with a cream-colored knit sweater. The seated position demonstrates the pants' flexibility and comfort during movement, with the cashmere fabric stretching naturally at the knees and hips without losing its shape. The gray cashmere material maintains its soft matte appearance and heather texture even when compressed at the seated areas, showing excellent recovery and non-pilling quality. The high waistband remains securely in place during the seated position. Warm natural lighting in a lifestyle setting creates an inviting atmosphere that highlights the versatility and everyday luxury of the cashmere pants.">
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="reviews-section">
+        <div class="container">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-quote">这羊绒裤简直是冬天救星！极为舒适和温暖，贴身设计完美无瑕，一点也不臃肿。</p>
+                <div class="review-author">
+                    <span class="review-author-name">张先生</span>
+                    <span class="review-author-date">2024年1月15日</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">阿绒源</div>
+                <p>专注高端羊绒制品，以匠心工艺打造极致舒适的穿着体验。每一件产品都承载着对品质的执着追求与对美好生活的理解。</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">首页</a></li>
+                    <li><a href="#">产品中心</a></li>
+                    <li><a href="#">关于我们</a></li>
+                    <li><a href="#">联系方式</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Return Policy</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">service@arongyuan.com</a></li>
+                    <li><a href="#">400-888-9999</a></li>
+                    <li><a href="#">WeChat: ARongYuan</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 阿绒源 A Rong Yuan. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

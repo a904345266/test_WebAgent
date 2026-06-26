@@ -1,0 +1,241 @@
+{
+  "17": {
+    "index": 17,
+    "wca": 0,
+    "wca_raw": "ISSUES:\n- No screenshot was provided in your request. Please upload the image so I can properly evaluate the page's effectiveness.\nSCORE: 0\n\n",
+    "wdq": {
+      "average_score": null,
+      "sub_scores": null
+    },
+    "wdq_raw": "",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of red and white, with headings in a sans-serif font and body text in the font family sans.",
+          "passed": null,
+          "reason": "",
+          "raw": null
+        },
+        {
+          "instruction": "The header region prominently features the brand name 'Audio Ascent' along with navigation links such as Home, Audio Devices, Accessories, and Cables.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header contains a flexbox layout with the brand logo on the left and navigation links on the right.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "One of the product features listed is 'Universal Compatibility: Seamlessly connects with a wide range of devices.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 7.5,
+      "passed": 3,
+      "total": 4
+    },
+    "vcif": {
+      "score": 8,
+      "type": "background"
+    },
+    "vcif_raw": "ISSUES:\n- The symbol/design on the center of the wireless charging pad changes across the generated images (e.g., a plus sign, wireless waves, a triangle, concentric circles), failing the requirement for the prop to be \"identical\".\n\nSCORE: 4",
+    "ipq": {
+      "average_score": 6.666666666666667,
+      "per_image_scores": [
+        6,
+        8,
+        6
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "cable_braid_texture.png",
+        "raw": "ISSUES:\n- Connector pins are slightly asymmetrical.\n- Audio jack tip lacks precise geometry.\n- Minor blending errors in cable coils.\n- Background object symbol is off-center.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "cable_closeup_connector.png",
+        "raw": "ISSUES:\n- The tip of the audio jack is unnaturally pointed and conical, unlike standard connectors.\n- The black insulating rings on the gold plug are slightly uneven in thickness.\n- The symbol on the blurred background object (wireless charger) is slightly distorted and nonsensical.\n\nSCORE: 8",
+        "score": 8
+      },
+      {
+        "image": "cable_mmxc_splitter.png",
+        "raw": "ISSUES:\n- Gold connector pins have irregular, asymmetrical shapes.\n- Cable merging into the top splitter housing appears slightly unnatural.\n- Triangle logo on the splitter is slightly off-center.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "cable_with_clip.png",
+        "raw": "",
+        "score": null
+      }
+    ]
+  },
+  "10": {
+    "index": 10,
+    "wca": null,
+    "wca_raw": "ISSUES:\n- Broken image link for the \"Classic White\" option displays raw alt text.\n- Main product photo is awkwardly cropped and features a distracting background.\n- Missing aggregate review",
+    "wdq": {
+      "average_score": 4.8,
+      "sub_scores": [
+        6,
+        5,
+        4,
+        5,
+        4
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Main image awkwardly crops model's head.\n- Fourth color image is broken, showing raw alt text.\n- Broken image disrupts grid alignment.\n- Accent colors (red, yellow) lack cohesion.\n- Feature icons use inconsistent styles.\n\nSCORES: [6,5,4,5,4]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of gray white yellow and red with 'Roboto Slab' for headings and 'Noto Sans' for body text.",
+          "passed": null,
+          "reason": "",
+          "raw": null
+        },
+        {
+          "instruction": "The product image gallery highlights various color options of the T-shirt, including Midnight Black, Sky Blue, and Golden Mustard, displayed with descriptive text.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header has a shadow effect and uses a flex layout to arrange the logo, navigation, and search bar.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "\"LHHOMME Classic Comfort Tee\" is prominently displayed in the main product showcase.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 7.5,
+      "passed": 3,
+      "total": 4
+    },
+    "vcif": {
+      "score": null,
+      "type": "model"
+    },
+    "vcif_raw": "",
+    "ipq": {
+      "average_score": 6.5,
+      "per_image_scores": [
+        7,
+        6
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "showcase_black.png",
+        "raw": "",
+        "score": null
+      },
+      {
+        "image": "showcase_blue.png",
+        "raw": "ISSUES:\n- Unnatural blending and fabric folds where the hands enter the jeans pockets.\n- The lamp base on the left is asymmetrical and features strange, unrealistic details within the glass portion.\n- Messy and indistinct details around the jeans' zipper and waistband area, lacking a clear button.\n- The necklace pendant lacks detail, appearing as a simple black blob.\n\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "showcase_detail.png",
+        "raw": "",
+        "score": null
+      },
+      {
+        "image": "showcase_mustard.png",
+        "raw": "ISSUES:\n- Lighting on subject slightly inconsistent with background lamp.\n- Necklace chain appears slightly irregular.\n- Minor warping on the lamp base.\n- Skin texture is slightly overly smooth.\n\nSCORE: 6",
+        "score": 6
+      }
+    ]
+  },
+  "11": {
+    "index": 11,
+    "wca": null,
+    "wca_raw": "ISSUES:\n- Product photography background looks amateurish, reducing premium feel.\n- \"Size\" options are confusing; \"Pro Kit\" lacks bundle details.\n- Missing lifestyle images showing the",
+    "wdq": {
+      "average_score": 0.0,
+      "sub_scores": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- No screenshot was provided in your request. Please upload the image so I can evaluate the visual design quality.\n\nSCORES: [0,0,0,0,0]\n\n",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette includes light grey blue and dark navy with Montserrat used for body text and Playfair Display for headings.",
+          "passed": null,
+          "reason": "",
+          "raw": null
+        },
+        {
+          "instruction": "The customer testimonials section contains reviews from users like Jessica L., Samuel T., and Emily R. with star ratings and review dates.",
+          "passed": null,
+          "reason": "",
+          "raw": null
+        },
+        {
+          "instruction": "The header layout has a flexbox structure that arranges content in a column on smaller screens and a row on larger screens.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The product details section quotes the text \"$199.99\" as the product price.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 5.0,
+      "passed": 2,
+      "total": 4
+    },
+    "vcif": {
+      "score": 8,
+      "type": "background"
+    },
+    "vcif_raw": "ISSUES:\n- (none)\n\nSCORE: 4",
+    "ipq": {
+      "average_score": 6.666666666666667,
+      "per_image_scores": [
+        6,
+        8,
+        6
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "gallery_detail_view.png",
+        "raw": "ISSUES:\n- Mic cable loops into itself instead of the camera.\n- Mic shock mount structure is fused.\n- Text on mic switches is gibberish.\n- Lens hood is slightly warped.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "gallery_front_view.png",
+        "raw": "ISSUES:\n- Microphone shock mount structure is physically nonsensical, with plastic parts merging into each other.\n- Text on the lens (\"ZOOM\", focal length specs) is generic and logically inconsistent with the large, interchangeable-lens style camera body.\n- The left strap lug appears slightly malformed or incomplete compared to the right one.\n\nSCORE: 8",
+        "score": 8
+      },
+      {
+        "image": "gallery_side_view.png",
+        "raw": "",
+        "score": null
+      },
+      {
+        "image": "gallery_top_view.png",
+        "raw": "ISSUES:\n- Gibberish text on lens rim and top dials.\n- Microphone shock mount structure is merged and illogical.\n- Minor distortion on camera buttons and switches.\n\nSCORE: 6",
+        "score": 6
+      }
+    ]
+  }
+}

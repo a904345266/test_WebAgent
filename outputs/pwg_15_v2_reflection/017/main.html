@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Braided IEM Upgrade Cable | Audio Ascent</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: sans;
+    color: #222;
+    background: #fff;
+    line-height: 1.6;
+    padding-top: 70px;
+  }
+  h1, h2, h3, h4, .brand, .nav-link, .btn, .price {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: #8B0000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 70px;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  .brand {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 0;
+  }
+  .nav-link {
+    display: block;
+    padding: 10px 20px;
+    color: #fff;
+    text-decoration: none;
+    background: #C41E3A;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-left: 1px solid rgba(255,255,255,0.15);
+  }
+  .nav-link:hover {
+    background: #fff;
+    color: #C41E3A;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #2a2a2a 0%, #0a0a0a 100%);
+    color: #fff;
+    padding: 80px 20px 60px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+  }
+  .hero .subtitle {
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+  .price {
+    font-size: 2.5rem;
+    color: #C41E3A;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .hero-trust {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  .hero-trust .stars {
+    font-size: 1.3rem;
+    color: #FFB800;
+  }
+  .hero-trust .review-count {
+    font-size: 0.95rem;
+    color: #ccc;
+  }
+  .hero-trust .trust-badge {
+    font-size: 0.85rem;
+    color: #aaa;
+    border-left: 1px solid #555;
+    padding-left: 12px;
+  }
+  .hero-image {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    margin: 0 auto 40px;
+    display: block;
+  }
+  .hero-selectors {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    text-align: left;
+  }
+  .hero-selectors .selector-group {
+    margin-bottom: 20px;
+  }
+  .hero-selectors .selector-group h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: #ddd;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .hero-selectors .selector-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hero-selectors .selector-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 2px solid #555;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #ccc;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+  }
+  .hero-selectors .selector-options input[type="radio"] {
+    accent-color: #C41E3A;
+    width: 16px;
+    height: 16px;
+  }
+  .hero-selectors .selector-options label:hover {
+    border-color: #C41E3A;
+    color: #fff;
+  }
+  .hero-selectors .selector-options input[type="radio"]:checked + span {
+    color: #C41E3A;
+  }
+  .cta-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 15px 40px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+  }
+  .btn-red {
+    background: #C41E3A;
+    color: #fff;
+  }
+  .btn-red:hover {
+    background: #8B0000;
+  }
+  .btn-white {
+    background: #fff;
+    color: #C41E3A;
+    border: 2px solid #C41E3A;
+  }
+  .btn-white:hover {
+    background: #C41E3A;
+    color: #fff;
+  }
+
+  /* GALLERY */
+  .gallery {
+    padding: 80px 20px;
+    background: #f5f5f5;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    color: #222;
+    margin-bottom: 50px;
+    font-weight: 700;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .gallery-item {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+  .gallery-item img {
+    width: 100%;
+    max-width: 500px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  .gallery-item .caption {
+    margin-top: 15px;
+    font-size: 1rem;
+    color: #555;
+    font-weight: 600;
+  }
+
+  /* DESCRIPTION */
+  .description {
+    padding: 80px 20px;
+    background: #fff;
+    color: #222;
+  }
+  .description-content {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .description h2 {
+    font-size: 2rem;
+    color: #C41E3A;
+    margin-bottom: 20px;
+  }
+  .description p {
+    font-size: 1.05rem;
+    margin-bottom: 18px;
+    color: #444;
+  }
+  .description .highlights {
+    list-style: none;
+    margin: 25px 0;
+    padding: 0;
+  }
+  .description .highlights li {
+    padding: 10px 0 10px 30px;
+    position: relative;
+    font-size: 1rem;
+    color: #444;
+    border-bottom: 1px solid #eee;
+  }
+  .description .highlights li:last-child {
+    border-bottom: none;
+  }
+  .description .highlights li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #C41E3A;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  /* FEATURES */
+  .features {
+    padding: 80px 20px;
+    background: #C41E3A;
+    color: #fff;
+  }
+  .features .section-title {
+    color: #fff;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .feature-card {
+    background: #fff;
+    border: none;
+    padding: 30px 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+  }
+  .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+  .feature-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    color: #C41E3A;
+  }
+  .feature-card p {
+    font-size: 0.95rem;
+    color: #555;
+  }
+
+  /* SELECTORS (standalone section kept for reference but hidden since moved to hero) */
+  .selectors {
+    padding: 80px 20px;
+    background: #fff;
+  }
+  .selectors-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .selector-group {
+    margin-bottom: 35px;
+  }
+  .selector-group h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: #222;
+  }
+  .selector-options {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .selector-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+  .selector-options input[type="radio"] {
+    accent-color: #C41E3A;
+    width: 18px;
+    height: 18px;
+  }
+  .selector-options label:hover {
+    border-color: #C41E3A;
+  }
+  .selector-options input[type="radio"]:checked + span {
+    color: #C41E3A;
+  }
+
+  /* REVIEWS */
+  .reviews {
+    padding: 80px 20px;
+    background: #f5f5f5;
+  }
+  .average-rating {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .average-rating .score {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #C41E3A;
+  }
+  .average-rating .stars {
+    font-size: 1.5rem;
+    color: #FFB800;
+    margin: 5px 0;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .review-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  }
+  .review-card .reviewer {
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 5px;
+  }
+  .review-card .review-stars {
+    color: #FFB800;
+    margin-bottom: 10px;
+  }
+  .review-card .review-text {
+    color: #555;
+    font-size: 0.95rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 50px 20px 20px;
+  }
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 30px;
+  }
+  .footer-content h4 {
+    color: #C41E3A;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+  }
+  .footer-content a {
+    color: #ccc;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    transition: color 0.2s;
+  }
+  .footer-content a:hover {
+    color: #C41E3A;
+  }
+  .footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    color: #888;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 700px) {
+    header { padding: 0 15px; }
+    .brand { font-size: 1.2rem; }
+    .nav-link { padding: 8px 12px; font-size: 0.85rem; }
+    .hero h1 { font-size: 2rem; }
+    .gallery-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Audio Ascent</div>
+  <nav>
+    <ul>
+      <li><a href="#" class="nav-link">Home</a></li>
+      <li><a href="#" class="nav-link">Audio Devices</a></li>
+      <li><a href="#" class="nav-link">Accessories</a></li>
+      <li><a href="#" class="nav-link">Cables</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Premium Braided IEM Upgrade Cable</h1>
+  <p class="subtitle">2-Pin to 3.5mm | High-Fidelity Audio</p>
+  <div class="price">$49.99</div>
+  <div class="hero-trust">
+    <span class="stars">★★★★★</span>
+    <span class="review-count">4.8 / 5 (247 reviews)</span>
+    <span class="trust-badge">Free Shipping</span>
+    <span class="trust-badge">30-Day Returns</span>
+  </div>
+  <img class="hero-image" src="source_images/17.jpg" alt="A premium braided IEM upgrade cable elegantly coiled in a loose circular loop on a dark gray brushed metal desktop surface, with a matte black wireless charging pad positioned to the left of the cable. The cable features a tightly woven black and silver braided sheath with a subtle metallic luster, terminating in a polished gold-plated 3.5mm stereo jack on one end and two translucent 2-pin IEM connectors on the other. Soft directional lighting from above highlights the texture of the braid and the reflective highlights on the metal connectors, while the brushed metal desktop shows fine horizontal grain lines and the charging pad displays a smooth matte finish with a small LED indicator.">
+  <div class="hero-selectors">
+    <div class="selector-group">
+      <h3>Color</h3>
+      <div class="selector-options">
+        <label><input type="radio" name="color" value="black" checked><span>Black</span></label>
+        <label><input type="radio" name="color" value="silver"><span>Silver</span></label>
+        <label><input type="radio" name="color" value="red"><span>Red</span></label>
+      </div>
+    </div>
+    <div class="selector-group">
+      <h3>Length</h3>
+      <div class="selector-options">
+        <label><input type="radio" name="length" value="1.2"><span>1.2m</span></label>
+        <label><input type="radio" name="length" value="1.5" checked><span>1.5m</span></label>
+        <label><input type="radio" name="length" value="2"><span>2m</span></label>
+      </div>
+    </div>
+  </div>
+  <div class="cta-group">
+    <button class="btn btn-red">Add to Cart</button>
+    <button class="btn btn-white">Buy Now</button>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2 class="section-title">Product Gallery</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="assets/cable_connector_35mm.png" alt="Extreme close-up macro shot of a gold-plated 3.5mm stereo jack connector lying diagonally on a dark gray brushed metal desktop, with a black wireless charging pad visible in the soft-focus background to the left. The connector features a polished cylindrical gold tip with three distinct black insulation rings separating the left, right, and ground channels, a knurled metallic strain relief boot, and the beginning of the black-and-silver braided cable sheath extending from the rear. Warm lighting produces bright specular highlights on the gold plating, revealing fine machining marks and a mirror-like reflective finish against the matte brushed metal surface.">
+      <p class="caption">Gold-Plated 3.5mm Connector</p>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/cable_2pin_connector.png" alt="Close-up top-down view of the two 2-pin IEM connector ends of the braided upgrade cable, arranged side by side on a dark gray brushed metal desktop with a black wireless charging pad softly blurred to the left. Each connector is a small translucent smoked-black housing with two precision gold-plated pins protruding from the tip, surrounded by a flexible clear strain-relief sleeve that transitions into the black-and-silver braided cable. The metallic pins catch the light, and the brushed metal desktop shows fine horizontal striations beneath the connectors, emphasizing the compact, precision-engineered build of the IEM termination.">
+      <p class="caption">2-Pin IEM Connector Ends</p>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/cable_clip_detail.png" alt="Detailed close-up of the ergonomic cable clip accessory attached to the braided IEM upgrade cable, resting on a dark gray brushed metal desktop with a black wireless charging pad visible in the background to the left. The clip is a small matte black plastic slider with a rounded spring-loaded jaw that grips the cable securely, featuring a subtle matte finish and a small metal pivot pin. The braided cable passes through the clip, showing the tight black-and-silver weave pattern, and the brushed metal desktop reflects soft overhead lighting with visible horizontal grain texture.">
+      <p class="caption">Ergonomic Cable Clip Detail</p>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/cable_braid_texture.png" alt="Macro close-up of the braided cable texture, filling most of the frame with the tightly woven black and silver metallic threads forming a diagonal herringbone pattern. The image is taken at a shallow angle on a dark gray brushed metal desktop, with a black wireless charging pad softly out of focus to the left edge. The individual fibers of the braid are sharply defined, showing the interlaced weave structure, subtle sheen from the metallic silver strands contrasting with the matte black threads, and fine shadows within the weave that reveal the three-dimensional depth of the braiding against the brushed metal background.">
+      <p class="caption">Braided Cable Texture Close-Up</p>
+    </div>
+  </div>
+</section>
+
+<section class="description">
+  <div class="description-content">
+    <h2>Engineered for Audiophiles</h2>
+    <p>The Audio Ascent Premium Braided IEM Upgrade Cable is meticulously crafted for listeners who demand uncompromising sound quality and lasting durability. Featuring a high-purity oxygen-free copper core wrapped in a luxurious double-braided sheath, this cable delivers pristine signal transmission with minimal interference and microphonic noise.</p>
+    <ul class="highlights">
+      <li>High-purity oxygen-free copper core for pristine signal transmission</li>
+      <li>Gold-plated 3.5mm connector resists corrosion and ensures superior conductivity</li>
+      <li>Precision-machined 2-pin IEM connectors for a secure, snug fit</li>
+      <li>Reinforced strain reliefs at all termination points</li>
+      <li>Included ergonomic cable clip for comfortable extended listening</li>
+      <li>Double-braided sheath eliminates tangles and microphonic noise</li>
+    </ul>
+    <p>Experience noticeably improved clarity, tighter bass response, and a wider soundstage. Whether you're commuting, working out, or enjoying critical listening at home, this cable elevates your audio experience to new heights.</p>
+  </div>
+</section>
+
+<section class="features">
+  <h2 class="section-title">Key Features</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <h3>Universal Compatibility</h3>
+      <p>Seamlessly connects with a wide range of devices.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Premium Braided Design</h3>
+      <p>Tangle-free, durable construction</p>
+    </div>
+    <div class="feature-card">
+      <h3>Gold-Plated 3.5mm Connector</h3>
+      <p>Superior conductivity</p>
+    </div>
+    <div class="feature-card">
+      <h3>Ergonomic Cable Clip</h3>
+      <p>Secure fit for active use</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <h2 class="section-title">Customer Reviews</h2>
+  <div class="average-rating">
+    <div class="score">4.8 / 5</div>
+    <div class="stars">★★★★★</div>
+    <p>Based on 247 reviews</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="reviewer">Marcus L.</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The build quality is outstanding. The braiding feels premium and the sound improvement over the stock cable is immediately noticeable. Highly recommend!"</p>
+    </div>
+    <div class="review-card">
+      <div class="reviewer">Sophia R.</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Finally a cable that doesn't tangle. The gold connectors feel solid and the clip is a great bonus for workouts. Worth every penny."</p>
+    </div>
+    <div class="review-card">
+      <div class="reviewer">Daniel K.</div>
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"Great cable with excellent clarity and detail retrieval. The only minor issue is that I wish it came in more color options, but the black looks sleek."</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div>
+      <h4>Audio Ascent</h4>
+      <p>Elevating your listening experience with premium audio accessories crafted for discerning audiophiles.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="#">Audio Devices</a>
+      <a href="#">Accessories</a>
+      <a href="#">Cables</a>
+      <a href="#">New Arrivals</a>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <a href="#">Contact Us</a>
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+      <a href="#">YouTube</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Audio Ascent. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>

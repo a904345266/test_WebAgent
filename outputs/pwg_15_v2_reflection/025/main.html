@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Delight Egg Pancake Biscuits</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --yellow: #F5C518;
+            --black: #1A1A1A;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--black);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Header / Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--black);
+            z-index: 1000;
+            border-bottom: 3px solid var(--yellow);
+        }
+
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .navbar-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .navbar-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .navbar-links a {
+            font-family: 'Lato', sans-serif;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .navbar-links a:hover {
+            color: var(--yellow);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--white);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 73px;
+            padding: 60px 24px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            min-height: calc(100vh - 73px);
+        }
+
+        .hero-image-col {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-col img {
+            width: 100%;
+            max-width: 560px;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .hero-details-col {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--black);
+            line-height: 1.2;
+        }
+
+        .hero-price {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--yellow);
+            font-family: 'Lato', sans-serif;
+        }
+
+        .hero-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .stars {
+            color: var(--yellow);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+
+        .hero-description {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.05rem;
+            color: #444;
+            line-height: 1.7;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            width: fit-content;
+        }
+
+        .qty-btn {
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: #f5f5f5;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            color: var(--black);
+        }
+
+        .qty-btn:hover {
+            background: var(--yellow);
+        }
+
+        .qty-number {
+            width: 56px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-left: 2px solid #ddd;
+            border-right: 2px solid #ddd;
+            background: var(--white);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+            flex: 1;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .btn-add-cart {
+            background: var(--yellow);
+            color: var(--black);
+        }
+
+        .btn-buy-now {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* Image Gallery Section */
+        .gallery-section {
+            padding: 80px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+            color: var(--black);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--yellow);
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 12px;
+            border: 3px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--yellow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Product Description Section */
+        .description-section {
+            background: var(--white);
+            padding: 80px 24px;
+        }
+
+        .description-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .description-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 48px;
+        }
+
+        .features-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1.05rem;
+            color: #333;
+        }
+
+        .check-icon {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            background: var(--yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 900;
+            color: var(--black);
+        }
+
+        .description-text {
+            font-size: 1.05rem;
+            color: #444;
+            line-height: 1.8;
+        }
+
+        .description-text p {
+            margin-bottom: 16px;
+        }
+
+        /* Features / Highlights Section */
+        .highlights-section {
+            background: var(--yellow);
+            padding: 80px 24px;
+        }
+
+        .highlights-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .highlights-section .section-title {
+            color: var(--black);
+        }
+
+        .highlights-section .section-title::after {
+            background: var(--black);
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .highlight-card {
+            background: rgba(255,255,255,0.15);
+            border-radius: 16px;
+            padding: 40px 28px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .highlight-icon {
+            width: 72px;
+            height: 72px;
+            background: var(--black);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .highlight-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--white);
+        }
+
+        .highlight-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .highlight-card p {
+            font-family: 'Lato', sans-serif;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background: var(--white);
+            padding: 80px 24px;
+        }
+
+        .reviews-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 48px;
+        }
+
+        .review-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+        }
+
+        .review-stars {
+            color: var(--yellow);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        .review-text {
+            font-size: 0.98rem;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            font-style: italic;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            color: var(--black);
+            font-size: 0.95rem;
+        }
+
+        .reviewer-badge {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--black);
+            color: var(--white);
+            border-top: 3px solid var(--yellow);
+            padding: 60px 24px 30px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--yellow);
+        }
+
+        .footer-col p {
+            font-family: 'Lato', sans-serif;
+            font-size: 0.93rem;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.7;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            font-family: 'Lato', sans-serif;
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            font-size: 0.93rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--yellow);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero {
+                gap: 40px;
+                padding: 40px 24px;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .highlights-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .navbar-logo {
+                font-size: 1rem;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                min-height: auto;
+                padding: 32px 20px;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .gallery-item img {
+                height: 200px;
+            }
+
+            .description-grid {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            .highlights-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.5rem;
+            }
+
+            .hero-price {
+                font-size: 1.8rem;
+            }
+
+            .gallery-item img {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="#" class="navbar-logo">Golden Delight Egg Pancake Biscuits</a>
+            <ul class="navbar-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-image-col">
+            <img src="source_images/25.jpg" alt="A close-up overhead photograph of Golden Delight Egg Pancake Biscuits arranged on a rustic wooden surface, showcasing their perfectly round golden-brown crispy exterior with visible black sesame seeds sprinkled on top, warm ambient lighting highlighting the flaky layered texture and rich egg-yolk color of each biscuit">
+        </div>
+        <div class="hero-details-col">
+            <h1 class="hero-title">Golden Delight Egg Pancake Biscuits</h1>
+            <div class="hero-price">$12.99</div>
+            <div class="hero-rating">
+                <span class="stars">★★★★★</span>
+                <span>4.8 / 5 &nbsp;·&nbsp; 234 reviews</span>
+            </div>
+            <p class="hero-description">
+                Indulge in the irresistible crunch of our handcrafted egg pancake biscuits — golden, flaky, and generously sprinkled with aromatic black sesame seeds. Made with premium ingredients for a snack that's as satisfying as it is beautiful.
+            </p>
+            <div class="quantity-selector">
+                <button class="qty-btn" aria-label="Decrease quantity">−</button>
+                <div class="qty-number">1</div>
+                <button class="qty-btn" aria-label="Increase quantity">+</button>
+            </div>
+            <div class="hero-buttons">
+                <button class="btn btn-add-cart">Add to Cart</button>
+                <button class="btn btn-buy-now">Buy Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery Section -->
+    <section class="gallery-section">
+        <h2 class="section-title">Product Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="assets/rotate_1.png" alt="A top-down angled photograph of a single Golden Delight Egg Pancake Biscuit resting on a clean white marble surface, revealing its intricate golden-brown crispy layers, glistening egg-wash glaze, and evenly distributed black sesame seeds across the domed top, with soft natural lighting creating gentle shadows">
+            </div>
+            <div class="gallery-item">
+                <img src="assets/rotate_2.png" alt="A side-angle close-up shot of multiple Golden Delight Egg Pancake Biscuits stacked in an artisan ceramic bowl, showing their uniform round shape, deep golden crust with caramelized edges, visible flaky pastry layers on the sides, and a generous coating of toasted black sesame seeds under warm studio lighting">
+            </div>
+            <div class="gallery-item">
+                <img src="assets/rotate_3.png" alt="A dramatic 45-degree overhead view of Golden Delight Egg Pancake Biscuits artfully arranged on a dark slate board, highlighting the contrast between their vibrant golden-yellow color and the dark background, with visible texture details of the crispy bubbled surface and scattered black sesame seeds catching the light">
+            </div>
+            <div class="gallery-item">
+                <img src="assets/rotate_4.png" alt="A lifestyle photograph of a Golden Delight Egg Pancake Biscuit being held between fingers against a blurred café background, showcasing its perfect palm-sized round shape, the satisfying crunch texture visible through its cracked golden surface, and the signature black sesame seed topping illuminated by soft window light">
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Description Section -->
+    <section class="description-section">
+        <div class="description-inner">
+            <h2 class="section-title">About This Product</h2>
+            <div class="description-grid">
+                <div class="features-col">
+                    <ul class="features-list">
+                        <li>
+                            <span class="check-icon">✓</span>
+                            Crispy golden texture
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            Rich egg flavor
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            Sprinkled with black sesame seeds
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            Perfect snack for any occasion
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            No artificial preservatives
+                        </li>
+                    </ul>
+                </div>
+                <div class="desc-text-col">
+                    <div class="description-text">
+                        <p>
+                            Our Golden Delight Egg Pancake Biscuits are a celebration of traditional baking artistry meets modern snacking convenience. Each biscuit is meticulously crafted using a time-honored recipe that combines farm-fresh eggs, premium wheat flour, and a touch of natural sweetness to create an unforgettable taste experience.
+                        </p>
+                        <p>
+                            The signature golden-brown crust is achieved through a careful double-baking process that locks in flavor while creating an irresistibly crispy exterior. Inside, delicate flaky layers reveal a tender, melt-in-your-mouth center that pairs perfectly with the nutty aroma of hand-toasted black sesame seeds.
+                        </p>
+                        <p>
+                            Whether you're enjoying them with your morning coffee, packing them for an afternoon picnic, or sharing them at a gathering, these biscuits deliver consistent quality and satisfaction in every bite. Free from artificial preservatives and made with only the finest natural ingredients.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / Highlights Section -->
+    <section class="highlights-section">
+        <div class="highlights-inner">
+            <h2 class="section-title">Why Choose Golden Delight</h2>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                        </svg>
+                    </div>
+                    <h3>Premium Ingredients</h3>
+                    <p>Sourced from trusted local farms, our eggs, flour, and sesame seeds meet the highest quality standards for exceptional flavor.</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 5h10v2h2V3c0-1.1-.9-2-2-2H7c-1.1 0-2 .9-2 2v4h2V5zm8.41 11.59L20 12l-4.59-4.59L14 8.83 17.17 12 14 15.17l1.41 1.42zM10 15.17L6.83 12 10 8.83 8.59 7.41 4 12l4.59 4.59L10 15.17zM17 19H7v-2H5v4c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-4h-2v2z"/>
+                        </svg>
+                    </div>
+                    <h3>Handcrafted Quality</h3>
+                    <p>Each batch is carefully prepared by skilled artisans who bring decades of baking expertise to every single biscuit we produce.</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <h3>Perfectly Crispy</h3>
+                    <p>Our proprietary double-bake technique ensures every biscuit achieves the ideal balance of crispy exterior and tender, flaky interior.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+        <div class="reviews-inner">
+            <h2 class="section-title">Customer Reviews</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Absolutely the best egg biscuits I've ever tasted! The crispy texture combined with the rich egg flavor and those toasted sesame seeds is pure perfection. I ordered three boxes for my office and they were gone in a day!"</p>
+                    <div class="reviewer-name">Sarah M.</div>
+                    <div class="reviewer-badge">Verified Buyer</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"These are my go-to snack now. The quality is outstanding — you can really taste the difference that premium ingredients make. Perfectly golden, never greasy, and the black sesame adds such a wonderful nutty touch."</p>
+                    <div class="reviewer-name">James L.</div>
+                    <div class="reviewer-badge">Verified Buyer</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★☆</div>
+                    <p class="review-text">"Bought these as a gift for my parents and they absolutely loved them. The packaging is beautiful and the biscuits themselves are artisan quality. Will definitely be ordering again for the holidays. Highly recommend!"</p>
+                    <div class="reviewer-name">Emily C.</div>
+                    <div class="reviewer-badge">Verified Buyer</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>About</h4>
+                <p>Golden Delight Egg Pancake Biscuits are handcrafted with love using traditional recipes and the finest natural ingredients. We believe every snack should be a moment of joy.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>
+                    📍 123 Baker Street, Foodville, FL 32801<br><br>
+                    📞 (555) 123-4567<br><br>
+                    ✉️ hello@goldendelight.com<br><br>
+                    🕐 Mon–Fri: 9AM – 6PM
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 Golden Delight Egg Pancake Biscuits. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

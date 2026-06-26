@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classic Checkered Blazer - LATTERLLUGAN</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700&family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans', sans-serif;
+    color: #2C3E50;
+    background: #FFFFFF;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 { font-family: 'Roboto Slab', serif; color: #2C3E50; }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* Header */
+  header {
+    background: #2C3E50;
+    color: #FFFFFF;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Roboto Slab', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+  }
+  nav a {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+  nav a:hover { opacity: 0.7; }
+
+  /* Product Overview */
+  .product-overview {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+  .gallery .main-image {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border: 1px solid #F8F9FA;
+    background: #F8F9FA;
+  }
+  .thumbnails {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    max-width: 500px;
+  }
+  .thumbnails img {
+    width: 100px;
+    height: 120px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+    background: #F8F9FA;
+  }
+  .thumbnails img:hover,
+  .thumbnails img.active { border-color: #2C3E50; }
+
+  .details .brand {
+    font-variant: small-caps;
+    letter-spacing: 3px;
+    font-size: 13px;
+    color: #34495E;
+    margin-bottom: 8px;
+  }
+  .details h1 {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .price {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2C3E50;
+    margin-bottom: 10px;
+  }
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #34495E;
+  }
+  .stars { color: #f5a623; letter-spacing: 2px; }
+  .description {
+    color: #34495E;
+    margin-bottom: 24px;
+    font-size: 15px;
+  }
+  .option-group { margin-bottom: 18px; }
+  .option-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .options { display: flex; gap: 10px; flex-wrap: wrap; }
+  .options button {
+    padding: 8px 16px;
+    border: 1px solid #34495E;
+    background: #FFFFFF;
+    color: #2C3E50;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+  .options button:hover,
+  .options button.selected {
+    background: #2C3E50;
+    color: #FFFFFF;
+  }
+  .quantity {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #34495E;
+  }
+  .quantity button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    cursor: pointer;
+    color: #2C3E50;
+  }
+  .quantity input {
+    width: 50px;
+    height: 36px;
+    border: none;
+    text-align: center;
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .btn {
+    flex: 1;
+    padding: 14px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 2px solid #2C3E50;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: #2C3E50;
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: #34495E; }
+  .btn-secondary {
+    background: #FFFFFF;
+    color: #2C3E50;
+  }
+  .btn-secondary:hover { background: #F8F9FA; }
+
+  .features {
+    list-style: none;
+    border-top: 1px solid #F8F9FA;
+    padding-top: 20px;
+    margin-top: 20px;
+  }
+  .features li {
+    padding: 6px 0;
+    font-size: 14px;
+    color: #34495E;
+    position: relative;
+    padding-left: 20px;
+  }
+  .features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #2C3E50;
+    font-weight: 700;
+  }
+
+  /* Tabs */
+  .tabs-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 30px;
+  }
+  .tabs-header {
+    display: flex;
+    background: #2C3E50;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 16px 20px;
+    background: #2C3E50;
+    color: #FFFFFF;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .tab-btn:hover { background: #34495E; }
+  .tab-btn.active { background: #34495E; border-bottom: 3px solid #FFFFFF; }
+  .tab-content {
+    background: #FFFFFF;
+    padding: 30px;
+    border: 1px solid #F8F9FA;
+    border-top: none;
+    display: none;
+  }
+  .tab-content.active { display: block; }
+  .tab-content h3 { margin-bottom: 12px; font-size: 20px; }
+  .tab-content p, .tab-content li { color: #34495E; font-size: 14px; margin-bottom: 8px; }
+  .tab-content ul { padding-left: 20px; }
+
+  /* Reviews */
+  .reviews-section {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 30px;
+  }
+  .reviews-section > h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+  }
+  .reviews-summary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 40px;
+    padding: 24px;
+    background: #F8F9FA;
+    border-radius: 4px;
+    flex-wrap: wrap;
+  }
+  .summary-score {
+    text-align: center;
+  }
+  .summary-score .big {
+    font-size: 48px;
+    font-weight: 700;
+    font-family: 'Roboto Slab', serif;
+  }
+  .summary-score .stars { font-size: 20px; }
+  .breakdown { flex: 1; max-width: 300px; }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 0;
+    font-size: 13px;
+  }
+  .bar-row span:first-child { width: 30px; }
+  .bar {
+    flex: 1;
+    height: 6px;
+    background: #FFFFFF;
+    border: 1px solid #34495E;
+  }
+  .bar-fill {
+    height: 100%;
+    background: #2C3E50;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .review-card {
+    border: 1px solid #F8F9FA;
+    padding: 24px;
+    background: #FFFFFF;
+  }
+  .review-card .stars { color: #f5a623; margin-bottom: 10px; }
+  .review-card .meta {
+    font-size: 13px;
+    color: #34495E;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .review-card .meta strong { color: #2C3E50; }
+  .review-card p { font-size: 14px; color: #34495E; }
+
+  /* Footer */
+  footer {
+    background: #2C3E50;
+    color: #FFFFFF;
+    padding: 50px 30px 20px;
+    margin-top: 80px;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 30px;
+  }
+  .footer-grid h4 {
+    color: #FFFFFF;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+  .footer-grid p, .footer-grid a {
+    color: #F8F9FA;
+    font-size: 13px;
+    opacity: 0.85;
+  }
+  .footer-grid ul { list-style: none; }
+  .footer-grid li { margin-bottom: 8px; }
+  .footer-grid a:hover { opacity: 1; }
+  .socials { display: flex; gap: 12px; margin-top: 12px; }
+  .socials a {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+  .copyright {
+    max-width: 1200px;
+    margin: 0 auto;
+    border-top: 1px solid #34495E;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.7;
+  }
+
+  @media (max-width: 900px) {
+    .product-overview { grid-template-columns: 1fr; gap: 30px; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    header { padding: 14px 20px; }
+    nav ul { gap: 16px; }
+    nav a { font-size: 12px; }
+  }
+  @media (max-width: 500px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .thumbnails img { width: 70px; height: 90px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LATTERLLUGAN</div>
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="product-overview">
+  <div class="gallery">
+    <img id="mainImage" class="main-image"
+         src="source_images/132.jpg"
+         alt="Front view of a classic black and white houndstooth checkered blazer with notched lapels, single black button closure, two flap pockets at the hips, structured shoulders, and a tailored fit, displayed flat against a white background showing the full garment from collar to hem">
+    <div class="thumbnails">
+      <img class="thumb active" src="assets/model_front.png"
+           alt="Front-facing full-length view of a female model wearing the black and white checkered blazer over a crisp white shirt and dark trousers, standing upright with arms relaxed at her sides in a bright minimalist studio, showcasing the blazer's symmetrical lapels, single-button closure, and tailored silhouette from collar to hem">
+      <img class="thumb" src="assets/model_side.png"
+           alt="Side profile view of a female model wearing the checkered blazer, captured mid-stride with one arm slightly bent, highlighting the structured shoulder line, tapered waist, and clean drape of the wool-blend fabric against a soft neutral studio backdrop">
+      <img class="thumb" src="assets/model_back.png"
+           alt="Rear view of a female model wearing the checkered blazer, showing the back seam construction, single center vent, and smooth shoulder yoke, with her hands lightly clasped behind her back, photographed against a plain light gray studio background">
+      <img class="thumb" src="assets/model_casual.png"
+           alt="Casual three-quarter angle shot of a female model wearing the checkered blazer unbuttoned over a simple tee and denim, one hand tucked into her pocket, captured in a sunlit urban street setting with soft bokeh in the background, conveying an effortless weekend look">
+    </div>
+  </div>
+
+  <div class="details">
+    <div class="brand">LATTERLLUGAN</div>
+    <h1>Classic Checkered Blazer</h1>
+    <div class="price">$189.00</div>
+    <div class="rating">
+      <span class="stars">★★★★★</span>
+      <span>4.8 / 5 &nbsp;·&nbsp; 127 reviews</span>
+    </div>
+    <p class="description">
+      Elevate your wardrobe with our Classic Checkered Blazer, expertly tailored from a premium wool-blend fabric that drapes beautifully and holds its shape all day. Featuring timeless notched lapels, a single-button closure, and a modern tailored fit, this versatile piece transitions effortlessly from boardroom meetings to evening dinners. The structured shoulders and refined hip pockets deliver a polished silhouette, while the fully lined interior ensures comfortable wear across every season.
+    </p>
+
+    <div class="option-group">
+      <label>Color</label>
+      <div class="options" data-group="color">
+        <button class="selected">Black &amp; White Check</button>
+        <button>Navy Check</button>
+        <button>Gray Check</button>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <label>Size</label>
+      <div class="options" data-group="size">
+        <button>XS</button>
+        <button>S</button>
+        <button class="selected">M</button>
+        <button>L</button>
+        <button>XL</button>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <label>Quantity</label>
+      <div class="quantity">
+        <button onclick="changeQty(-1)">−</button>
+        <input type="text" id="qty" value="1" readonly>
+        <button onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-secondary">Buy Now</button>
+    </div>
+
+    <ul class="features">
+      <li>Premium wool blend</li>
+      <li>Single-button closure</li>
+      <li>Notched lapel</li>
+      <li>Fully lined</li>
+      <li>Dry clean only</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tabs-section">
+  <div class="tabs-header">
+    <button class="tab-btn active" data-tab="desc">Description</button>
+    <button class="tab-btn" data-tab="spec">Specifications</button>
+    <button class="tab-btn" data-tab="ship">Shipping &amp; Returns</button>
+  </div>
+  <div class="tab-content active" id="desc">
+    <h3>About This Blazer</h3>
+    <p>The Classic Checkered Blazer is a modern reinterpretation of a timeless silhouette. Crafted from a luxurious wool-blend fabric, it offers the perfect balance of structure and comfort. The subtle check pattern adds visual interest without overwhelming your look, making it an ideal layering piece for any occasion.</p>
+    <p>Whether paired with tailored trousers for a formal event or dressed down with denim for a smart-casual outing, this blazer delivers versatility and refinement in equal measure.</p>
+  </div>
+  <div class="tab-content" id="spec">
+    <h3>Specifications</h3>
+    <ul>
+      <li>Material: 70% Wool, 25% Polyester, 5% Elastane</li>
+      <li>Lining: 100% Viscose</li>
+      <li>Closure: Single-button</li>
+      <li>Lapels: Notched</li>
+      <li>Pockets: Two flap hip pockets, one chest welt pocket</li>
+      <li>Vent: Single center back vent</li>
+      <li>Care: Dry clean only</li>
+      <li>Origin: Imported</li>
+    </ul>
+  </div>
+  <div class="tab-content" id="ship">
+    <h3>Shipping &amp; Returns</h3>
+    <p><strong>Shipping:</strong> Free standard shipping on orders over $100. Express delivery available at checkout. Orders typically ship within 1–2 business days.</p>
+    <p><strong>Returns:</strong> We offer a 30-day return policy on all unworn items with original tags attached. Return shipping is complimentary within the continental United States.</p>
+  </div>
+</section>
+
+<section class="reviews-section">
+  <h2>What Our Customers Say</h2>
+
+  <div class="reviews-summary">
+    <div class="summary-score">
+      <div class="big">4.8</div>
+      <div class="stars">★★★★★</div>
+      <div style="font-size:13px; color:#34495E; margin-top:6px;">127 reviews</div>
+    </div>
+    <div class="breakdown">
+      <div class="bar-row"><span>5★</span><div class="bar"><div class="bar-fill" style="width:82%"></div></div></div>
+      <div class="bar-row"><span>4★</span><div class="bar"><div class="bar-fill" style="width:12%"></div></div></div>
+      <div class="bar-row"><span>3★</span><div class="bar"><div class="bar-fill" style="width:4%"></div></div></div>
+      <div class="bar-row"><span>2★</span><div class="bar"><div class="bar-fill" style="width:1%"></div></div></div>
+      <div class="bar-row"><span>1★</span><div class="bar"><div class="bar-fill" style="width:1%"></div></div></div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="meta"><strong>Emily R.</strong><span>March 12, 2025</span></div>
+      <p>Absolutely stunning blazer. The fit is impeccable and the fabric feels luxurious. I've received so many compliments already — it's become my go-to piece for work and dinners out.</p>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="meta"><strong>Michael T.</strong><span>February 28, 2025</span></div>
+      <p>Excellent quality for the price. The checkered pattern is subtle and sophisticated, and the tailoring is sharp. True to size — I ordered my usual M and it fits perfectly.</p>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <div class="meta"><strong>Sarah K.</strong><span>February 15, 2025</span></div>
+      <p>Beautiful blazer with a classic look. The wool blend is warm without being bulky. Only reason for 4 stars is that I wish it came in more color options, but the black &amp; white check is timeless.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>LATTERLLUGAN</h4>
+      <p>Crafting timeless, modern essentials for the contemporary wardrobe. Quality, fit, and style — in every stitch.</p>
+      <div class="socials">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="Twitter">t</a>
+        <a href="#" aria-label="Pinterest">p</a>
+      </div>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Blazers</a></li>
+        <li><a href="#">Outerwear</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Size Guide</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Sustainability</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">© 2025 LATTERLLUGAN. All rights reserved.</div>
+</footer>
+
+<script>
+  // Thumbnail swap
+  const mainImage = document.getElementById('mainImage');
+  const thumbs = document.querySelectorAll('.thumb');
+  thumbs.forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      mainImage.src = thumb.src;
+      mainImage.alt = thumb.alt;
+      thumbs.forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+    });
+  });
+
+  // Tab switching
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabContents.forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(target).classList.add('active');
+    });
+  });
+
+  // Option selection
+  document.querySelectorAll('.options').forEach(group => {
+    group.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      });
+    });
+  });
+
+  // Quantity
+  function changeQty(delta) {
+    const input = document.getElementById('qty');
+    let val = parseInt(input.value) + delta;
+    if (val < 1) val = 1;
+    input.value = val;
+  }
+</script>
+
+</body>
+</html>

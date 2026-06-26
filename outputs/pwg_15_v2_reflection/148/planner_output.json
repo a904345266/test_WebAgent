@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for 'MODERN STYLES' brand showcasing relaxed-fit drawstring denim jeans. The page uses a coral gray (#B8736A / #C48B7F) and white color palette. Typography: 'Didot Decor' for headings, 'Source Sans Pro' for body text (imported from Google Fonts).\n\nPage structure:\n1. **Header/Nav**: Top navigation bar with brand name 'MODERN STYLES' in Didot Decor, coral gray text on white background. Minimal nav links: Shop, About, Contact.\n\n2. **Hero Product Section**: Two-column layout. Left column shows the main product image (path: source_images/148.jpg, width: 500px, height: 600px) — a flat-lay of medium-wash blue denim jogger jeans with elastic waistband and drawstring. Right column contains: product title 'Relaxed Drawstring Denim Joggers', price '$89.00', star rating (4.5/5), short description, color selector (3 swatches: Medium Wash, Dark Indigo, Light Blue), size selector (S, M, L, XL, XXL as buttons), quantity selector, 'Add to Cart' button (coral gray background, white text) and 'Buy Now' button (white background, coral gray border). Include a small features list: 'Premium Cotton Denim', 'Elastic Waistband', 'Relaxed Tapered Fit'.\n\n3. **Model Showcase Gallery**: A section titled 'Styled on You' with a 2x2 grid of 4 model images, each showing a real-life male model wearing the jeans:\n   - Image 1 (path: assets/model_front.png, width: 400px, height: 500px): front-facing full-body pose\n   - Image 2 (path: assets/model_side.png, width: 400px, height: 500px): side profile pose\n   - Image 3 (path: assets/model_back.png, width: 400px, height: 500px): back view pose\n   - Image 4 (path: assets/model_casual.png, width: 400px, height: 500px): casual seated/leaning pose\n   Each image has a detailed alt attribute.\n\n4. **Product Details Section**: Tabs or accordion with 'Description', 'Features', 'Care Instructions'. Detailed product description text about the denim quality, fit, and styling suggestions.\n\n5. **Reviews Section**: Customer reviews with star ratings, reviewer names, dates, and review text. Show 3 sample reviews. Include an 'Write a Review' CTA button.\n\n6. **Footer**: Three-column layout on coral gray background with white text. Column 1: Brand info with 'MODERN STYLES' logo text and short brand description. Column 2: Quick Links (Shop All, New Arrivals, About Us, Contact, FAQ). Column 3: Subscription form with email input and 'Subscribe' button. Bottom bar with '&copy; 2023 MODERN STYLES. All rights reserved.' centered.\n\nTotal of exactly 5 <img> tags on the page. No other images. All styling inline or in a <style> block. Responsive design with flexbox/grid."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/model_front.png",
+            "context": {
+                "section": "Model Showcase Gallery",
+                "role": "product demonstration",
+                "page_style": "modern minimal, coral gray and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "natural, warm neutral with coral gray accents",
+                "composition": "full-body centered shot, clean white background",
+                "lighting": "soft studio lighting, even illumination"
+            },
+            "prompt": "A photorealistic fashion photograph of a young adult male model standing front-facing in a full-body pose, wearing medium-wash blue denim jogger jeans with an elastic drawstring waistband and tapered legs. The jeans have a relaxed fit with subtle fading and a small printed label on the left thigh. The model wears a simple white crew-neck t-shirt tucked in slightly. He has a confident relaxed stance with hands in his pockets. Clean white studio background. Professional fashion photography style with soft even lighting. The denim texture, stitching details, and drawstring are clearly visible.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_side.png",
+            "context": {
+                "section": "Model Showcase Gallery",
+                "role": "product demonstration",
+                "page_style": "modern minimal, coral gray and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "natural, warm neutral with coral gray accents",
+                "composition": "full-body side profile, clean white background",
+                "lighting": "soft studio lighting, even illumination"
+            },
+            "prompt": "A photorealistic fashion photograph of a young adult male model in a full-body side profile pose, wearing medium-wash blue denim jogger jeans with an elastic drawstring waistband and tapered legs. The jeans show the side seam detail, pocket shape, and relaxed tapered silhouette from the side angle. The model wears a simple white crew-neck t-shirt. He stands with one foot slightly forward, showing the jeans' drape and fit from the side. Clean white studio background. Professional fashion photography with soft even lighting. The denim texture and stitching are clearly visible.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_back.png",
+            "context": {
+                "section": "Model Showcase Gallery",
+                "role": "product demonstration",
+                "page_style": "modern minimal, coral gray and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "natural, warm neutral with coral gray accents",
+                "composition": "full-body back view, clean white background",
+                "lighting": "soft studio lighting, even illumination"
+            },
+            "prompt": "A photorealistic fashion photograph of a young adult male model in a full-body back view pose, wearing medium-wash blue denim jogger jeans with an elastic drawstring waistband and tapered legs. The back of the jeans shows the yoke stitching, back pocket details, and how the fabric drapes from behind. The drawstring ends are visible at the back waistband. The model wears a simple white crew-neck t-shirt. He stands upright with a relaxed posture. Clean white studio background. Professional fashion photography with soft even lighting. The denim texture and construction details are clearly visible.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_casual.png",
+            "context": {
+                "section": "Model Showcase Gallery",
+                "role": "product demonstration",
+                "page_style": "modern minimal, coral gray and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "natural, warm neutral with coral gray accents",
+                "composition": "three-quarter body shot, casual seated pose, clean white background",
+                "lighting": "soft studio lighting, even illumination"
+            },
+            "prompt": "A photorealistic fashion photograph of a young adult male model in a casual seated pose, sitting on a simple white stool or cube, wearing medium-wash blue denim jogger jeans with an elastic drawstring waistband and tapered legs. The jeans bunch naturally at the ankles showing the elastic cuff detail. The model wears a simple white crew-neck t-shirt and white sneakers. He leans slightly forward with one arm resting on his knee, looking toward the camera with a relaxed confident expression. His face is clearly visible. Clean white studio background. Professional fashion photography with soft even lighting. The denim texture, relaxed fit, and casual styling are clearly showcased.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/148.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Each image features a real-life model, showing his face and wearing these jeans, posing in different positions to showcase it. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette consists of coral gray and white with Source Sans Pro used for body text and Didot Decor for headings The footer contains sections for brand information quick links and a subscription form for updates The quoted text 'MODERN STYLES' appears in the header as the brand name The footer includes the quoted text '&copy; 2023 MODERN STYLES. All rights reserved.' Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

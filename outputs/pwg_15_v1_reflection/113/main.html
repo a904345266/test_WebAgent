@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibrant Visions: Premium Assorted Safety Pins - 100 Piece Set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Roboto', sans-serif;
+    color: #1a2744;
+    background: #ffffff;
+    line-height: 1.6;
+    padding-top: 70px;
+  }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: #1a2744; }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(26, 39, 68, 0.15);
+    z-index: 1000;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1a2744;
+    letter-spacing: 0.5px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Roboto', sans-serif;
+    color: #1a2744;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #e8772e; }
+  .cart-icon {
+    font-size: 1.3rem;
+    color: #1a2744;
+    cursor: pointer;
+    position: relative;
+  }
+  .cart-icon::after {
+    content: '2';
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: #e8772e;
+    color: white;
+    font-size: 0.7rem;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Roboto', sans-serif;
+  }
+
+  /* Hero / Main Product */
+  .product-section {
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .product-image img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(26, 39, 68, 0.15);
+  }
+  .product-info h1 {
+    font-size: 2.5rem;
+    color: #1a2744;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .price {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #e8772e;
+    margin-bottom: 12px;
+  }
+  .stars {
+    color: #e8772e;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+  .stars .count {
+    color: #1a2744;
+    font-size: 0.9rem;
+    margin-left: 8px;
+    letter-spacing: 0;
+  }
+  .description {
+    font-family: 'Roboto', sans-serif;
+    color: #1a2744;
+    font-size: 1rem;
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+  .option-group { margin-bottom: 22px; }
+  .option-label {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #1a2744;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .color-swatches { display: flex; gap: 12px; }
+  .swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #1a2744;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .swatch:hover { transform: scale(1.1); }
+  .swatch.active { box-shadow: 0 0 0 2px #e8772e; }
+  .swatch-red { background: #c8342f; }
+  .swatch-orange { background: #e8772e; }
+  .swatch-blue { background: #3a6ea5; }
+  .swatch-white { background: #f5f5f5; }
+  .swatch-gray { background: #7a7a7a; }
+
+  .size-options, .quantity-options { display: flex; gap: 10px; }
+  .size-btn, .qty-btn {
+    padding: 10px 18px;
+    border: 1px solid #1a2744;
+    background: #ffffff;
+    color: #1a2744;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .size-btn:hover, .qty-btn:hover, .size-btn.active, .qty-btn.active {
+    background: #1a2744;
+    color: #ffffff;
+  }
+
+  .buttons { display: flex; gap: 14px; margin-top: 30px; }
+  .btn {
+    flex: 1;
+    padding: 16px 24px;
+    border: none;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+  .btn-cart { background: #e8772e; color: #ffffff; }
+  .btn-buy { background: #1a2744; color: #ffffff; }
+
+  /* Features */
+  .features-section {
+    background: #f9f7f3;
+    padding: 80px 40px;
+  }
+  .features-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .feature-card {
+    background: #1a2744;
+    color: #ffffff;
+    padding: 40px 30px;
+    border-radius: 8px;
+    border-top: 4px solid #e8772e;
+    text-align: center;
+    transition: transform 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-5px); }
+  .feature-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .feature-card h3 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+  .feature-card p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* Gallery */
+  .gallery-section {
+    padding: 80px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    color: #1a2744;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+  }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(26, 39, 68, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay span {
+    color: #e8772e;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Reviews */
+  .reviews-section {
+    background: #1a2744;
+    padding: 80px 40px;
+    color: #ffffff;
+  }
+  .reviews-section .section-title { color: #ffffff; }
+  .review-card {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.05);
+    padding: 40px;
+    border-radius: 8px;
+    border-left: 4px solid #e8772e;
+    text-align: center;
+  }
+  .review-stars {
+    color: #e8772e;
+    font-size: 1.5rem;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+  }
+  .review-text {
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    color: #ffffff;
+  }
+  .review-author {
+    color: #e8772e;
+    font-weight: 500;
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+  .verified-badge {
+    display: inline-block;
+    background: #e8772e;
+    color: #ffffff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Footer */
+  footer {
+    background: #1a2744;
+    color: #ffffff;
+    padding: 60px 40px 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer-col h4 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e8772e;
+    padding-bottom: 8px;
+    display: inline-block;
+  }
+  .footer-col p, .footer-col a {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: #e8772e; }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 1023px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .product-section { grid-template-columns: 1fr; gap: 30px; padding: 0 20px; }
+    .product-image img { max-width: 100%; }
+    .features-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    nav { padding: 14px 20px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 0.85rem; }
+    .product-info h1 { font-size: 2rem; }
+    .buttons { flex-direction: column; }
+  }
+  @media (max-width: 767px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Vibrant Visions</div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Shop</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="cart-icon">🛒</div>
+</nav>
+
+<section class="product-section">
+  <div class="product-image">
+    <img src="source_images/113.jpg" alt="Five clear plastic cases of colorful safety pins arranged side by side on a neutral background. From left to right: a case containing red safety pins with metallic silver bodies and red plastic heads, a case with bright orange safety pins, a case with deep blue safety pins, a case with classic white safety pins, and a case with gray safety pins. Each transparent case shows the pins neatly lined up with their clasp mechanisms visible, displaying vibrant saturated colors against the clear packaging.">
+  </div>
+  <div class="product-info">
+    <h1>Vibrant Visions: Premium Assorted Safety Pins - 100 Piece Set</h1>
+    <div class="price">$24.99</div>
+    <div class="stars">★★★★★ <span class="count">(128 reviews)</span></div>
+    <p class="description">Elevate your crafting, sewing, and everyday projects with our Premium Assorted Safety Pins. This thoughtfully curated 100-piece set features five vibrant colors — red, orange, blue, white, and gray — each housed in its own clear, reusable plastic case. Crafted from high-quality rust-resistant metal with smooth, easy-open clasps, these pins glide effortlessly through fabric without snagging. Perfect for quilting, tailoring, scrapbooking, jewelry making, and organizing. Durable, dependable, and beautifully colorful — a must-have for every creative toolkit.</p>
+
+    <div class="option-group">
+      <div class="option-label">Color</div>
+      <div class="color-swatches">
+        <div class="swatch swatch-red active" title="Red"></div>
+        <div class="swatch swatch-orange" title="Orange"></div>
+        <div class="swatch swatch-blue" title="Blue"></div>
+        <div class="swatch swatch-white" title="White"></div>
+        <div class="swatch swatch-gray" title="Gray"></div>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <div class="option-label">Size</div>
+      <div class="size-options">
+        <button class="size-btn">Small</button>
+        <button class="size-btn active">Medium</button>
+        <button class="size-btn">Large</button>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <div class="option-label">Quantity</div>
+      <div class="quantity-options">
+        <button class="qty-btn">1</button>
+        <button class="qty-btn active">2</button>
+        <button class="qty-btn">3</button>
+        <button class="qty-btn">4</button>
+        <button class="qty-btn">5</button>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-cart">Add to Cart</button>
+      <button class="btn btn-buy">Buy Now</button>
+    </div>
+  </div>
+</section>
+
+<section class="features-section">
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🛡️</span>
+      <h3>Rust-Resistant</h3>
+      <p>Premium nickel-plated metal construction ensures long-lasting durability without rust or corrosion, even with frequent use.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">✨</span>
+      <h3>Easy-Open Clasp</h3>
+      <p>Smooth, spring-loaded clasps open effortlessly with one hand, making pinning quick, safe, and frustration-free.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🎨</span>
+      <h3>Vibrant Colors</h3>
+      <p>Five bold, saturated colors — red, orange, blue, white, and gray — add a pop of personality to every project.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <h2 class="section-title">Product Showcase</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="assets/showcase_overhead.png" alt="Overhead flat-lay photograph of all five clear plastic safety pin cases arranged in a neat horizontal row across a textured sage green craft paper background. The cases contain red, orange, blue, white, and gray safety pins respectively, their vibrant colors contrasting beautifully against the muted green surface. A rustic natural jute twine loop curls decoratively in the upper left corner, adding an artisanal handcrafted feel to the composition. Soft natural lighting highlights the clarity of the plastic packaging and the metallic sheen of the pins inside.">
+      <div class="gallery-overlay"><span>Quick View</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/showcase_red_orange.png" alt="Close-up overhead shot of two clear plastic safety pin cases positioned side by side on a textured sage green craft paper surface. The left case holds bright cherry-red safety pins with glossy plastic heads and silver metal bodies, while the right case contains vivid tangerine-orange safety pins. A rustic jute twine loop is artfully placed in the upper left corner, complementing the warm color palette. Natural lighting accentuates the transparency of the cases and the saturated hues of the pins within.">
+      <div class="gallery-overlay"><span>Quick View</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/showcase_blue_white.png" alt="Close-up overhead photograph of two clear plastic safety pin cases arranged horizontally on a textured sage green craft paper background. The left case displays deep cobalt-blue safety pins with crisp metallic bodies, while the right case showcases classic ivory-white safety pins with clean, minimalist styling. A natural jute twine loop decorates the upper left corner, adding warmth and texture to the cool-toned composition. Soft, even lighting reveals the clarity of the plastic and the subtle sheen of the metal pins.">
+      <div class="gallery-overlay"><span>Quick View</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/showcase_single_case.png" alt="Artistic overhead photograph featuring a single clear plastic safety pin case filled with colorful safety pins, placed on a textured sage green craft paper surface. Several individual safety pins in red, orange, blue, white, and gray are spread artfully around the case in a casual, scattered arrangement, as if just opened and ready for use. A rustic jute twine loop sits in the upper left corner, tying the composition together with a handcrafted aesthetic. Natural light catches the metallic glint of the scattered pins against the soft green backdrop.">
+      <div class="gallery-overlay"><span>Quick View</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews-section">
+  <h2 class="section-title">What Our Customers Say</h2>
+  <div class="review-card">
+    <div class="review-stars">★★★★★</div>
+    <p class="review-text">"These safety pins are absolutely amazing! The colors are so vibrant and the quality is outstanding. I use them for all my crafting projects and they never rust or bend. Highly recommend!"</p>
+    <div class="review-author">— Jessica L.</div>
+    <span class="verified-badge">Verified Buyer</span>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>About</h4>
+      <p>Vibrant Visions is dedicated to bringing color, quality, and creativity to your everyday crafting and sewing essentials. Every product is thoughtfully curated to inspire your next project.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">Home</a>
+      <a href="#">Shop</a>
+      <a href="#">About Us</a>
+      <a href="#">Contact</a>
+      <a href="#">Shipping & Returns</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📧 hello@vibrantvisions.com</p>
+      <p>📞 (555) 123-4567</p>
+      <p>📍 123 Craft Lane, Portland, OR</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Vibrant Visions. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>

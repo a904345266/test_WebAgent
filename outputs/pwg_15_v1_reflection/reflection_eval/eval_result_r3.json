@@ -1,0 +1,235 @@
+{
+  "10": {
+    "index": 10,
+    "wca": 5,
+    "wca_raw": "ISSUES:\n- Broken image for white shirt displays raw prompt text.\n- Hero product image is awkwardly cropped.\n- Missing size guide link.\n- Sparse review section lacks aggregate totals.\n\nSCORE: 5",
+    "wdq": {
+      "average_score": 4.8,
+      "sub_scores": [
+        6,
+        5,
+        4,
+        5,
+        4
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Main product image cropped awkwardly.\n- Broken image in color options grid.\n- Accent colors lack cohesion.\n- Broken image alt text breaks grid alignment.\n\nSCORES: [6,5,4,5,4]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of gray white yellow and red with 'Roboto Slab' for headings and 'Noto Sans' for body text.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The product image gallery highlights various color options of the T-shirt, including Midnight Black, Sky Blue, and Golden Mustard, displayed with descriptive text.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header has a shadow effect and uses a flex layout to arrange the logo, navigation, and search bar.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "\"LHHOMME Classic Comfort Tee\" is prominently displayed in the main product showcase.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": null,
+      "type": "model"
+    },
+    "vcif_raw": "I need you to upload or attach the images you want me to evaluate. Your request mentioned a source product photo and subsequent AI-generated images, but no image files were included in your prompt. \n\nOnce you provide the images, I will review them against your global instruction and output the exact ISSUES and SCORE format you requested.\n\n",
+    "ipq": {
+      "average_score": 7.0,
+      "per_image_scores": [
+        6,
+        7,
+        8
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "showcase_black.png",
+        "raw": "ISSUES:\n- Inconsistent lighting direction between subject and lamp.\n- Lamp base is warped and fringe lacks detail.\n- Necklace chain details are fused.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "showcase_blue.png",
+        "raw": "ISSUES:\n- Lighting mismatch between the brightly lit subject and the warm, moody background environment.\n- Distorted and uneven fringe on the lampshade.\n- Unnatural interaction where hands enter the pockets, lacking realistic anatomical definition and fabric tension.\n- Blurry and indistinct details on the necklace chain and pendant.\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "showcase_detail.png",
+        "raw": "",
+        "score": null
+      },
+      {
+        "image": "showcase_mustard.png",
+        "raw": "ISSUES:\n- Distorted and nonsensical details on the glass base of the lamp.\n- The necklace chain appears uneven and slightly jagged.\n- Unnatural fabric folds and tension where the hands are placed in the pockets.\nSCORE: 8",
+        "score": 8
+      }
+    ]
+  },
+  "11": {
+    "index": 11,
+    "wca": null,
+    "wca_raw": "",
+    "wdq": {
+      "average_score": null,
+      "sub_scores": null
+    },
+    "wdq_raw": "Final Output Generation** (Proceed to generate response).\nISSUES:\n- Product photography setting appears casual and amateurish for e-commerce.\n- \"About the Product\"",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette includes light grey blue and dark navy with Montserrat used for body text and Playfair Display for headings.",
+          "passed": null,
+          "reason": "",
+          "raw": null
+        },
+        {
+          "instruction": "The customer testimonials section contains reviews from users like Jessica L., Samuel T., and Emily R. with star ratings and review dates.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header layout has a flexbox structure that arranges content in a column on smaller screens and a row on larger screens.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The product details section quotes the text \"$199.99\" as the product price.",
+          "passed": true,
+          "reason": "The HTML code includes a `div` with the class `price` containing the exact text \"$199.99\" within the product details (`hero-info`) section.",
+          "raw": "REASON: The HTML code includes a `div` with the class `price` containing the exact text \"$199.99\" wi"
+        }
+      ],
+      "score": 7.5,
+      "passed": 3,
+      "total": 4
+    },
+    "vcif": {
+      "score": 8,
+      "type": "background"
+    },
+    "vcif_raw": "ISSUES:\n- (none)\n\nSCORE: 4",
+    "ipq": {
+      "average_score": 6.0,
+      "per_image_scores": [
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "gallery_detail_view.png",
+        "raw": "ISSUES:\n- Nonsensical text on the lens rim.\n- Microphone shock mount structure is physically illogical.\n- Audio cable disappears into the camera body without a port.\n- Minor melting on top dials and strap ring.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "gallery_front_view.png",
+        "raw": "ISSUES:\n- Minor text alignment issues on lens and viewfinder.\n- Right-side cable loops aimlessly behind the body.\n- Microphone shock mount has fused, illogical geometry.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "gallery_side_view.png",
+        "raw": "ISSUES:\n- Cable plugs directly into closed port cover.\n- Microphone switches are malformed.\n- Minor text smudging on lens.\n- Hot shoe mount details are fused.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "gallery_top_view.png",
+        "raw": "ISSUES:\n- Gibberish text on lens and camera dials.\n- Microphone cable disappears without connecting to a port.\n- Microphone shock mount structure is distorted.\n- Minor text blurring on microphone switches.\n\nSCORE: 6",
+        "score": 6
+      }
+    ]
+  },
+  "17": {
+    "index": 17,
+    "wca": null,
+    "wca_raw": "",
+    "wdq": {
+      "average_score": null,
+      "sub_scores": null
+    },
+    "wdq_raw": "",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of red and white, with headings in a sans-serif font and body text in the font family sans.",
+          "passed": null,
+          "reason": "",
+          "raw": null
+        },
+        {
+          "instruction": "The header region prominently features the brand name 'Audio Ascent' along with navigation links such as Home, Audio Devices, Accessories, and Cables.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header contains a flexbox layout with the brand logo on the left and navigation links on the right.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "One of the product features listed is 'Universal Compatibility: Seamlessly connects with a wide range of devices.",
+          "passed": null,
+          "reason": "",
+          "raw": null
+        }
+      ],
+      "score": 5.0,
+      "passed": 2,
+      "total": 4
+    },
+    "vcif": {
+      "score": 0,
+      "type": "background"
+    },
+    "vcif_raw": "ISSUES:\n- No images were provided for evaluation.\nSCORE: 0\n\n",
+    "ipq": {
+      "average_score": 6.0,
+      "per_image_scores": [
+        6
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "cable_braid_texture.png",
+        "raw": "ISSUES:\n- Cable braiding merges into itself in several spots.\n- Overall cable path and splitter placement are physically illogical.\n- Small connector pins are slightly uneven in thickness.\n- Background object",
+        "score": null
+      },
+      {
+        "image": "cable_closeup_connector.png",
+        "raw": "",
+        "score": null
+      },
+      {
+        "image": "cable_mmxc_splitter.png",
+        "raw": "ISSUES:\n- Gold pins in small connectors are slightly asymmetrical.\n- Main audio jack tip is misshapen.\n- Insulator rings on the jack are uneven.\n- Connector logos are",
+        "score": null
+      },
+      {
+        "image": "cable_with_clip.png",
+        "raw": "ISSUES:\n- Cable braiding merges unnaturally near the splitter.\n- Background object logo is off-center.\n- Top right connector pins are slightly asymmetrical.\n\nSCORE: 6",
+        "score": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for a bamboo bird/cricket cage. The page uses a sienna brown (#A0522D) and beige (#F5F5DC) color palette with 'Playfair Display' for headings and 'Open Sans' for body text (imported from Google Fonts).\n\n**Header:** Fixed top navigation bar with the brand name 'CRICKET HAVEN' in large Playfair Display serif font, centered, with a subtle sienna brown underline accent. Navigation links: Shop, About, Reviews, Contact.\n\n**Hero Section:** Two-column layout. Left column: product title 'Artisan Bamboo Cricket Cage', price '$89.99', star rating (4.8/5, 127 reviews), color selector (Natural Bamboo / Dark Walnut), size selector (Small / Medium / Large), quantity selector, 'Add to Cart' button (sienna brown background, white text) and 'Buy Now' button (beige background, sienna border). Right column: main product image (path: source_images/100.jpg, width: 100%, height: 500px) with thumbnail gallery below showing 4 additional angles.\n\n**Product Description Section:** Full-width section with beige background. Detailed description of the handcrafted bamboo cage, its figure-8/peanut shape, golden brass hook, vertical bamboo slats, and craftsmanship.\n\n**Features Section:** Grid of 4 feature cards with icons - 'Handcrafted Bamboo', 'Brass Hardware', 'Ventilated Design', 'Easy to Clean'. Each card has a sienna brown icon and description.\n\n**Image Gallery Section:** Two-column grid layout showcasing the product from multiple angles. Each cell contains an image and a short description below it:\n- Left column top: (path: assets/cage_angle_45.png, width: 100%, height: 400px) with description 'Front-right angle showing the elegant curve'\n- Left column bottom: (path: assets/cage_angle_135.png, width: 100%, height: 400px) with description 'Rear-right perspective highlighting craftsmanship'\n- Right column top: (path: assets/cage_angle_90.png, width: 100%, height: 400px) with description 'Side profile revealing the dual-chamber design'\n- Right column bottom: (path: assets/cage_angle_180.png, width: 100%, height: 400px) with description 'Back view showing symmetrical bamboo construction'\n\n**Customer Testimonials Section:** Beige background section with 3 testimonial cards in a row. Each card has a user avatar placeholder, name, star rating, and review text highlighting satisfaction with the product quality, craftsmanship, and cricket care.\n\n**Footer:** Sienna brown background with brand name, links, and copyright.\n\nEvery <img> tag MUST have an exceptionally detailed alt attribute describing the product's appearance, texture, color, angle, and context. Exactly 5 img tags total."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/cage_angle_45.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - front-right rotational angle",
+                "page_style": "modern minimal e-commerce with sienna brown and beige palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm natural bamboo tones with neutral gray background",
+                "composition": "centered object, three-quarter view from front-right at 45 degrees",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A photorealistic product photograph of a handcrafted bamboo cricket cage rotated 45 degrees to the right from the front view. The cage has a figure-8 or peanut shape with two connected oval chambers. It features light natural bamboo color with visible wood grain texture, vertical bamboo slats forming the walls, a flat bamboo top with a small golden brass flower-shaped fitting and a curved brass hook at the center top. The cage sits on a neutral medium-gray background with soft studio lighting. The angle shows the front-right perspective, revealing the depth and curvature of the dual-chamber design. The bamboo has a warm honey-beige tone with natural wood texture visible on the slats and base.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/cage_angle_90.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - side rotational angle",
+                "page_style": "modern minimal e-commerce with sienna brown and beige palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm natural bamboo tones with neutral gray background",
+                "composition": "centered object, pure side profile at 90 degrees",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A photorealistic product photograph of a handcrafted bamboo cricket cage shown from a pure side profile at 90 degrees rotation. The cage has a figure-8 or peanut shape with two connected oval chambers, but from the side it appears as a single rounded oval form. It features light natural bamboo color with visible wood grain texture, vertical bamboo slats forming the walls, a flat bamboo top with a small golden brass flower-shaped fitting and a curved brass hook visible at the top center. The cage sits on a neutral medium-gray background with soft studio lighting. The side view reveals the depth of the dual-chamber design and the even spacing of the vertical bamboo slats. The bamboo has a warm honey-beige tone.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/cage_angle_135.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - back-right rotational angle",
+                "page_style": "modern minimal e-commerce with sienna brown and beige palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm natural bamboo tones with neutral gray background",
+                "composition": "centered object, three-quarter view from back-right at 135 degrees",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A photorealistic product photograph of a handcrafted bamboo cricket cage rotated 135 degrees from the front (back-right angle). The cage has a figure-8 or peanut shape with two connected oval chambers. It features light natural bamboo color with visible wood grain texture, vertical bamboo slats forming the walls, a flat bamboo top with a small golden brass flower-shaped fitting and a curved brass hook at the center top. The cage sits on a neutral medium-gray background with soft studio lighting. The back-right angle shows the rear curvature of the dual-chamber design, with the brass hook now appearing from behind. The bamboo has a warm honey-beige tone with natural wood texture.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/cage_angle_180.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - back rotational angle",
+                "page_style": "modern minimal e-commerce with sienna brown and beige palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm natural bamboo tones with neutral gray background",
+                "composition": "centered object, pure back view at 180 degrees",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A photorealistic product photograph of a handcrafted bamboo cricket cage shown from the pure back view at 180 degrees rotation. The cage has a figure-8 or peanut shape with two connected oval chambers, appearing symmetrical and identical to the front but viewed from behind. It features light natural bamboo color with visible wood grain texture, vertical bamboo slats forming the walls, a flat bamboo top with a small golden brass flower-shaped fitting and a curved brass hook at the center top (now seen from behind). The cage sits on a neutral medium-gray background with soft studio lighting. The back view shows the perfectly symmetrical bamboo construction with evenly spaced vertical slats. The bamboo has a warm honey-beige tone.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/100.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. A series of images creating a uniform rotational view of the product on its vertical axis, smoothly turning 180 degrees from front to back. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage consists of sienna brown and beige, with 'Playfair Display' used for headings and 'Open Sans' for body text. The customer testimonials section presents reviews from users, highlighting their satisfaction and experiences with the product. The image gallery features a grid layout with images and descriptions arranged in a two-column format for easy viewing. The header includes the quoted text \"CRICKET HAVEN\" as the brand name. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

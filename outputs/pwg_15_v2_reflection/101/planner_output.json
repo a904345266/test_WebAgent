@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product showcase page for a children's clothing set (black & white gingham ruffle-sleeve top with white ruffled shorts). The page uses a pink, purple, and gray color palette. Fonts: 'Source Sans Pro' for body text, 'Playfair Display' for headings.\n\n**Header:** Fixed top navigation bar with a logo on the left ('LITTLE BLOOM' in Playfair Display), center navigation links (New Arrivals, Dresses, Tops, Bottoms, Sale), and right side with a search bar and icons for account, wishlist, and cart. Background: soft white with subtle pink accent underline on active links.\n\n**Hero/Promotional Banner:** Full-width banner with gradient background (pink to purple), displaying 'Save 33% today!' in large Playfair Display text, with a 'Shop Now' CTA button.\n\n**Product Section (Two-column layout):**\n- Left column: Main product image gallery. The primary image is `source_images/101.jpg` (back view of child on sofa). Below it, a row of 4 thumbnail images: `assets/showcase_front.png` (front view), `assets/showcase_detail.png` (close-up detail of gingham pattern and ruffles), `assets/showcase_side.png` (side angle view), `assets/showcase_styled.png` (styled overhead shot). All images show the product on a light beige upholstered sofa with light-grained wooden frame, with a large vibrant green tropical plant in a natural wooden planter box to the left. Clicking thumbnails swaps the main image. Each `<img>` tag has an exceptionally detailed `alt` attribute.\n- Right column: Product title 'Gingham Ruffle Top & Shorts Set', price '$24.99' (original '$37.50' crossed out), 'Save 33% today!' badge in pink. Color selector (Black/White Gingham, Pink Gingham, Blue Gingham), size selector (2T, 3T, 4T, 5T, 6T), quantity selector, 'Add to Cart' button (purple gradient) and 'Buy Now' button (pink outline). Product description and features list (100% cotton, machine washable, ruffle details, tie-back closure).\n\n**Features Section:** Three icon cards (Free Shipping, Easy Returns, Quality Guarantee) in a row with purple/pink icons.\n\n**Reviews Section:** Star rating (4.8/5), review count, and 3 sample customer reviews with avatars.\n\n**Footer:** Grid layout with 4 responsive columns: About Us, Customer Service, Quick Links, Newsletter signup. Social media icons. Copyright text. Background: dark gray (#2d2d2d) with white text and pink/purple accents.\n\nTotal `<img>` tags: exactly 5 (1 source + 4 showcase). No other `<img>` tags permitted."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_front.png",
+            "context": {
+                "section": "product gallery thumbnail",
+                "role": "product showcase",
+                "page_style": "modern e-commerce, pink/purple/gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle photography",
+                "color_tone": "warm natural with soft pink undertones",
+                "composition": "centered full-body shot, eye-level angle",
+                "lighting": "soft natural daylight from the right"
+            },
+            "prompt": "A young girl standing in front of a light beige upholstered sofa with a light-grained wooden frame, facing the camera. She is wearing a black and white gingham checkered sleeveless top with ruffle cap sleeves and a tie-back detail, paired with white cotton ruffled shorts. To the left of the sofa is a large vibrant green tropical plant (bird of paradise or similar broad-leaf plant) in a natural light wooden planter box. The floor is light wood laminate. The background wall is clean white. Bright, soft natural lighting. The girl has her hair in a messy bun. She is wearing small black sandals.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_detail.png",
+            "context": {
+                "section": "product gallery thumbnail",
+                "role": "product detail close-up",
+                "page_style": "modern e-commerce, pink/purple/gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro/detail photography",
+                "color_tone": "warm natural with high contrast on fabric texture",
+                "composition": "cropped close-up, centered on garment details",
+                "lighting": "soft natural daylight, slightly directional"
+            },
+            "prompt": "A close-up detail shot of a children's black and white gingham checkered top with delicate ruffle cap sleeves, draped over the arm of a light beige upholstered sofa with a light-grained wooden frame. The fabric texture of the cotton gingham is clearly visible, showing the woven check pattern and the gathered ruffle stitching. In the background, slightly out of focus, is a large vibrant green tropical plant in a natural wooden planter box to the left. Soft natural lighting highlights the fabric texture and ruffle details.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_side.png",
+            "context": {
+                "section": "product gallery thumbnail",
+                "role": "product showcase side angle",
+                "page_style": "modern e-commerce, pink/purple/gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle photography",
+                "color_tone": "warm natural with soft pink undertones",
+                "composition": "three-quarter side angle, medium shot",
+                "lighting": "soft natural daylight from the right"
+            },
+            "prompt": "A young girl sitting on the edge of a light beige upholstered sofa with a light-grained wooden frame, viewed from a three-quarter side angle. She is wearing a black and white gingham checkered top with ruffle sleeves and white ruffled shorts. Her legs dangle off the sofa. To the left of the sofa is a large vibrant green tropical plant in a natural light wooden planter box. The floor is light wood laminate with a white wall background. Soft natural lighting. The girl has her hair in a messy top bun and wears small black sandals. She is looking toward the plant.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_styled.png",
+            "context": {
+                "section": "product gallery thumbnail",
+                "role": "product styled flat lay",
+                "page_style": "modern e-commerce, pink/purple/gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic styled flat-lay photography",
+                "color_tone": "warm natural with soft pastel accents",
+                "composition": "overhead flat-lay, centered composition with negative space",
+                "lighting": "soft diffused natural overhead lighting"
+            },
+            "prompt": "An overhead flat-lay styled shot of a children's clothing set arranged on a light beige upholstered sofa cushion with a light-grained wooden frame visible at the edges. The set includes a black and white gingham checkered ruffle-sleeve top neatly folded and a pair of white cotton ruffled shorts laid out beside it. Small decorative accessories surround the outfit: a tiny pearl necklace, a small dried flower, and a minimalist hair clip. To the left edge of the frame, a large vibrant green tropical plant leaf extends into view from a natural wooden planter box. Light wood floor visible at the bottom. Clean, bright, editorial-style composition with soft natural lighting.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/101.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. In every image, the product is consistently presented on the exact same light beige upholstered sofa with a light-grained wooden frame, with a large, vibrant green tropical plant in a natural wooden planter box positioned immediately to its left. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage includes pink, purple, and gray, with the font family 'Source Sans Pro' for body text and 'Playfair Display' for headings. The header region includes a logo, navigation links for sections like New Arrivals and Dresses, and a search bar with icons for account, wishlist, and cart. The footer is organized in a grid layout with responsive columns for different informational sections. The promotional text highlights \"Save 33% today!\". Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

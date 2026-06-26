@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML product showcase page for 'LHHOMME Classic Comfort Tee' with the following structure and specifications:\n\n**Global Styles:**\n- Primary color palette: gray (#f5f5f5, #e0e0e0, #9e9e9e), white (#ffffff), yellow (#f5c518, #ffd700), red (#e53935, #c62828)\n- Headings font: 'Roboto Slab' (import from Google Fonts)\n- Body font: 'Noto Sans' (import from Google Fonts)\n- Clean, modern e-commerce layout with generous whitespace\n\n**Header (fixed top, shadow effect, flex layout):**\n- Left: Brand logo 'LHHOMME' in bold Roboto Slab, dark gray text\n- Center: Navigation links (Home, Shop, Collections, About, Contact) in Noto Sans, gray text with yellow hover underline\n- Right: Search bar with rounded border, search icon, and a cart icon with red notification badge\n- Background: white with subtle box-shadow (0 2px 12px rgba(0,0,0,0.08))\n\n**Hero / Product Showcase Section (two-column flex layout):**\n- Left column (55%): Main product image gallery\n  - Large main image: `source_images/10.jpg` (width: 100%, max-width: 600px, height: auto, aspect-ratio 3:4) with rounded corners and subtle shadow\n  - Below main image: 4 thumbnail images in a row (each 120px wide, 160px tall, object-fit cover, rounded corners, border highlight on active)\n    - Thumbnail 1: `assets/tshirt_white_detail.png` (white tee, front view)\n    - Thumbnail 2: `assets/tshirt_midnight_black.png` (Midnight Black tee)\n    - Thumbnail 3: `assets/tshirt_sky_blue.png` (Sky Blue tee)\n    - Thumbnail 4: `assets/tshirt_golden_mustard.png` (Golden Mustard tee)\n  - Clicking thumbnails updates the main image via simple JavaScript\n- Right column (45%): Product information\n  - Breadcrumb: Home > Men > T-Shirts > Classic Comfort Tee (small, gray, Noto Sans)\n  - Product title: 'LHHOMME Classic Comfort Tee' in large Roboto Slab, dark gray, 2.2rem\n  - Star rating: 4.8/5 with yellow stars and '(2,847 reviews)' link in gray\n  - Price: '$49.99' in large red bold text, with strikethrough '$79.99' in gray beside it, and 'SAVE 37%' badge in yellow with red text\n  - Short description in Noto Sans, gray text\n  - Color selector section: 'Color: Midnight Black' label, 4 circular color swatches (white, black, sky blue, golden mustard) with labels below each\n  - Size selector: 'Size' label, buttons for S, M, L, XL, XXL with gray borders, selected state has yellow border and light yellow background\n  - Quantity selector: minus button, number input (default 1), plus button\n  - CTA buttons: 'Add to Cart' (large, red background, white text, full width) and 'Buy Now' (large, yellow background, dark text, full width)\n  - Feature icons row: Free Shipping, 30-Day Returns, Secure Payment, Premium Quality (with small icons)\n\n**Product Description Section:**\n- Full-width section with light gray background (#f9f9f9)\n- Heading: 'Product Details' in Roboto Slab\n- Two-column layout with feature list (bullet points with yellow checkmarks) and care instructions\n\n**Features Section:**\n- 4 feature cards in a row (flex/grid): Premium Cotton, Breathable Fabric, Classic Fit, Easy Care\n- Each card has an icon, title in Roboto Slab, and short description in Noto Sans\n- Cards have white background, subtle shadow, rounded corners, yellow accent border on hover\n\n**Reviews Section:**\n- Heading: 'Customer Reviews' in Roboto Slab\n- Summary: average rating, rating breakdown bars\n- 3 review cards with user avatar placeholder (colored circle with initials), name, date, star rating, and review text\n- 'Write a Review' button in red\n\n**Footer:**\n- Dark gray background (#333), white text\n- 4 columns: Brand info, Quick Links, Customer Service, Newsletter signup\n- Bottom bar with copyright and social icons\n\n**JavaScript:**\n- Thumbnail click handler to swap main image src\n- Color swatch selection (updates label text)\n- Size button selection (toggle active class)\n- Quantity increment/decrement\n- Smooth scroll behavior\n\n**Important constraints:**\n- EXACTLY 5 `<img>` tags total in the entire HTML\n- Every `<img>` tag MUST have an exceptionally detailed `alt` attribute describing the product appearance, texture, color, angle, and surrounding context\n- No other `<img>` tags permitted\n- All images share identical background: dark wooden room divider, antique-style table with lamp, brown upholstered chair\n- Output ONLY the complete HTML code with no extra explanation or comments outside the HTML"
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/tshirt_white_detail.png",
+            "context": {
+                "section": "product gallery thumbnail",
+                "role": "product showcase image",
+                "page_style": "modern e-commerce, clean minimal with gray white yellow red palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "warm neutral with white garment focus",
+                "composition": "medium shot, centered subject, slight angle",
+                "lighting": "soft warm ambient lighting from lamp"
+            },
+            "prompt": "A photorealistic photograph of a young male model wearing a crisp white crew-neck t-shirt, standing in a stylish vintage-inspired room. The model wears light blue jeans and a silver chain necklace with a small black pendant. The background features a dark wooden ornate room divider with carved geometric patterns, an antique wooden side table with a classic table lamp that has a pleated cream-colored lampshade casting warm golden light, and a rich brown tufted upholstered wingback chair to the left. On the table sits a coffee cup and a small can. The t-shirt fabric shows subtle texture and natural folds. Shot from a slightly lower angle, medium-full body view. Warm, inviting atmosphere with soft shadows.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/tshirt_midnight_black.png",
+            "context": {
+                "section": "product gallery thumbnail",
+                "role": "product showcase image - color variant",
+                "page_style": "modern e-commerce, clean minimal with gray white yellow red palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "dark and moody with deep black garment",
+                "composition": "medium shot, centered subject, same pose as reference",
+                "lighting": "soft warm ambient lighting from lamp"
+            },
+            "prompt": "A photorealistic photograph of a young male model wearing a deep midnight black crew-neck t-shirt, standing in the exact same stylish vintage-inspired room. The model wears light blue jeans and a silver chain necklace with a small black pendant, hands casually in pockets. The background is identical: a dark wooden ornate room divider with carved geometric patterns, an antique wooden side table with a classic table lamp that has a pleated cream-colored lampshade casting warm golden light, and a rich brown tufted upholstered wingback chair to the left. On the table sits a coffee cup and a small can. The black t-shirt fabric shows subtle texture and natural draping folds. Same pose and angle as the white version. Warm, inviting atmosphere.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/tshirt_sky_blue.png",
+            "context": {
+                "section": "product gallery thumbnail",
+                "role": "product showcase image - color variant",
+                "page_style": "modern e-commerce, clean minimal with gray white yellow red palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "cool blue garment with warm background contrast",
+                "composition": "medium shot, centered subject, same pose as reference",
+                "lighting": "soft warm ambient lighting from lamp"
+            },
+            "prompt": "A photorealistic photograph of a young male model wearing a soft sky blue crew-neck t-shirt, standing in the exact same stylish vintage-inspired room. The model wears light blue jeans and a silver chain necklace with a small black pendant, hands casually in pockets. The background is identical: a dark wooden ornate room divider with carved geometric patterns, an antique wooden side table with a classic table lamp that has a pleated cream-colored lampshade casting warm golden light, and a rich brown tufted upholstered wingback chair to the left. On the table sits a coffee cup and a small can. The sky blue t-shirt fabric shows subtle texture and natural draping folds. Same pose and angle as the white version. Warm, inviting atmosphere with the cool blue garment contrasting beautifully against the warm wooden background.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/tshirt_golden_mustard.png",
+            "context": {
+                "section": "product gallery thumbnail",
+                "role": "product showcase image - color variant",
+                "page_style": "modern e-commerce, clean minimal with gray white yellow red palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "warm golden yellow garment harmonizing with warm background",
+                "composition": "medium shot, centered subject, same pose as reference",
+                "lighting": "soft warm ambient lighting from lamp"
+            },
+            "prompt": "A photorealistic photograph of a young male model wearing a rich golden mustard yellow crew-neck t-shirt, standing in the exact same stylish vintage-inspired room. The model wears light blue jeans and a silver chain necklace with a small black pendant, hands casually in pockets. The background is identical: a dark wooden ornate room divider with carved geometric patterns, an antique wooden side table with a classic table lamp that has a pleated cream-colored lampshade casting warm golden light, and a rich brown tufted upholstered wingback chair to the left. On the table sits a coffee cup and a small can. The golden mustard t-shirt fabric shows subtle texture and natural draping folds. Same pose and angle as the white version. Warm, inviting atmosphere with the golden garment complementing the warm wooden tones of the room.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/10.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For every image in the series, the exact same photo-realistic model is featured, and each image shares an identical background featuring a dark wooden room divider, an antique-style table with a lamp, and a brown upholstered chair. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of gray white yellow and red with 'Roboto Slab' for headings and 'Noto Sans' for body text. The product image gallery highlights various color options of the T-shirt, including Midnight Black, Sky Blue, and Golden Mustard, displayed with descriptive text. The header has a shadow effect and uses a flex layout to arrange the logo, navigation, and search bar. \"LHHOMME Classic Comfort Tee\" is prominently displayed in the main product showcase. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

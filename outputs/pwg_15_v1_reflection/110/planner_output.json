@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for a colorful translucent dice set. The page uses a primary color palette of purple (#6B3FA0), white (#FFFFFF), and gray (#F5F5F5, #333333). Headings use 'Pacifico' font family, body text uses 'Merriweather'.\n\n**Header:** Fixed top navigation bar with dark purple background (#4A2D7A). Site name 'Dice Emporium' in Pacifico font, white color, large size. Navigation links: Home, Shop All, About Us, Contact — white text, hover effect with lighter purple.\n\n**Hero/Product Section:** Two-column layout on desktop (stacks on mobile). Left column contains the source product image (path: source_images/110.jpg, width: 100%, max-width: 560px, height: auto). Right column contains: product title 'Rainbow Translucent D6 Dice Set (10-Pack)' in Pacifico font, purple color; price '$24.99' in large bold gray; star rating (4.8/5); short description paragraph in Merriweather; color selector buttons (Rainbow, Monochrome, Pastel); size selector (16mm, 19mm, 22mm); quantity selector; 'Add to Cart' button (purple background, white text) and 'Buy Now' button (white background, purple border); shipping info text.\n\n**Gallery Section:** Title 'Glimpse the Brilliance: Detailed Views' in Pacifico font, centered, purple. Below is a responsive CSS grid with 4 showcase images. Grid: 1 column on mobile, 2 columns on tablet, 4 columns on desktop. Each image has width: 100%, height: 280px, object-fit: cover, rounded corners, subtle shadow, hover scale effect. Images:\n- Image 1 (path: assets/dice_closeup.png, width: 100%, height: 280px): Close-up of translucent dice showing light refraction\n- Image 2 (path: assets/dice_side_angle.png, width: 100%, height: 280px): Side angle view of dice on gaming mat\n- Image 3 (path: assets/dice_topdown.png, width: 100%, height: 280px): Top-down spread view of dice\n- Image 4 (path: assets/dice_tray_detail.png, width: 100%, height: 280px): Detail shot with brass dice tray\n\n**Features Section:** Three feature cards in a row (responsive): 'Precision Balanced', 'Vibrant Translucent Colors', 'Premium Acrylic Material'. Each card has a purple icon, title in Pacifico, description in Merriweather. White background with subtle gray border.\n\n**Reviews Section:** Purple background (#6B3FA0), white text. Title 'What Our Players Say' in Pacifico. Three review cards with star ratings, reviewer names, and testimonial text. Gray background cards.\n\n**Footer:** Dark gray background (#333333), white text. Columns: About Dice Emporium, Quick Links, Contact Info, Newsletter signup. Copyright text.\n\nEvery `<img>` tag MUST have an exceptionally detailed `alt` attribute describing the product appearance, texture, color, angle, and surrounding elements (dark faux-leather gaming mat with embossed dragon scale pattern, antique brass dice tray in upper left corner). Exactly 5 `<img>` tags total — no more, no less."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/dice_closeup.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern e-commerce with purple, white, and gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "vibrant multicolor with dark background contrast",
+                "composition": "extreme close-up, shallow depth of field, centered subject",
+                "lighting": "studio lighting with soft highlights on translucent surfaces"
+            },
+            "prompt": "Extreme close-up product photograph of colorful translucent acrylic D6 dice (red, orange, yellow, green, blue, purple, pink, clear, black) arranged on a dark faux-leather gaming mat with a subtly embossed repeating dragon scale pattern. A small antique brass dice tray is partially visible in the upper left corner. The dice show beautiful light refraction through their translucent bodies with crisp white pips. Shallow depth of field with the front dice in sharp focus. Studio lighting creates soft highlights on the glossy curved surfaces. The dragon scale texture of the mat is visible in the background. Professional product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/dice_side_angle.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern e-commerce with purple, white, and gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "vibrant multicolor with dark background contrast",
+                "composition": "low angle side view, dynamic perspective, dice clustered together",
+                "lighting": "studio lighting with rim light highlighting translucency"
+            },
+            "prompt": "Low-angle side perspective product photograph of a set of colorful translucent D6 dice (red, orange, yellow, green, blue, purple, pink, clear, black) scattered naturally on a dark faux-leather gaming mat featuring a subtly embossed repeating dragon scale pattern. A small antique brass dice tray is partially visible in the upper left corner of the frame. The dice are at various angles showing their three-dimensional form and the white pips on multiple faces. The translucent quality of the acrylic material is highlighted by studio lighting from above and behind, creating glowing edges. The dragon scale embossing on the mat adds texture to the dark background. Professional product photography.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/dice_topdown.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern e-commerce with purple, white, and gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "vibrant multicolor with dark background contrast",
+                "composition": "bird's eye top-down view, dice spread across frame, flat lay style",
+                "lighting": "even overhead studio lighting, minimal shadows"
+            },
+            "prompt": "Top-down bird's eye view flat lay product photograph of ten colorful translucent D6 dice (red, orange, yellow, green, blue, purple, pink, clear, black) spread out across a dark faux-leather gaming mat with a subtly embossed repeating dragon scale pattern. A small antique brass dice tray is partially visible in the upper left corner. Each die shows its top face with white pips clearly visible. The dice are arranged in a natural scattered pattern. Even overhead studio lighting minimizes shadows and showcases the vibrant translucent colors against the dark textured mat. The dragon scale embossing pattern is clearly visible across the entire mat surface. Professional product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/dice_tray_detail.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern e-commerce with purple, white, and gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "vibrant multicolor with warm brass accents and dark background",
+                "composition": "medium shot with brass tray prominent in upper left, dice in foreground",
+                "lighting": "warm studio lighting with golden highlights on brass tray"
+            },
+            "prompt": "Medium shot product photograph featuring colorful translucent D6 dice (red, orange, yellow, green, blue, purple, pink, clear, black) on a dark faux-leather gaming mat with a subtly embossed repeating dragon scale pattern. A small antique brass dice tray is prominently visible in the upper left corner, showing its aged patina and warm golden-brown metallic finish with subtle engraved details. Several dice are positioned near the tray as if just rolled from it. Warm studio lighting creates golden highlights on the brass tray while illuminating the translucent dice. The dragon scale texture of the dark mat provides rich contrast. The composition emphasizes the relationship between the dice and the brass tray. Professional product photography.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/110.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, the product is consistently displayed on a meticulously crafted, dark faux-leather gaming mat with a subtly embossed, repeating dragon scale pattern, with an identically placed, small, antique brass dice tray partially visible in the upper left corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of purple, white, and gray, with 'Pacifico' font family for headings and 'Merriweather' for body text. The header prominently features the site name 'Dice Emporium' with navigation links such as Home, Shop All, About Us, and Contact. The product image gallery is arranged in a grid layout that adapts from one to four columns depending on screen size. \"Glimpse the Brilliance: Detailed Views\\ Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

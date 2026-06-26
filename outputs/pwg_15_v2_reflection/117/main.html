@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artisan Crackle Glaze Brush Holder</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Raleway', sans-serif;
+    color: #1A1A1A;
+    background: #FFFFFF;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 60px;
+    border-bottom: 1px solid #e8e8e8;
+    background: #FFFFFF;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #2D5016;
+    letter-spacing: 1px;
+  }
+  .logo span { color: #4A7C23; font-style: italic; }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 36px;
+  }
+  nav a {
+    text-decoration: none;
+    color: #1A1A1A;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: #4A7C23; }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    padding: 80px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: center;
+  }
+  .hero-image-wrap {
+    position: relative;
+    width: 600px;
+    height: 600px;
+    justify-self: center;
+  }
+  .hero-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  .hero-info h1 {
+    font-size: 48px;
+    color: #2D5016;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .star-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .stars {
+    display: flex;
+    gap: 2px;
+    color: #4A7C23;
+    font-size: 18px;
+  }
+  .star-rating .rating-text {
+    font-size: 13px;
+    color: #555;
+    letter-spacing: 0.5px;
+  }
+  .hero-info .price {
+    font-size: 32px;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin-bottom: 12px;
+    font-family: 'Playfair Display', serif;
+  }
+  .hero-info .tagline {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  /* Selectors */
+  .selectors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .selector-group h3 {
+    font-size: 13px;
+    color: #2D5016;
+    margin-bottom: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+  }
+  .color-options {
+    display: flex;
+    gap: 14px;
+  }
+  .color-swatch {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #e0e0e0;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .color-swatch:hover { transform: scale(1.08); }
+  .color-swatch.celadon { background: #4A7C23; }
+  .color-swatch.moon { background: #F0EDE4; }
+  .color-swatch.ink { background: #1A1A1A; }
+  .color-swatch::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: #555;
+    white-space: nowrap;
+  }
+  .size-options {
+    display: flex;
+    gap: 10px;
+  }
+  .size-btn {
+    padding: 10px 20px;
+    border: 1px solid #1A1A1A;
+    background: #FFFFFF;
+    font-family: 'Raleway', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .size-btn:hover, .size-btn.active {
+    background: #2D5016;
+    color: #FFFFFF;
+    border-color: #2D5016;
+  }
+
+  /* CTA */
+  .cta {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .btn {
+    padding: 16px 36px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+  }
+  .btn-primary {
+    background: #2D5016;
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: #4A7C23; }
+  .btn-secondary {
+    background: #FFFFFF;
+    color: #1A1A1A;
+    border: 2px solid #1A1A1A;
+  }
+  .btn-secondary:hover {
+    background: #1A1A1A;
+    color: #FFFFFF;
+  }
+
+  /* Shipping & Stock */
+  .shipping-stock {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 0;
+    border-top: 1px solid #e8e8e8;
+  }
+  .stock-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #2D5016;
+    font-weight: 500;
+  }
+  .stock-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4A7C23;
+    display: inline-block;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .shipping-details {
+    display: flex;
+    gap: 20px;
+    font-size: 12px;
+    color: #666;
+    letter-spacing: 0.3px;
+  }
+  .shipping-details span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Gallery */
+  .gallery {
+    padding: 80px 60px;
+    background: #f7f9f4;
+  }
+  .gallery-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .gallery-header h2 {
+    font-size: 36px;
+    color: #2D5016;
+    margin-bottom: 12px;
+  }
+  .gallery-header p {
+    color: #555;
+    font-size: 15px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .gallery-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .gallery-image-wrap {
+    position: relative;
+    width: 400px;
+    height: 400px;
+  }
+  .gallery-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  /* Subtle semi-transparent white oval in top-right corner */
+  .oval-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 60px;
+    height: 34px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 9px;
+    color: rgba(45, 80, 22, 0.6);
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+  .gallery-card {
+    margin-top: 16px;
+    text-align: center;
+    padding: 12px 20px;
+    max-width: 400px;
+  }
+  .gallery-card h4 {
+    color: #2D5016;
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  .gallery-card p {
+    font-size: 14px;
+    color: #555;
+  }
+
+  /* Description */
+  .description {
+    padding: 60px 60px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .description h2 {
+    font-size: 32px;
+    color: #2D5016;
+    margin-bottom: 20px;
+  }
+  .description p {
+    font-size: 16px;
+    color: #444;
+    margin-bottom: 24px;
+    max-width: 680px;
+    line-height: 1.8;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .feature {
+    padding: 24px;
+    background: #f7f9f4;
+    border-left: 3px solid #4A7C23;
+  }
+  .feature h4 {
+    color: #2D5016;
+    margin-bottom: 8px;
+    font-size: 18px;
+  }
+  .feature p { font-size: 14px; color: #555; margin: 0; }
+
+  /* Testimonials */
+  .testimonials {
+    padding: 100px 60px;
+    text-align: center;
+    background: #FFFFFF;
+  }
+  .testimonials h2 {
+    font-size: 36px;
+    color: #2D5016;
+    margin-bottom: 50px;
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .testimonial-card {
+    background: #f7f9f4;
+    padding: 36px 28px;
+    border-radius: 4px;
+    text-align: left;
+    position: relative;
+  }
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    color: #4A7C23;
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    line-height: 1;
+    opacity: 0.25;
+  }
+  .testimonial-card .t-stars {
+    color: #4A7C23;
+    font-size: 14px;
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+  }
+  .testimonial-card blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: #1A1A1A;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+  .testimonial-card .t-author {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #4A7C23;
+    font-weight: 600;
+  }
+  .testimonial-card .t-verified {
+    font-size: 11px;
+    color: #888;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Footer */
+  footer {
+    background: #1A1A1A;
+    color: #FFFFFF;
+    padding: 80px 60px 30px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 60px;
+    max-width: 1400px;
+    margin: 0 auto 50px;
+  }
+  .footer-col h3 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    color: #4A7C23;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+  }
+  .footer-col p {
+    font-size: 14px;
+    color: #bbb;
+    margin-bottom: 16px;
+    line-height: 1.7;
+  }
+  .footer-col ul {
+    list-style: none;
+  }
+  .footer-col ul li {
+    margin-bottom: 10px;
+  }
+  .footer-col a {
+    color: #bbb;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: #4A7C23; }
+  .subscribe-form {
+    display: flex;
+    margin-top: 16px;
+  }
+  .subscribe-form input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #444;
+    background: transparent;
+    color: #FFFFFF;
+    font-family: 'Raleway', sans-serif;
+    font-size: 13px;
+  }
+  .subscribe-form input::placeholder { color: #888; }
+  .subscribe-form button {
+    padding: 12px 24px;
+    background: #4A7C23;
+    color: #FFFFFF;
+    border: none;
+    font-family: 'Raleway', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .subscribe-form button:hover { background: #2D5016; }
+  .footer-bottom {
+    border-top: 1px solid #333;
+    padding-top: 24px;
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 40px 20px; }
+    .hero-image-wrap { width: 100%; height: auto; aspect-ratio: 1; max-width: 500px; }
+    .features { grid-template-columns: 1fr; }
+    .selectors { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-image-wrap { width: 100%; height: auto; aspect-ratio: 1; max-width: 400px; }
+    .cta { flex-direction: column; }
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+    header { padding: 16px 20px; flex-direction: column; gap: 16px; }
+    nav ul { gap: 20px; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Crackle<span>&amp;Co.</span></div>
+  <nav>
+    <ul>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">Artisans</a></li>
+      <li><a href="#">Journal</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-image-wrap">
+    <img src="source_images/117.jpg" width="600" height="600"
+         alt="Artisan ceramic crackle glaze brush holder in celadon green, centered on a neutral background. The cylindrical vessel features an intricate network of fine hairline cracks across its glazed surface, revealing darker undertones beneath the pale jade-green finish. The glaze has a soft matte sheen with subtle depth, and the rim curves gently inward. Soft natural light falls from the upper left, casting a gentle shadow on the right side and highlighting the textured crackle pattern that resembles ancient ice or weathered stone.">
+    <div class="oval-badge">Artisan</div>
+  </div>
+  <div class="hero-info">
+    <h1>Artisan Crackle Glaze Brush Holder</h1>
+    <div class="star-rating">
+      <div class="stars">★★★★★</div>
+      <span class="rating-text">4.9 out of 5 — 127 reviews</span>
+    </div>
+    <div class="price">$48.00</div>
+    <p class="tagline">Hand-thrown ceramic, glazed with a century-old crackle technique.</p>
+
+    <div class="selectors">
+      <div class="selector-group">
+        <h3>Color</h3>
+        <div class="color-options">
+          <div class="color-swatch celadon" data-label="Celadon Green"></div>
+          <div class="color-swatch moon" data-label="Moon White"></div>
+          <div class="color-swatch ink" data-label="Ink Black"></div>
+        </div>
+      </div>
+      <div class="selector-group">
+        <h3>Size</h3>
+        <div class="size-options">
+          <button class="size-btn">Small</button>
+          <button class="size-btn active">Medium</button>
+          <button class="size-btn">Large</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <button class="btn btn-secondary">Add to Cart</button>
+      <button class="btn btn-primary">Buy Now</button>
+    </div>
+
+    <div class="shipping-stock">
+      <div class="stock-indicator">
+        <span class="stock-dot"></span>
+        Only 8 left in stock — order soon
+      </div>
+      <div class="shipping-details">
+        <span>✦ Free shipping over $75</span>
+        <span>✦ Ships in 1–2 business days</span>
+        <span>✦ 30-day returns</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="gallery-header">
+    <h2>The Details</h2>
+    <p>Explore the craftsmanship from every angle.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <div class="gallery-image-wrap">
+        <img src="assets/pen_holder_closeup.png" width="400" height="400"
+             alt="Extreme close-up macro photograph of the ceramic crackle glaze texture on the brush holder surface. The frame fills with an intricate web of fine, dark hairline cracks branching across a pale celadon-green glazed field. Individual fractures vary in width and depth, some delicate as spider silk, others deeper and more pronounced, revealing the darker stoneware body beneath. The glaze surface has a soft, slightly waxy luster, with subtle variations in tone where the glaze pooled during firing.">
+        <div class="oval-badge">Detail</div>
+      </div>
+      <div class="gallery-card">
+        <h4>Texture Close-Up</h4>
+        <p>The signature crackle pattern, unique to every piece.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <div class="gallery-image-wrap">
+        <img src="assets/pen_holder_angle.png" width="400" height="400"
+             alt="Side angle view of the ceramic crackle glaze brush holder photographed at approximately forty-five degrees, revealing the cylindrical form and gently flared rim. The celadon-green glaze displays its characteristic fracture network across the curved body, with light catching the subtle ridges where the glaze has contracted. A turned walnut wooden base is visible at the bottom, adding warm contrast to the cool green tones. Soft directional lighting emphasizes the three-dimensional curvature of the vessel.">
+        <div class="oval-badge">Form</div>
+      </div>
+      <div class="gallery-card">
+        <h4>Profile View</h4>
+        <p>The elegant cylindrical silhouette and walnut base.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <div class="gallery-image-wrap">
+        <img src="assets/pen_holder_lifestyle.png" width="400" height="400"
+             alt="Lifestyle photograph of the ceramic crackle glaze brush holder resting on a minimalist wooden desk alongside a fountain pen, a leather-bound notebook, and a small potted succulent. Warm natural window light streams in from the left, creating soft shadows. The holder contains three calligraphy brushes of varying sizes with bamboo handles, their tips pointing upward. The surrounding scene evokes a calm, intentional workspace with muted earth tones and organic textures.">
+        <div class="oval-badge">Scene</div>
+      </div>
+      <div class="gallery-card">
+        <h4>Desk Lifestyle</h4>
+        <p>A quiet companion for your creative workspace.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <div class="gallery-image-wrap">
+        <img src="assets/pen_holder_base.png" width="400" height="400"
+             alt="Close-up detail photograph of the turned walnut wooden base attached to the bottom of the ceramic crackle glaze brush holder. The image focuses on the junction where the smooth, dark-grained wood meets the glazed ceramic body, showing the precise craftsmanship of the fit. The warm amber-brown tones of the walnut contrast beautifully with the pale celadon-green glaze above. Fine wood grain patterns are visible, and a thin ring of felt padding can be seen protecting the underside.">
+        <div class="oval-badge">Base</div>
+      </div>
+      <div class="gallery-card">
+        <h4>Walnut Base Detail</h4>
+        <p>Hand-turned solid walnut with felt protection.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="description">
+  <h2>Crafted by Hand, Finished by Fire</h2>
+  <p>Each brush holder is individually wheel-thrown from high-fire stoneware and finished with a traditional crackle glaze developed over generations of ceramic practice. The delicate network of fractures you see is not a flaw — it is the signature of the firing process, where the glaze contracts at a different rate than the clay body beneath, creating an unrepeatable pattern unique to every piece.</p>
+  <div class="features">
+    <div class="feature">
+      <h4>Hand-Thrown Stoneware</h4>
+      <p>Fired to 1280°C for exceptional durability and a satisfying weight in the hand.</p>
+    </div>
+    <div class="feature">
+      <h4>Authentic Crackle Glaze</h4>
+      <p>Traditional formula producing a unique fracture pattern on every single piece.</p>
+    </div>
+    <div class="feature">
+      <h4>Weighted Wooden Base</h4>
+      <p>Fitted with a turned walnut base and felt padding to protect your desk surface.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <h2>Words from Our Community</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <blockquote>Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person.</blockquote>
+      <div class="t-author">— Margaret L.</div>
+      <div class="t-verified">Verified Purchase</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <blockquote>The weight and feel of this piece is extraordinary. It sits perfectly on my desk and every visitor comments on it. True artisan quality.</blockquote>
+      <div class="t-author">— David K.</div>
+      <div class="t-verified">Verified Purchase</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <blockquote>I bought three as gifts and kept one for myself. The walnut base is a beautiful touch, and the crackle pattern on each one is completely unique.</blockquote>
+      <div class="t-author">— Sarah T.</div>
+      <div class="t-verified">Verified Purchase</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3>Join the Artisan Circle</h3>
+      <p>Become part of a community that celebrates slow craft, honest materials, and the quiet beauty of objects made by hand. Receive studio notes, early access to new collections, and invitations to artisan gatherings.</p>
+      <form class="subscribe-form" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="footer-col">
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Brush Holders</a></li>
+        <li><a href="#">Tea Ware</a></li>
+        <li><a href="#">Vases</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>About</h3>
+      <ul>
+        <li><a href="#">Our Artisans</a></li>
+        <li><a href="#">The Studio</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Shipping &amp; Returns</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Crackle &amp; Co. — Handmade with patience.
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.size-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+  document.querySelectorAll('.color-swatch').forEach(swatch => {
+    swatch.addEventListener('click', () => {
+      document.querySelectorAll('.color-swatch').forEach(s => s.style.borderColor = '#e0e0e0');
+      swatch.style.borderColor = '#2D5016';
+    });
+  });
+</script>
+
+</body>
+</html>

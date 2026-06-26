@@ -1,0 +1,230 @@
+{
+  "17": {
+    "index": 17,
+    "wca": null,
+    "wca_raw": "",
+    "wdq": {
+      "average_score": null,
+      "sub_scores": null
+    },
+    "wdq_raw": "",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of red and white, with headings in a sans-serif font and body text in the font family sans.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header region prominently features the brand name 'Audio Ascent' along with navigation links such as Home, Audio Devices, Accessories, and Cables.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header contains a flexbox layout with the brand logo on the left and navigation links on the right.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "One of the product features listed is 'Universal Compatibility: Seamlessly connects with a wide range of devices.",
+          "passed": null,
+          "reason": "",
+          "raw": null
+        }
+      ],
+      "score": 7.5,
+      "passed": 3,
+      "total": 4
+    },
+    "vcif": {
+      "score": 6,
+      "type": "background"
+    },
+    "vcif_raw": "ISSUES:\n- The symbol on the top surface of the wireless charging pad varies across images (e.g., 'M' shape, circle, cross), failing the \"identical\" requirement.\n\nSCORE: 3",
+    "ipq": {
+      "average_score": 6.666666666666667,
+      "per_image_scores": [
+        6,
+        7,
+        7
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "cable_braid_texture.png",
+        "raw": "ISSUES:\n- Minor inconsistencies in braided cable pattern.\n- Distorted logo on background device.\n- Slightly abrupt depth of field transition.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "cable_closeup_connector.png",
+        "raw": "ISSUES:\n- Uneven black insulating rings on the gold connector.\n- Slight texture irregularity where the braided cable enters the housing.\n- Ambiguous shadow under the connector tip.\n\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "cable_mmxc_splitter.png",
+        "raw": "ISSUES:\n- The gold connectors at the ends of the cables are deformed and lack precise, realistic mechanical structure.\n- The braided cables merge unnaturally into the bottom of the black Y-split cylinder without proper holes or strain relief.\n- The braided texture of the cable is inconsistent in places, particularly near the connection points.\n- The concentric circles on the black object in the top left are slightly irregular and not perfectly round.\n\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "cable_with_clip.png",
+        "raw": "",
+        "score": null
+      }
+    ]
+  },
+  "10": {
+    "index": 10,
+    "wca": null,
+    "wca_raw": "",
+    "wdq": {
+      "average_score": null,
+      "sub_scores": null
+    },
+    "wdq_raw": "",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of gray white yellow and red with 'Roboto Slab' for headings and 'Noto Sans' for body text.",
+          "passed": null,
+          "reason": "",
+          "raw": null
+        },
+        {
+          "instruction": "The product image gallery highlights various color options of the T-shirt, including Midnight Black, Sky Blue, and Golden Mustard, displayed with descriptive text.",
+          "passed": null,
+          "reason": "",
+          "raw": null
+        },
+        {
+          "instruction": "The header has a shadow effect and uses a flex layout to arrange the logo, navigation, and search bar.",
+          "passed": null,
+          "reason": "",
+          "raw": null
+        },
+        {
+          "instruction": "\"LHHOMME Classic Comfort Tee\" is prominently displayed in the main product showcase.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 2.5,
+      "passed": 1,
+      "total": 4
+    },
+    "vcif": {
+      "score": 8,
+      "type": "model"
+    },
+    "vcif_raw": "ISSUES:\n- Model's facial features and hairstyle vary noticeably across the generated images.\n- Image 4 completely lacks a model.\n- Background elements (lamp design, chair upholstery,",
+    "ipq": {
+      "average_score": 6.25,
+      "per_image_scores": [
+        6,
+        5,
+        6,
+        8
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "showcase_black.png",
+        "raw": "ISSUES:\n- Necklace chain lacks detail near pendant.\n- Hands in pockets appear slightly unnatural.\n- Lamp base has minor structural inconsistencies.\n- Books on table lack page details.\n- Lighting on subject slightly mismatched with background lamp.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "showcase_blue.png",
+        "raw": "ISSUES:\n- T-shirt lighting appears flat.\n- Necklace chain merges with collar.\n- Hands lack edge definition.\n- Lamp details are slightly distorted.\n\nSCORE: 5",
+        "score": 5
+      },
+      {
+        "image": "showcase_detail.png",
+        "raw": "ISSUES:\n- Confusing fabric fold structure.\n- Slightly uneven stitching lines.\n- Distorted glass lamp in background.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "showcase_mustard.png",
+        "raw": "ISSUES:\n- The text on the books stacked on the table is illegible gibberish.\n- The glass base of the lamp appears slightly asymmetrical and warped.\n- The necklace chain and pendant lack realistic metallic texture and depth, appearing somewhat flat against the shirt.\n- The way the hands interact with the jean pockets looks slightly unnatural, with awkward fabric bunching around the wrists.\n\nSCORE: 8",
+        "score": 8
+      }
+    ]
+  },
+  "11": {
+    "index": 11,
+    "wca": null,
+    "wca_raw": "",
+    "wdq": {
+      "average_score": null,
+      "sub_scores": null
+    },
+    "wdq_raw": "ISSUES:\n- Main product image background is cluttered.\n- Heavy gray border around main image is distracting.\n- Gallery image cropping is inconsistent (mic cut off).\n- Text line length in \"About the Product\" is",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette includes light grey blue and dark navy with Montserrat used for body text and Playfair Display for headings.",
+          "passed": null,
+          "reason": "",
+          "raw": null
+        },
+        {
+          "instruction": "The customer testimonials section contains reviews from users like Jessica L., Samuel T., and Emily R. with star ratings and review dates.",
+          "passed": null,
+          "reason": "",
+          "raw": null
+        },
+        {
+          "instruction": "The header layout has a flexbox structure that arranges content in a column on smaller screens and a row on larger screens.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The product details section quotes the text \"$199.99\" as the product price.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 5.0,
+      "passed": 2,
+      "total": 4
+    },
+    "vcif": {
+      "score": 10,
+      "type": "background"
+    },
+    "vcif_raw": "ISSUES:\n- (none)\n\nSCORE: 5",
+    "ipq": {
+      "average_score": 6.5,
+      "per_image_scores": [
+        7,
+        6
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "gallery_detail_view.png",
+        "raw": "ISSUES:\n- Text elements (\"ZOOM\", \"INFRARED...\") are slightly warped or smudged.\n- Microphone mount structure appears somewhat fused.\n- Lens ring ridges are slightly uneven.\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "gallery_front_view.png",
+        "raw": "",
+        "score": null
+      },
+      {
+        "image": "gallery_side_view.png",
+        "raw": "ISSUES:\n- Gibberish text on the microphone.\n- Camera body is unrealistically thin and lacks standard depth.\n- Coiled cable merges unnaturally into the camera port.\n- Inaccurate port labeling (microphone plugged into \"HD\").\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "gallery_top_view.png",
+        "raw": "",
+        "score": null
+      }
+    ]
+  }
+}

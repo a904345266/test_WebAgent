@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Create a complete single-file HTML product page for a ceramic crackle glaze pen/brush holder. The page must contain exactly 5 <img> tags total. Use the source image at 'source_images/117.jpg' as the main product image. Include 4 additional showcase images at: 'assets/pen_holder_closeup.png', 'assets/pen_holder_angle.png', 'assets/pen_holder_lifestyle.png', and 'assets/pen_holder_base.png'. All images must have the semi-transparent white oval shape in the top-right corner.\n\nPage structure:\n- Header with logo and navigation\n- Hero section with product title 'Artisan Crackle Glaze Brush Holder', price '$48.00', and the main product image (path: source_images/117.jpg, width: 600px, height: 600px)\n- Product description section with features list\n- Color selector (Celadon Green, Moon White, Ink Black) and size selector (Small, Medium, Large)\n- CTA buttons: 'Add to Cart' and 'Buy Now'\n- Image gallery grid (2x2) showing the 4 additional images, each with a description card below, centered and evenly spaced\n  - Image 1: assets/pen_holder_closeup.png (width: 400px, height: 400px) - close-up texture detail\n  - Image 2: assets/pen_holder_angle.png (width: 400px, height: 400px) - side angle view\n  - Image 3: assets/pen_holder_lifestyle.png (width: 400px, height: 400px) - desk lifestyle shot\n  - Image 4: assets/pen_holder_base.png (width: 400px, height: 400px) - wooden base detail\n- Testimonials section with the quote: 'Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person.'\n- Footer with artisan community invitation, email subscription form, and navigation links\n\nColor palette: green (#2D5016, #4A7C23), white (#FFFFFF), black (#1A1A1A)\nTypography: 'Playfair Display' for headings, 'Raleway' for body text\nAll <img> tags must have exceptionally detailed alt attributes describing the product's appearance, texture, color, angle, and context."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/pen_holder_closeup.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "elegant artisan product page"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "muted celadon green with dark accents",
+                "composition": "extreme close-up centered on texture",
+                "lighting": "soft directional lighting highlighting crackle pattern"
+            },
+            "prompt": "Extreme close-up product photograph of a celadon green ceramic pen holder showing the intricate crackle glaze texture in detail. The surface displays a network of fine dark lines creating a web-like pattern across the pale green ceramic. Soft directional lighting from the left creates subtle shadows within the cracks, emphasizing the three-dimensional texture. Dark background. A semi-transparent white oval shape is placed in the top-right corner of the image. Shot with macro lens, shallow depth of field.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/pen_holder_angle.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "elegant artisan product page"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "muted celadon green with warm wood tones",
+                "composition": "three-quarter angle view, centered subject",
+                "lighting": "soft studio lighting with gentle shadows"
+            },
+            "prompt": "Product photograph of a celadon green ceramic crackle glaze brush holder viewed from a three-quarter angle, showing both the front and side. The cylindrical holder sits on a dark polished wooden base with carved feet. Several calligraphy brushes with bamboo and wooden handles are arranged inside, their bristles fanning outward. The crackle pattern is visible across the entire surface. Dark background, gray fabric surface. A semi-transparent white oval shape is placed in the top-right corner of the image. Clean, elegant composition.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/pen_holder_lifestyle.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "elegant artisan product page"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle photography",
+                "color_tone": "warm neutral tones with green accent",
+                "composition": "wide shot showing product in context",
+                "lighting": "natural window light, soft and warm"
+            },
+            "prompt": "Lifestyle product photograph of a celadon green ceramic crackle glaze pen holder placed on a wooden desk in a home office setting. The holder contains several pens and brushes. Surrounding elements include an open notebook, a small potted plant, and reading glasses. Natural window light from the left creates a warm, inviting atmosphere. The crackle glaze pattern catches the light beautifully. A semi-transparent white oval shape is placed in the top-right corner of the image. Clean, minimalist aesthetic.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/pen_holder_base.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "elegant artisan product page"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark wood tones with green ceramic accent",
+                "composition": "low angle close-up focusing on base detail",
+                "lighting": "dramatic side lighting emphasizing texture"
+            },
+            "prompt": "Detail product photograph focusing on the dark polished wooden base of a ceramic pen holder. The base features carved feet with elegant curves and a glossy finish that reflects light. The bottom edge of the celadon green crackle glaze ceramic cylinder is visible above the base. Shot from a low angle to emphasize the craftsmanship of the wooden stand. Dark background. Dramatic side lighting creates strong contrasts and highlights the wood grain. A semi-transparent white oval shape is placed in the top-right corner of the image.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/117.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images in the series, an identical semi-transparent white oval shape is consistently placed in the top-right corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of green, white, and black, with 'Playfair Display' for headings and 'Raleway' for body text. The footer region invites users to join an artisan community, offering exclusive offers and featuring subscription and navigation links. The image gallery is organized in a grid layout with each image and description card centered and evenly spaced. The testimonials section includes the quoted text \"Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person.\". Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

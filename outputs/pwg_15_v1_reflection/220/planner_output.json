@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for 阿绒源男士羊绒裤 (A Rong Yuan Men's Cashmere Pants). The page uses a color palette of yellow (#F5C842), white (#FFFFFF), and gray (#6B6B6B, #F0F0F0). Headings use Futura font, body text uses Lato font.\n\nPage structure:\n1. **Header/Navigation**: Clean white header bar with logo text '阿绒源' on the left and navigation menu containing a single link '首页' on the right. Subtle yellow accent underline on hover.\n\n2. **Hero/Product Section**: Two-column layout. Left column shows the main product image (path: source_images/220.jpg, width: 500px, height: 600px) — a flat-lay photo of gray cashmere pants on white background. Right column contains: product title '阿绒源男士羊绒裤' in large Futura font, subtitle 'Luxury High-Waist Cashmere Leggings', price '¥599' in bold yellow, color selector (Gray/Oatmeal/Charcoal as swatches), size selector (M/L/XL/XXL as buttons), 'Add to Cart' button (yellow background, white text) and 'Buy Now' button (gray outline). Below: brief description highlighting luxury high-waist design and exceptional warmth.\n\n3. **Detailed Description Section**: Full-width section with light gray background (#F8F8F8). Contains detailed product description of 阿绒源男士羊绒裤 emphasizing luxury high-waist design, premium cashmere material, warmth retention, and slim non-bulky fit. Includes 4 feature icons/cards: '100% Pure Cashmere', 'High-Waist Comfort', 'Thermal Insulation', 'Slim Fit Design'.\n\n4. **Model Gallery Section**: Section titled 'Real-Life Showcase' with 4 model images in a 2x2 grid layout. Each image (width: 450px, height: 550px) shows a male model wearing the gray cashmere pants:\n   - Image 1 (path: assets/model_front.png): Model facing front, standing pose\n   - Image 2 (path: assets/model_side.png): Model in side profile, standing\n   - Image 3 (path: assets/model_back.png): Model showing back view, standing\n   - Image 4 (path: assets/model_sitting.png): Model sitting in relaxed pose\n   Each image has a detailed alt attribute describing the model, pose, pants appearance, texture, color, and context.\n\n5. **Customer Reviews Section**: White background section with yellow accent border on left. Contains the quoted review: '这羊绒裤简直是冬天救星！极为舒适和温暖，贴身设计完美无瑕，一点也不臃肿。' Displayed in a styled quote block with 5 yellow stars rating, reviewer name '张先生', and date.\n\n6. **Footer**: Dark gray (#333333) footer with white text, containing brand info and links.\n\nEvery <img> tag must have an exceptionally detailed alt attribute describing product appearance, texture, color, angle, and context. Total exactly 5 <img> tags. No other images permitted."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/model_front.png",
+            "context": {
+                "section": "Model Gallery",
+                "role": "Product showcase - front view",
+                "page_style": "Modern minimal luxury e-commerce, yellow white gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "Photorealistic fashion photography",
+                "color_tone": "Neutral with warm undertones, gray pants against light background",
+                "composition": "Full body centered shot, model facing camera directly",
+                "lighting": "Soft studio lighting, even illumination"
+            },
+            "prompt": "A photorealistic fashion photograph of a handsome Asian male model in his late 20s to early 30s, standing facing the camera directly in a full-body shot. He is wearing fitted gray cashmere leggings/pants that are high-waisted, showing the smooth fine-knit texture and heathered gray color of the cashmere fabric. The pants fit snugly from waist to ankle with a slim tailored silhouette. The model has a confident relaxed posture with hands in pockets. His face is clearly visible with a natural pleasant expression. Clean minimal white studio background with soft even lighting. The cashmere pants show subtle texture detail and a premium luxury appearance. Professional e-commerce product photography style.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_side.png",
+            "context": {
+                "section": "Model Gallery",
+                "role": "Product showcase - side profile view",
+                "page_style": "Modern minimal luxury e-commerce, yellow white gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "Photorealistic fashion photography",
+                "color_tone": "Neutral gray tones with warm skin tones",
+                "composition": "Full body side profile, model turned 90 degrees",
+                "lighting": "Soft studio lighting with subtle side shadow"
+            },
+            "prompt": "A photorealistic fashion photograph of a handsome Asian male model in his late 20s to early 30s, standing in full side profile view (90 degree turn), full body shot. He is wearing fitted gray cashmere leggings/pants that are high-waisted. The side view clearly shows the slim fit silhouette of the pants from hip to ankle, the high waistband sitting naturally at the waist, and the smooth heathered gray cashmere fabric texture. The model's face is clearly visible in profile with a natural expression. One hand resting on hip, relaxed confident posture. Clean minimal white studio background with soft studio lighting creating subtle depth. Professional e-commerce product photography showcasing the pants' side profile and fit.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_back.png",
+            "context": {
+                "section": "Model Gallery",
+                "role": "Product showcase - back view",
+                "page_style": "Modern minimal luxury e-commerce, yellow white gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "Photorealistic fashion photography",
+                "color_tone": "Neutral gray tones, clean white background",
+                "composition": "Full body back view, model facing away but head turned to show face",
+                "lighting": "Soft studio lighting, even back illumination"
+            },
+            "prompt": "A photorealistic fashion photograph of a handsome Asian male model in his late 20s to early 30s, standing with his back to the camera in a full-body shot, but his head is turned over his shoulder so his face is clearly visible looking toward the camera with a slight smile. He is wearing fitted gray cashmere leggings/pants that are high-waisted. The back view shows the smooth seamless construction of the pants, the high waistband, and the slim tapered fit from seat to ankle. The heathered gray cashmere fabric shows fine knit texture. Clean minimal white studio background with soft even studio lighting. Professional e-commerce product photography showcasing the back fit and construction of the luxury cashmere pants.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_sitting.png",
+            "context": {
+                "section": "Model Gallery",
+                "role": "Product showcase - sitting/relaxed pose",
+                "page_style": "Modern minimal luxury e-commerce, yellow white gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "Photorealistic lifestyle fashion photography",
+                "color_tone": "Warm neutral tones, gray pants with cozy atmosphere",
+                "composition": "Medium-full body shot, model sitting on a stool or chair",
+                "lighting": "Warm soft natural lighting, cozy ambiance"
+            },
+            "prompt": "A photorealistic lifestyle fashion photograph of a handsome Asian male model in his late 20s to early 30s, sitting comfortably on a modern minimalist wooden stool or chair in a relaxed casual pose. He is wearing fitted gray cashmere leggings/pants that are high-waisted. The sitting position shows how the cashmere pants stretch and conform comfortably, demonstrating flexibility and comfort. The heathered gray cashmere fabric shows its soft texture and premium quality. The model's face is clearly visible with a warm relaxed smile, looking at the camera. He wears a simple white or light gray crew neck sweater on top. Clean minimal light background with warm soft lighting creating a cozy comfortable atmosphere. Professional e-commerce lifestyle photography showcasing the comfort and versatility of the luxury cashmere pants in a relaxed setting.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/220.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Each image features a real-life model, showing his face and wearing the leggings, posing in different positions to showcase it. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage includes yellow white and gray with the fonts Futura for headings and Lato for body text. The main section provides a detailed description of 阿绒源男士羊绒裤 highlighting its luxury high-waist design and warmth. The navigation menu in the header region contains the link \"首页\". The customer reviews section contains the quoted review \"这羊绒裤简直是冬天救星！极为舒适和温暖，贴身设计完美无瑕，一点也不臃肿。\" Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relaxed Drawstring Denim Joggers — MODERN STYLES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coral:#B8736A;
+    --coral-light:#C48B7F;
+    --coral-deep:#C0452F;
+    --white:#ffffff;
+    --ink:#2b2b2b;
+    --muted:#6b6b6b;
+    --tab-inactive:#444444;
+    --bg:#faf7f5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--white);color:var(--ink);font-family:'Source Sans Pro',sans-serif;line-height:1.6;}
+  h1,h2,h3,h4,.brand{font-family:'Didot Decor','Didot','Playfair Display',serif;font-weight:400;letter-spacing:.5px;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--white);
+    border-bottom:1px solid #eee;
+  }
+  .nav{
+    max-width:1200px;margin:0 auto;padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{font-size:26px;color:var(--coral);letter-spacing:3px;}
+  .nav-links{display:flex;gap:32px;list-style:none;}
+  .nav-links a{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--ink);transition:color .2s;}
+  .nav-links a:hover{color:var(--coral);}
+
+  /* Hero Product */
+  .hero{
+    max-width:1200px;margin:0 auto;padding:60px 32px;
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;
+  }
+  .hero-image{
+    background:var(--bg);
+    border-radius:4px;
+    overflow:hidden;
+    position:relative;
+  }
+  .hero-image img{width:500px;height:600px;max-width:100%;object-fit:cover;}
+  .see-on-model{
+    display:inline-flex;align-items:center;gap:6px;
+    position:absolute;bottom:16px;left:16px;
+    background:rgba(255,255,255,0.92);color:var(--coral-deep);
+    padding:10px 18px;border-radius:3px;font-size:13px;font-weight:600;
+    letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;
+    border:none;font-family:inherit;transition:background .2s,color .2s;
+    box-shadow:0 2px 8px rgba(0,0,0,0.10);
+  }
+  .see-on-model:hover{background:var(--coral-deep);color:var(--white);}
+  .see-on-model svg{width:16px;height:16px;fill:currentColor;}
+  .hero-info h1{font-size:38px;color:var(--ink);margin-bottom:12px;line-height:1.2;}
+  .price{font-size:26px;color:var(--coral);font-weight:600;margin-bottom:12px;}
+  .rating{color:#e0a800;margin-bottom:16px;font-size:15px;}
+  .rating span{color:var(--muted);margin-left:6px;}
+  .short-desc{color:var(--muted);margin-bottom:24px;}
+  .option-label{display:block;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;color:var(--ink);font-weight:600;}
+  .option-label-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+  .size-guide-link{
+    font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--coral-deep);font-weight:600;cursor:pointer;
+    border-bottom:1px solid transparent;transition:border-color .2s;
+    background:none;border:none;font-family:inherit;padding:0;
+  }
+  .size-guide-link:hover{border-bottom-color:var(--coral-deep);}
+  .swatches{display:flex;gap:12px;margin-bottom:22px;}
+  .swatch{
+    width:34px;height:34px;border-radius:50%;
+    border:2px solid #ddd;cursor:pointer;transition:transform .2s;
+  }
+  .swatch:hover{transform:scale(1.08);}
+  .swatch.medium{background:#6b8cae;}
+  .swatch.dark{background:#2a3a5e;}
+  .swatch.light{background:#b8cfe0;}
+  .sizes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
+  .size-btn{
+    min-width:48px;padding:10px 14px;border:1px solid #ccc;background:var(--white);
+    font-family:inherit;font-size:14px;cursor:pointer;transition:all .2s;
+  }
+  .size-btn:hover,.size-btn.active{border-color:var(--coral);color:var(--coral);}
+  .qty-row{display:flex;align-items:center;gap:16px;margin-bottom:22px;}
+  .qty{display:flex;border:1px solid #ccc;}
+  .qty button{width:36px;height:40px;border:none;background:var(--white);font-size:18px;cursor:pointer;}
+  .qty input{width:50px;height:40px;border:none;text-align:center;font-family:inherit;}
+  .buttons{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+  .btn{
+    flex:1;min-width:160px;padding:14px 24px;border:none;font-family:inherit;
+    font-size:14px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;
+  }
+  .btn-primary{background:var(--coral-deep);color:var(--white);box-shadow:0 2px 8px rgba(192,69,47,0.25);}
+  .btn-primary:hover{background:#A83A26;box-shadow:0 4px 14px rgba(192,69,47,0.35);}
+  .btn-outline{background:var(--white);color:var(--coral);border:2px solid var(--coral);}
+  .btn-outline:hover{background:var(--coral);color:var(--white);}
+  .shipping-info{
+    display:flex;gap:20px;flex-wrap:wrap;margin-bottom:28px;
+    padding:14px 18px;background:var(--bg);border-radius:4px;
+  }
+  .shipping-info-item{
+    display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);
+  }
+  .shipping-info-item svg{width:18px;height:18px;fill:var(--coral);flex-shrink:0;}
+  .shipping-info-item strong{color:var(--ink);font-weight:600;}
+  .features{list-style:none;border-top:1px solid #eee;padding-top:20px;}
+  .features li{padding:6px 0;color:var(--muted);font-size:14px;}
+  .features li::before{content:"✓ ";color:var(--coral);font-weight:700;margin-right:6px;}
+
+  /* Size Guide Modal */
+  .modal-overlay{
+    display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+    background:rgba(0,0,0,0.45);z-index:100;align-items:center;justify-content:center;
+  }
+  .modal-overlay.active{display:flex;}
+  .modal{
+    background:var(--white);border-radius:6px;padding:36px 32px;max-width:520px;width:90%;
+    max-height:85vh;overflow-y:auto;position:relative;
+  }
+  .modal-close{
+    position:absolute;top:14px;right:18px;background:none;border:none;
+    font-size:24px;cursor:pointer;color:var(--muted);line-height:1;
+  }
+  .modal-close:hover{color:var(--ink);}
+  .modal h3{font-size:24px;color:var(--ink);margin-bottom:16px;}
+  .modal p{color:var(--muted);margin-bottom:16px;font-size:14px;}
+  .size-table{width:100%;border-collapse:collapse;font-size:13px;}
+  .size-table th,.size-table td{padding:10px 12px;text-align:center;border-bottom:1px solid #eee;}
+  .size-table th{background:var(--bg);color:var(--ink);font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:12px;}
+  .size-table td{color:var(--muted);}
+
+  /* Gallery */
+  .gallery{
+    background:var(--bg);padding:80px 32px;
+  }
+  .gallery-inner{max-width:1200px;margin:0 auto;}
+  .section-title{
+    text-align:center;font-size:36px;color:var(--coral);margin-bottom:40px;
+  }
+  .grid-2x2{
+    display:grid;grid-template-columns:1fr 1fr;gap:24px;
+  }
+  .grid-2x2 figure{background:var(--bg);overflow:hidden;border-radius:4px;}
+  .grid-2x2 img{width:400px;height:500px;max-width:100%;object-fit:cover;}
+
+  /* Details */
+  .details{max-width:1000px;margin:0 auto;padding:80px 32px;}
+  .tabs{display:flex;border-bottom:2px solid #eee;margin-bottom:30px;flex-wrap:wrap;}
+  .tab{
+    padding:14px 24px;background:none;border:none;font-family:inherit;
+    font-size:14px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;
+    color:var(--tab-inactive);border-bottom:2px solid transparent;margin-bottom:-2px;
+    font-weight:600;
+  }
+  .tab.active{color:var(--coral);border-bottom-color:var(--coral);}
+  .tab:hover{color:var(--coral-deep);}
+  .tab-content{display:none;color:var(--muted);}
+  .tab-content.active{display:block;}
+  .tab-content h3{color:var(--ink);margin-bottom:14px;font-size:22px;}
+  .tab-content p{margin-bottom:14px;}
+  .tab-content ul{margin-left:20px;}
+  .tab-content ul li{margin-bottom:6px;}
+
+  /* Reviews */
+  .reviews{background:var(--bg);padding:80px 32px;}
+  .reviews-inner{max-width:1000px;margin:0 auto;}
+  .review{
+    background:var(--white);padding:28px;margin-bottom:20px;border-radius:4px;
+  }
+  .review-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;}
+  .reviewer{font-weight:700;color:var(--ink);}
+  .review-date{color:var(--muted);font-size:13px;}
+  .review-stars{color:#e0a800;margin-bottom:10px;}
+  .review-text{color:var(--muted);}
+  .write-review{
+    display:block;margin:30px auto 0;padding:14px 36px;
+    background:var(--coral);color:var(--white);border:none;
+    font-family:inherit;font-size:14px;letter-spacing:2px;text-transform:uppercase;
+    cursor:pointer;border-radius:2px;
+  }
+  .write-review:hover{background:#a5625a;}
+
+  /* Footer */
+  footer{background:var(--coral);color:var(--white);padding:60px 32px 0;}
+  .footer-grid{
+    max-width:1200px;margin:0 auto;
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;padding-bottom:40px;
+  }
+  .footer-grid h4{font-size:22px;margin-bottom:16px;letter-spacing:2px;}
+  .footer-grid p,.footer-grid a{color:rgba(255,255,255,.85);font-size:14px;}
+  .footer-grid ul{list-style:none;}
+  .footer-grid ul li{margin-bottom:10px;}
+  .footer-grid ul a:hover{color:var(--white);text-decoration:underline;}
+  .subscribe-form{display:flex;margin-top:12px;}
+  .subscribe-form input{
+    flex:1;padding:12px;border:none;font-family:inherit;font-size:14px;
+  }
+  .subscribe-form button{
+    padding:12px 20px;background:var(--white);color:var(--coral);border:none;
+    font-family:inherit;font-size:13px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;
+  }
+  .subscribe-form button:hover{background:#f0e6e4;}
+  .copyright{
+    border-top:1px solid rgba(255,255,255,.25);
+    text-align:center;padding:20px 0;font-size:13px;color:rgba(255,255,255,.8);
+  }
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:30px;padding:40px 20px;}
+    .grid-2x2{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:30px;}
+    .nav{padding:14px 20px;}
+    .nav-links{gap:18px;}
+    .section-title{font-size:28px;}
+    .hero-info h1{font-size:28px;}
+    .shipping-info{flex-direction:column;gap:10px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">MODERN STYLES</div>
+    <ul class="nav-links">
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-image">
+    <img src="source_images/148.jpg" width="500" height="600" alt="Flat-lay of medium-wash blue denim jogger jeans with elastic waistband and drawstring">
+    <button class="see-on-model" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      See on Model
+    </button>
+  </div>
+  <div class="hero-info">
+    <h1>Relaxed Drawstring Denim Joggers</h1>
+    <div class="price">$89.00</div>
+    <div class="rating">★★★★½ <span>(4.5 / 5 — 128 reviews)</span></div>
+    <p class="short-desc">Effortless comfort meets timeless denim. Our relaxed-fit drawstring joggers are crafted from premium cotton denim with an elastic waistband for all-day ease.</p>
+
+    <label class="option-label">Color: Medium Wash</label>
+    <div class="swatches" title="Color selector">
+      <div class="swatch medium" title="Medium Wash"></div>
+      <div class="swatch dark" title="Dark Indigo"></div>
+      <div class="swatch light" title="Light Blue"></div>
+    </div>
+
+    <div class="option-label-row">
+      <label class="option-label" style="margin-bottom:0;">Size</label>
+      <button class="size-guide-link" id="openSizeGuide">Size Guide</button>
+    </div>
+    <div class="sizes">
+      <button class="size-btn">S</button>
+      <button class="size-btn active">M</button>
+      <button class="size-btn">L</button>
+      <button class="size-btn">XL</button>
+      <button class="size-btn">XXL</button>
+    </div>
+
+    <label class="option-label">Quantity</label>
+    <div class="qty-row">
+      <div class="qty">
+        <button>−</button>
+        <input type="text" value="1">
+        <button>+</button>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-outline">Buy Now</button>
+    </div>
+
+    <div class="shipping-info">
+      <div class="shipping-info-item">
+        <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        <span><strong>Free shipping</strong> on orders $75+</span>
+      </div>
+      <div class="shipping-info-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        <span><strong>30-day returns</strong> — easy &amp; free</span>
+      </div>
+      <div class="shipping-info-item">
+        <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+        <span><strong>Secure checkout</strong> guaranteed</span>
+      </div>
+    </div>
+
+    <ul class="features">
+      <li>Premium Cotton Denim</li>
+      <li>Elastic Waistband</li>
+      <li>Relaxed Tapered Fit</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Size Guide Modal -->
+<div class="modal-overlay" id="sizeGuideModal">
+  <div class="modal">
+    <button class="modal-close" id="closeSizeGuide">&times;</button>
+    <h3>Size Guide</h3>
+    <p>Measurements are in inches. For the best fit, compare your body measurements to the chart below. These joggers have a relaxed fit through the hip and thigh with a tapered leg.</p>
+    <table class="size-table">
+      <thead>
+        <tr>
+          <th>Size</th>
+          <th>Waist</th>
+          <th>Hip</th>
+          <th>Inseam</th>
+          <th>Thigh</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>S</td><td>28–30</td><td>35–37</td><td>30</td><td>22</td></tr>
+        <tr><td>M</td><td>31–33</td><td>38–40</td><td>30.5</td><td>23.5</td></tr>
+        <tr><td>L</td><td>34–36</td><td>41–43</td><td>31</td><td>25</td></tr>
+        <tr><td>XL</td><td>37–39</td><td>44–46</td><td>31.5</td><td>26.5</td></tr>
+        <tr><td>XXL</td><td>40–42</td><td>47–49</td><td>32</td><td>28</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:16px;font-size:13px;"><strong>Fit tip:</strong> If you're between sizes, we recommend sizing down for a snugger waist or sizing up for a more relaxed drape.</p>
+  </div>
+</div>
+
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <h2 class="section-title">Styled on You</h2>
+    <div class="grid-2x2">
+      <figure>
+        <img src="assets/model_front.png" width="400" height="500" alt="Male model wearing medium-wash denim joggers in a front-facing full-body pose, showing the elastic drawstring waistband and relaxed tapered fit">
+      </figure>
+      <figure>
+        <img src="assets/model_side.png" width="400" height="500" alt="Male model in denim joggers shown in side profile pose, highlighting the tapered leg and casual streetwear styling">
+      </figure>
+      <figure>
+        <img src="assets/model_back.png" width="400" height="500" alt="Male model wearing denim joggers in back view pose, displaying the rear pocket detailing and relaxed silhouette">
+      </figure>
+      <figure>
+        <img src="assets/model_casual.png" width="400" height="500" alt="Male model seated casually wearing denim joggers, leaning on a bench in a relaxed everyday pose">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="details">
+  <h2 class="section-title">Product Details</h2>
+  <div class="tabs">
+    <button class="tab active" data-tab="desc">Description</button>
+    <button class="tab" data-tab="feat">Features</button>
+    <button class="tab" data-tab="care">Care Instructions</button>
+  </div>
+
+  <div class="tab-content active" id="desc">
+    <h3>Effortless Denim, Reimagined</h3>
+    <p>Our Relaxed Drawstring Denim Joggers blend the heritage look of classic blue jeans with the easy comfort of modern loungewear. Cut from premium mid-weight cotton denim in a versatile medium wash, they feature a soft elastic waistband with an adjustable drawstring, deep side pockets, and a gently tapered leg that stacks beautifully over sneakers.</p>
+    <p>Style them with a crisp white tee and minimalist sneakers for weekend errands, or dress them up with a structured blazer and leather loafers for an elevated off-duty look. The relaxed fit moves with you — no stiffness, no compromise.</p>
+  </div>
+
+  <div class="tab-content" id="feat">
+    <h3>What Makes Them Special</h3>
+    <ul>
+      <li>100% premium cotton denim, garment-washed for softness</li>
+      <li>Elastic waistband with functional cotton drawstring</li>
+      <li>Relaxed through the hip and thigh with a tapered leg</li>
+      <li>Classic five-pocket styling</li>
+      <li>Cuffed or uncuffed hem options</li>
+      <li>Available in three washes: Medium, Dark Indigo, Light Blue</li>
+    </ul>
+  </div>
+
+  <div class="tab-content" id="care">
+    <h3>Keep Them Looking Fresh</h3>
+    <ul>
+      <li>Machine wash cold with like colors</li>
+      <li>Turn inside out before washing to preserve the wash</li>
+      <li>Tumble dry low or hang dry for best results</li>
+      <li>Warm iron if needed; do not bleach</li>
+      <li>Avoid frequent washing to extend denim life</li>
+    </ul>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="reviews-inner">
+    <h2 class="section-title">Customer Reviews</h2>
+
+    <div class="review">
+      <div class="review-head">
+        <div class="reviewer">Marcus T.</div>
+        <div class="review-date">March 12, 2023</div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">These are hands down the most comfortable jeans I've ever owned. The drawstring waist is a game-changer for travel days, and the medium wash goes with literally everything in my closet. Already ordered a second pair in dark indigo.</p>
+    </div>
+
+    <div class="review">
+      <div class="review-head">
+        <div class="reviewer">Daniel R.</div>
+        <div class="review-date">February 28, 2023</div>
+      </div>
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">Great quality denim with a really nice relaxed fit. I'm 6'1" and ordered L — perfect length. Only minor note: they run slightly large in the waist, so if you're between sizes, size down. Otherwise, highly recommend.</p>
+    </div>
+
+    <div class="review">
+      <div class="review-head">
+        <div class="reviewer">Aiden K.</div>
+        <div class="review-date">February 14, 2023</div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Bought these for a weekend trip and ended up wearing them every single day. The tapered leg looks sharp with boots, and the fabric has just enough stretch without feeling synthetic. Modern Styles nailed it.</p>
+    </div>
+
+    <button class="write-review">Write a Review</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>MODERN STYLES</h4>
+      <p>Timeless essentials designed for the modern wardrobe. Quality fabrics, considered fits, and pieces made to last beyond the season.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Shop All</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Stay in the Loop</h4>
+      <p>Subscribe for early access, exclusive drops, and 10% off your first order.</p>
+      <form class="subscribe-form" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="copyright">&copy; 2023 MODERN STYLES. All rights reserved.</div>
+</footer>
+
+<script>
+  // Tabs
+  document.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+  // Size buttons
+  document.querySelectorAll('.size-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+  // Quantity
+  const qtyInput=document.querySelector('.qty input');
+  document.querySelectorAll('.qty button').forEach((btn,i)=>{
+    btn.addEventListener('click',()=>{
+      let v=parseInt(qtyInput.value)||1;
+      v=i===0?Math.max(1,v-1):v+1;
+      qtyInput.value=v;
+    });
+  });
+  // Size Guide Modal
+  const sizeGuideModal=document.getElementById('sizeGuideModal');
+  document.getElementById('openSizeGuide').addEventListener('click',()=>{
+    sizeGuideModal.classList.add('active');
+  });
+  document.getElementById('closeSizeGuide').addEventListener('click',()=>{
+    sizeGuideModal.classList.remove('active');
+  });
+  sizeGuideModal.addEventListener('click',(e)=>{
+    if(e.target===sizeGuideModal) sizeGuideModal.classList.remove('active');
+  });
+</script>
+
+</body>
+</html>

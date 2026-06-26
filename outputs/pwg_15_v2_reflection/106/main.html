@@ -1,0 +1,751 @@
+<!<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hand-Carved Garnet Lotus Sphere | ArtistryCrafts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gray-dark: #2d2d2d;
+    --gray-medium: #6b6b6b;
+    --gray-light: #f5f5f5;
+    --amber: #d4a017;
+    --amber-light: #f0d060;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--gray-dark);
+    line-height: 1.6;
+    background: #fff;
+  }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--gray-dark); }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* Header */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: var(--gray-dark);
+    z-index: 1000;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--amber);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--amber);
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+  }
+  nav a {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 400;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 2px;
+    background: var(--amber);
+    transition: width 0.3s ease;
+  }
+  nav a:hover { color: var(--amber-light); }
+  nav a:hover::after { width: 100%; }
+
+  /* Hero / Product */
+  .product-section {
+    margin-top: 80px;
+    padding: 60px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1300px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .product-image img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+  .product-details .breadcrumb {
+    font-size: 0.85rem;
+    color: var(--gray-medium);
+    margin-bottom: 14px;
+  }
+  .product-details .breadcrumb a:hover { color: var(--amber); }
+  .product-details h1 {
+    font-size: 2.4rem;
+    margin-bottom: 18px;
+    line-height: 1.2;
+  }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .price-original {
+    font-size: 1.1rem;
+    color: #aaa;
+    text-decoration: line-through;
+  }
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: var(--amber);
+    font-size: 1.1rem;
+  }
+  .rating .count { color: var(--gray-medium); font-size: 0.9rem; }
+  .description {
+    color: var(--gray-medium);
+    margin-bottom: 24px;
+    font-size: 0.98rem;
+  }
+  .quantity-note {
+    display: inline-block;
+    background: var(--gray-light);
+    border-left: 3px solid var(--amber);
+    padding: 8px 14px;
+    font-size: 0.88rem;
+    color: var(--gray-medium);
+    margin-bottom: 22px;
+    border-radius: 0 4px 4px 0;
+  }
+  .option-label {
+    font-weight: 500;
+    margin-bottom: 10px;
+    display: block;
+    font-size: 0.95rem;
+  }
+  .swatches {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .swatch {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #ddd;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .swatch:hover { transform: scale(1.1); border-color: var(--amber); }
+  .swatch.deep-garnet { background: #8b1a1a; }
+  .swatch.rose-garnet { background: #b5485a; }
+  .swatch.dark-garnet { background: #5c1010; }
+  .sizes {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .size-btn {
+    padding: 8px 18px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    background: #fff;
+    cursor: pointer;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.9rem;
+    transition: all 0.25s ease;
+  }
+  .size-btn:hover, .size-btn.active {
+    background: var(--amber);
+    color: #fff;
+    border-color: var(--amber);
+  }
+  .quantity {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 24px;
+    width: fit-content;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .qty-btn {
+    width: 40px; height: 40px;
+    border: none;
+    background: var(--gray-light);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: background 0.2s ease;
+  }
+  .qty-btn:hover { background: var(--amber-light); }
+  .qty-val {
+    width: 50px;
+    text-align: center;
+    font-size: 1rem;
+    border: none;
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+    height: 40px;
+  }
+  .cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .btn {
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
+  .btn-cart { background: var(--amber); color: var(--gray-dark); }
+  .btn-buy { background: var(--gray-dark); color: #fff; }
+  .features-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    flex-wrap: wrap;
+  }
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--gray-medium);
+  }
+  .feature-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--amber-light);
+    color: var(--gray-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  /* Gallery */
+  .gallery-section {
+    padding: 70px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: var(--gray-dark);
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    justify-items: center;
+  }
+  .gallery-item {
+    text-align: center;
+  }
+  .gallery-item img {
+    width: 100%;
+    max-width: 400px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+  }
+  .gallery-item img:hover { transform: scale(1.02); }
+  .gallery-item figcaption {
+    margin-top: 12px;
+    color: var(--gray-medium);
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+
+  /* Description */
+  .description-section {
+    background: var(--gray-light);
+    padding: 80px 40px;
+  }
+  .description-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .description-text {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .description-text h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 16px;
+  }
+  .description-text h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(to right, var(--amber), var(--amber-light));
+    border-radius: 2px;
+  }
+  .description-text h3 {
+    font-size: 1.25rem;
+    margin-top: 28px;
+    margin-bottom: 12px;
+    color: var(--gray-dark);
+  }
+  .description-text p {
+    color: var(--gray-medium);
+    margin-bottom: 16px;
+    font-size: 1rem;
+  }
+  .description-text ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 16px;
+  }
+  .description-text ul li {
+    color: var(--gray-medium);
+    font-size: 0.98rem;
+    padding: 6px 0 6px 24px;
+    position: relative;
+  }
+  .description-text ul li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    font-size: 0.7rem;
+    top: 9px;
+  }
+
+  /* Features */
+  .features-section {
+    padding: 80px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .feature-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  }
+  .feature-card .icon {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--amber-light);
+    color: var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-size: 2.2rem;
+  }
+  .feature-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+  }
+  .feature-card p {
+    color: var(--gray-medium);
+    font-size: 0.95rem;
+  }
+
+  /* Reviews */
+  .reviews-section {
+    padding: 80px 40px;
+    background: var(--gray-light);
+  }
+  .reviews-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .overall-rating {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .overall-rating .big-stars {
+    font-size: 2rem;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+  .overall-rating .rating-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gray-dark);
+  }
+  .overall-rating .review-count {
+    color: var(--gray-medium);
+    font-size: 0.95rem;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .review-card {
+    background: #fff;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    border: 1px solid #ddd;
+  }
+  .review-card .reviewer {
+    font-weight: 500;
+    color: var(--gray-dark);
+    margin-bottom: 4px;
+  }
+  .review-card .stars {
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+  .review-card .date {
+    color: var(--gray-medium);
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+  .review-card p {
+    color: var(--gray-medium);
+    font-size: 0.95rem;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--gray-dark);
+    color: #fff;
+    padding: 60px 40px 20px;
+  }
+  .footer-grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+  .footer-col h4 {
+    color: var(--amber);
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+  }
+  .footer-col p, .footer-col li {
+    color: #ccc;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    list-style: none;
+  }
+  .footer-col a {
+    color: #ccc;
+    transition: color 0.25s ease;
+  }
+  .footer-col a:hover { color: var(--amber); }
+  .newsletter-form {
+    display: flex;
+    margin-top: 10px;
+  }
+  .newsletter-form input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    font-family: 'Roboto', sans-serif;
+  }
+  .newsletter-form button {
+    padding: 10px 16px;
+    background: var(--amber);
+    color: var(--gray-dark);
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.25s ease;
+  }
+  .newsletter-form button:hover { background: var(--amber-light); }
+  .copyright {
+    max-width: 1300px;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    text-align: center;
+    color: #888;
+    font-size: 0.85rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    header { padding: 14px 20px; }
+    nav ul { gap: 18px; }
+    nav a { font-size: 0.85rem; }
+    .logo { font-size: 1.4rem; }
+    .product-section {
+      grid-template-columns: 1fr;
+      padding: 40px 20px;
+      gap: 30px;
+      margin-top: 70px;
+    }
+    .product-details h1 { font-size: 1.8rem; }
+    .gallery-section { padding: 50px 20px; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item img { max-width: 100%; height: auto; }
+    .description-inner { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .cta-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    header { flex-direction: column; gap: 10px; padding: 12px; }
+    nav ul { gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .product-details h1 { font-size: 1.5rem; }
+    .price { font-size: 1.6rem; }
+    .section-title { font-size: 1.6rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .features-row { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ArtistryCrafts</div>
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Shop All</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">About Us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="product-section">
+  <div class="product-image">
+    <img src="source_images/106.jpg" alt="Single hand-carved garnet lotus sphere resting on a soft neutral surface, showing intricate floral petal patterns etched into the deep red natural stone with polished highlights and fine craftsmanship details visible across the curved surface">
+  </div>
+  <div class="product-details">
+    <div class="breadcrumb"><a href="#">Home</a> &gt; <a href="#">Shop All</a> &gt; Carved Spheres</div>
+    <h1>Hand-Carved Garnet Lotus Sphere</h1>
+    <div class="price-row">
+      <span class="price">$59.99</span>
+      <span class="price-original">$89.99</span>
+    </div>
+    <div class="rating">
+      <span>★★★★★</span>
+      <span class="count">4.8 / 5 (127 reviews)</span>
+    </div>
+    <p class="description">Each sphere is meticulously hand-carved by master artisans from a single block of natural garnet stone. The lotus motif is sculpted petal by petal, revealing the deep crimson tones and subtle translucency unique to every piece — a true wearable work of art.</p>
+
+    <div class="quantity-note">Each order includes one individually hand-carved sphere.</div>
+
+    <span class="option-label">Color</span>
+    <div class="swatches">
+      <div class="swatch deep-garnet" title="Deep Garnet"></div>
+      <div class="swatch rose-garnet" title="Rose Garnet"></div>
+      <div class="swatch dark-garnet" title="Dark Garnet"></div>
+    </div>
+
+    <span class="option-label">Size</span>
+    <div class="sizes">
+      <button class="size-btn">Small 60mm</button>
+      <button class="size-btn active">Medium 80mm</button>
+      <button class="size-btn">Large 100mm</button>
+    </div>
+
+    <span class="option-label">Quantity</span>
+    <div class="quantity">
+      <button class="qty-btn">−</button>
+      <input class="qty-val" type="text" value="1" readonly>
+      <button class="qty-btn">+</button>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn btn-cart">Add to Cart</button>
+      <button class="btn btn-buy">Buy Now</button>
+    </div>
+
+    <div class="features-row">
+      <div class="feature-item"><span class="feature-icon">✈</span> Free Shipping</div>
+      <div class="feature-item"><span class="feature-icon">✦</span> Handcrafted</div>
+      <div class="feature-item"><span class="feature-icon">↺</span> 30-Day Returns</div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <h2 class="section-title">360° Craftsmanship Detail</h2>
+  <div class="gallery-grid">
+    <figure class="gallery-item">
+      <img src="assets/product_rotation_45.png" alt="Hand-carved garnet lotus sphere viewed at a 45-degree angle, revealing the layered petal structure and subtle light refraction through the polished natural stone surface">
+      <figcaption>45° Rotation — Petal Layering</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <img src="assets/product_rotation_90.png" alt="Hand-carved garnet lotus sphere rotated to a 90-degree side profile, showcasing the symmetrical curvature and depth of each sculpted lotus petal">
+      <figcaption>90° Rotation — Side Profile</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <img src="assets/product_rotation_135.png" alt="Hand-carved garnet lotus sphere at a 135-degree angle highlighting the intricate shadow play between petals and the deep red hue of the natural stone">
+      <figcaption>135° Rotation — Shadow Detail</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <img src="assets/product_rotation_180.png" alt="Hand-carved garnet lotus sphere viewed from the reverse 180-degree angle, displaying the base carving and the continuity of the lotus motif around the entire sphere">
+      <figcaption>180° Rotation — Reverse View</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="description-section">
+  <div class="description-inner">
+    <div class="description-text">
+      <h2>The Art of Precision Carving</h2>
+
+      <h3>From Raw Stone to Refined Sculpture</h3>
+      <p>Every Hand-Carved Garnet Lotus Sphere begins its journey as a raw block of ethically sourced natural garnet, selected for its depth of color, clarity, and internal character. Our master artisans spend upwards of 40 hours transforming each stone into a finished sculpture, working patiently with fine chisels and diamond-tipped tools to coax the lotus motif from within.</p>
+
+      <h3>A Symbol of Eternal Growth</h3>
+      <p>The lotus flower has been revered across cultures for centuries — a symbol of purity, rebirth, and spiritual awakening. By embedding this motif into a sphere, a shape with no beginning and no end, we celebrate the eternal cycle of growth and transformation.</p>
+      <ul>
+        <li>Each petal is individually shaped and polished by hand</li>
+        <li>Natural energy and character of the stone are preserved</li>
+        <li>No two spheres are ever exactly alike</li>
+      </ul>
+
+      <h3>The Beauty of Natural Garnet</h3>
+      <p>Garnet itself has long been associated with passion, vitality, and protection. Its deep crimson tones shift subtly in different light, ensuring that no two spheres are ever alike. Owning one is not merely acquiring a decorative object — it is inheriting a piece of living artistry, shaped by human hands and millions of years of geological history.</p>
+    </div>
+  </div>
+</section>
+
+<section class="features-section">
+  <h2 class="section-title">Why Choose ArtistryCrafts</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="icon">✦</div>
+      <h3>Hand-Carved Detail</h3>
+      <p>Intricate floral patterns are sculpted entirely by hand, with each petal individually shaped and polished to reveal the stone's natural character.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">◆</div>
+      <h3>Natural Stone</h3>
+      <p>Crafted from genuine, ethically sourced garnet — a gemstone prized for its deep crimson hue, subtle translucency, and enduring beauty.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">★</div>
+      <h3>Unique Piece</h3>
+      <p>Because every sphere is carved from a single natural stone, no two pieces are identical — yours is truly one-of-a-kind.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews-section">
+  <div class="reviews-inner">
+    <h2 class="section-title">Customer Reviews</h2>
+    <div class="overall-rating">
+      <div class="big-stars">★★★★★</div>
+      <div class="rating-num">4.8 out of 5</div>
+      <div class="review-count">Based on 127 reviews</div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="reviewer">Eleanor M.</div>
+        <div class="stars">★★★★★</div>
+        <div class="date">March 14, 2024</div>
+        <p>Absolutely breathtaking craftsmanship. The garnet catches the light in the most beautiful way, and you can feel the care that went into every petal. It sits on my desk and I find myself admiring it daily.</p>
+      </div>
+      <div class="review-card">
+        <div class="reviewer">James T.</div>
+        <div class="stars">★★★★★</div>
+        <div class="date">February 28, 2024</div>
+        <p>Bought this as an anniversary gift and my partner was moved to tears. The weight, the detail, the color — everything exceeded expectations. Worth every penny.</p>
+      </div>
+      <div class="review-card">
+        <div class="reviewer">Priya S.</div>
+        <div class="stars">★★★★☆</div>
+        <div class="date">January 19, 2024</div>
+        <p>Beautiful piece, truly one-of-a-kind. Shipping was quick and the packaging felt luxurious. Only minor note — the color is slightly deeper in person than in photos, but in a good way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>About ArtistryCrafts</h4>
+      <p>We partner with master artisans around the world to bring you handcrafted treasures that honor tradition, material, and the human touch.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Service</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns & Exchanges</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">Gift Cards</a></li>
+        <li><a href="#">Our Story</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p>Subscribe for artisan stories, new releases, and exclusive offers.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Join</button>
+      </form>
+    </div>
+  </div>
+  <div class="copyright">© 2024 ArtistryCrafts. All rights reserved. Handcrafted with care.</div>
+</footer>
+
+</body>
+</html>

@@ -198,8 +198,8 @@ Now evaluate.'''
 # API helpers
 # ============================================================
 
-def call_api(messages, max_retries=5, timeout=300, max_tokens=512):
-    """Call routify API with retry."""
+def call_api(messages, max_retries=999, timeout=300, max_tokens=512):
+    """Call routify API with retry. Keeps trying until success."""
     for attempt in range(max_retries):
         try:
             resp = req_lib.post(ROUTIFY_URL, headers=ROUTIFY_HEADERS,
@@ -209,13 +209,13 @@ def call_api(messages, max_retries=5, timeout=300, max_tokens=512):
             resp.raise_for_status()
             return resp.json()["choices"][0]["message"]["content"]
         except Exception as e:
-            print(f"      [API ERROR] attempt {attempt+1}/{max_retries}: {e}")
+            print(f"      [API ERROR] attempt {attempt+1}: {e}")
             if attempt < max_retries - 1:
                 time.sleep(10)
     return None
 
 
-def encode_image(path, max_size=500_000):
+def encode_image(path, max_size=200_000):
     """Encode image to base64, compressing if too large.
     Returns: tuple (base64_str, mime_type)
     """
@@ -227,6 +227,9 @@ def encode_image(path, max_size=500_000):
             return base64.b64encode(f.read()).decode("utf-8"), orig_mime
     # Compress with PIL -> always JPEG, so mime must be image/jpeg
     img = Image.open(path)
+    # Convert to RGB for JPEG (handles palette 'P', RGBA, and other modes)
+    if img.mode != "RGB":
+        img = img.convert("RGB")
     w, h = img.size
     while raw_size > max_size and w > 400:
         w = int(w * 0.8)
@@ -247,16 +250,42 @@ def call_text(prompt, max_tokens=512):
 
 
 def call_multimodal(prompt, image_paths, timeout=300, max_tokens=512):
-    """Multimodal evaluation with images."""
+    """Multimodal evaluation with images.
+    Detects when the model didn't receive the image and returns None to trigger retry.
+    """
     content = [{"type": "text", "text": prompt}]
+    img_count = 0
     for path in image_paths:
         if not os.path.exists(path):
             print(f"      [WARN] Image not found: {path}")
             continue
         b64, mime = encode_image(path)
         content.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}})
+        img_count += 1
+    if img_count == 0:
+        print(f"      [WARN] No images could be loaded for multimodal call")
+        return None
     messages = [{"role": "user", "content": content}]
-    return call_api(messages, timeout=timeout, max_tokens=max_tokens)
+    response = call_api(messages, timeout=timeout, max_tokens=max_tokens)
+    # Detect when model says it didn't receive the image
+    if response and img_count > 0:
+        resp_lower = response.lower()
+        no_image_phrases = [
+            "haven't uploaded", "have not uploaded",
+            "not attached", "no image", "no screenshot",
+            "not provided", "not included", "upload the",
+            "provide the screenshot", "provide the image",
+            "attach the screenshot", "attach the image",
+            "forgot to attach", "didn't upload",
+            "unable to view", "unable to see",
+            "cannot see", "can't see",
+            "no images were provided",
+        ]
+        for phrase in no_image_phrases:
+            if phrase in resp_lower:
+                print(f"      [WARN] Model didn't receive image (detected: '{phrase}'), returning None for retry")
+                return None
+    return response
 
 
 def parse_int_score(response, min_val=0, max_val=10):
@@ -323,69 +352,80 @@ def parse_wdq_array(response):
 def eval_wca(screenshot_path):
     """WCA: Website Conversion Ability (0-10)
     Returns: (score, raw_response)
-    Guarantees: retries until a valid score is obtained or max attempts exhausted.
+    Guarantees: NEVER returns None — retries indefinitely until a valid score is obtained.
     """
-    score = None
-    response = None
-    for attempt in range(3):
-        response = call_multimodal(WCA_PROMPT, [screenshot_path], max_tokens=1024)
-        print(f"      [WCA raw] attempt={attempt+1} {repr(response[:80]) if response else 'None'}")
+    attempt = 0
+    while True:
+        attempt += 1
+        response = call_multimodal(WCA_PROMPT, [screenshot_path], max_tokens=2048)
+        print(f"      [WCA raw] attempt={attempt} {repr(response[:80]) if response else 'None'}")
         score = parse_int_score(response, 0, 10)
         if score is not None:
-            break
-        print(f"      [WCA] score parse failed, retrying ({attempt+1}/3)")
+            return score, response
+        print(f"      [WCA] score parse failed, retrying (attempt={attempt})")
         time.sleep(3)
-    return score, response
 
 
 def eval_wdq(screenshot_path):
     """WDQ: Website Design Quality (average of 5 sub-scores, 0-10)
     Returns: (avg_score, sub_scores, raw_response)
-    Guarantees: retries until a valid score is obtained or max attempts exhausted.
+    Guarantees: NEVER returns None — retries indefinitely until a valid score is obtained.
     """
-    avg, subs = None, None
-    response = None
-    for attempt in range(3):
-        response = call_multimodal(WDQ_PROMPT, [screenshot_path], max_tokens=1024)
-        print(f"      [WDQ raw] attempt={attempt+1} {repr(response[:100]) if response else 'None'}")
+    attempt = 0
+    while True:
+        attempt += 1
+        response = call_multimodal(WDQ_PROMPT, [screenshot_path], max_tokens=2048)
+        print(f"      [WDQ raw] attempt={attempt} {repr(response[:100]) if response else 'None'}")
         avg, subs = parse_wdq_array(response)
         if avg is not None:
-            break
-        print(f"      [WDQ] score parse failed, retrying ({attempt+1}/3)")
+            return avg, subs, response
+        print(f"      [WDQ] score parse failed, retrying (attempt={attempt})")
         time.sleep(3)
-    return avg, subs, response
 
 
 def eval_wif(html_code, instructions):
     """WIF: Webpage Information Fulfillment (yes/no per instruction)
     Returns: list of {instruction, passed, reason, raw}
+    Guarantees: NEVER returns None for 'passed' — retries indefinitely until a valid yes/no is obtained.
     """
     results = []
     for instr in instructions:
         prompt = WIF_PROMPT.format(instruction=instr, html_code=html_code)
-        response = call_text(prompt, max_tokens=256)
         passed = None
         reason = ""
-        if response:
-            r = response.strip().lower()
-            # Parse FOLLOWED: yes/no (new format)
-            followed_match = re.search(r'followed:\s*(yes|no)', r)
-            if followed_match:
-                passed = followed_match.group(1) == "yes"
-            else:
-                # Fallback: old format
-                if "yes" in r and "no" not in r:
-                    passed = True
-                elif "no" in r and "yes" not in r:
-                    passed = False
+        response = None
+        attempt = 0
+        while passed is None:
+            attempt += 1
+            response = call_text(prompt, max_tokens=256)
+            if response:
+                r = response.strip().lower()
+                # Parse FOLLOWED: yes/no (new format)
+                followed_match = re.search(r'followed:\s*(yes|no)', r)
+                if followed_match:
+                    passed = followed_match.group(1) == "yes"
                 else:
-                    passed = r.startswith("yes")
-            # Parse REASON: (new format)
-            reason_match = re.search(r'reason:\s*(.+?)(?:\n|$)', response, re.IGNORECASE)
-            if reason_match:
-                reason = reason_match.group(1).strip()
+                    # Fallback: old format
+                    if "yes" in r and "no" not in r:
+                        passed = True
+                    elif "no" in r and "yes" not in r:
+                        passed = False
+                    elif "yes" in r and "no" in r:
+                        # Both present — use startswith heuristic
+                        passed = r.startswith("yes")
+                    else:
+                        # Neither yes nor no found — response likely truncated
+                        # Set to None to trigger retry instead of defaulting to False
+                        passed = None
+                # Parse REASON: (new format)
+                reason_match = re.search(r'reason:\s*(.+?)(?:\n|$)', response, re.IGNORECASE)
+                if reason_match:
+                    reason = reason_match.group(1).strip()
+            if passed is None:
+                print(f"      [WIF] parse failed (attempt={attempt}), retrying...")
+                time.sleep(3)
         results.append({"instruction": instr, "passed": passed, "reason": reason,
-                        "raw": response[:100] if response else None})
+                        "raw": response[:100] if response else ""})
         time.sleep(0.3)
     return results
 
@@ -393,48 +433,47 @@ def eval_wif(html_code, instructions):
 def eval_vcif(source_image, gen_images, vci_type, vci_instruction):
     """VCIF: Visual Content Instruction Following (0-5 -> 0-10)
     Returns: (score_0_10, raw_response)
-    Guarantees: retries until a valid score is obtained or max attempts exhausted.
+    Guarantees: NEVER returns None — retries indefinitely until a valid score is obtained.
     """
     if vci_type not in VCIF_PROMPTS:
         print(f"      [WARN] Unknown VCI type: {vci_type}")
         return None, None
     prompt = VCIF_PROMPTS[vci_type].replace("{global_pattern}", vci_instruction)
     all_images = [source_image] + gen_images
-    score = None
-    response = None
-    for attempt in range(3):
-        response = call_multimodal(prompt, all_images, timeout=300, max_tokens=1024)
-        print(f"      [VCIF raw] attempt={attempt+1} {repr(response[:80]) if response else 'None'}")
+    attempt = 0
+    while True:
+        attempt += 1
+        response = call_multimodal(prompt, all_images, timeout=300, max_tokens=2048)
+        print(f"      [VCIF raw] attempt={attempt} {repr(response[:80]) if response else 'None'}")
         score = parse_int_score(response, 0, 5)
         if score is not None:
             return score * 2, response  # Scale to 0-10
-        print(f"      [VCIF] score parse failed, retrying ({attempt+1}/3)")
+        print(f"      [VCIF] score parse failed, retrying (attempt={attempt})")
         time.sleep(3)
-    return None, response
 
 
 def eval_ipq(gen_images):
     """IPQ: Image Perceptual Quality (average over generated images, 0-10)
     Returns: (avg_score, per_image_scores, raw_responses_list)
-    Guarantees: retries each image until a valid score is obtained.
+    Guarantees: NEVER returns None — retries each image indefinitely until a valid score is obtained.
     """
     scores = []
     raw_responses = []
     for img_path in gen_images:
         if not os.path.exists(img_path):
-            print(f"      [IPQ] Image not found: {img_path}")
+            print(f"      [IPQ] Image not found: {img_path} — SKIPPING (file missing)")
             continue
         score = None
         response = None
-        for attempt in range(3):
-            response = call_multimodal(IPQ_PROMPT, [img_path], max_tokens=1024)
+        attempt = 0
+        while score is None:
+            attempt += 1
+            response = call_multimodal(IPQ_PROMPT, [img_path], max_tokens=2048)
             score = parse_int_score(response, 0, 10)
-            if score is not None:
-                break
-            print(f"      [IPQ] {os.path.basename(img_path)}: parse failed, retry {attempt+1}/3")
-            time.sleep(3)
-        if score is not None:
-            scores.append(score)
+            if score is None:
+                print(f"      [IPQ] {os.path.basename(img_path)}: parse failed (attempt={attempt}), retrying...")
+                time.sleep(3)
+        scores.append(score)
         raw_responses.append({"image": os.path.basename(img_path), "raw": response, "score": score})
         print(f"      [IPQ] {os.path.basename(img_path)}: {score} (raw: {repr(response[:50]) if response else 'None'})")
         time.sleep(0.5)

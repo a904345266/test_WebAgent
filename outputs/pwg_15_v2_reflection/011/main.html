@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMINA ProShot 4K Digital Camera with Shotgun Microphone</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    color: #1B2A4A;
+    background: #fafbfc;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; }
+
+  /* HEADER */
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 2rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e3e8ef;
+    gap: 1rem;
+  }
+  .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: #1B2A4A;
+  }
+  .brand span { color: #A8B8C8; }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+  }
+  nav a {
+    text-decoration: none;
+    color: #1B2A4A;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: #A8B8C8; }
+  @media (min-width: 769px) {
+    header { flex-direction: row; justify-content: space-between; }
+  }
+
+  /* HERO */
+  .hero {
+    max-width: 1280px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hero { grid-template-columns: 1fr 1fr; }
+  }
+  .hero-image {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #e8edf2 0%, #d5dce6 100%);
+    padding: 0;
+    box-shadow: 0 20px 50px rgba(27, 42, 74, 0.12), 0 0 0 1px rgba(168, 184, 200, 0.2);
+  }
+  .hero-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(168, 184, 200, 0.08) 0%, transparent 40%);
+    pointer-events: none;
+    border-radius: 16px;
+    z-index: 1;
+  }
+  .hero-image img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(27, 42, 74, 0.18);
+    display: block;
+    margin: 0 auto;
+    filter: saturate(0.92) contrast(1.03) brightness(1.01);
+    position: relative;
+    z-index: 0;
+  }
+  .hero-info h1 {
+    font-size: 2.4rem;
+    line-height: 1.2;
+    color: #1B2A4A;
+    margin-bottom: 1rem;
+  }
+  .price {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #1B2A4A;
+    margin: 1rem 0;
+  }
+  .price small {
+    font-size: 1rem;
+    color: #6b7a94;
+    font-weight: 400;
+    margin-left: 0.5rem;
+  }
+  .description {
+    color: #4a5a78;
+    margin-bottom: 1.5rem;
+  }
+  .selector { margin-bottom: 1.2rem; }
+  .selector label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .options { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .option {
+    padding: 0.6rem 1.2rem;
+    border: 2px solid #A8B8C8;
+    background: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #1B2A4A;
+    transition: all 0.2s;
+  }
+  .option.active, .option:hover {
+    background: #1B2A4A;
+    color: #fff;
+    border-color: #1B2A4A;
+  }
+  .option-hint {
+    font-size: 0.8rem;
+    color: #6b7a94;
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+  .cta-group { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .btn {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    flex: 1;
+    min-width: 150px;
+  }
+  .btn-primary { background: #1B2A4A; color: #fff; }
+  .btn-primary:hover { background: #0f1a30; transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent;
+    color: #1B2A4A;
+    border: 2px solid #1B2A4A;
+  }
+  .btn-secondary:hover { background: #1B2A4A; color: #fff; transform: translateY(-2px); }
+
+  /* TRUST BADGES */
+  .trust-badges {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: #5a6a86;
+    font-weight: 500;
+  }
+  .trust-badge svg {
+    width: 16px;
+    height: 16px;
+    color: #A8B8C8;
+    flex-shrink: 0;
+  }
+
+  /* FEATURES */
+  .features {
+    background: #f0f4f8;
+    padding: 5rem 2rem;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    color: #1B2A4A;
+    margin-bottom: 3rem;
+  }
+  .features-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+  }
+  .feature-card {
+    background: #fff;
+    padding: 2rem 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    border-top: 4px solid #A8B8C8;
+    box-shadow: none;
+    border: 1px solid #e3e8ef;
+    border-top: 4px solid #A8B8C8;
+    transition: transform 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-6px); }
+  .feature-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1rem;
+    color: #1B2A4A;
+  }
+  .feature-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+    color: #1B2A4A;
+  }
+  .feature-card p { color: #5a6a86; font-size: 0.9rem; }
+
+  /* GALLERY */
+  .gallery {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .gallery-item {
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #e8edf2 0%, #d5dce6 100%);
+    box-shadow: 0 6px 20px rgba(27, 42, 74, 0.08);
+    position: relative;
+  }
+  .gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(168, 184, 200, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+    border-radius: 12px;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s;
+    filter: saturate(0.92) contrast(1.03) brightness(1.01);
+  }
+  .gallery-item:hover img { transform: scale(1.05); }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    background: #1B2A4A;
+    color: #fff;
+    padding: 5rem 2rem;
+  }
+  .testimonials .section-title { color: #fff; }
+  .testimonials-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(168, 184, 200, 0.35);
+    padding: 2rem;
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+  }
+  .stars { color: #f5c518; margin-bottom: 0.8rem; letter-spacing: 2px; }
+  .reviewer {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+  .verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    color: #7ec8a0;
+    font-weight: 600;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+  .verified-badge svg {
+    width: 14px;
+    height: 14px;
+  }
+  .review-date {
+    font-size: 0.8rem;
+    color: #A8B8C8;
+    margin-bottom: 1rem;
+  }
+  .review-text { color: #e4ebf3; font-size: 0.95rem; }
+
+  /* FOOTER */
+  footer {
+    background: #1B2A4A;
+    color: #A8B8C8;
+    padding: 3rem 2rem 1.5rem;
+    border-top: 1px solid rgba(168, 184, 200, 0.2);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(168, 184, 200, 0.15);
+  }
+  .footer-col h4 {
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+  }
+  .footer-col a {
+    display: block;
+    color: #A8B8C8;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: #fff; }
+  .copyright {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: #8a9ab5;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">LUMINA</div>
+  <nav>
+    <ul>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-image">
+    <img src="source_images/11.jpg" alt="LUMINA ProShot 4K digital camera with an integrated directional shotgun microphone mounted on top, matte black body with silver lens barrel, displayed at a three-quarter front angle on a clean minimalist studio surface with a soft cool grey gradient background, professional studio lighting highlighting the textured grip and metallic accents, no distracting elements.">
+  </div>
+  <div class="hero-info">
+    <h1>LUMINA ProShot 4K Digital Camera with Shotgun Microphone</h1>
+    <div class="price">$199.99 <small>Free shipping</small></div>
+    <p class="description">Capture cinematic 4K video with pristine audio. The ProShot combines a powerful 4K sensor with a built-in professional shotgun microphone, delivering studio-grade sound and stunning visuals in a compact, travel-ready body.</p>
+
+    <div class="selector">
+      <label>Color</label>
+      <div class="options">
+        <button class="option active">Matte Black</button>
+        <button class="option">Silver</button>
+      </div>
+    </div>
+
+    <div class="selector">
+      <label>Size</label>
+      <div class="options">
+        <button class="option active">Standard</button>
+        <button class="option">Bundle</button>
+      </div>
+      <p class="option-hint">Bundle includes: Camera, padded carry case, extra battery, 64GB SD card, and lens cleaning kit.</p>
+    </div>
+
+    <div class="cta-group">
+      <button class="btn btn-secondary">Add to Cart</button>
+      <button class="btn btn-primary">Buy Now</button>
+    </div>
+
+    <div class="trust-badges">
+      <div class="trust-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Secure Checkout</span>
+      </div>
+      <div class="trust-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>2-Year Warranty</span>
+      </div>
+      <div class="trust-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>30-Day Returns</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <h2 class="section-title">Engineered for Creators</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2" y="6" width="14" height="12" rx="2"/>
+        <path d="M16 10l6-3v10l-6-3z"/>
+      </svg>
+      <h3>4K Ultra HD Recording</h3>
+      <p>Capture breathtaking detail at 3840×2160 resolution with cinematic frame rates.</p>
+    </div>
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2" y="10" width="18" height="4" rx="2"/>
+        <path d="M20 11h2v2h-2z"/>
+        <path d="M6 10V7M10 10V7M14 10V7M6 14v3M10 14v3M14 14v3"/>
+      </svg>
+      <h3>Professional Shotgun Mic</h3>
+      <p>Directional audio capture with superior noise rejection for crystal-clear sound.</p>
+    </div>
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M21 21l-4.3-4.3"/>
+        <circle cx="11" cy="11" r="3"/>
+      </svg>
+      <h3>18x Digital Zoom</h3>
+      <p>Get close to the action with smooth, high-clarity digital zoom technology.</p>
+    </div>
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M3 7l9-4 9 4-9 4-9-4z"/>
+        <path d="M3 7v10l9 4 9-4V7"/>
+        <path d="M12 11v10"/>
+      </svg>
+      <h3>Compact & Portable</h3>
+      <p>Lightweight design built for travel, vlogging, and everyday creative adventures.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2 class="section-title">Every Angle, Every Detail</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="assets/camera_top_view.png" style="width:100%;height:auto;" alt="Top-down view of the LUMINA ProShot 4K camera showing the integrated shotgun microphone extending from the hot shoe, matte black textured top plate, mode dial, and shutter button, photographed on a clean white studio surface with a soft cool grey seamless backdrop, professional diffused lighting.">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/camera_side_view.png" style="width:100%;height:auto;" alt="Side profile view of the LUMINA ProShot 4K camera revealing the ergonomic matte black grip, silver lens barrel protruding to the left, textured rubber handhold, and side-mounted ports, photographed on a clean white studio surface with a soft cool grey seamless backdrop, professional diffused lighting.">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/camera_lens_closeup.png" style="width:100%;height:auto;" alt="Extreme close-up of the LUMINA ProShot 4K camera lens showing multi-coated glass elements with subtle blue and purple reflections, silver metallic barrel with engraved focal markings, and fine ribbed focus ring, photographed on a clean white studio surface with a soft cool grey seamless backdrop, professional diffused lighting.">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/camera_microphone_closeup.png" style="width:100%;height:auto;" alt="Close-up detail of the LUMINA ProShot directional shotgun microphone mounted atop the camera, featuring a slotted interference tube with matte black finish, foam windscreen, and metallic mounting bracket, photographed on a clean white studio surface with a soft cool grey seamless backdrop, professional diffused lighting.">
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="reviews">
+  <h2 class="section-title">What Creators Are Saying</h2>
+  <div class="testimonials-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="reviewer">Jessica L. <span class="verified-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Verified Purchase</span></div>
+      <div class="review-date">March 15, 2024</div>
+      <p class="review-text">"Absolutely blown away by the video quality. The built-in shotgun mic picks up crisp audio even outdoors, and the 4K footage looks like it came from a much more expensive rig. Best purchase I've made for my channel."</p>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <div class="reviewer">Samuel T. <span class="verified-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Verified Purchase</span></div>
+      <div class="review-date">February 28, 2024</div>
+      <p class="review-text">"Great camera for the price. The 18x zoom is impressively sharp and the body feels premium in hand. Took off one star because the menu system takes a little getting used to, but overall a fantastic tool."</p>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="reviewer">Emily R. <span class="verified-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Verified Purchase</span></div>
+      <div class="review-date">January 10, 2024</div>
+      <p class="review-text">"Compact, lightweight, and incredibly capable. I travel constantly for work and this camera fits perfectly in my bag. The audio quality alone is worth the price — no more external mic hassles!"</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>LUMINA</h4>
+      <p style="font-size:0.9rem;">Crafting premium imaging tools for creators worldwide.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">Cameras</a>
+      <a href="#">Lenses</a>
+      <a href="#">Accessories</a>
+      <a href="#">Bundles</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help Center</a>
+      <a href="#">Warranty</a>
+      <a href="#">Returns</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+      <a href="#">Blog</a>
+    </div>
+  </div>
+  <div class="copyright">© 2024 LUMINA Imaging. All rights reserved.</div>
+</footer>
+
+<script>
+  document.querySelectorAll('.options').forEach(group => {
+    group.addEventListener('click', e => {
+      if (e.target.classList.contains('option')) {
+        group.querySelectorAll('.option').forEach(o => o.classList.remove('active'));
+        e.target.classList.add('active');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML product page for a 4K digital camera with a shotgun microphone. The page must contain exactly five <img> tags total: one using source_images/11.jpg as the main product image, and four additional product showcase images (path: assets/camera_top_view.png, width: 100%, height: auto; path: assets/camera_side_view.png, width: 100%, height: auto; path: assets/camera_lens_closeup.png, width: 100%, height: auto; path: assets/camera_microphone_closeup.png, width: 100%, height: auto). Every <img> tag MUST include an exceptionally clear, detailed, and descriptive alt attribute describing the product's appearance, texture, color, angle, and surrounding context.\n\nColor palette: light grey blue (#B0C4DE) and dark navy (#1B2A4A) as primary colors. Typography: Montserrat for body text, Playfair Display for headings.\n\nPage structure:\n1. **Header**: Flexbox layout that arranges content in a column on smaller screens (max-width: 768px) and a row on larger screens. Contains brand logo/name 'LUMINA' and navigation links (Shop, Features, Reviews, Contact).\n\n2. **Hero/Product Section**: Two-column layout on desktop. Left column shows the main product image (source_images/11.jpg, width: 100%, max-width: 600px, height: auto). Right column contains: product title 'LUMINA ProShot 4K Digital Camera with Shotgun Microphone', price '$199.99' prominently displayed, a short description paragraph, color selector (Matte Black / Silver), size selector (Standard / Bundle), 'Add to Cart' and 'Buy Now' CTA buttons.\n\n3. **Features Section**: Grid of 4 feature cards with icons (using CSS/SVG, no img tags) — '4K Ultra HD Recording', 'Professional Shotgun Mic', '18x Digital Zoom', 'Compact & Portable'.\n\n4. **Product Gallery Section**: A 2x2 grid showing the four additional product images (assets/camera_top_view.png, assets/camera_side_view.png, assets/camera_lens_closeup.png, assets/camera_microphone_closeup.png), each with width: 100%, height: auto, and detailed alt text.\n\n5. **Customer Testimonials Section**: Three review cards for Jessica L. (5 stars, dated March 15, 2024), Samuel T. (4 stars, dated February 28, 2024), and Emily R. (5 stars, dated January 10, 2024). Each card shows the reviewer name, star rating, date, and review text.\n\n6. **Footer**: Dark navy background with links and copyright text.\n\nAll images consistently show the product placed on a woven, coarse sisal rug in a natural beige tone, with a portion of a tufted, vibrant olive green sofa visible and out of focus in the background. No other <img> tags are permitted on the page. Output only the complete HTML code with embedded CSS."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/camera_top_view.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern minimal e-commerce with light grey blue and dark navy palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural, muted with olive green accent",
+                "composition": "top-down overhead shot, centered product",
+                "lighting": "soft natural diffused lighting"
+            },
+            "prompt": "A photorealistic top-down overhead view of a matte black 4K digital camera with a shotgun microphone mounted on top via a hot shoe mount. The camera has a coiled cable connecting the microphone. The camera body shows '4K ULTRA HD' text and 'ZOOM' text on the lens barrel. The camera is placed on a woven, coarse sisal rug in a natural beige tone. In the background, a portion of a tufted, vibrant olive green sofa is visible and slightly out of focus. The lighting is soft and natural, highlighting the matte texture of the camera body and the woven texture of the rug.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/camera_side_view.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern minimal e-commerce with light grey blue and dark navy palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural, muted with olive green accent",
+                "composition": "side profile shot, product centered",
+                "lighting": "soft natural diffused lighting"
+            },
+            "prompt": "A photorealistic side profile view of a matte black 4K digital camera with a shotgun microphone mounted on top. The side of the camera shows USB and HD ports with a coiled cable plugged in. The lens extends to the right side of the frame. The camera is placed on a woven, coarse sisal rug in a natural beige tone. In the background, a portion of a tufted, vibrant olive green sofa is visible and slightly out of focus. The lighting is soft and natural, emphasizing the side details and port labels on the camera body.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/camera_lens_closeup.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern minimal e-commerce with light grey blue and dark navy palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural, muted with olive green accent",
+                "composition": "close-up cropped detail of the lens",
+                "lighting": "soft natural diffused lighting"
+            },
+            "prompt": "A photorealistic close-up detail shot of the lens of a matte black 4K digital camera. The lens barrel shows 'ZOOM' and '18x' text markings in white. The lens glass reflects subtle light. The camera body is partially visible to the left. The camera rests on a woven, coarse sisal rug in a natural beige tone. In the background, a portion of a tufted, vibrant olive green sofa is visible and out of focus. The shallow depth of field emphasizes the lens texture and markings while softly blurring the rug and sofa background.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/camera_microphone_closeup.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern minimal e-commerce with light grey blue and dark navy palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural, muted with olive green accent",
+                "composition": "close-up cropped detail of the microphone",
+                "lighting": "soft natural diffused lighting"
+            },
+            "prompt": "A photorealistic close-up detail shot of the shotgun microphone mounted on top of a matte black 4K digital camera. The microphone has a black foam windscreen cover and a metal body with adjustment controls visible. A coiled cable connects from the microphone base down to the camera. The hot shoe mount and screws are visible. The camera rests on a woven, coarse sisal rug in a natural beige tone. In the background, a portion of a tufted, vibrant olive green sofa is visible and out of focus. The shallow depth of field highlights the microphone's foam texture and metal details.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [],
+    "user_prompt": "[Source product image: source_images/11.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, the product is consistently placed on a woven, coarse sisal rug in a natural beige tone, with a portion of a tufted, vibrant olive green sofa visible and out of focus in the background. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette includes light grey blue and dark navy with Montserrat used for body text and Playfair Display for headings. The customer testimonials section contains reviews from users like Jessica L., Samuel T., and Emily R. with star ratings and review dates. The header layout has a flexbox structure that arranges content in a column on smaller screens and a row on larger screens. The product details section quotes the text \"$199.99\" as the product price. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

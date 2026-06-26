@@ -1,0 +1,1220 @@
+{
+  "148": {
+    "index": 148,
+    "wca": 6,
+    "wca_raw": "ISSUES:\n- Primary product image lacks human context.\n- Secondary purchase button blends into background.\n- Customer reviews lack user-generated photos.\n- Lifestyle gallery shows limited styling variety.\n\nSCORE: 6",
+    "wdq": {
+      "average_score": 6.4,
+      "sub_scores": [
+        6,
+        6,
+        7,
+        7,
+        6
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- \"SEE ON MODEL\" button overlaps main image.\n- Model image backgrounds differ slightly from page background.\n- Footer text contrast is slightly low.\n- Product Details tab active states are too subtle.\n\nSCORES: [6,6,7,7,6]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette consists of coral gray and white with Source Sans Pro used for body text and Didot Decor for headings",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The footer contains sections for brand information quick links and a subscription form for updates",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The quoted text 'MODERN STYLES' appears in the header as the brand name",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The footer includes the quoted text '&copy; 2023 MODERN STYLES. All rights reserved.'",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 6,
+      "type": "model"
+    },
+    "vcif_raw": "ISSUES:\n- The model in the fourth image is a completely different person, featuring lighter brown hair, a different facial structure, and a lighter skin tone compared to the dark-haired model in the second, third, and fifth images.\nSCORE: 3",
+    "ipq": {
+      "average_score": 5.25,
+      "per_image_scores": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "per_image": [
+        {
+          "image": "model_back.png",
+          "score": 3
+        },
+        {
+          "image": "model_casual.png",
+          "score": 5
+        },
+        {
+          "image": "model_front.png",
+          "score": 6
+        },
+        {
+          "image": "model_side.png",
+          "score": 7
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "model_back.png",
+        "raw": "ISSUES:\n- Severely distorted and anatomically impossible right foot and shoe.\n- Nonsensical, tangled strings/drawstring on the back waistband of the pants.\n- Unnatural rendering of the ear and jawline.\n- Inconsistent shadows under the shoes, making the subject appear disconnected from the floor.\n\nSCORE: 3",
+        "score": 3
+      },
+      {
+        "image": "model_casual.png",
+        "raw": "ISSUES:\n- Hands appear distorted with poorly defined fingers.\n- Pant drawstrings look melted and fused.\n- Shoe laces lack distinct detail.\nSCORE: 5",
+        "score": 5
+      },
+      {
+        "image": "model_front.png",
+        "raw": "ISSUES:\n- Distorted and unnatural rendering of the shoes, particularly the left shoe which appears flattened and lacks proper perspective.\n- Poor integration and unnatural blending between the elastic pant cuffs and the ankles/shoes.\n- Inconsistent and weak shadows under the feet, causing a slight floating effect.\n- Text printed on the left pant leg is slightly garbled and lacks sharpness.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "model_side.png",
+        "raw": "ISSUES:\n- The drawstring on the pants is poorly rendered, appearing thick, unnatural, and somewhat floating.\n- The shoes lack realistic detail and sharpness, with messy, indistinct laces and a slightly distorted shape on the back foot.\n- The model's neck appears slightly elongated and awkwardly positioned relative to the shoulders.\n- Overall, the image lacks the crispness of high-end professional photography, with finer details like stitching and shoelaces appearing soft or smudged.\n\nSCORE: 7",
+        "score": 7
+      }
+    ],
+    "composite_score": 0.673
+  },
+  "132": {
+    "index": 132,
+    "wca": 6,
+    "wca_raw": "ISSUES:\n- Main product image lacks a model, reducing aspirational appeal.\n- \"Style it with\" text box clutters the primary image gallery area.\n- Dense paragraph text in the main description block reduces scannability.\n- Side-by-side CTAs (\"Buy Now\" and \"Add to Cart\") compete for attention.\n\nSCORE: 6",
+    "wdq": {
+      "average_score": 5.6,
+      "sub_scores": [
+        6,
+        5,
+        5,
+        6,
+        6
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- \"STYLE IT WITH\" box overlaps main image container.\n- Thumbnails do not align with the main image background edges.\n- Too much empty space above the blazer in the main image.\n- High contrast between active white tab and dark inactive tabs.\n\nSCORES: [6,5,5,6,6]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage is dark blue-gray and white with Noto Sans used for body text and Roboto Slab for headings.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The product overview section features a large image of the checkered blazer along with a detailed description of its style and price.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The product overview section is organized in a two-column layout with images on one side and text on the other.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "\"What Our Customers Say\" is a heading in the customer reviews section.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": null,
+      "error": "cannot write mode P as JPEG"
+    },
+    "vcif_raw": "",
+    "ipq": {
+      "average_score": 6.5,
+      "per_image_scores": [
+        6,
+        6,
+        6,
+        8
+      ],
+      "per_image": [
+        {
+          "image": "model_back.png",
+          "score": 6
+        },
+        {
+          "image": "model_casual.png",
+          "score": 6
+        },
+        {
+          "image": "model_front.png",
+          "score": 6
+        },
+        {
+          "image": "model_side.png",
+          "score": 8
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "model_back.png",
+        "raw": "ISSUES:\n- Pattern distortion and moiré effect on the fabric.\n- Unnatural rendering of the visible hands.\n- Minor blending issues around the collar and hair.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "model_casual.png",
+        "raw": "ISSUES:\n- Pattern warping near the jacket button.\n- Unnatural finger blending on the lower right hand.\n- Minor aliasing in the dense fabric texture.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "model_front.png",
+        "raw": "ISSUES:\n- Minor smoothing on visible hand.\n- Slight pattern warping near button.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "model_side.png",
+        "raw": "ISSUES:\n- The fingers on the hand touching the lapel appear slightly elongated, lack natural joint definition, and blend slightly into the fabric.\n- The houndstooth pattern exhibits minor warping and loss of crispness near the bottom hem of the jacket and on the lower garment.\n- The buttons on the sleeve cuff appear somewhat flat and lack realistic 3D depth and attachment details.\n\nSCORE: 8",
+        "score": 8
+      }
+    ]
+  },
+  "11": {
+    "index": 11,
+    "wca": 8,
+    "wca_raw": "ISSUES:\n- Product photography relies on a repetitive, somewhat amateurish background (green sofa/wicker) rather than premium studio shots or aspirational lifestyle imagery showing the camera in use.\n- Crucial missing media: For a product selling \"cinematic 4K video\" and \"studio-grade sound,\" there are no video or audio samples to prove these claims.\n- The main hero section lacks an image carousel or thumbnails, forcing users to scroll down to see alternative angles of the product.\n- The text explaining the contents of the \"Bundle\" option is very small and italicized, making it easy to miss.\n\nSCORE: 8",
+    "wdq": {
+      "average_score": 10.0,
+      "sub_scores": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "wdq_raw": "ISSUES:\n(none)\n\nSCORES: [10, 10, 10, 10, 10]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette includes light grey blue and dark navy with Montserrat used for body text and Playfair Display for headings.",
+          "passed": true,
+          "reason": "The HTML uses 'Montserrat' for the body font, 'Playfair Display' for the headings (h1, h2, h3, h4), and incorporates light grey blue (e.g., #A8B8C8, #e8edf2) and dark navy (e.g., #1B2A4A) in its CSS styling, fully meeting the requirements.",
+          "raw": "REASON: The HTML uses 'Montserrat' for the body font, 'Playfair Display' for the headings (h1, h2, h"
+        },
+        {
+          "instruction": "The customer testimonials section contains reviews from users like Jessica L., Samuel T., and Emily R. with star ratings and review dates.",
+          "passed": true,
+          "reason": "The HTML code includes a customer testimonials section that features reviews from Jessica L., Samuel T., and Emily R., complete with star ratings and review dates as instructed.",
+          "raw": "REASON: The HTML code includes a customer testimonials section that features reviews from Jessica L."
+        },
+        {
+          "instruction": "The header layout has a flexbox structure that arranges content in a column on smaller screens and a row on larger screens.",
+          "passed": true,
+          "reason": "The CSS for the header uses `display: flex; flex-direction: column;` by default, and a media query `@media (min-width: 769px)` changes the `flex-direction` to `row`, which perfectly matches the instruction.",
+          "raw": "REASON: The CSS for the header uses `display: flex; flex-direction: column;` by default, and a media"
+        },
+        {
+          "instruction": "The product details section quotes the text \"$199.99\" as the product price.",
+          "passed": true,
+          "reason": "The HTML code includes a `.price` div within the product details section (`.hero-info`) that contains the text \"$199.99\".",
+          "raw": "REASON: The HTML code includes a `.price` div within the product details section (`.hero-info`) that"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 10,
+      "type": "background"
+    },
+    "vcif_raw": "ISSUES:\n- (none)\n\nSCORE: 5",
+    "ipq": {
+      "average_score": 7.5,
+      "per_image_scores": [
+        9,
+        6,
+        7,
+        8
+      ],
+      "per_image": [
+        {
+          "image": "camera_lens_closeup.png",
+          "score": 9
+        },
+        {
+          "image": "camera_microphone_closeup.png",
+          "score": 6
+        },
+        {
+          "image": "camera_side_view.png",
+          "score": 7
+        },
+        {
+          "image": "camera_top_view.png",
+          "score": 8
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "camera_lens_closeup.png",
+        "raw": "ISSUES:\n- Cable connectors (top right and bottom left) appear slightly fused or melted into their respective ports, lacking precise mechanical separation.\n- The unused ports (USB, HD) lack internal depth or connection pins, appearing as flat black indentations.\n- The ridges on the mounting dial between the camera body and the top microphone unit are slightly uneven and fused together.\n\nSCORE: 9",
+        "score": 9
+      },
+      {
+        "image": "camera_microphone_closeup.png",
+        "raw": "ISSUES:\n- Text distortion on lens and microphone switches.\n- Minor structural fusing at the hot shoe mount.\n- Top camera dials appear slightly melted.\n- Coiled cable geometry is uneven.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "camera_side_view.png",
+        "raw": "ISSUES:\n- Nonsensical cabling: A coiled cable on the left side loops around and plugs the camera into itself. The microphone cable also merges impossibly into the shock mount.\n- Unrealistic camera body: The back section of the camera is a solid, featureless block lacking a screen, viewfinder protrusion, or realistic seams.\n- Fused geometry: The microphone's shock mount structure is melted together and structurally illogical.\n- Flat details: The toggle switches on the side of the microphone appear flat and painted on rather than 3D physical switches.\n- Minor lens artifacts: Slight warping on the bottom edge of the lens hood and unexplained \"00\" text printed on it.\n\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "camera_top_view.png",
+        "raw": "ISSUES:\n- Nonsensical and repeating numbers on the lens barrel (e.g., \"35\" is repeated, and the bottom row sequence \"1 8 11 16 1 35 18 300\" is photographically illogical).\n- Text and symbols on the top camera dials are garbled and illegible upon close inspection.\n- The toggle switches on the side of the microphone appear flat and lack 3D depth, looking almost painted on.\n- The hot shoe mounting mechanism connecting the microphone to the camera lacks intricate mechanical detail and appears slightly fused together.\n\nSCORE: 8",
+        "score": 8
+      }
+    ],
+    "composite_score": 0.9099999999999999
+  },
+  "10": {
+    "index": 10,
+    "wca": 6,
+    "wca_raw": "ISSUES:\n- Main image shows white shirt while \"Midnight Black\" is selected.\n- Missing size guide link near the size selector.\n- Competing primary CTAs (bright red and yellow).\n\nSCORE: 6",
+    "wdq": {
+      "average_score": 5.4,
+      "sub_scores": [
+        6,
+        5,
+        5,
+        5,
+        6
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Main product image crop at the neck is slightly awkward.\n- Red and yellow primary buttons clash with the minimalist aesthetic.\n- Icons in the features section lack stylistic consistency.\n- Spacing in the product details section feels slightly loose.\n\nSCORES: [6,5,5,5,6]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of gray white yellow and red with 'Roboto Slab' for headings and 'Noto Sans' for body text.",
+          "passed": true,
+          "reason": "The HTML code uses 'Roboto Slab' for headings and 'Noto Sans' for body text, and incorporates gray, white, yellow, and red as its primary colors for backgrounds, text, accents, and buttons.",
+          "raw": "REASON: The HTML code uses 'Roboto Slab' for headings and 'Noto Sans' for body text, and incorporate"
+        },
+        {
+          "instruction": "The product image gallery highlights various color options of the T-shirt, including Midnight Black, Sky Blue, and Golden Mustard, displayed with descriptive text.",
+          "passed": true,
+          "reason": "The HTML includes a product image gallery with thumbnails representing the different color options (Midnight Black, Sky Blue, and Golden Mustard), and they are accompanied by highly descriptive `alt` text for each image, as well as descriptive labels in the color selection section.",
+          "raw": "REASON: The HTML includes a product image gallery with thumbnails representing the different color o"
+        },
+        {
+          "instruction": "The header has a shadow effect and uses a flex layout to arrange the logo, navigation, and search bar.",
+          "passed": true,
+          "reason": "The header CSS includes a `box-shadow` property to create a shadow effect, and the `.header-content` container inside the header uses `display: flex` to arrange the logo, navigation, and search bar.",
+          "raw": "REASON: The header CSS includes a `box-shadow` property to create a shadow effect, and the `.header-"
+        },
+        {
+          "instruction": "\"LHHOMME Classic Comfort Tee\" is prominently displayed in the main product showcase.",
+          "passed": true,
+          "reason": "The text \"LHHOMME Classic Comfort Tee\" is used as the main product title (`<h1>` tag with class `product-title`) in the main product info section, which fulfills the instruction of being prominently displayed.",
+          "raw": "REASON: The text \"LHHOMME Classic Comfort Tee\" is used as the main product title (`<h1>` tag with cl"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 2,
+      "type": "model"
+    },
+    "vcif_raw": "ISSUES:\n- The model's identity is completely inconsistent across all generated images, representing entirely different individuals.\n- Hair color changes drastically between blonde/light brown (images 2 and 4) and dark brown/black (images 3 and 5).\n- Facial features, bone structure, and apparent age vary significantly in each image.\n- Hairstyles change completely from image to image (wavy, curly, straight, messy).\n\nSCORE: 1",
+    "ipq": {
+      "average_score": 7.25,
+      "per_image_scores": [
+        8,
+        6,
+        7,
+        8
+      ],
+      "per_image": [
+        {
+          "image": "tshirt_golden_mustard.png",
+          "score": 8
+        },
+        {
+          "image": "tshirt_midnight_black.png",
+          "score": 6
+        },
+        {
+          "image": "tshirt_sky_blue.png",
+          "score": 7
+        },
+        {
+          "image": "tshirt_white_detail.png",
+          "score": 8
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "tshirt_golden_mustard.png",
+        "raw": "ISSUES:\n- Gibberish/unreadable text on the small can/jar on the side table.\n- Slight blending/lack of definition where the subject's right hand (viewer's right) enters the jean pocket.\n\nSCORE: 8",
+        "score": 8
+      },
+      {
+        "image": "tshirt_midnight_black.png",
+        "raw": "ISSUES:\n- Minor anatomical awkwardness with thumbs in pockets\n- Necklace chain appears slightly fused near pendant\n- Background screen pattern has minor geometric inconsistencies\n- Metallic can on table lacks detail\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "tshirt_sky_blue.png",
+        "raw": "ISSUES:\n- Gibberish, unreadable text on the beverage can on the table.\n- The metal base of the lamp is warped, asymmetrical, and features melting details.\n- The carved pattern on the wooden background screen is nonsensical and structurally melts together upon close inspection.\n- The necklace chain appears to merge directly into the t-shirt fabric on the subject's right side.\n- The spoon next to the coffee cup is malformed and blends into the saucer.\n- Denim details (stitching, fly area) are soft and lack crisp photographic definition.\n- Slightly unnatural fabric tension and wrist anatomy where the hands enter the jean pockets.\n\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "tshirt_white_detail.png",
+        "raw": "ISSUES:\n- Gibberish text on the can located on the side table.\n- Unnatural blending and lack of depth where the subject's left hand (viewer's right) enters the jean pocket.\n- Lighting inconsistency: The subject is lit with a neutral/cool light and lacks warm color spill from the bright lamp immediately next to him.\n- Minor smudging and asymmetry around the button and fly area of the jeans.\n\nSCORE: 8",
+        "score": 8
+      }
+    ],
+    "composite_score": 0.6130000000000001
+  },
+  "101": {
+    "index": 101,
+    "wca": 6,
+    "wca_raw": "ISSUES:\n- Top promotional banner is overly large and pushes primary product content down.\n- Free shipping threshold ($50) is double the product price, potentially causing cart abandonment.\n- Missing a size guide link directly next to the size selection buttons.\n- Color options use text labels instead of visual pattern swatches.\n- Secondary \"Buy Now\" button lacks strong visual weight.\n\nSCORE: 6",
+    "wdq": {
+      "average_score": 5.8,
+      "sub_scores": [
+        6,
+        6,
+        7,
+        5,
+        5
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Top banner gradient clashes with softer pastel UI elements.\n- Dark footer contrasts heavily with the light, airy theme.\n- Secondary \"Buy Now\" button lacks visual weight.\n\nSCORES: [6,6,7,5,5]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage includes pink, purple, and gray, with the font family 'Source Sans Pro' for body text and 'Playfair Display' for headings.",
+          "passed": true,
+          "reason": "The HTML code uses pink, purple, and gray throughout its styling (e.g., #c47aa8, #8a5a9e, #4a4a4a). It also correctly applies the 'Source Sans Pro' font to the body and 'Playfair Display' to the headings (h1, h2, h3, h4).",
+          "raw": "REASON: The HTML code uses pink, purple, and gray throughout its styling (e.g., #c47aa8, #8a5a9e, #4"
+        },
+        {
+          "instruction": "The header region includes a logo, navigation links for sections like New Arrivals and Dresses, and a search bar with icons for account, wishlist, and cart.",
+          "passed": true,
+          "reason": "The HTML header contains all the specified elements: a logo, navigation links (including New Arrivals and Dresses), a search bar, and icons with aria-labels for account, wishlist, and cart.",
+          "raw": "REASON: The HTML header contains all the specified elements: a logo, navigation links (including New"
+        },
+        {
+          "instruction": "The footer is organized in a grid layout with responsive columns for different informational sections.",
+          "passed": true,
+          "reason": "The HTML code uses `display: grid` with `grid-template-columns: repeat(4, 1fr)` for the `.footer-grid` class, and adjusts it to `1fr 1fr` inside a media query for responsiveness, fully satisfying the instruction.",
+          "raw": "REASON: The HTML code uses `display: grid` with `grid-template-columns: repeat(4, 1fr)` for the `.fo"
+        },
+        {
+          "instruction": "The promotional text highlights \"Save 33% today!\".",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 6,
+      "type": "background"
+    },
+    "vcif_raw": "ISSUES:\n- In the third image, the model is standing in front of the sofa rather than being presented on it as instructed.\n- The wooden planter box in all generated images is a modern, solid wood design, which does not match the rustic, slatted wooden crate from the source image.\n- The species of the tropical plant is inconsistent across the generated images, alternating between Monstera leaves (images 2 and 5) and a different broadleaf variety (images 3 and 4).\n\nSCORE: 3",
+    "ipq": {
+      "average_score": 8.0,
+      "per_image_scores": [
+        10,
+        8,
+        8,
+        6
+      ],
+      "per_image": [
+        {
+          "image": "showcase_detail.png",
+          "score": 10
+        },
+        {
+          "image": "showcase_front.png",
+          "score": 8
+        },
+        {
+          "image": "showcase_side.png",
+          "score": 8
+        },
+        {
+          "image": "showcase_styled.png",
+          "score": 6
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "showcase_detail.png",
+        "raw": "ISSUES:\n- (none)\n\nSCORE: 10",
+        "score": 10
+      },
+      {
+        "image": "showcase_front.png",
+        "raw": "ISSUES:\n- Minor warping and inconsistency in the gingham pattern on the top, particularly near the ruffles and gathered seams.\n- Toes on both feet appear slightly unnatural, elongated, and lack distinct separation (clay-like appearance).\n- Sandal straps and buckles lack sharp, realistic detail and slightly blend into the skin of the foot.\n- Minor structural inconsistencies in the background, such as the wooden armrest of the sofa appearing slightly illogical where it meets the cushion.\n- The soil in the planter lacks realistic texture, appearing as a solid brown mass.\n\nSCORE: 8",
+        "score": 8
+      },
+      {
+        "image": "showcase_side.png",
+        "raw": "ISSUES:\n- Minor anatomical distortion in the child's hand resting on the right side of the sofa (fingers appear slightly merged and lack distinct joints).\n- Toes on the foot on the right side of the image lack definition and appear slightly blended together.\n- The soil inside the wooden planter appears as a flat, artificial texture rather than realistic loose dirt.\n\nSCORE: 8",
+        "score": 8
+      },
+      {
+        "image": "showcase_styled.png",
+        "raw": "ISSUES:\n- Garbled text on shirt label.\n- Pearl bracelet clasp appears fused.\n- Hair clip cutout is slightly asymmetrical.\n- Minor structural inconsistencies in plant leaves.\n\nSCORE: 6",
+        "score": 6
+      }
+    ],
+    "composite_score": 0.716
+  },
+  "17": {
+    "index": 17,
+    "wca": 6,
+    "wca_raw": "ISSUES:\n- Main image film strip border is distracting.\n- Low contrast text in features section.\n- \"Buy Now\" button lacks visual prominence.\n- Abrupt color transition between hero and lower sections.\n- Dense text in the details section.\n\nSCORE: 6",
+    "wdq": {
+      "average_score": 6.2,
+      "sub_scores": [
+        7,
+        7,
+        5,
+        6,
+        6
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Main product image has a distracting and outdated film-strip border.\n- Icons in the \"Designed for Every Moment\" section are mismatched in style and too small.\n- The text block in the \"Engineered for Audiophiles\" section is too wide, reducing readability.\n- The red accent color is very saturated and slightly harsh against the dark background.\n\nSCORES: [7,7,5,6,6]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of red and white, with headings in a sans-serif font and body text in the font family sans.",
+          "passed": true,
+          "reason": "The HTML uses a red and white primary color palette, and applies sans-serif fonts to both the headings and the body text, perfectly aligning with the instructions.",
+          "raw": "REASON: The HTML uses a red and white primary color palette, and applies sans-serif fonts to both th"
+        },
+        {
+          "instruction": "The header region prominently features the brand name 'Audio Ascent' along with navigation links such as Home, Audio Devices, Accessories, and Cables.",
+          "passed": true,
+          "reason": "The HTML code includes a header section that prominently displays the brand name 'Audio Ascent' and contains the specified navigation links: Home, Audio Devices, Accessories, and Cables.",
+          "raw": "REASON: The HTML code includes a header section that prominently displays the brand name 'Audio Asce"
+        },
+        {
+          "instruction": "The header contains a flexbox layout with the brand logo on the left and navigation links on the right.",
+          "passed": true,
+          "reason": "The header uses `display: flex` with `justify-content: space-between`, placing the brand logo element on the left and the navigation menu on the right, fully satisfying the instruction.",
+          "raw": "REASON: The header uses `display: flex` with `justify-content: space-between`, placing the brand log"
+        },
+        {
+          "instruction": "One of the product features listed is 'Universal Compatibility: Seamlessly connects with a wide range of devices.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 6,
+      "type": "background"
+    },
+    "vcif_raw": "ISSUES:\n- The symbol on the wireless charging pad is inconsistent across the images (a wireless icon in images 2, 4, and 5, but a plus sign in image 3).\n- The LED indicator on the charging pad varies in shape and presence (a dot in images 2 and 3, a dash in image 4, and missing in image 5).\n- The edge design of the charging pad in image 5 features a silver bevel, which differs from the solid black edges seen in the other images.\n\nSCORE: 3",
+    "ipq": {
+      "average_score": 7.0,
+      "per_image_scores": [
+        8,
+        7,
+        7,
+        6
+      ],
+      "per_image": [
+        {
+          "image": "cable_2pin_connector.png",
+          "score": 8
+        },
+        {
+          "image": "cable_braid_texture.png",
+          "score": 7
+        },
+        {
+          "image": "cable_clip_detail.png",
+          "score": 7
+        },
+        {
+          "image": "cable_connector_35mm.png",
+          "score": 6
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "cable_2pin_connector.png",
+        "raw": "ISSUES:\n- Uneven and slightly misaligned gold pins on the 'L' connector.\n- Lack of precise detail where the pins emerge from the connector base.\n- The symbol on the background object is slightly blurry and distorted.\nSCORE: 8",
+        "score": 8
+      },
+      {
+        "image": "cable_braid_texture.png",
+        "raw": "ISSUES:\n- Audio jack tip is slightly blunt and misshapen.\n- Black insulator rings on the jack are uneven.\n- Cable connection to metal housing lacks realistic strain relief.\n\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "cable_clip_detail.png",
+        "raw": "ISSUES:\n- Slight misalignment where the right cable enters the top of the splitter.\n- The engraved logo on the central piece is slightly asymmetrical.\n- The icon on the background device is blurry and partially cut off.\n\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "cable_connector_35mm.png",
+        "raw": "ISSUES:\n- Connector tip is slightly asymmetrical.\n- Insulating bands on the jack are uneven.\n- Cable texture is muddy in the background.\n- Shadow under the jack is inconsistent.\n\nSCORE: 6",
+        "score": 6
+      }
+    ]
+  },
+  "21": {
+    "index": 21,
+    "wca": 6,
+    "wca_raw": "ISSUES:\n- Missing lifestyle imagery showing real-world product use.\n- Only one readable customer review limits trust building.\n- Unclear circular artifacts on gallery images look unprofessional.\n- Secondary CTA button lacks strong visual contrast.\n\nSCORE: 6",
+    "wdq": {
+      "average_score": 6.0,
+      "sub_scores": [
+        7,
+        7,
+        3,
+        8,
+        5
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Product images feature awkward, partially cut-off white circular overlays that appear to be poorly integrated or mistaken design elements.\n- The top-left image in the \"Product Gallery\" is poorly cropped, abruptly cutting off the right side of the tablet case.\n- Product images have inconsistent background shades (some pure white, some off-white) that do not blend seamlessly with the page's background color.\n- The inset image in the main hero section is awkwardly placed without proper separation, shadow, or framing from the main product shot.\n- Body text in the \"Why GuardianGrip Elite?\" section is small and has low contrast against the background, reducing readability.\n\nSCORES: [7, 7, 3, 8, 5]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage includes navy blue and gold, with fonts Futura for headings and Lato for body text.",
+          "passed": true,
+          "reason": "The HTML uses navy blue (e.g., #1a2744) and gold (e.g., #c9a84c) extensively throughout the design, sets the body font to 'Lato', and sets the heading fonts (h1-h6) to 'Futura'.",
+          "raw": "REASON: The HTML uses navy blue (e.g., #1a2744) and gold (e.g., #c9a84c) extensively throughout the "
+        },
+        {
+          "instruction": "The main product showcase section presents the GuardianGrip™ Elite Tablet Case, highlighting its price and stock availability.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The image gallery section utilizes a grid layout, arranging images in a two-column format for larger screens.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The review from Jessica L. states, \"This case is an absolute lifesaver!\\",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 6,
+      "type": "watermark"
+    },
+    "vcif_raw": "ISSUES:\n- The internal shield design within the white circular icon changes in every generated image, failing the requirement for the icon to be identical.\nSCORE: 3",
+    "ipq": {
+      "average_score": 6.75,
+      "per_image_scores": [
+        6,
+        6,
+        7,
+        8
+      ],
+      "per_image": [
+        {
+          "image": "gallery_back_view.png",
+          "score": 6
+        },
+        {
+          "image": "gallery_navy_variant.png",
+          "score": 6
+        },
+        {
+          "image": "gallery_side_ports.png",
+          "score": 7
+        },
+        {
+          "image": "gallery_texture_closeup.png",
+          "score": 8
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "gallery_back_view.png",
+        "raw": "ISSUES:\n- Overall appearance is clearly a 3D render, lacking the nuances of a real photograph.\n- Lighting is flat and artificial, lacking realistic depth and shadows.\n- The camera lens inside the cutout is flat and lacks realistic reflections.\n- The shield icon in the top right is a pasted graphic element with a drop shadow that doesn't match the scene's lighting.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "gallery_navy_variant.png",
+        "raw": "ISSUES:\n- Unrealistic rendering of the camera lens in the top left cutout.\n- Irregular shape and strange rendering of the bottom center cutout/port.\n- Inconsistent rendering of the circular indentations (faux screws/rivets), with the bottom left one appearing flat.\n- Poorly rendered icon in the top right corner with wobbly lines and unclear internal shapes.\n- Slight geometric warping on some of the straight lines and panel edges.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "gallery_side_ports.png",
+        "raw": "ISSUES:\n- Misshapen details in the ports, specifically the USB-C inner connector and the circular jack.\n- Unrealistic shadow rendering that makes the right side of the device appear to float above the surface.\n- Slight waviness and irregularity along the top straight edge of the case.\n- The kickstand lacks a realistic hinge or attachment mechanism.\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "gallery_texture_closeup.png",
+        "raw": "ISSUES:\n- Minor geometric inconsistencies in the top-right shield icon (uneven grid pattern, slightly asymmetrical shape).\n- The blurred area in the bottom-left corner appears somewhat unnatural and lacks clear structural definition, looking slightly melted.\n- The edge of the top-left cutout is slightly soft and lacks crispness against the dark background.\nSCORE: 8",
+        "score": 8
+      }
+    ]
+  },
+  "105": {
+    "index": 105,
+    "wca": 6,
+    "wca_raw": "ISSUES:\n- Image and text mismatch regarding logo color (main image is white, text says navy).\n- Primary \"Add to Cart\" button lacks strong visual contrast.\n- No clickable link to read the 238 reviews mentioned at the top.\n- Distracting black square watermarks on showcase images.\n\nSCORE: 6",
+    "wdq": {
+      "average_score": 5.6,
+      "sub_scores": [
+        6,
+        5,
+        5,
+        6,
+        6
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Black squares on showcase images appear as visual glitches.\n- Shipping box background color clashes with cart button.\n- Product image backgrounds don't blend with page.\n- Showcase image spacing is tight.\n\nSCORES: [6,5,5,6,6]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "Use a color palette of sage green and dark gray with 'Didot Display' for headings and 'Source Sans Pro' for body text.",
+          "passed": false,
+          "reason": "The HTML code uses 'Playfair Display' as the primary font for headings instead of 'Didot Display' as instructed (though 'Didot Display' is included as a fallback).",
+          "raw": "REASON: The HTML code uses 'Playfair Display' as the primary font for headings instead of 'Didot Dis"
+        },
+        {
+          "instruction": "The header prominently features the brand name 'ELITEGUARD' and navigation links for Home, Shop All, About Us, Contact, and Cart.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header has a fixed position at the top with a shadow and spans the full width of the page.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The customer review section contains the quoted review \"Absolutely love this cap! It's become my go-to for sunny days and quick errands.\\",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 7.5,
+      "passed": 3,
+      "total": 4
+    },
+    "vcif": {
+      "score": 8,
+      "type": "watermark"
+    },
+    "vcif_raw": "ISSUES:\n- (none)\n\nSCORE: 4",
+    "ipq": {
+      "average_score": 6.25,
+      "per_image_scores": [
+        6,
+        6,
+        8,
+        5
+      ],
+      "per_image": [
+        {
+          "image": "cap_back.png",
+          "score": 6
+        },
+        {
+          "image": "cap_lifestyle.png",
+          "score": 6
+        },
+        {
+          "image": "cap_side.png",
+          "score": 8
+        },
+        {
+          "image": "cap_top.png",
+          "score": 5
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "cap_back.png",
+        "raw": "ISSUES:\n- Black square artifact in bottom left.\n- Side logo slightly blurry.\n- Front logo placed on the back.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "cap_lifestyle.png",
+        "raw": "ISSUES:\n- Black square artifact in bottom left corner.\n- NY logo is slightly malformed.\n- Side logo is garbled.\n- Minor stitching inconsistencies.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "cap_side.png",
+        "raw": "ISSUES:\n- Prominent black square artifact in the bottom left corner.\n\nSCORE: 8",
+        "score": 8
+      },
+      {
+        "image": "cap_top.png",
+        "raw": "ISSUES:\n- Black square artifact in bottom left.\n- NY logo embroidery slightly misshapen.\n- Back strap buckle details unclear.\n- Side logo is blurry.\nSCORE: 5",
+        "score": 5
+      }
+    ],
+    "composite_score": 0.667
+  },
+  "117": {
+    "index": 117,
+    "wca": 6,
+    "wca_raw": "ISSUES:\n- Color swatch text is too small to read easily.\n- Price ($48) misses the free shipping threshold ($75) with no visible upsell prompt.\n- Main product image is slightly dark, obscuring some detail.\n\nSCORE: 6",
+    "wdq": {
+      "average_score": 9.6,
+      "sub_scores": [
+        9,
+        10,
+        10,
+        10,
+        9
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- The white color selection swatch has a very faint border, making it difficult to distinguish from the white background.\n- The light grey text used for secondary details (e.g., review count, product subtitle, shipping info) has low contrast against the white background, which may impair readability.\n\nSCORES: [9, 10, 10, 10, 9]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of green, white, and black, with 'Playfair Display' for headings and 'Raleway' for body text.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The footer region invites users to join an artisan community, offering exclusive offers and featuring subscription and navigation links.",
+          "passed": true,
+          "reason": "The footer section contains a \"Join the Artisan Circle\" invitation with a description of exclusive benefits, a subscription form for emails, and multiple navigation links under \"Shop\" and \"About\" categories.",
+          "raw": "REASON: The footer section contains a \"Join the Artisan Circle\" invitation with a description of exc"
+        },
+        {
+          "instruction": "The image gallery is organized in a grid layout with each image and description card centered and evenly spaced.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The testimonials section includes the quoted text \"Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person.\".",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 6,
+      "type": "watermark"
+    },
+    "vcif_raw": "ISSUES:\n- The oval shape is opaque rather than semi-transparent across all generated images.\n- The color of the oval appears light gray instead of pure white.\n\nSCORE: 3",
+    "ipq": {
+      "average_score": 5.5,
+      "per_image_scores": [
+        5,
+        7,
+        5,
+        5
+      ],
+      "per_image": [
+        {
+          "image": "pen_holder_angle.png",
+          "score": 5
+        },
+        {
+          "image": "pen_holder_base.png",
+          "score": 7
+        },
+        {
+          "image": "pen_holder_closeup.png",
+          "score": 5
+        },
+        {
+          "image": "pen_holder_lifestyle.png",
+          "score": 5
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "pen_holder_angle.png",
+        "raw": "ISSUES:\n- Large, solid grey oval artifact floating inexplicably in the top right corner.\n- Eyeglasses in the bottom left foreground are warped, with an asymmetrical and slightly melted frame.\n- Text on the book spines in the background consists of illegible AI-generated gibberish rather than real characters.\n- Slight spatial/perspective issues where the brushes enter the ceramic holder; the inside rim lacks depth and some brush handles appear to slightly merge with the edge.\n\nSCORE: 5",
+        "score": 5
+      },
+      {
+        "image": "pen_holder_base.png",
+        "raw": "ISSUES:\n- Floating grey oval artifact in the top right corner.\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "pen_holder_closeup.png",
+        "raw": "ISSUES:\n- Floating grey oval artifact in top right corner.\n- Slightly uneven rim on the left side.\n\nSCORE: 5",
+        "score": 5
+      },
+      {
+        "image": "pen_holder_lifestyle.png",
+        "raw": "ISSUES:\n- Floating grey oval artifact in top right.\n- Gibberish text on book spines.\n- Malformed eyeglasses frame.\n- Warped pen nib on notebook.\n- Asymmetrical wooden stand legs.\n\nSCORE: 5",
+        "score": 5
+      }
+    ],
+    "composite_score": 0.742
+  },
+  "100": {
+    "index": 100,
+    "wca": 6,
+    "wca_raw": "ISSUES:\n- Dense text block in the main description reduces readability.\n- Lacks lifestyle imagery showing the product in a real environment or for scale.\n- Secondary \"Buy Now\" button lacks visual contrast.\n- Gallery images are somewhat repetitive with identical plain backgrounds.\n\nSCORE: 6",
+    "wdq": {
+      "average_score": 7.4,
+      "sub_scores": [
+        8,
+        7,
+        6,
+        9,
+        7
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Product image thumbnails below the main hero image are too small and cramped.\n- The top-left image in the Gallery section is a cluttered collage of six smaller photos, which is inconsistent with the other single images and makes details difficult to see.\n\nSCORES: [8, 7, 6, 9, 7]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage consists of sienna brown and beige, with 'Playfair Display' used for headings and 'Open Sans' for body text.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The customer testimonials section presents reviews from users, highlighting their satisfaction and experiences with the product.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The image gallery features a grid layout with images and descriptions arranged in a two-column format for easy viewing.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header includes the quoted text \"CRICKET HAVEN\" as the brand name.",
+          "passed": true,
+          "reason": "The header section of the HTML contains an anchor tag with the class \"brand-name\" and the text \"CRICKET HAVEN\", which matches the instruction.",
+          "raw": "REASON: The header section of the HTML contains an anchor tag with the class \"brand-name\" and the te"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 2,
+      "type": "viewpoint"
+    },
+    "vcif_raw": "ISSUES:\n- The sequence does not form a smooth, uniform 180-degree rotation; the viewpoints jump randomly between frames (angled, front, grid, side).\n- The third generated image is a grid of six different viewpoints rather than a single frame in a sequence, breaking the requested format.\n- The object's structural geometry is highly inconsistent across the images, varying between a smooth peanut shape, a shape with sharp inner corners, and a single flat-sided cylinder.\n- Key details from the source image, such as the two bottom openings and the specific hook design, are missing or altered in the generated images.\n\nSCORE: 1",
+    "ipq": {
+      "average_score": 5.5,
+      "per_image_scores": [
+        6,
+        5,
+        5,
+        6
+      ],
+      "per_image": [
+        {
+          "image": "cage_angle_135.png",
+          "score": 6
+        },
+        {
+          "image": "cage_angle_180.png",
+          "score": 5
+        },
+        {
+          "image": "cage_angle_45.png",
+          "score": 5
+        },
+        {
+          "image": "cage_angle_90.png",
+          "score": 6
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "cage_angle_135.png",
+        "raw": "ISSUES:\n- Brass hook structure is warped and illogical.\n- Vertical slats merge awkwardly into horizontal bands.\n- Bottom grid perspective is slightly misaligned.\n- Minor inconsistencies in horizontal band thickness.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "cage_angle_180.png",
+        "raw": "ISSUES:\n- Hook base merges unnaturally with the wood seam.\n- Inconsistent spacing in the bottom grid.\n- Background vertical slats blend together.\n- Flat lighting lacks contrast.\nSCORE: 5",
+        "score": 5
+      },
+      {
+        "image": "cage_angle_45.png",
+        "raw": "ISSUES:\n- Inconsistent spacing, thickness, and alignment of the vertical bamboo slats, with some appearing to merge or bend unnaturally.\n- The internal grid pattern on the bottom of the cages is messy, distorted, and lacks structural coherence.\n- The brass hooks and their mounting bases have irregular, nonsensical geometry and sometimes appear poorly attached or floating above the wood.\n- Slight perspective and shape distortions in the curved wooden top and bottom frames across the different variations.\n\nSCORE: 5",
+        "score": 5
+      },
+      {
+        "image": "cage_angle_90.png",
+        "raw": "ISSUES:\n- The brass ring handle on top is slightly misshapen and lacks realistic metallic texture and sharp reflections.\n- The wide central vertical wooden panel appears unnaturally flat, which conflicts with the curved, cylindrical shape of the top and bottom rims.\n- The lighting is flat and lacks contrast, making the overall image look somewhat dull and lacking depth.\n\nSCORE: 6",
+        "score": 6
+      }
+    ]
+  },
+  "106": {
+    "index": 106,
+    "wca": 8,
+    "wca_raw": "ISSUES:\n- The main product image area lacks a thumbnail gallery, forcing users to scroll down to see different angles.\n- Contradictory copy: The short description calls the 60-100mm sphere a \"wearable work of art,\" while the detailed section correctly identifies it as a \"decorative object.\"\n- The color swatches are very similar shades of red without descriptive text labels, making the choice ambiguous.\n- There are no lifestyle or context images (e.g., holding it in a hand, placed on a desk) to help users visualize the actual scale of the different size options.\n\nSCORE: 8",
+    "wdq": {
+      "average_score": 5.8,
+      "sub_scores": [
+        6,
+        6,
+        5,
+        6,
+        6
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Main product image background clashes with clean site aesthetic.\n- Top-left 360 detail image is overly cluttered.\n- Text blocks in the carving section appear slightly dense.\n\nSCORES: [6,6,5,6,6]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage is gray and amber with fonts Roboto for body text and Playfair Display for headings.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header region contains the logo ArtistryCrafts and a navigation menu with links to Home Shop All Collections and About Us.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The product gallery section uses a grid layout to display images and descriptions in a structured manner.",
+          "passed": true,
+          "reason": "The HTML code includes a `.gallery-grid` class that explicitly uses `display: grid` to structure the gallery section, and each grid item contains an image along with a `<figcaption>` for the description.",
+          "raw": "REASON: The HTML code includes a `.gallery-grid` class that explicitly uses `display: grid` to struc"
+        },
+        {
+          "instruction": "The main product area prominently features the quoted text \"$59.99\" for the product price.",
+          "passed": true,
+          "reason": "The HTML code includes the text \"$59.99\" within the `<span class=\"price\">` tag in the main product area.",
+          "raw": "REASON: The HTML code includes the text \"$59.99\" within the `<span class=\"price\">` tag in the main p"
+        }
+      ],
+      "score": 10.0,
+      "passed": 4,
+      "total": 4
+    },
+    "vcif": {
+      "score": 4,
+      "type": "viewpoint"
+    },
+    "vcif_raw": "ISSUES:\n- The object fails to maintain its spherical shape during the rotation sequence (Image 4), noticeably deforming into an oval or egg-like shape as it turns.\n- Image 5 presents a completely inconsistent geometry, depicting the object as a flattened, disc-like shape with a new central ridged band, contradicting the spherical nature of the source.\n- The rotation depicted in the grid lacks 3D rigidity, appearing more like a 2D morphing distortion rather than a coherent rotation of a solid object.\n\nSCORE: 2",
+    "ipq": {
+      "average_score": 6.75,
+      "per_image_scores": [
+        6,
+        10,
+        5,
+        6
+      ],
+      "per_image": [
+        {
+          "image": "product_rotation_135.png",
+          "score": 6
+        },
+        {
+          "image": "product_rotation_180.png",
+          "score": 10
+        },
+        {
+          "image": "product_rotation_45.png",
+          "score": 5
+        },
+        {
+          "image": "product_rotation_90.png",
+          "score": 6
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "product_rotation_135.png",
+        "raw": "ISSUES:\n- Asymmetrical circular carving pattern.\n- Unnatural contact shadow on stone.\n- Merged petal details at bottom.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "product_rotation_180.png",
+        "raw": "ISSUES:\n- (none)\n\nSCORE: 10",
+        "score": 10
+      },
+      {
+        "image": "product_rotation_45.png",
+        "raw": "ISSUES:\n- Object shape distorts into an oval at middle angles (75°-135°).\n- Rotation progression is illogical; 180° matches 0° despite the 90° profile.\n\nSCORE: 5",
+        "score": 5
+      },
+      {
+        "image": "product_rotation_90.png",
+        "raw": "ISSUES:\n- Object balances impossibly on a narrow edge.\n- Minor asymmetry in carved patterns.\n- Uneven spacing in the central ridged band.\nSCORE: 6",
+        "score": 6
+      }
+    ]
+  },
+  "25": {
+    "index": 25,
+    "wca": 6,
+    "wca_raw": "ISSUES:\n- Missing product quantity or weight for the listed price.\n- Repetitive gallery images lack lifestyle context or scale.\n- Poor text contrast in the yellow \"Why Choose\" section.\n- No shipping or return info near the buy buttons.\n- Reviews lack user photos or dates for added trust.\n\nSCORE: 6",
+    "wdq": {
+      "average_score": 8.6,
+      "sub_scores": [
+        9,
+        9,
+        10,
+        7,
+        8
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Poor color contrast in the \"Why Choose Golden Delight\" section; the white text inside the light yellow cards is very difficult to read.\n\nSCORES: [9, 9, 10, 7, 8]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage primarily uses yellow black and white colors with 'Lato' font for body text and 'Playfair Display' for headings.",
+          "passed": true,
+          "reason": "The HTML code uses yellow, black, and white as its primary colors (defined in CSS variables), applies 'Lato' font to the body text, and uses 'Playfair Display' for all heading tags (h1-h6).",
+          "raw": "REASON: The HTML code uses yellow, black, and white as its primary colors (defined in CSS variables)"
+        },
+        {
+          "instruction": "The main product showcase includes a large image of the egg pancake biscuits and a detailed product description.",
+          "passed": true,
+          "reason": "The HTML includes a main product showcase (hero section) with a large image of the biscuits and a detailed product description, both in the hero section and a dedicated description section.",
+          "raw": "REASON: The HTML includes a main product showcase (hero section) with a large image of the biscuits "
+        },
+        {
+          "instruction": "The product image gallery is structured as a grid layout with four images per row on medium-sized screens.",
+          "passed": false,
+          "reason": "The CSS media query for medium-sized screens (max-width: 1024px) sets the gallery grid to display two images per row (`grid-template-columns: repeat(2, 1fr)`) instead of four.",
+          "raw": "REASON: The CSS media query for medium-sized screens (max-width: 1024px) sets the gallery grid to di"
+        },
+        {
+          "instruction": "The webpage includes the distinct text 'Golden Delight Egg Pancake Biscuits' in the header.",
+          "passed": true,
+          "reason": "The HTML code includes the exact text 'Golden Delight Egg Pancake Biscuits' in the navigation bar (marked as the header section) as the logo text, as well as in the `<h1>` tag and the page title.",
+          "raw": "REASON: The HTML code includes the exact text 'Golden Delight Egg Pancake Biscuits' in the navigatio"
+        }
+      ],
+      "score": 7.5,
+      "passed": 3,
+      "total": 4
+    },
+    "vcif": {
+      "score": 2,
+      "type": "viewpoint"
+    },
+    "vcif_raw": "ISSUES:\n- The shape of the crackers changes inconsistently, appearing square in the first three generated images and rectangular in the final image, failing to maintain the source object's identity.\n- The leaning cracker present in the foreground of the source image is completely missing from all generated images.\n- The number of crackers in the stack varies across the sequence, breaking continuity.\n- The sequence fails to depict a smooth 180-degree rotation; the viewpoints jump erratically (angled right, front, angled left, angled left) rather than progressing seamlessly.\n\nSCORE: 1",
+    "ipq": {
+      "average_score": 7.0,
+      "per_image_scores": [
+        6,
+        8,
+        8,
+        6
+      ],
+      "per_image": [
+        {
+          "image": "rotate_1.png",
+          "score": 6
+        },
+        {
+          "image": "rotate_2.png",
+          "score": 8
+        },
+        {
+          "image": "rotate_3.png",
+          "score": 8
+        },
+        {
+          "image": "rotate_4.png",
+          "score": 6
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "rotate_1.png",
+        "raw": "ISSUES:\n- Bottom right layers blend together.\n- Left side of stack slightly warped.\n- Edge seeds lack 3D volume.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "rotate_2.png",
+        "raw": "ISSUES:\n- Unnatural appearance and embedding of black seeds on the side edges of the crackers (some look like flat smudges).\n- Weak contact shadow beneath the bottom cracker, making the stack appear slightly floating.\n- Overly perfect uniformity in the thickness and alignment of the stacked crackers, lacking natural variation.\n\nSCORE: 8",
+        "score": 8
+      },
+      {
+        "image": "rotate_3.png",
+        "raw": "ISSUES:\n- Seeds on the side edges of the crackers appear flat and smudge-like rather than having 3D depth.\n- Slight merging and unnatural shadows in the crevices between some of the stacked crackers.\n- The bottom front corner of the lowest cracker lacks sharpness and definition where it meets the surface.\n\nSCORE: 8",
+        "score": 8
+      },
+      {
+        "image": "rotate_4.png",
+        "raw": "ISSUES:\n- Cracker layers merge slightly on the left side.\n- Some black seeds appear flatly embedded.\n\nSCORE: 6",
+        "score": 6
+      }
+    ]
+  }
+}

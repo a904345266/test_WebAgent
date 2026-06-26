@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainbow Translucent D6 Dice Set - Dice Emporium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Merriweather', serif;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: #4A2D7A;
+            padding: 1rem 2rem;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-name {
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-family: 'Merriweather', serif;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #9B6FD0;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .product-image img {
+            width: 100%;
+            max-width: 560px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .product-details h1 {
+            font-family: 'Pacifico', cursive;
+            color: #6B3FA0;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333333;
+            margin-bottom: 0.5rem;
+        }
+
+        .rating {
+            color: #FFB800;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .description {
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .selector-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .selector-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #333333;
+        }
+
+        .selector-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .selector-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid #6B3FA0;
+            background: #FFFFFF;
+            color: #6B3FA0;
+            cursor: pointer;
+            border-radius: 4px;
+            font-family: 'Merriweather', serif;
+            transition: all 0.3s;
+        }
+
+        .selector-btn:hover,
+        .selector-btn.active {
+            background: #6B3FA0;
+            color: #FFFFFF;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quantity-selector input {
+            width: 60px;
+            padding: 0.5rem;
+            border: 2px solid #6B3FA0;
+            border-radius: 4px;
+            text-align: center;
+            font-family: 'Merriweather', serif;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-family: 'Merriweather', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #6B3FA0;
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background: #5A2F8A;
+        }
+
+        .btn-secondary {
+            background: #FFFFFF;
+            color: #6B3FA0;
+            border: 2px solid #6B3FA0;
+        }
+
+        .btn-secondary:hover {
+            background: #F5F5F5;
+        }
+
+        .shipping-info {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 4rem 2rem;
+            background: #F5F5F5;
+        }
+
+        .gallery h2 {
+            text-align: center;
+            color: #6B3FA0;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #6B3FA0;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-family: 'Pacifico', cursive;
+            color: #6B3FA0;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            line-height: 1.6;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            padding: 4rem 2rem;
+            background: #6B3FA0;
+            color: #FFFFFF;
+        }
+
+        .reviews h2 {
+            text-align: center;
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .reviews-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: #F5F5F5;
+            color: #333333;
+            border-radius: 8px;
+            padding: 2rem;
+        }
+
+        .review-stars {
+            color: #FFB800;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-text {
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            background: #333333;
+            color: #FFFFFF;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-family: 'Pacifico', cursive;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column a {
+            color: #FFFFFF;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #9B6FD0;
+        }
+
+        .newsletter-input {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter-input input {
+            flex: 1;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 4px;
+            font-family: 'Merriweather', serif;
+        }
+
+        .newsletter-input button {
+            padding: 0.5rem 1rem;
+            background: #6B3FA0;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Merriweather', serif;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid,
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid,
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="site-name">Dice Emporium</a>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Shop All</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero/Product Section -->
+    <section class="hero">
+        <div class="product-image">
+            <img src="source_images/110.jpg" alt="Complete set of ten rainbow translucent six-sided dice (D6) arranged in an artistic scatter pattern on a dark faux-leather gaming mat with embossed dragon scale pattern, dice showing vibrant spectrum of colors including ruby red, sapphire blue, emerald green, amethyst purple, topaz yellow, and orange, each die featuring crisp white numerals with excellent light refraction creating prismatic effects, antique brass dice tray visible in upper left corner with ornate filigree edges, soft studio lighting highlighting the translucent quality and smooth polished acrylic surfaces">
+        </div>
+        <div class="product-details">
+            <h1>Rainbow Translucent D6 Dice Set (10-Pack)</h1>
+            <div class="price">$24.99</div>
+            <div class="rating">★★★★★ 4.8/5</div>
+            <p class="description">Elevate your gaming experience with our premium rainbow translucent dice set. Each die is crafted from high-quality acrylic that catches and refracts light beautifully, creating a stunning visual display on your gaming table. Perfect for D&D, Pathfinder, and all your tabletop adventures.</p>
+            
+            <div class="selector-group">
+                <label>Color:</label>
+                <div class="selector-buttons">
+                    <button class="selector-btn active">Rainbow</button>
+                    <button class="selector-btn">Monochrome</button>
+                    <button class="selector-btn">Pastel</button>
+                </div>
+            </div>
+
+            <div class="selector-group">
+                <label>Size:</label>
+                <div class="selector-buttons">
+                    <button class="selector-btn">16mm</button>
+                    <button class="selector-btn active">19mm</button>
+                    <button class="selector-btn">22mm</button>
+                </div>
+            </div>
+
+            <div class="selector-group">
+                <label>Quantity:</label>
+                <div class="quantity-selector">
+                    <input type="number" value="1" min="1">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary">Add to Cart</button>
+                <button class="btn btn-secondary">Buy Now</button>
+            </div>
+
+            <p class="shipping-info">Free shipping on orders over $50. Ships within 2-3 business days.</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <h2>Glimpse the Brilliance: Detailed Views</h2>
+        <div class="gallery-grid">
+            <img src="assets/dice_closeup.png" alt="Extreme close-up macro photograph of a single translucent rainbow six-sided die showing exceptional light refraction and prismatic color dispersion, die positioned at a 45-degree angle on dark faux-leather gaming mat with embossed dragon scale pattern, vibrant spectrum of colors visible through the translucent acrylic including deep purples, blues, greens, and reds, crisp white numerals clearly visible, smooth polished surface with subtle internal color gradients, antique brass dice tray partially visible in upper left corner with ornate decorative edges, soft directional lighting creating dramatic highlights and shadows">
+            
+            <img src="assets/dice_side_angle.png" alt="Side angle view of five rainbow translucent D6 dice arranged in a cascading formation on dark faux-leather gaming mat with embossed dragon scale texture, dice showing various stages of translucency with light passing through creating rainbow refractions, each die displaying different color combinations from the spectrum, crisp white numerals on all visible faces, antique brass dice tray positioned in upper left corner with detailed filigree work, professional product photography lighting emphasizing the smooth acrylic surfaces and depth of color">
+            
+            <img src="assets/dice_topdown.png" alt="Top-down overhead view of ten rainbow translucent six-sided dice spread across dark faux-leather gaming mat with embossed dragon scale pattern, dice arranged in an organic scatter pattern showing full spectrum of rainbow colors, each die clearly displaying numerals on top faces, light refraction creating prismatic effects throughout the set, antique brass dice tray visible in upper left corner with ornate edges, even studio lighting showing the translucent quality and smooth polished surfaces of each die">
+            
+            <img src="assets/dice_tray_detail.png" alt="Detailed close-up shot focusing on three rainbow translucent D6 dice resting inside an antique brass dice tray with ornate filigree edges and decorative corner details, tray positioned on dark faux-leather gaming mat with embossed dragon scale pattern, dice showing vibrant translucent colors with excellent light refraction, crisp white numerals clearly visible, smooth polished acrylic surfaces catching the light, shallow depth of field with background dice softly blurred, professional product photography highlighting both the dice quality and the elegant brass tray craftsmanship">
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚖️</div>
+                <h3>Precision Balanced</h3>
+                <p>Each die is meticulously crafted and tested to ensure perfect balance and fair rolls every time. Trust your fate to dice that deliver consistent, random results.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌈</div>
+                <h3>Vibrant Translucent Colors</h3>
+                <p>Our premium acrylic material creates stunning light refraction effects, making each roll a visual spectacle. The translucent quality adds depth and beauty to your gaming table.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>Premium Acrylic Material</h3>
+                <p>Crafted from high-quality, durable acrylic that resists chipping and maintains its brilliant clarity. These dice are built to last through countless gaming sessions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews">
+        <h2>What Our Players Say</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <div class="reviewer-name">Sarah M.</div>
+                <p class="review-text">"These dice are absolutely gorgeous! The translucency is amazing and they catch the light beautifully. My whole party wants a set now!"</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <div class="reviewer-name">Marcus T.</div>
+                <p class="review-text">"Perfect balance and beautiful craftsmanship. I've rolled these hundreds of times and they still look brand new. Worth every penny!"</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <div class="reviewer-name">Jennifer L.</div>
+                <p class="review-text">"The colors are even more vibrant in person. They make my gaming table look incredible. Fast shipping and great customer service too!"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>About Dice Emporium</h3>
+                <p>Your premier destination for high-quality gaming dice. We're passionate gamers dedicated to providing the best dice for your tabletop adventures.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Shop All Dice</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Best Sellers</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li>Email: support@diceemporium.com</li>
+                    <li>Phone: (555) 123-4567</li>
+                    <li>Hours: Mon-Fri 9am-5pm</li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Newsletter</h3>
+                <p>Subscribe for exclusive deals and new product announcements.</p>
+                <div class="newsletter-input">
+                    <input type="email" placeholder="Your email">
+                    <button>Join</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2024 Dice Emporium. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

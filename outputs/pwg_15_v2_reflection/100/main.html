@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRICKET HAVEN - Artisan Bamboo Cricket Cage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: #fff;
+            padding: 15px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #A0522D;
+            text-decoration: none;
+            padding-bottom: 4px;
+            border-bottom: 3px solid #A0522D;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-menu-icon {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .header-menu-icon span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: #555;
+            border-radius: 2px;
+        }
+
+        .header-menu-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #A0522D;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 60px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .hero-left {
+            padding-top: 20px;
+            padding-left: 20px;
+        }
+
+        .hero-left h1 {
+            font-size: 2.5rem;
+            color: #2c2c2c;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #A0522D;
+            margin-bottom: 10px;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .stars {
+            color: #DAA520;
+            font-size: 1.2rem;
+        }
+
+        .rating-text {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        .option-group {
+            margin-bottom: 20px;
+        }
+
+        .option-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .option-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .option-btn {
+            padding: 10px 20px;
+            border: 2px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .option-btn:hover,
+        .option-btn.active {
+            border-color: #A0522D;
+            color: #A0522D;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            margin-bottom: 25px;
+        }
+
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ddd;
+            background: #f9f9f9;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-input {
+            width: 50px;
+            height: 40px;
+            border: 2px solid #ddd;
+            border-left: none;
+            border-right: none;
+            text-align: center;
+            font-size: 1rem;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .btn-add-cart {
+            padding: 15px 35px;
+            background: #A0522D;
+            color: #fff;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            font-family: 'Open Sans', sans-serif;
+            transition: background 0.3s;
+        }
+
+        .btn-add-cart:hover {
+            background: #8B4513;
+        }
+
+        .btn-buy-now {
+            padding: 15px 35px;
+            background: #F5F5DC;
+            color: #A0522D;
+            border: 2px solid #A0522D;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            font-family: 'Open Sans', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .btn-buy-now:hover {
+            background: #A0522D;
+            color: #fff;
+        }
+
+        .hero-right {
+            position: relative;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .thumbnails {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .thumbnail {
+            width: 100%;
+            height: 80px;
+            border-radius: 6px;
+            border: 2px solid #eee;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .thumbnail:hover {
+            border-color: #A0522D;
+        }
+
+        .thumb-1 {
+            background-image: url('assets/cage_angle_45.png');
+            background-color: #d2b48c;
+        }
+
+        .thumb-2 {
+            background-image: url('assets/cage_angle_90.png');
+            background-color: #c4a882;
+        }
+
+        .thumb-3 {
+            background-image: url('assets/cage_angle_135.png');
+            background-color: #b8976a;
+        }
+
+        .thumb-4 {
+            background-image: url('assets/cage_angle_180.png');
+            background-color: #a08060;
+        }
+
+        /* Product Description */
+        .product-description {
+            background: #F5F5DC;
+            padding: 80px;
+        }
+
+        .product-description h2 {
+            font-size: 2rem;
+            color: #A0522D;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .product-description-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .product-description p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #555;
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .product-description p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px;
+        }
+
+        .features h2 {
+            font-size: 2rem;
+            color: #A0522D;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 40px 25px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-icon svg {
+            width: 50px;
+            height: 50px;
+            fill: #A0522D;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* Image Gallery */
+        .gallery-section {
+            padding: 80px;
+            background: #fafafa;
+        }
+
+        .gallery-section h2 {
+            font-size: 2rem;
+            color: #A0522D;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            text-align: center;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item p {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: #F5F5DC;
+            padding: 80px;
+        }
+
+        .testimonials h2 {
+            font-size: 2rem;
+            color: #A0522D;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: #fff;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #A0522D;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .testimonial-stars {
+            color: #DAA520;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: #A0522D;
+            color: #fff;
+            padding: 50px 80px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .footer-tagline {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+            }
+
+            .hero-left {
+                padding-left: 0;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-description,
+            .features,
+            .gallery-section,
+            .testimonials {
+                padding: 50px 20px;
+            }
+
+            header {
+                padding: 15px 20px;
+            }
+
+            .brand-name {
+                font-size: 1.4rem;
+            }
+
+            nav {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <div class="header-menu-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <span class="header-menu-text">Menu</span>
+        </div>
+        <a href="#" class="brand-name">CRICKET HAVEN</a>
+        <nav>
+            <a href="#">Shop</a>
+            <a href="#">About</a>
+            <a href="#">Reviews</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-left">
+            <h1>Artisan Bamboo Cricket Cage</h1>
+            <div class="price">$89.99</div>
+            <div class="rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">4.8/5 (127 reviews)</span>
+            </div>
+
+            <div class="option-group">
+                <label>Color</label>
+                <div class="option-buttons">
+                    <button class="option-btn active">Natural Bamboo</button>
+                    <button class="option-btn">Dark Walnut</button>
+                </div>
+            </div>
+
+            <div class="option-group">
+                <label>Size</label>
+                <div class="option-buttons">
+                    <button class="option-btn">Small</button>
+                    <button class="option-btn active">Medium</button>
+                    <button class="option-btn">Large</button>
+                </div>
+            </div>
+
+            <div class="option-group">
+                <label>Quantity</label>
+                <div class="quantity-selector">
+                    <button class="qty-btn">−</button>
+                    <input type="text" class="qty-input" value="1">
+                    <button class="qty-btn">+</button>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-add-cart">Add to Cart</button>
+                <button class="btn-buy-now">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <img src="source_images/100.jpg" alt="Artisan handcrafted bamboo cricket cage with elegant figure-8 peanut-shaped dual-chamber design, featuring golden brass hanging hook at top, vertically aligned natural bamboo slats forming the enclosure walls, warm honey-toned bamboo with visible grain texture and smooth polished finish, resting on a clean white surface with soft natural lighting highlighting the intricate joinery and curved silhouette" class="main-image">
+            <div class="thumbnails">
+                <div class="thumbnail thumb-1"></div>
+                <div class="thumbnail thumb-2"></div>
+                <div class="thumbnail thumb-3"></div>
+                <div class="thumbnail thumb-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Description -->
+    <section class="product-description">
+        <h2>Crafted with Passion, Designed for Harmony</h2>
+        <div class="product-description-content">
+            <p>
+                Our Artisan Bamboo Cricket Cage is a masterpiece of traditional craftsmanship, meticulously handcrafted from premium Moso bamboo by skilled artisans who have perfected their technique over generations. The cage features a distinctive figure-8, or peanut-shaped, dual-chamber design that provides separate living spaces while maintaining an elegant, unified silhouette.
+            </p>
+            <p>
+                Each vertical bamboo slat is carefully selected, sanded, and positioned to ensure optimal ventilation while creating a visually rhythmic pattern that catches light beautifully. A solid golden brass hook adorns the top, providing a secure and decorative hanging point that complements the warm, natural tones of the bamboo.
+            </p>
+            <p>
+                The entire structure is assembled using traditional joinery methods reinforced with natural fibers, ensuring durability without compromising the organic aesthetic. Whether housing singing crickets, small birds, or serving as a decorative piece, this cage brings a touch of timeless artistry and natural elegance to any space.
+            </p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2>Why Choose Our Cricket Cage</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                </div>
+                <h3>Handcrafted Bamboo</h3>
+                <p>Each cage is individually handcrafted from premium Moso bamboo by master artisans using traditional techniques passed down through generations.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/>
+                    </svg>
+                </div>
+                <h3>Brass Hardware</h3>
+                <p>Solid golden brass hooks and fittings provide both decorative elegance and lasting durability, developing a beautiful patina over time.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                </div>
+                <h3>Ventilated Design</h3>
+                <p>Evenly spaced vertical bamboo slats ensure excellent air circulation, keeping your crickets comfortable and healthy in any climate.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.66 8L12 2.35 6.34 8A8.02 8.02 0 004 13.64c0 2 .78 4.11 2.34 5.67a7.99 7.99 0 0011.32 0c1.56-1.56 2.34-3.67 2.34-5.67S19.22 9.56 17.66 8zM6 14c.01-2 .62-3.27 1.76-4.4L12 5.27l4.24 4.38C17.38 10.77 17.99 12 18 14H6z"/>
+                    </svg>
+                </div>
+                <h3>Easy to Clean</h3>
+                <p>The open slat design and removable bottom tray make cleaning effortless, maintaining a hygienic environment with minimal effort.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery Section -->
+    <section class="gallery-section">
+        <h2>Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="assets/cage_angle_45.png" alt="Bamboo cricket cage captured at a front-right 45-degree angle, revealing the elegant curved figure-8 peanut-shaped silhouette with the right chamber prominently displayed, warm honey-golden bamboo slats running vertically with natural grain patterns visible, golden brass hook catching light at the apex, soft shadows cast between slats creating depth, smooth polished bamboo surface with subtle color variations from light amber to deeper caramel tones, set against a neutral background" width="100%" height="400px">
+                <p>Front-right angle showing the elegant curve</p>
+            </div>
+            <div class="gallery-item">
+                <img src="assets/cage_angle_90.png" alt="Bamboo cricket cage viewed from a perfect side profile at 90 degrees, clearly revealing the dual-chamber figure-8 peanut design with both chambers visible in cross-section perspective, vertical bamboo slats evenly spaced showing the ventilated construction, the narrow waist connecting the two bulbous chambers clearly defined, golden brass hardware and hook visible at top center, natural bamboo texture with fine longitudinal grain lines, warm sienna and honey tones throughout" width="100%" height="400px">
+                <p>Side profile revealing the dual-chamber design</p>
+            </div>
+            <div class="gallery-item">
+                <img src="assets/cage_angle_135.png" alt="Bamboo cricket cage photographed from a rear-right 135-degree perspective highlighting the masterful craftsmanship of traditional joinery, showing how vertical bamboo slats are secured with natural fiber lashings at top and bottom rings, the curved bamboo frame joints visible with precision fitting, warm patina of aged golden brass hardware, intricate weave pattern of the structural connections, natural bamboo coloration ranging from pale straw to rich amber with occasional darker nodes" width="100%" height="400px">
+                <p>Rear-right perspective highlighting craftsmanship</p>
+            </div>
+            <div class="gallery-item">
+                <img src="assets/cage_angle_180.png" alt="Bamboo cricket cage viewed from directly behind at 180 degrees, showcasing the perfectly symmetrical bamboo construction with mirror-image dual chambers, vertical slats creating a rhythmic pattern against the curved frame, the structural integrity of the back panel visible with precise bamboo spacing, natural bamboo material showing consistent warm golden-brown coloring, subtle reflections on the polished surface indicating high-quality finishing, golden brass hook centered at the top" width="100%" height="400px">
+                <p>Back view showing symmetrical bamboo construction</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <h2>What Our Customers Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="avatar">M</div>
+                    <div>
+                        <div class="testimonial-name">Michael T.</div>
+                    </div>
+                </div>
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Absolutely stunning craftsmanship! The bamboo quality is exceptional and the figure-8 design is even more beautiful in person. My singing crickets seem to love their new home. Worth every penny."</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="avatar">S</div>
+                    <div>
+                        <div class="testimonial-name">Sarah L.</div>
+                    </div>
+                </div>
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"I bought this as a gift for my grandfather who keeps traditional singing crickets. He was moved to tears by the quality and attention to detail. The brass hook is a gorgeous touch. True artisan work."</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="avatar">D</div>
+                    <div>
+                        <div class="testimonial-name">David K.</div>
+                    </div>
+                </div>
+                <div class="testimonial-stars">★★★★☆</div>
+                <p class="testimonial-text">"Beautiful cage that doubles as a decorative piece. The ventilation design keeps my crickets healthy and active. Easy to clean and the natural bamboo looks gorgeous hanging in my study. Highly recommend!"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <div class="footer-brand">CRICKET HAVEN</div>
+                <div class="footer-tagline">Artisan cages for the discerning collector</div>
+            </div>
+            <div class="footer-links">
+                <a href="#">Shop</a>
+                <a href="#">About</a>
+                <a href="#">Reviews</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 Cricket Haven. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
