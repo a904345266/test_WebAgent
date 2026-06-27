@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Regional Stock Distribution</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: 'Lato', Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 340px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    const chart = echarts.init(document.getElementById('chart'));
+    const navy = '#1a2744';
+    const gold = '#d4a843';
+
+    const option = {
+      backgroundColor: 'transparent',
+      textStyle: {
+        fontFamily: 'Lato, Arial, Helvetica, sans-serif'
+      },
+      title: {
+        text: 'Regional Stock Distribution',
+        left: 'center',
+        top: 10,
+        textStyle: {
+          color: navy,
+          fontSize: 18,
+          fontWeight: 700,
+          fontFamily: 'Lato, Arial, Helvetica, sans-serif'
+        }
+      },
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        backgroundColor: 'rgba(255,255,255,0.95)',
+        borderColor: '#e5e5e5',
+        textStyle: { color: navy, fontFamily: 'Lato' },
+        formatter: function (params) {
+          let total = 0;
+          params.forEach(p => total += p.value);
+          let html = `<div style="font-weight:700;margin-bottom:4px;">${params[0].axisValue}</div>`;
+          params.forEach(p => {
+            html += `<div style="display:flex;align-items:center;gap:6px;">
+              <span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${p.color};"></span>
+              <span>${p.seriesName}:</span>
+              <span style="font-weight:700;margin-left:auto;">${p.value}</span>
+            </div>`;
+          });
+          html += `<div style="margin-top:4px;padding-top:4px;border-top:1px solid #eee;font-weight:700;">Total: ${total}</div>`;
+          return html;
+        }
+      },
+      legend: {
+        top: 40,
+        left: 'center',
+        itemGap: 24,
+        itemWidth: 14,
+        itemHeight: 10,
+        textStyle: {
+          color: navy,
+          fontSize: 12,
+          fontFamily: 'Lato',
+          fontWeight: 400
+        },
+        data: ['In Stock', 'Pre-Order']
+      },
+      grid: {
+        left: 40,
+        right: 30,
+        top: 80,
+        bottom: 40,
+        containLabel: true
+      },
+      xAxis: {
+        type: 'category',
+        data: ['North', 'South', 'East', 'West'],
+        axisLine: { lineStyle: { color: '#d9dde3' } },
+        axisTick: { show: false },
+        axisLabel: {
+          color: navy,
+          fontSize: 13,
+          fontWeight: 700,
+          fontFamily: 'Lato',
+          margin: 12
+        }
+      },
+      yAxis: {
+        type: 'value',
+        name: 'Units',
+        nameTextStyle: {
+          color: navy,
+          fontSize: 11,
+          fontFamily: 'Lato',
+          padding: [0, 40, 0, 0]
+        },
+        splitLine: {
+          lineStyle: { color: '#eef0f4', type: 'dashed' }
+        },
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: {
+          color: '#6b7280',
+          fontSize: 11,
+          fontFamily: 'Lato'
+        }
+      },
+      series: [
+        {
+          name: 'In Stock',
+          type: 'bar',
+          stack: 'total',
+          barWidth: '42%',
+          itemStyle: {
+            color: navy,
+            borderRadius: [0, 0, 0, 0]
+          },
+          emphasis: {
+            itemStyle: { color: '#243558' }
+          },
+          label: {
+            show: true,
+            position: 'inside',
+            color: '#ffffff',
+            fontSize: 12,
+            fontWeight: 700,
+            fontFamily: 'Lato'
+          },
+          data: [45, 38, 52, 41]
+        },
+        {
+          name: 'Pre-Order',
+          type: 'bar',
+          stack: 'total',
+          barWidth: '42%',
+          itemStyle: {
+            color: gold,
+            borderRadius: [4, 4, 0, 0]
+          },
+          emphasis: {
+            itemStyle: { color: '#e0b550' }
+          },
+          label: {
+            show: true,
+            position: 'inside',
+            color: navy,
+            fontSize: 12,
+            fontWeight: 700,
+            fontFamily: 'Lato'
+          },
+          data: [12, 8, 15, 6]
+        }
+      ],
+      animationDuration: 900,
+      animationEasing: 'cubicOut'
+    };
+
+    chart.setOption(option);
+    window.addEventListener('resize', () => chart.resize());
+  </script>
+</body>
+</html>

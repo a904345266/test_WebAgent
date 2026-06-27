@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LHHOMME Classic Comfort Tee</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans', sans-serif;
+    color: #333;
+    background: #fff;
+    line-height: 1.6;
+    padding-top: 70px;
+  }
+  h1, h2, h3, h4 { font-family: 'Roboto Slab', serif; }
+
+  /* Header */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    width: 100%;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 1000;
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    gap: 24px;
+  }
+  .logo {
+    font-family: 'Roboto Slab', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #DC143C;
+    letter-spacing: 1px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+  }
+  nav a {
+    font-family: 'Noto Sans', sans-serif;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: #DC143C; }
+  .search-bar {
+    padding: 8px 14px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-family: 'Noto Sans', sans-serif;
+    outline: none;
+    width: 200px;
+  }
+  .search-bar:focus { border-color: #DC143C; }
+
+  /* Hero / Product Showcase */
+  .hero {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .product-image img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+  }
+  .product-details h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+  }
+  .price {
+    color: #DC143C;
+    font-weight: 700;
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+  .option-group { margin-bottom: 20px; }
+  .option-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .colors { display: flex; gap: 12px; }
+  .color-circle {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .color-circle:hover { transform: scale(1.1); border-color: #DC143C; }
+  .color-black { background: #111; }
+  .color-blue { background: #87CEEB; }
+  .color-mustard { background: #DAA520; }
+  .color-white { background: #fff; border-color: #bbb; }
+
+  .sizes { display: flex; gap: 10px; }
+  .size-btn {
+    width: 42px; height: 42px;
+    border: 1px solid #ccc;
+    background: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .size-btn:hover, .size-btn.active {
+    background: #DC143C;
+    color: #fff;
+    border-color: #DC143C;
+  }
+
+  .quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .qty-btn {
+    width: 34px; height: 34px;
+    border: 1px solid #ccc;
+    background: #f5f5f5;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 18px;
+  }
+  .qty-input {
+    width: 50px;
+    text-align: center;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  .buttons { display: flex; gap: 14px; margin-top: 24px; }
+  .btn {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 16px;
+    transition: opacity 0.2s;
+  }
+  .btn:hover { opacity: 0.9; }
+  .btn-cart { background: #DC143C; color: #fff; }
+  .btn-buy { background: #FFD700; color: #000; }
+
+  .description {
+    margin-top: 24px;
+    color: #555;
+    font-size: 15px;
+  }
+  .shipping-note {
+    font-style: italic;
+    color: #888;
+    margin-top: 10px;
+  }
+
+  /* Gallery */
+  .gallery {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 24px;
+  }
+  .gallery h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 32px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .gallery-item p {
+    text-align: center;
+    font-weight: 500;
+    color: #444;
+  }
+
+  /* Features */
+  .features {
+    background: #f5f5f5;
+    padding: 60px 24px;
+  }
+  .features-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .features h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 40px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .feature-card {
+    background: #fff;
+    padding: 32px 24px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .feature-icon {
+    font-size: 42px;
+    margin-bottom: 14px;
+  }
+  .feature-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #DC143C;
+  }
+  .feature-card p { color: #666; font-size: 15px; }
+
+  /* Chart */
+  .chart-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 24px;
+  }
+  .chart-section h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 24px;
+  }
+  .chart-frame {
+    width: 100%;
+    height: 320px;
+    border: none;
+    border-radius: 8px;
+    background: #f5f5f5;
+  }
+
+  /* Reviews */
+  .reviews {
+    background: #f5f5f5;
+    padding: 60px 24px;
+  }
+  .reviews-inner { max-width: 1200px; margin: 0 auto; }
+  .reviews h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 32px;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .review-card {
+    background: #fff;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .stars { color: #FFD700; font-size: 18px; margin-bottom: 10px; }
+  .review-card h4 { margin-bottom: 8px; }
+  .review-card p { color: #666; font-size: 14px; }
+
+  /* Footer */
+  footer {
+    background: #333;
+    color: #ddd;
+    padding: 40px 24px 20px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  footer h4 {
+    color: #fff;
+    margin-bottom: 14px;
+    font-size: 18px;
+  }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 8px; }
+  footer a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  footer a:hover { color: #FFD700; }
+  .copyright {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #555;
+    font-size: 13px;
+    color: #aaa;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .features-grid, .reviews-grid, .footer-inner { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+  }
+  @media (max-width: 500px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .buttons { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">LHHOMME</div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <input type="text" class="search-bar" placeholder="Search products...">
+  </div>
+</header>
+
+<section class="hero">
+  <div class="product-image">
+    <img src="source_images/10.jpg" alt="Front three-quarter angle view of a male model wearing the LHHOMME Classic Comfort Tee in crisp white, showcasing the soft matte cotton texture and relaxed crew-neck fit; the model stands confidently against a warm interior backdrop featuring a tall dark wooden room divider with carved panels on the left, an antique-style wooden side table with a brass-based fabric-shade lamp casting a gentle glow, and a rich brown upholstered armchair with tufted cushioning visible to the right, emphasizing the tee's clean silhouette and premium craftsmanship.">
+  </div>
+  <div class="product-details">
+    <h1>LHHOMME Classic Comfort Tee</h1>
+    <div class="price">$29.99</div>
+
+    <div class="option-group">
+      <label>Color</label>
+      <div class="colors">
+        <div class="color-circle color-black" title="Midnight Black"></div>
+        <div class="color-circle color-blue" title="Sky Blue"></div>
+        <div class="color-circle color-mustard" title="Golden Mustard"></div>
+        <div class="color-circle color-white" title="White"></div>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <label>Size</label>
+      <div class="sizes">
+        <button class="size-btn">S</button>
+        <button class="size-btn active">M</button>
+        <button class="size-btn">L</button>
+        <button class="size-btn">XL</button>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <label>Quantity</label>
+      <div class="quantity">
+        <button class="qty-btn">−</button>
+        <input type="number" class="qty-input" value="1" min="1">
+        <button class="qty-btn">+</button>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-cart">Add to Cart</button>
+      <button class="btn btn-buy">Buy Now</button>
+    </div>
+
+    <p class="description">
+      Crafted from premium combed cotton, the LHHOMME Classic Comfort Tee delivers a soft, breathable feel with a timeless tailored fit. Perfect for everyday wear, its reinforced stitching and pre-shrunk fabric ensure long-lasting comfort and style.
+    </p>
+    <p class="shipping-note">Free shipping on orders over $50!</p>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2>Explore the Collection</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="assets/gallery_navy.png" alt="Studio photograph of the LHHOMME Classic Comfort Tee in deep Classic Navy blue, displayed flat-lay on a warm oak surface; the fabric reveals a smooth, tightly-woven cotton texture with rich saturated indigo tones, photographed from a slightly elevated diagonal angle; in the softly blurred background a dark wooden room divider with vertical slats stands to the left, an antique-style table with a glowing brass lamp adds warm ambient light, and a brown upholstered chair with a plush seat cushion rests to the right, highlighting the tee's timeless sophistication.">
+      <p>Classic Navy - Timeless sophistication</p>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/gallery_red.png" alt="Close-up angled shot of the LHHOMME Classic Comfort Tee in Vibrant Red, showcasing the bold crimson hue and soft brushed cotton texture with visible weave detail; the shirt is captured from a three-quarter perspective emphasizing the crew-neck stitching; the scene is set against a moody interior where a dark wooden room divider frames the left side, an antique-style table with a warm-toned lamp illuminates the composition, and a brown upholstered chair with tufted backrest appears in the background, conveying a bold and confident aesthetic.">
+      <p>Vibrant Red - Bold and confident</p>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/gallery_black.png" alt="Elegant side-angle photograph of the LHHOMME Classic Comfort Tee in deep Elegant Black, highlighting the matte cotton finish and subtle tonal depth of the fabric; the tee is presented on a minimalist wooden hanger from a slightly low perspective; behind it, a dark wooden room divider with carved geometric details adds depth on the left, an antique-style table with a classic lamp casts a soft glow, and a brown upholstered chair with velvet-like texture is visible on the right, evoking understated luxury.">
+      <p>Elegant Black - Understated luxury</p>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/gallery_aqua.png" alt="Bright lifestyle image of the LHHOMME Classic Comfort Tee in Refreshing Aqua Blue, capturing the light, airy cotton texture and cool pastel tone; the shirt is photographed from a relaxed frontal angle with a slight tilt, suggesting casual ease; the background features a dark wooden room divider with natural grain on the left, an antique-style wooden table with a vintage lamp providing soft illumination, and a brown upholstered chair adding warmth to the scene, creating a cool and casual vibe.">
+      <p>Refreshing Aqua Blue - Cool and casual</p>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-inner">
+    <h2>Why You'll Love It</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🌿</div>
+        <h3>Premium Cotton Fabric</h3>
+        <p>Made from 100% long-staple combed cotton for a luxuriously soft, durable feel that gets softer with every wash.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💨</div>
+        <h3>Breathable Comfort</h3>
+        <p>Engineered with a lightweight, breathable weave that keeps you cool and comfortable throughout the day.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✨</div>
+        <h3>Easy Care</h3>
+        <p>Machine washable and wrinkle-resistant, designed to maintain its shape and color wash after wash.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chart-section">
+  <h2>Color Variant Sales This Month</h2>
+  <iframe class="chart-frame" src="assets/chart_sales.html" title="Color Variant Sales This Month chart"></iframe>
+</section>
+
+<section class="reviews">
+  <div class="reviews-inner">
+    <h2>What Our Customers Say</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <h4>James R.</h4>
+        <p>"Absolutely love the fit and feel. The cotton is incredibly soft, and it looks just as good after multiple washes. My new everyday tee!"</p>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <h4>Emily S.</h4>
+        <p>"Bought the Sky Blue and it's even better in person. The color is vibrant and the quality is top-notch. Highly recommend!"</p>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <h4>Michael T.</h4>
+        <p>"Great tee for the price. Comfortable, well-made, and fits true to size. Shipping was fast too. Will definitely order more colors."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>LHHOMME</h4>
+      <p style="font-size:14px;">Premium menswear crafted for the modern gentleman. Quality, comfort, and timeless style.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Customer Service</h4>
+      <ul>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">© 2025 LHHOMME. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

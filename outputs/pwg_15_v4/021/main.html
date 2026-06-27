@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GuardianGrip™ Elite Tablet Case | Digital Accessories Co.</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Lato', sans-serif;
+    color: #333;
+    background: #fff;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: 'Futura', 'Century Gothic', 'Arial', sans-serif;
+    font-weight: 700;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* Header */
+  header {
+    background: #1a2744;
+    color: #fff;
+    padding: 18px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  header .brand {
+    font-family: 'Futura', 'Century Gothic', sans-serif;
+    font-size: 1.8rem;
+    color: #d4a843;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  header nav {
+    display: flex;
+    gap: 24px;
+  }
+  header nav a {
+    color: #fff;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  header nav a:hover {
+    color: #d4a843;
+  }
+  @media (min-width: 768px) {
+    header {
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 18px 60px;
+    }
+  }
+
+  /* Product Showcase */
+  .showcase {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  @media (min-width: 900px) {
+    .showcase {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .product-image-wrap {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+  }
+  .product-image-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .product-image-wrap::after {
+    content: "";
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 42px;
+    height: 42px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  .product-details h1 {
+    font-size: 2rem;
+    color: #1a2744;
+    margin-bottom: 12px;
+  }
+  .price {
+    font-size: 2rem;
+    color: #d4a843;
+    font-weight: 700;
+    margin-bottom: 14px;
+    font-family: 'Futura', sans-serif;
+  }
+  .stock {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    font-size: 0.95rem;
+    color: #2a7a3a;
+    font-weight: 700;
+  }
+  .stock .dot {
+    width: 10px;
+    height: 10px;
+    background: #2a7a3a;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .option-group {
+    margin-bottom: 22px;
+  }
+  .option-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1a2744;
+  }
+  .colors {
+    display: flex;
+    gap: 10px;
+  }
+  .color-swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+  }
+  .color-swatch.selected {
+    border-color: #d4a843;
+    box-shadow: 0 0 0 2px #1a2744;
+  }
+  .color-swatch.blue { background: #1e4a8a; }
+  .color-swatch.black { background: #222; }
+  .color-swatch.gray { background: #8a8a8a; }
+
+  .sizes {
+    display: flex;
+    gap: 10px;
+  }
+  .size-btn {
+    padding: 8px 16px;
+    border: 2px solid #1a2744;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .size-btn.selected {
+    background: #1a2744;
+    color: #d4a843;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 14px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 14px 28px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 4px;
+    font-family: 'Futura', sans-serif;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .btn-cart {
+    background: #1a2744;
+    color: #fff;
+  }
+  .btn-buy {
+    background: #d4a843;
+    color: #1a2744;
+  }
+
+  /* Gallery */
+  .gallery {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+  }
+  .gallery h2 {
+    font-size: 1.8rem;
+    color: #1a2744;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 768px) {
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .gallery-item img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+  }
+  .gallery-item::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+  /* Features */
+  .features {
+    background: #f7f5ef;
+    padding: 60px 20px;
+  }
+  .features-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .features h2 {
+    font-size: 1.8rem;
+    color: #1a2744;
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @media (min-width: 768px) {
+    .features-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .feature-card {
+    background: #fff;
+    padding: 28px 20px;
+    border-radius: 8px;
+    text-align: center;
+    border-top: 4px solid #d4a843;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .feature-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    background: #1a2744;
+    color: #d4a843;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+  .feature-card h4 {
+    color: #1a2744;
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+  .feature-card p {
+    font-size: 0.9rem;
+    color: #666;
+  }
+
+  /* Reviews */
+  .reviews {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+  }
+  .reviews h2 {
+    font-size: 1.8rem;
+    color: #1a2744;
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 768px) {
+    .reviews-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .reviews-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .review-card {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .stars {
+    color: #d4a843;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+  .review-card p {
+    font-size: 0.95rem;
+    color: #444;
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+  .reviewer {
+    font-weight: 700;
+    color: #1a2744;
+    font-size: 0.9rem;
+  }
+
+  /* Chart */
+  .chart-section {
+    background: #f7f5ef;
+    padding: 60px 20px;
+  }
+  .chart-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .chart-section h2 {
+    font-size: 1.8rem;
+    color: #1a2744;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .chart-wrap {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  /* Footer */
+  footer {
+    background: #1a2744;
+    color: #fff;
+    padding: 30px 20px;
+    text-align: center;
+  }
+  footer .foot-links {
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  footer .foot-links a {
+    color: #d4a843;
+    font-size: 0.9rem;
+  }
+  footer .foot-links a:hover {
+    color: #fff;
+  }
+  footer .copyright {
+    font-size: 0.85rem;
+    color: #bbb;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Digital Accessories Co.</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Shop</a>
+    <a href="#">Categories</a>
+    <a href="#">Support</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<section class="showcase">
+  <div class="product-image-wrap">
+    <img src="source_images/21.jpg" alt="GuardianGrip Elite Tablet Case in vibrant royal blue with reinforced corner bumpers and textured diamond-pattern back panel, shown at a three-quarter angle with the built-in kickstand deployed, holding a tablet with black screen at approximately 60-degree viewing angle on a white reflective surface, with a smaller inset view in the top-right showing the back of the case with kickstand mechanism visible, featuring a solid white circular icon overlay in the top-right corner of the image" style="width:100%; max-width:600px; height:auto; position:relative;">
+  </div>
+
+  <div class="product-details">
+    <h1>GuardianGrip™ Elite Tablet Case</h1>
+    <div class="price">$49.99</div>
+    <div class="stock"><span class="dot"></span> In Stock</div>
+
+    <div class="option-group">
+      <label>Color: <span style="font-weight:400; color:#666;">Royal Blue</span></label>
+      <div class="colors">
+        <div class="color-swatch blue selected" title="Royal Blue"></div>
+        <div class="color-swatch black" title="Black"></div>
+        <div class="color-swatch gray" title="Gray"></div>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <label>Size</label>
+      <div class="sizes">
+        <button class="size-btn">9.7"</button>
+        <button class="size-btn selected">10.2"</button>
+        <button class="size-btn">11"</button>
+      </div>
+    </div>
+
+    <div class="cta-buttons">
+      <button class="btn btn-cart">Add to Cart</button>
+      <button class="btn btn-buy">Buy Now</button>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2>Product Gallery</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="assets/showcase_angle1.png" alt="Front-facing view of the GuardianGrip Elite Tablet Case in royal blue showing the full tablet screen surrounded by thick protective bezels with reinforced corner guards, the case held upright against a clean white background, featuring a solid white circular icon in the top-right corner" style="width:100%; height:300px; object-fit:cover;">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/showcase_angle2.png" alt="Back view of the GuardianGrip Elite Tablet Case in royal blue displaying the textured diamond-pattern grip surface, the adjustable kickstand mechanism in fully extended position, and precise cutouts for camera and ports, photographed from a slight overhead angle on white surface, featuring a solid white circular icon in the top-right corner" style="width:100%; height:300px; object-fit:cover;">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/showcase_angle3.png" alt="Side profile view of the GuardianGrip Elite Tablet Case in royal blue showing the layered construction with inner soft silicone layer and outer hard shell, button covers along the edge, and the kickstand folded flat against the back, captured in close-up detail on white background, featuring a solid white circular icon in the top-right corner" style="width:100%; height:300px; object-fit:cover;">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/showcase_angle4.png" alt="Extreme close-up detail shot of the GuardianGrip Elite Tablet Case corner showing the reinforced bumper protection with shock-absorbing material, the textured diamond grip pattern on the back panel, and the precise port cutout, photographed with dramatic lighting on white background, featuring a solid white circular icon in the top-right corner" style="width:100%; height:300px; object-fit:cover;">
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-inner">
+    <h2>Key Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🛡</div>
+        <h4>Military-Grade Protection</h4>
+        <p>Survives drops up to 10 feet onto concrete.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⟳</div>
+        <h4>360° Rotating Kickstand</h4>
+        <p>Adjustable viewing angles for any scenario.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚙</div>
+        <h4>Precise Port Cutouts</h4>
+        <p>Full access to every button and port.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✦</div>
+        <h4>Anti-Slip Grip Texture</h4>
+        <p>Diamond-patterned back for secure handling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <h2>Customer Reviews</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"This case is an absolute lifesaver! My toddler dropped my iPad twice already and not a scratch."</p>
+      <div class="reviewer">— Jessica L.</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"The kickstand is rock solid and the grip texture really makes a difference. Worth every penny."</p>
+      <div class="reviewer">— Marcus T.</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p>"Great protection and build quality. Slightly heavier than expected but totally worth it for the durability."</p>
+      <div class="reviewer">— Priya S.</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Perfect fit, precise cutouts, and the royal blue color is gorgeous. Highly recommend!"</p>
+      <div class="reviewer">— Daniel K.</div>
+    </div>
+  </div>
+</section>
+
+<section class="chart-section">
+  <div class="chart-inner">
+    <h2>Regional Stock Distribution</h2>
+    <div class="chart-wrap">
+      <div id="stockChart" style="width:100%; height:340px;"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-links">
+    <a href="#">About Us</a>
+    <a href="#">Shipping</a>
+    <a href="#">Returns</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+  <div class="copyright">© 2025 Digital Accessories Co. All rights reserved.</div>
+</footer>
+
+<script>
+  var chartDom = document.getElementById('stockChart');
+  var myChart = echarts.init(chartDom);
+  var option = {
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' }
+    },
+    legend: {
+      data: ['In Stock', 'Pre-Order'],
+      top: 'top'
+    },
+    grid: {
+      left: '3%',
+      right: '4%',
+      bottom: '3%',
+      containLabel: true
+    },
+    xAxis: {
+      type: 'category',
+      data: ['North', 'South', 'East', 'West'],
+      axisLabel: { color: '#1a2744' }
+    },
+    yAxis: {
+      type: 'value',
+      axisLabel: { color: '#1a2744' }
+    },
+    series: [
+      {
+        name: 'In Stock',
+        type: 'bar',
+        stack: 'total',
+        itemStyle: { color: '#1a2744' },
+        data: [45, 38, 52, 41]
+      },
+      {
+        name: 'Pre-Order',
+        type: 'bar',
+        stack: 'total',
+        itemStyle: { color: '#d4a843' },
+        data: [12, 8, 15, 6]
+      }
+    ]
+  };
+  myChart.setOption(option);
+  window.addEventListener('resize', function() {
+    myChart.resize();
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for 'Redwood Console Table' with tagline 'Exquisite Hand-Carved Furniture'. Color palette: gray (#4a4a4a, #6b6b6b, #8a8a8a, #d4d4d4) and amber (#d4a017, #e8b84b, #f0c96e, #b8860b). Fonts: Roboto for body text, Playfair Display for headings (import from Google Fonts).\n\n**Header/Navigation**: Fixed top header with logo 'ArtistryCrafts' (Playfair Display, amber color) on the left, navigation menu on the right with links: Home, Shop All, Collections, About Us. Background: dark gray (#3a3a3a).\n\n**Hero Section**: Full-width banner with dark gray background, prominently displaying title 'Redwood Console Table' (Playfair Display, large, amber) and tagline 'Exquisite Hand-Carved Furniture' (Roboto, italic, light gray).\n\n**Main Product Area**: Two-column split layout (50/50). Left column: product image gallery using a grid layout showing the source product image and rotation sequence images. Right column: product details including product title, price '$59.99' (large, amber, prominently quoted), color selector (3 amber/gray swatches), size selector (dropdown), quantity selector, 'Add to Cart' button (amber background, white text) and 'Buy Now' button (gray outline). Include star rating (4.8/5) and review count.\n\n**Image Gallery Grid**: Display 5 images in a structured grid:\n- Main large image: source product image (path: source_images/106.jpg, width: 100%, height: 500px) showing two intricately carved dark reddish-brown spherical objects with floral lotus patterns on a dark slate surface against gray background\n- Four smaller gallery images in a row below showing rotation sequence:\n  - (path: assets/rotation_0deg.png, width: 200px, height: 200px) - front view\n  - (path: assets/rotation_60deg.png, width: 200px, height: 200px) - 60-degree rotation\n  - (path: assets/rotation_120deg.png, width: 200px, height: 200px) - 120-degree rotation\n  - (path: assets/rotation_180deg.png, width: 200px, height: 200px) - back view\nEvery img tag MUST have an exceptionally detailed alt attribute describing the product appearance, texture, color, angle, and context.\n\n**Extended Product Description Section**: Full-width section with gray background. Two subsections side by side:\n- 'Craftsmanship Details' with descriptive text about hand-carved floral motifs, deep relief carving, rich mahogany finish\n- 'Ample Storage Solutions' with text about functional design\nInclude two additional decorative images referenced as (path: assets/rotation_60deg.png, width: 300px, height: 300px) and (path: assets/rotation_120deg.png, width: 300px, height: 300px) as detail shots.\n\n**Features Section**: Icon-based feature list (Handcrafted, Premium Wood, Unique Design, Free Shipping) in a 4-column grid with amber icons.\n\n**Reviews Section**: Customer reviews with star ratings, reviewer names, and review text. Show 3 sample reviews.\n\n**Funnel Chart Section**: Centered section titled 'Customer Purchase Journey' containing an embedded ECharts funnel chart (path: assets/chart_funnel.html, width: 360px, height: 300px). The chart shows 5 stages: Page Views (100%), Product Interest (68%), Added to Cart (42%), Checkout (25%), Purchased (15%). Funnel segments colored in alternating shades of gray and amber. Percentage labels on each segment.\n\n**Footer**: Dark gray background with amber accents. Links to policies, social media icons, copyright notice.\n\nEnsure exactly 5 img tags total in the entire page. Use semantic HTML5 elements. Make the page responsive with media queries."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/rotation_0deg.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - front view rotation sequence",
+                "page_style": "modern minimal product page with gray and amber palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark reddish-brown/maroon with warm amber undertones against neutral gray",
+                "composition": "centered single object, medium close-up, negative space around",
+                "lighting": "soft studio lighting with subtle highlights on carved details"
+            },
+            "prompt": "A single intricately carved spherical object in dark reddish-brown mahogany wood, featuring detailed floral lotus petal carvings radiating from a central circular medallion. The sphere shows its direct front view with symmetrical lotus flower pattern clearly visible. The carving has deep relief with fine details in the petals and ridges. The object rests on a dark slate stone surface. Background is a clean, neutral light gray gradient. Studio product photography style with soft directional lighting highlighting the carved texture and glossy finish of the wood.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/rotation_60deg.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - 60-degree rotation view",
+                "page_style": "modern minimal product page with gray and amber palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark reddish-brown/maroon with warm amber undertones against neutral gray",
+                "composition": "centered single object at 3/4 angle, medium close-up",
+                "lighting": "soft studio lighting with subtle highlights on carved details"
+            },
+            "prompt": "A single intricately carved spherical object in dark reddish-brown mahogany wood, rotated 60 degrees from the front view, showing a three-quarter perspective. The detailed floral lotus petal carvings are now seen at an angle, revealing the depth and three-dimensionality of the relief carving. The central circular medallion is partially visible from the side. The sphere rests on a dark slate stone surface. Background is a clean, neutral light gray gradient. Studio product photography with soft lighting emphasizing the carved texture and the spherical form's curvature.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/rotation_120deg.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - 120-degree rotation view",
+                "page_style": "modern minimal product page with gray and amber palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark reddish-brown/maroon with warm amber undertones against neutral gray",
+                "composition": "centered single object at reverse 3/4 angle, medium close-up",
+                "lighting": "soft studio lighting with subtle highlights on carved details"
+            },
+            "prompt": "A single intricately carved spherical object in dark reddish-brown mahogany wood, rotated 120 degrees from the front view, showing the reverse three-quarter perspective approaching the back. The floral lotus petal carvings are seen from behind at an angle, with the carving pattern continuing around the sphere. The central medallion on the opposite side begins to come into view. The sphere rests on a dark slate stone surface. Background is a clean, neutral light gray gradient. Studio product photography with soft lighting highlighting the continuous carved pattern wrapping around the sphere.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/rotation_180deg.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - back view (180-degree rotation)",
+                "page_style": "modern minimal product page with gray and amber palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark reddish-brown/maroon with warm amber undertones against neutral gray",
+                "composition": "centered single object, direct back view, medium close-up",
+                "lighting": "soft studio lighting with subtle highlights on carved details"
+            },
+            "prompt": "A single intricately carved spherical object in dark reddish-brown mahogany wood, showing its direct back view after a complete 180-degree rotation from the front. The back features a matching floral lotus petal carving pattern radiating from a central circular medallion, symmetrical and detailed, mirroring the front design. The deep relief carving shows fine petal details and ridges. The sphere rests on a dark slate stone surface. Background is a clean, neutral light gray gradient. Studio product photography with soft directional lighting highlighting the carved texture and glossy mahogany finish.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_funnel.html",
+            "context": {
+                "section": "Customer Purchase Journey analytics section",
+                "role": "analytical - showing conversion funnel stages",
+                "page_style": "modern minimal product page with gray and amber palette"
+            },
+            "compiled_attributes": {
+                "chart_type": "funnel chart",
+                "chart_style": "clean, presentation-oriented, dashboard-style",
+                "color_palette": "alternating shades of gray (#6b6b6b, #d4d4d4) and amber (#d4a017, #e8b84b)",
+                "visual_emphasis": "conversion rate percentages on each segment, clear stage labels"
+            },
+            "prompt": "Create an ECharts funnel chart titled 'Customer Purchase Journey' with exactly 5 stages displayed as horizontal funnel segments from top to bottom: 1) Page Views at 100%, 2) Product Interest at 68%, 3) Added to Cart at 42%, 4) Checkout at 25%, 5) Purchased at 15%. The funnel segments should be colored in alternating shades: Page Views in dark gray (#6b6b6b), Product Interest in amber (#d4a017), Added to Cart in medium gray (#8a8a8a), Checkout in light amber (#e8b84b), Purchased in dark amber (#b8860b). Each segment must display its percentage label clearly. The chart container must be exactly 360px wide and 300px tall. Use clean sans-serif typography (Roboto). Background should be transparent or white. Include subtle hover effects on segments. The funnel should be centered within the container with appropriate padding.",
+            "source_data": "| Stage | Value |\n|-------|-------|\n| Page Views | 100 |\n| Product Interest | 68 |\n| Added to Cart | 42 |\n| Checkout | 25 |\n| Purchased | 15 |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/106.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. A continuous sequence of images showing a single intricately carved, spherical object uniformly rotating 180 degrees from its current front view to a direct back view against a simple, neutral background. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage is gray and amber with fonts Roboto for body text and Playfair Display for headings. The header region contains the logo ArtistryCrafts and a navigation menu with links to Home, Shop All, Collections, and About Us. The header section prominently displays the title 'Redwood Console Table' alongside the tagline 'Exquisite Hand-Carved Furniture'. The product gallery section uses a grid layout to display images and descriptions in a structured manner. The main product showcase layout is split into two columns with the product image gallery on the left and product details on the right. The main product area prominently features the quoted text \"$59.99\" for the product price. The extended product description section highlights the craftsmanship and includes images of carved details and ample storage solutions. The page includes an ECharts funnel chart titled \"Customer Purchase Journey\" showing five stages with conversion rates: Page Views (100%), Product Interest (68%), Added to Cart (42%), Checkout (25%), and Purchased (15%), with each funnel segment colored in alternating shades of gray and amber, percentage labels on each segment, and the chart container set to exactly 360px width and 300px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

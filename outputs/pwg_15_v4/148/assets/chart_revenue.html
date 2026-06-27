@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>6-Month Revenue Trend</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 280px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    var chart = echarts.init(document.getElementById('chart'));
+    var option = {
+      backgroundColor: '#FFFFFF',
+      title: {
+        text: '6-Month Revenue Trend',
+        left: 'center',
+        top: 12,
+        textStyle: {
+          fontFamily: '"Didot", "Didot LT", "Bodoni MT", "Playfair Display", Georgia, serif',
+          fontSize: 18,
+          fontWeight: 'bold',
+          color: '#333333'
+        }
+      },
+      tooltip: {
+        trigger: 'axis',
+        backgroundColor: 'rgba(255,255,255,0.96)',
+        borderColor: '#E0E0E0',
+        borderWidth: 1,
+        textStyle: {
+          color: '#333333',
+          fontSize: 13
+        },
+        formatter: function(params) {
+          var p = params[0];
+          return '<strong>' + p.name + '</strong><br/>Revenue: $' + p.value.toLocaleString();
+        }
+      },
+      grid: {
+        left: 65,
+        right: 30,
+        top: 55,
+        bottom: 35
+      },
+      xAxis: {
+        type: 'category',
+        data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        axisLine: {
+          lineStyle: {
+            color: '#E0E0E0'
+          }
+        },
+        axisTick: {
+          show: false
+        },
+        axisLabel: {
+          color: '#666666',
+          fontSize: 12,
+          fontFamily: 'Arial, Helvetica, sans-serif'
+        }
+      },
+      yAxis: {
+        type: 'value',
+        min: 0,
+        max: 10000,
+        interval: 2000,
+        axisLine: {
+          show: false
+        },
+        axisTick: {
+          show: false
+        },
+        axisLabel: {
+          color: '#666666',
+          fontSize: 11,
+          formatter: function(value) {
+            return '$' + value.toLocaleString();
+          }
+        },
+        splitLine: {
+          lineStyle: {
+            color: '#E0E0E0',
+            type: 'dashed'
+          }
+        }
+      },
+      series: [
+        {
+          type: 'line',
+          data: [4200, 5100, 4800, 6300, 7200, 8100],
+          smooth: true,
+          lineStyle: {
+            color: '#C47A6A',
+            width: 3
+          },
+          symbol: 'circle',
+          symbolSize: 8,
+          itemStyle: {
+            color: '#FFFFFF',
+            borderColor: '#C47A6A',
+            borderWidth: 2
+          },
+          areaStyle: {
+            color: {
+              type: 'linear',
+              x: 0,
+              y: 0,
+              x2: 0,
+              y2: 1,
+              colorStops: [
+                { offset: 0, color: 'rgba(196, 122, 106, 0.10)' },
+                { offset: 1, color: 'rgba(196, 122, 106, 0.02)' }
+              ]
+            }
+          },
+          emphasis: {
+            itemStyle: {
+              color: '#FFFFFF',
+              borderColor: '#C47A6A',
+              borderWidth: 3,
+              shadowBlur: 6,
+              shadowColor: 'rgba(196, 122, 106, 0.3)'
+            }
+          }
+        }
+      ],
+      animation: true,
+      animationDuration: 1200,
+      animationEasing: 'cubicOut'
+    };
+    chart.setOption(option);
+    window.addEventListener('resize', function() {
+      chart.resize();
+    });
+  </script>
+</body>
+</html>

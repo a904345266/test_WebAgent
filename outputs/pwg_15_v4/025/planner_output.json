@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for 'Golden Delight Egg Pancake Biscuits' with the following structure:\n\n**Header/Navigation:**\n- Sticky header with logo text 'Golden Delight Egg Pancake Biscuits' in Playfair Display font\n- Navigation links: Home, Products, About, Contact\n- Color scheme: black background header with yellow accent text\n\n**Hero Product Section:**\n- Two-column layout: large product image on left, details on right\n- Main product image: source_images/25.jpg (width: 500px, height: 500px) showing stacked golden egg pancake biscuits with black sesame seeds\n- Product title: 'Premium Freeze-Dried Figs: Crispy Fruit Snack – 500g Large Pack' in Playfair Display\n- Price: $24.99 with yellow highlight\n- Detailed product description paragraph\n- Color/variant selector buttons (Original, Honey, Matcha, Chocolate)\n- Quantity selector\n- 'Add to Cart' and 'Buy Now' CTA buttons in yellow and black\n\n**Image Gallery Section:**\n- Grid layout with 4 images per row on medium screens (using CSS grid)\n- Four showcase images showing the cracker rotating 180 degrees:\n  - assets/rotate_0.png (width: 100%, height: 300px) - initial angled view\n  - assets/rotate_60.png (width: 100%, height: 300px) - 60 degree rotation\n  - assets/rotate_120.png (width: 100%, height: 300px) - 120 degree rotation\n  - assets/rotate_180.png (width: 100%, height: 300px) - final opposing angled view\n- All images against simple neutral white/light gray background\n- Each img tag must have exceptionally detailed alt attributes\n\n**Product Specifications Section:**\n- Table or list of specs including the quoted text 'Net Weight: 500g (Large Family Pack)'\n- Ingredients, storage instructions, origin\n\n**Nutritional Comparison Chart Section:**\n- ECharts heatmap titled 'Nutritional Comparison'\n- 4x5 grid: 4 biscuit variants (Original, Honey, Matcha, Chocolate) × 5 nutrients (Calories, Protein, Fat, Carbs, Fiber)\n- Values on 0-100 intensity scale\n- Color gradient: white (low) → yellow (medium) → black (high)\n- Value labels in each cell\n- Chart container: 100% width, 420px height\n- Reference: assets/chart_nutrition.html (width: 100%, height: 420px)\n\n**Review Section:**\n- Star ratings, customer reviews with avatars\n\n**Footer:**\n- Black background with yellow accents, links, copyright\n\n**Typography:** 'Lato' for body text, 'Playfair Display' for headings (imported from Google Fonts)\n**Color Palette:** Primary yellow (#FFD700), black (#1a1a1a), white (#ffffff), light gray (#f5f5f5)\n**Total img tags: exactly 5** (1 source + 4 gallery)"
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/rotate_0.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - first angle in rotation sequence",
+                "page_style": "modern minimal product page with yellow black white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm golden tones with neutral background",
+                "composition": "centered object, slight angle showing front-left face of cracker stack",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A photorealistic product photo of golden rectangular egg pancake biscuits (crackers) with scattered black sesame seeds on their surface. The biscuits are stacked in a neat pile with one biscuit leaning against the stack at a slight angle, showing the front-left face. The biscuits have a warm golden-yellow color with a crispy textured surface. Shot against a simple clean white/light gray neutral background. Studio lighting with soft shadows. This is the starting position (0 degrees) of a rotation sequence.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/rotate_60.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - second angle in rotation sequence",
+                "page_style": "modern minimal product page with yellow black white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm golden tones with neutral background",
+                "composition": "centered object, mid-rotation showing more of the side profile",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A photorealistic product photo of golden rectangular egg pancake biscuits (crackers) with scattered black sesame seeds, captured at approximately 60 degrees of rotation on the vertical axis from the initial view. The stack of biscuits is now showing more of its side profile, with the leaning biscuit rotated to reveal more of its right side. The golden-yellow crispy surface with black sesame seeds is still clearly visible. Shot against a simple clean white/light gray neutral background. Studio lighting with soft shadows. Part of a smooth rotation sequence.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/rotate_120.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - third angle in rotation sequence",
+                "page_style": "modern minimal product page with yellow black white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm golden tones with neutral background",
+                "composition": "centered object, past halfway rotation showing back-right face emerging",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A photorealistic product photo of golden rectangular egg pancake biscuits (crackers) with scattered black sesame seeds, captured at approximately 120 degrees of rotation on the vertical axis. The stack of biscuits has rotated past the halfway point, now showing the back-right face of the product. The leaning biscuit is now angled toward the opposite direction. The golden-yellow crispy textured surface with black sesame seeds remains visible from this new angle. Shot against a simple clean white/light gray neutral background. Studio lighting with soft shadows. Part of a smooth 180-degree rotation sequence.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/rotate_180.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - final angle in rotation sequence",
+                "page_style": "modern minimal product page with yellow black white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm golden tones with neutral background",
+                "composition": "centered object, final opposing angled view mirroring the start",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A photorealistic product photo of golden rectangular egg pancake biscuits (crackers) with scattered black sesame seeds, captured at the final 180-degree rotation position on the vertical axis. This is the opposing angled view that mirrors the starting position - the stack of biscuits now shows the exact opposite angle, with the leaning biscuit now on the opposite side. The golden-yellow crispy surface with black sesame seeds is clearly visible from this mirrored perspective. Shot against a simple clean white/light gray neutral background. Studio lighting with soft shadows. This completes the smooth 180-degree rotation sequence.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_nutrition.html",
+            "context": {
+                "section": "nutritional comparison",
+                "role": "analytical - comparing nutrient profiles across product variants",
+                "page_style": "modern minimal product page with yellow black white palette"
+            },
+            "compiled_attributes": {
+                "chart_type": "heatmap",
+                "chart_style": "clean, presentation-oriented, dashboard-style",
+                "color_palette": "white (low) to yellow (medium) to black (high) gradient",
+                "visual_emphasis": "highlighting nutrient intensity differences across variants"
+            },
+            "prompt": "Create an ECharts heatmap chart titled 'Nutritional Comparison' with the following specifications:\n- Chart type: heatmap\n- Grid: 4 rows (biscuit variants: Original, Honey, Matcha, Chocolate) × 5 columns (nutrients: Calories, Protein, Fat, Carbs, Fiber)\n- Data values on a 0-100 intensity scale:\n  - Original: Calories=75, Protein=45, Fat=60, Carbs=80, Fiber=30\n  - Honey: Calories=80, Protein=40, Fat=55, Carbs=85, Fiber=25\n  - Matcha: Calories=65, Protein=50, Fat=50, Carbs=70, Fiber=45\n  - Chocolate: Calories=85, Protein=42, Fat=65, Carbs=78, Fiber=28\n- Visual map color gradient: white (#ffffff) for low values (0), yellow (#FFD700) for medium values (50), black (#1a1a1a) for high values (100)\n- Each cell displays its numeric value as a label\n- X-axis labels: Calories, Protein, Fat, Carbs, Fiber\n- Y-axis labels: Original, Honey, Matcha, Chocolate\n- Title: 'Nutritional Comparison' in Playfair Display font, black color\n- Chart container dimensions: 100% width, 420px height\n- Clean grid lines, professional typography using Lato font for axis labels\n- Responsive design",
+            "source_data": "| Variant | Calories | Protein | Fat | Carbs | Fiber |\n|---------|----------|---------|-----|-------|-------|\n| Original | 75 | 45 | 60 | 80 | 30 |\n| Honey | 80 | 40 | 55 | 85 | 25 |\n| Matcha | 65 | 50 | 50 | 70 | 45 |\n| Chocolate | 85 | 42 | 65 | 78 | 28 |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/25.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. A seamless sequence of images showing the single product (cracker) smoothly rotating 180 degrees on its vertical axis, from its current angled view to its opposing angled view, against a simple, neutral background. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage primarily uses yellow black and white colors with 'Lato' font for body text and 'Playfair Display' for headings. The main product showcase includes a large image of the egg pancake biscuits and a detailed product description. The webpage includes the distinct text 'Golden Delight Egg Pancake Biscuits' in the header. The product showcase section highlights the 'Premium Freeze-Dried Figs: Crispy Fruit Snack – 500g Large Pack' with a price and a detailed product description. The product image gallery is structured as a grid layout with four images per row on medium-sized screens. The product specifications section features the quoted text \"Net Weight: 500g (Large Family Pack)\" for packaging details. One of the navigation links in the header reads 'Products'. The page includes an ECharts heatmap chart titled \"Nutritional Comparison\" displaying a 4x5 grid comparing four biscuit variants (Original, Honey, Matcha, Chocolate) across five nutrients: Calories, Protein, Fat, Carbs, and Fiber, with cell values on a 0-100 intensity scale, colors transitioning from white (low) through yellow (medium) to black (high), value labels in each cell, and the chart container set to exactly 100% width and 420px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UV Protection Rating</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #chart {
+    width: 300px;
+    height: 350px;
+  }
+</style>
+</head>
+<body>
+<div id="chart"></div>
+<script>
+  const chart = echarts.init(document.getElementById('chart'), null, { renderer: 'canvas' });
+
+  const option = {
+    backgroundColor: 'transparent',
+    graphic: [
+      {
+        type: 'text',
+        left: 'center',
+        top: 18,
+        style: {
+          text: 'UV Protection Rating',
+          fill: '#3A3A3A',
+          fontSize: 18,
+          fontFamily: '"Didot", "Didot LT Display", "Bodoni MT", "Playfair Display", Georgia, serif',
+          fontStyle: 'normal',
+          fontWeight: 500,
+          textAlign: 'center',
+          textVerticalAlign: 'top'
+        }
+      }
+    ],
+    series: [
+      {
+        type: 'gauge',
+        center: ['50%', '72%'],
+        radius: '95%',
+        startAngle: 180,
+        endAngle: 0,
+        min: 0,
+        max: 100,
+        splitNumber: 10,
+        axisLine: {
+          lineStyle: {
+            width: 22,
+            color: [
+              [0.6, '#9CAF88'],
+              [0.9, '#3A3A3A'],
+              [1,   '#2D5A27']
+            ]
+          }
+        },
+        pointer: {
+          icon: 'path://M12.8,0.7l12,40.1H0.7L12.8,0.7z',
+          length: '62%',
+          width: 8,
+          offsetCenter: [0, '-8%'],
+          itemStyle: {
+            color: '#3A3A3A'
+          }
+        },
+        axisTick: {
+          distance: -22,
+          length: 6,
+          lineStyle: {
+            color: 'rgba(255,255,255,0.6)',
+            width: 1
+          }
+        },
+        splitLine: {
+          distance: -26,
+          length: 14,
+          lineStyle: {
+            color: 'rgba(255,255,255,0.85)',
+            width: 2
+          }
+        },
+        axisLabel: {
+          color: '#3A3A3A',
+          distance: 32,
+          fontSize: 11,
+          formatter: function (v) {
+            if (v === 0 || v === 60 || v === 90 || v === 100) return v;
+            return '';
+          }
+        },
+        anchor: {
+          show: true,
+          showAbove: true,
+          size: 14,
+          itemStyle: {
+            borderWidth: 3,
+            borderColor: '#3A3A3A',
+            color: '#ffffff'
+          }
+        },
+        title: {
+          show: false
+        },
+        detail: {
+          valueAnimation: true,
+          fontSize: 44,
+          fontWeight: 600,
+          fontFamily: '"Didot", "Didot LT Display", "Bodoni MT", Georgia, serif',
+          color: '#2D5A27',
+          offsetCenter: [0, '30%'],
+          formatter: '{value}'
+        },
+        data: [
+          { value: 92 }
+        ]
+      }
+    ]
+  };
+
+  chart.setOption(option);
+
+  window.addEventListener('resize', () => chart.resize());
+</script>
+</body>
+</html>

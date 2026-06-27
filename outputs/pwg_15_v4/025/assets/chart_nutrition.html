@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nutritional Comparison</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: 'Lato', Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    const chart = echarts.init(document.getElementById('chart'), null, { renderer: 'canvas' });
+
+    const nutrients = ['Calories', 'Protein', 'Fat', 'Carbs', 'Fiber'];
+    const variants = ['Original', 'Honey', 'Matcha', 'Chocolate'];
+
+    const data = [
+      [0,0,75],[1,0,45],[2,0,60],[3,0,80],[4,0,30],
+      [0,1,80],[1,1,40],[2,1,55],[3,1,85],[4,1,25],
+      [0,2,65],[1,2,50],[2,2,50],[3,2,70],[4,2,45],
+      [0,3,85],[1,3,42],[2,3,65],[3,3,78],[4,3,28]
+    ];
+
+    const option = {
+      backgroundColor: 'transparent',
+      title: {
+        text: 'Nutritional Comparison',
+        left: 'center',
+        top: 18,
+        textStyle: {
+          fontFamily: 'Playfair Display, serif',
+          fontSize: 24,
+          fontWeight: 700,
+          color: '#000000'
+        }
+      },
+      tooltip: {
+        position: 'top',
+        formatter: function(p) {
+          return `${variants[p.value[1]]} · ${nutrients[p.value[0]]}<br/><b>${p.value[2]}</b>`;
+        }
+      },
+      grid: {
+        left: 110,
+        right: 90,
+        top: 80,
+        bottom: 50
+      },
+      xAxis: {
+        type: 'category',
+        data: nutrients,
+        position: 'top',
+        axisLine: { show: false },
+        axisTick: { show: false },
+        splitArea: { show: false },
+        axisLabel: {
+          fontFamily: 'Lato, sans-serif',
+          fontSize: 13,
+          fontWeight: 500,
+          color: '#1a1a1a'
+        }
+      },
+      yAxis: {
+        type: 'category',
+        data: variants,
+        inverse: true,
+        axisLine: { show: false },
+        axisTick: { show: false },
+        splitArea: { show: false },
+        axisLabel: {
+          fontFamily: 'Lato, sans-serif',
+          fontSize: 13,
+          fontWeight: 500,
+          color: '#1a1a1a'
+        }
+      },
+      visualMap: {
+        min: 0,
+        max: 100,
+        calculable: false,
+        orient: 'vertical',
+        right: 10,
+        top: 'center',
+        itemHeight: 220,
+        itemWidth: 14,
+        textStyle: {
+          fontFamily: 'Lato, sans-serif',
+          color: '#1a1a1a',
+          fontSize: 11
+        },
+        inRange: {
+          color: ['#ffffff', '#FFD700', '#1a1a1a']
+        }
+      },
+      series: [{
+        name: 'Nutrients',
+        type: 'heatmap',
+        data: data,
+        label: {
+          show: true,
+          fontFamily: 'Lato, sans-serif',
+          fontSize: 14,
+          fontWeight: 700,
+          formatter: function(p) { return p.value[2]; },
+          color: function(p) {
+            // handled via rich per item below
+          }
+        },
+        itemStyle: {
+          borderColor: '#ffffff',
+          borderWidth: 3,
+          borderRadius: 4
+        },
+        emphasis: {
+          itemStyle: {
+            borderColor: '#1a1a1a',
+            borderWidth: 2,
+            shadowBlur: 10,
+            shadowColor: 'rgba(0,0,0,0.25)'
+          }
+        }
+      }]
+    };
+
+    // Per-cell label color: dark text on light cells, light text on dark cells
+    option.series[0].data = data.map(item => {
+      const v = item[2];
+      let labelColor = '#1a1a1a';
+      if (v >= 65) labelColor = '#ffffff';
+      return {
+        value: item,
+        label: { color: labelColor }
+      };
+    });
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', () => chart.resize());
+  </script>
+</body>
+</html>

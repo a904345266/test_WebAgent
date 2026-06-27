@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for GuardianGrip™ Elite Tablet Case with the following specifications:\n\n**Global Styles:**\n- Primary colors: navy blue (#1a2744) and gold (#d4a843)\n- Headings font: Futura\n- Body text font: Lato\n- Clean, modern e-commerce layout\n\n**Header:**\n- Flexible layout (flexbox) that switches between column (mobile) and row (desktop) using media queries\n- Brand name: \"Digital Accessories Co.\" displayed prominently\n- Navy blue background with gold accent text\n- Simple navigation links\n\n**Main Product Showcase Section:**\n- Two-column layout: left side shows main product image, right side shows product details\n- Main product image: `<img src=\"source_images/21.jpg\" alt=\"GuardianGrip Elite Tablet Case in vibrant royal blue with reinforced corner bumpers and textured diamond-pattern back panel, shown at a three-quarter angle with the built-in kickstand deployed, holding a tablet with black screen at approximately 60-degree viewing angle on a white reflective surface, with a smaller inset view in the top-right showing the back of the case with kickstand mechanism visible, featuring a solid white circular icon overlay in the top-right corner of the image\" style=\"width:100%; max-width:600px; height:auto; position:relative;\">`\n- Product title: \"GuardianGrip™ Elite Tablet Case\"\n- Price: $49.99 (displayed in gold)\n- Stock availability indicator showing \"In Stock\" with green dot\n- Color selector (showing blue as selected)\n- Size selector (9.7\", 10.2\", 11\")\n- CTA buttons: \"Add to Cart\" (navy blue) and \"Buy Now\" (gold)\n\n**Image Gallery Section:**\n- Grid layout with 2 columns on larger screens (using CSS Grid)\n- 4 additional showcase images arranged in 2x2 grid:\n  - `<img src=\"assets/showcase_angle1.png\" alt=\"Front-facing view of the GuardianGrip Elite Tablet Case in royal blue showing the full tablet screen surrounded by thick protective bezels with reinforced corner guards, the case held upright against a clean white background, featuring a solid white circular icon in the top-right corner\" style=\"width:100%; height:300px; object-fit:cover;\">`\n  - `<img src=\"assets/showcase_angle2.png\" alt=\"Back view of the GuardianGrip Elite Tablet Case in royal blue displaying the textured diamond-pattern grip surface, the adjustable kickstand mechanism in fully extended position, and precise cutouts for camera and ports, photographed from a slight overhead angle on white surface, featuring a solid white circular icon in the top-right corner\" style=\"width:100%; height:300px; object-fit:cover;\">`\n  - `<img src=\"assets/showcase_angle3.png\" alt=\"Side profile view of the GuardianGrip Elite Tablet Case in royal blue showing the layered construction with inner soft silicone layer and outer hard shell, button covers along the edge, and the kickstand folded flat against the back, captured in close-up detail on white background, featuring a solid white circular icon in the top-right corner\" style=\"width:100%; height:300px; object-fit:cover;\">`\n  - `<img src=\"assets/showcase_angle4.png\" alt=\"Extreme close-up detail shot of the GuardianGrip Elite Tablet Case corner showing the reinforced bumper protection with shock-absorbing material, the textured diamond grip pattern on the back panel, and the precise port cutout, photographed with dramatic lighting on white background, featuring a solid white circular icon in the top-right corner\" style=\"width:100%; height:300px; object-fit:cover;\">`\n\n**Features Section:**\n- List of product features with icons: Military-grade drop protection, 360° rotating kickstand, Precise port cutouts, Anti-slip grip texture\n\n**Customer Reviews Section:**\n- Grid layout with individual review cards\n- Each card has box-shadow and border for separation\n- Review from Jessica L.: \"This case is an absolute lifesaver!\" with 5-star rating\n- Additional 2-3 sample reviews for layout completeness\n\n**Stock Distribution Chart Section:**\n- ECharts stacked bar chart titled \"Regional Stock Distribution\"\n- Container: 100% width, 340px height\n- Shows inventory across North, South, East, West regions\n- Two stacked categories: In Stock (navy blue #1a2744) and Pre-Order (gold #d4a843)\n- Data: North(45,12), South(38,8), East(52,15), West(41,6)\n- Legend positioned at top\n- Chart loaded from: `<div id=\"stockChart\" style=\"width:100%; height:340px;\"></div>` with ECharts script referencing assets/chart_stock.html data\n\n**Footer:**\n- Simple footer with navy blue background\n- Copyright and links\n\nAll img tags must have position:relative container with the white circular icon absolutely positioned in top-right corner using CSS pseudo-element or overlay div."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_angle1.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce with navy blue and gold palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "vibrant royal blue on white",
+                "composition": "centered product, front-facing view",
+                "lighting": "studio lighting, clean white background"
+            },
+            "prompt": "Professional product photograph of a royal blue tablet case shown from the front, displaying a tablet screen surrounded by thick protective bezels with reinforced corner guards. The case is held upright against a clean white background. The case has a vibrant royal blue color with a slightly textured surface. A solid white circular icon is placed in the top-right corner of the image. High-quality commercial product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_angle2.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce with navy blue and gold palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "vibrant royal blue on white",
+                "composition": "centered product, back view with kickstand",
+                "lighting": "studio lighting, clean white background"
+            },
+            "prompt": "Professional product photograph showing the back view of a royal blue tablet case with a textured diamond-pattern grip surface. The adjustable kickstand mechanism is fully extended, showing how it props up the tablet. Precise cutouts for camera and ports are visible. The case is photographed from a slight overhead angle on a white surface. A solid white circular icon is placed in the top-right corner of the image. High-quality commercial product photography.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_angle3.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce with navy blue and gold palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "vibrant royal blue on white",
+                "composition": "side profile, close-up detail",
+                "lighting": "studio lighting, clean white background"
+            },
+            "prompt": "Professional close-up product photograph showing the side profile of a royal blue tablet case. The image reveals the layered construction with inner soft silicone layer and outer hard shell. Button covers along the edge are visible, and the kickstand is folded flat against the back. The case is captured in close-up detail on a white background. A solid white circular icon is placed in the top-right corner of the image. High-quality commercial product photography.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_angle4.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce with navy blue and gold palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "vibrant royal blue on white",
+                "composition": "extreme close-up, corner detail",
+                "lighting": "dramatic studio lighting, clean white background"
+            },
+            "prompt": "Professional extreme close-up detail photograph of a royal blue tablet case corner showing the reinforced bumper protection with shock-absorbing material. The textured diamond grip pattern on the back panel is clearly visible, along with a precise port cutout. The image is photographed with dramatic lighting on a white background to highlight the texture and build quality. A solid white circular icon is placed in the top-right corner of the image. High-quality commercial product photography.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_stock.html",
+            "context": {
+                "section": "stock distribution chart",
+                "role": "analytical",
+                "page_style": "modern e-commerce with navy blue and gold palette"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean, presentation-oriented",
+                "chart_type": "stacked bar chart",
+                "color_palette": "navy blue (#1a2744) and gold (#d4a843)",
+                "visual_emphasis": "regional inventory comparison with clear stacking"
+            },
+            "prompt": "Create an ECharts stacked bar chart titled 'Regional Stock Distribution'. The chart displays inventory levels across four regions (North, South, East, West) on the x-axis. Two stacked categories: 'In Stock' in navy blue (#1a2744) and 'Pre-Order' in gold (#d4a843). Data values: North - In Stock: 45, Pre-Order: 12; South - In Stock: 38, Pre-Order: 8; East - In Stock: 52, Pre-Order: 15; West - In Stock: 41, Pre-Order: 6. Legend positioned at the top of the chart. The chart container should be 100% width and 340px height. Use clean, modern styling with the navy blue and gold color palette matching the webpage theme. Include grid lines, axis labels, and value labels on bars. Font should be Lato for consistency with the page.",
+            "source_data": "| Region | In Stock | Pre-Order |\n|--------|----------|-----------|\n| North  | 45       | 12        |\n| South  | 38       | 8         |\n| East   | 52       | 15        |\n| West   | 41       | 6         |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/21.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, an identical solid white circular icon is consistently placed in the top-right corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage includes navy blue and gold, with fonts Futura for headings and Lato for body text. The main product showcase section presents the GuardianGrip™ Elite Tablet Case, highlighting its price and stock availability. The review from Jessica L. states, \"This case is an absolute lifesaver!\\ The header includes the quoted text value \"Digital Accessories Co.\" for branding purposes. The image gallery section utilizes a grid layout, arranging images in a two-column format for larger screens. The customer reviews section is laid out in a grid format with individual review cards that include a shadow and border for separation. The header is structured with a flexible layout that adjusts between a column and a row depending on screen size. The page includes an ECharts stacked bar chart titled \"Regional Stock Distribution\" showing inventory levels across four regions (North, South, East, West) with two stacked categories: In Stock (navy blue) and Pre-Order (gold), data values North(45,12), South(38,8), East(52,15), West(41,6), a legend at the top, and the chart container set to exactly 100% width and 340px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

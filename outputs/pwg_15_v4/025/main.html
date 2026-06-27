@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Delight Egg Pancake Biscuits — Premium Freeze-Dried Figs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Lato', sans-serif;
+    color: #1a1a1a;
+    background: #ffffff;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1a1a1a;
+    color: #FFD700;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #FFD700;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+  }
+  nav a {
+    color: #FFD700;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: #ffffff; }
+
+  /* Hero */
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .hero-image img {
+    width: 500px;
+    height: 500px;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #f5f5f5;
+  }
+  .hero-details h1 {
+    font-size: 2.4rem;
+    line-height: 1.2;
+    margin-bottom: 18px;
+    color: #1a1a1a;
+  }
+  .price {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #1a1a1a;
+    background: #FFD700;
+    display: inline-block;
+    padding: 6px 18px;
+    margin-bottom: 22px;
+    border-radius: 4px;
+  }
+  .description {
+    color: #444;
+    margin-bottom: 28px;
+    font-size: 1rem;
+  }
+  .variant-label, .qty-label {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+  }
+  .variants {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .variant-btn {
+    padding: 10px 20px;
+    border: 2px solid #1a1a1a;
+    background: #fff;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .variant-btn:hover, .variant-btn.active {
+    background: #FFD700;
+    border-color: #FFD700;
+  }
+  .qty-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .qty-selector {
+    display: flex;
+    align-items: center;
+    border: 2px solid #1a1a1a;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .qty-selector button {
+    background: #f5f5f5;
+    border: none;
+    width: 36px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .qty-selector input {
+    width: 50px;
+    text-align: center;
+    border: none;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Lato', sans-serif;
+  }
+  .cta-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 14px 32px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 2px solid #1a1a1a;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: #FFD700;
+    color: #1a1a1a;
+  }
+  .btn-primary:hover {
+    background: #1a1a1a;
+    color: #FFD700;
+  }
+  .btn-secondary {
+    background: #1a1a1a;
+    color: #FFD700;
+  }
+  .btn-secondary:hover {
+    background: #FFD700;
+    color: #1a1a1a;
+  }
+
+  /* Gallery */
+  .gallery {
+    padding: 60px 40px;
+    background: #f5f5f5;
+  }
+  .gallery h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+  }
+  .gallery-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .gallery-grid img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    background: #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  /* Specs */
+  .specs {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+  .specs h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .specs table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+  }
+  .specs th, .specs td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  .specs th {
+    background: #1a1a1a;
+    color: #FFD700;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+  }
+  .specs tr:nth-child(even) td { background: #f5f5f5; }
+  .specs td:first-child { font-weight: 700; width: 35%; }
+
+  /* Nutrition Chart */
+  .nutrition {
+    padding: 60px 40px;
+    background: #f5f5f5;
+  }
+  .nutrition h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .chart-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .chart-container iframe {
+    width: 100%;
+    height: 420px;
+    border: none;
+    display: block;
+  }
+
+  /* Reviews */
+  .reviews {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+  .reviews h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .rating-summary {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #FFD700;
+    font-size: 1.5rem;
+    letter-spacing: 4px;
+  }
+  .review-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .review-card {
+    background: #f5f5f5;
+    padding: 24px;
+    border-radius: 6px;
+    border-left: 4px solid #FFD700;
+  }
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #FFD700;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.1rem;
+  }
+  .reviewer-info strong { display: block; }
+  .reviewer-info small { color: #888; }
+  .stars { color: #FFD700; margin-bottom: 10px; letter-spacing: 2px; }
+  .review-text { color: #444; font-size: 0.95rem; }
+
+  /* Footer */
+  footer {
+    background: #1a1a1a;
+    color: #FFD700;
+    padding: 50px 40px 20px;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 30px;
+  }
+  .footer-col h4 {
+    color: #FFD700;
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+  }
+  .footer-col a {
+    color: #cccccc;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: #FFD700; }
+  .footer-col p { color: #cccccc; font-size: 0.9rem; }
+  .copyright {
+    text-align: center;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    color: #888;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 40px 20px; }
+    .hero-image img { width: 100%; height: auto; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    header { padding: 14px 20px; flex-direction: column; gap: 10px; }
+    nav ul { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Golden Delight Egg Pancake Biscuits</div>
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-image">
+    <img src="source_images/25.jpg" alt="A tall, artfully stacked pyramid of golden egg pancake biscuits viewed from a slightly elevated three-quarter angle; each round, crisp wafer showcases a delicate lattice of tiny bubbles formed during baking and is generously studded with glossy black sesame seeds that contrast against the warm honey-gold surface, with soft natural lighting revealing the subtle toasted edges and flaky, shatteringly crisp texture of the topmost biscuit.">
+  </div>
+  <div class="hero-details">
+    <h1>Premium Freeze-Dried Figs: Crispy Fruit Snack – 500g Large Pack</h1>
+    <div class="price">$24.99</div>
+    <p class="description">
+      Indulge in the irresistible crunch of our Golden Delight Egg Pancake Biscuits — a masterful fusion of traditional craftsmanship and modern freeze-drying technology. Each golden disc is hand-laminated with farm-fresh eggs, dusted with aromatic black sesame, and gently dehydrated to lock in the natural sweetness of premium figs. The result is a light, airy, shatteringly crisp biscuit that melts on the tongue while delivering a deep, caramelized flavor. Perfect for afternoon tea, lunchbox treats, or as a sophisticated pairing with artisan cheese.
+    </p>
+
+    <span class="variant-label">Flavor Variant</span>
+    <div class="variants">
+      <button class="variant-btn active">Original</button>
+      <button class="variant-btn">Honey</button>
+      <button class="variant-btn">Matcha</button>
+      <button class="variant-btn">Chocolate</button>
+    </div>
+
+    <span class="qty-label">Quantity</span>
+    <div class="qty-row">
+      <div class="qty-selector">
+        <button>−</button>
+        <input type="text" value="1" readonly>
+        <button>+</button>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-secondary">Buy Now</button>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2>Product Gallery</h2>
+  <div class="gallery-grid">
+    <img src="assets/rotate_0.png" alt="Initial angled view of the golden egg pancake biscuit at 0 degrees rotation, photographed against a clean neutral white background; the biscuit is tilted slightly toward the viewer, revealing the full golden-brown surface dotted with glossy black sesame seeds, with soft directional lighting casting a gentle shadow that highlights the delicate bubbly lattice texture and the crisp, slightly caramelized edges of the wafer.">
+    <img src="assets/rotate_60.png" alt="The golden egg pancake biscuit captured at a 60-degree rotation from its starting position, shown against a simple light gray background; at this angle the side profile becomes more prominent, exposing the thin, flaky cross-section of the freeze-dried dough while the top surface still displays the signature pattern of black sesame seeds scattered across the warm honey-gold crust, with subtle shading emphasizing the three-dimensional roundness of the biscuit.">
+    <img src="assets/rotate_120.png" alt="The golden egg pancake biscuit rotated 120 degrees from the original orientation, presented on a neutral white backdrop; this mid-rotation perspective reveals a different facet of the biscuit where the toasted edges curve gracefully into view and the black sesame seeds catch the light from a new direction, showcasing the uniform golden color and the fine, porous interior structure visible along the slightly irregular rim.">
+    <img src="assets/rotate_180.png" alt="Final opposing angled view of the golden egg pancake biscuit after a full 180-degree rotation, photographed against a soft light gray background; this reversed perspective mirrors the original composition while exposing the underside of the biscuit, where a slightly paler golden hue and a denser concentration of black sesame seeds can be observed, completing the comprehensive visual tour of the product's craftsmanship.">
+  </div>
+</section>
+
+<section class="specs">
+  <h2>Product Specifications</h2>
+  <table>
+    <thead>
+      <tr><th>Specification</th><th>Details</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Net Weight</td><td>"Net Weight: 500g (Large Family Pack)"</td></tr>
+      <tr><td>Ingredients</td><td>Wheat flour, fresh eggs (28%), freeze-dried figs (12%), cane sugar, black sesame seeds, butter, sea salt, natural vanilla extract.</td></tr>
+      <tr><td>Storage Instructions</td><td>Store in a cool, dry place away from direct sunlight. Reseal the package after opening and consume within 14 days for optimal crispness.</td></tr>
+      <tr><td>Origin</td><td>Crafted in small batches at our artisan bakery in Kyoto, Japan.</td></tr>
+      <tr><td>Allergen Information</td><td>Contains wheat, eggs, sesame, and dairy. Produced in a facility that handles tree nuts.</td></tr>
+      <tr><td>Shelf Life</td><td>12 months from date of manufacture when stored properly.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="nutrition">
+  <h2>Nutritional Comparison</h2>
+  <div class="chart-container">
+    <iframe src="assets/chart_nutrition.html" title="Nutritional Comparison Heatmap"></iframe>
+  </div>
+</section>
+
+<section class="reviews">
+  <h2>Customer Reviews</h2>
+  <div class="rating-summary">★★★★★ 4.9 / 5</div>
+  <div class="review-list">
+    <div class="review-card">
+      <div class="reviewer">
+        <div class="avatar">EM</div>
+        <div class="reviewer-info">
+          <strong>Emma Mitchell</strong>
+          <small>Verified Buyer</small>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Absolutely divine! The fig flavor is subtle yet unmistakable, and the black sesame adds such a beautiful nutty finish. These have become my go-to afternoon treat with Earl Grey."</p>
+    </div>
+    <div class="review-card">
+      <div class="reviewer">
+        <div class="avatar">JK</div>
+        <div class="reviewer-info">
+          <strong>James Kowalski</strong>
+          <small>Verified Buyer</small>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The 500g family pack was a smart buy — they disappeared in two days. Crisp, not too sweet, and the quality is clearly premium. Will reorder the Matcha variant next."</p>
+    </div>
+    <div class="review-card">
+      <div class="reviewer">
+        <div class="avatar">SL</div>
+        <div class="reviewer-info">
+          <strong>Sofia Lin</strong>
+          <small>Verified Buyer</small>
+        </div>
+      </div>
+      <div class="stars">★★★★☆</div>
+      <p class="review-text">"Beautiful packaging and the biscuits are genuinely artisanal. Only four stars because I wish there were more fig pieces visible, but the flavor more than makes up for it."</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Golden Delight</h4>
+      <p>Artisan egg pancake biscuits crafted with tradition and modern care.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">All Products</a>
+      <a href="#">Best Sellers</a>
+      <a href="#">Gift Packs</a>
+      <a href="#">New Arrivals</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Our Story</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Contact</a>
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">FAQ</a>
+    </div>
+  </div>
+  <div class="copyright">
+    © 2025 Golden Delight Egg Pancake Biscuits. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.variant-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+  const qtyInput = document.querySelector('.qty-selector input');
+  document.querySelectorAll('.qty-selector button').forEach((b, i) => {
+    b.addEventListener('click', () => {
+      let v = parseInt(qtyInput.value) || 1;
+      v = i === 0 ? Math.max(1, v - 1) : v + 1;
+      qtyInput.value = v;
+    });
+  });
+</script>
+
+</body>
+</html>

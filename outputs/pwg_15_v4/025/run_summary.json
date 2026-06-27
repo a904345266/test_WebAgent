@@ -1,0 +1,15 @@
+{
+  "run_id": "20260626_091847",
+  "file_id": "025",
+  "project_dir": "outputs/pwg_15_v4/025",
+  "user_prompt": "[Source product image: source_images/25.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. A seamless sequence of images showing the single product (cracker) smoothly rotating 180 degrees on its vertical axis, from its current angled view to its opposing angled view, against a simple, neutral background. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage primarily uses yellow black and white colors with 'Lato' font for body text and 'Playfair Display' for headings. The main product showcase includes a large image of the egg pancake biscuits and a detailed product description. The webpage includes the distinct text 'Golden Delight Egg Pancake Biscuits' in the header. The product showcase section highlights the 'Premium Freeze-Dried Figs: Crispy Fruit Snack – 500g Large Pack' with a price and a detailed product description. The product image gallery is structured as a grid layout with four images per row on medium-sized screens. The product specifications section features the quoted text \"Net Weight: 500g (Large Family Pack)\" for packaging details. One of the navigation links in the header reads 'Products'. The page includes an ECharts heatmap chart titled \"Nutritional Comparison\" displaying a 4x5 grid comparing four biscuit variants (Original, Honey, Matcha, Chocolate) across five nutrients: Calories, Protein, Fat, Carbs, and Fiber, with cell values on a 0-100 intensity scale, colors transitioning from white (low) through yellow (medium) to black (high), value labels in each cell, and the chart container set to exactly 100% width and 420px height. Output only the complete HTML code (no extra explanation or comments outside the HTML).",
+  "planning": {
+    "status": "ok"
+  },
+  "tasks": {
+    "total": 6,
+    "success": 6,
+    "failed": 0,
+    "failed_tasks": []
+  }
+}

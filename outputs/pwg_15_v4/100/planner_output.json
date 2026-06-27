@@ -1,0 +1,92 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML page for a cricket bat holder product showcase. The page must contain exactly five <img> tags: one for source_images/100.jpg (main product image, centrally aligned, max-width 600px, auto height) and four additional images showing rotational views (assets/product_view_45deg.png, assets/product_view_90deg.png, assets/product_view_135deg.png, assets/product_view_180deg.png) in a two-column grid gallery layout. Use sienna brown (#A0522D) and beige (#F5F5DC) as primary colors. Headings use 'Playfair Display' font, body text uses 'Open Sans' font. Header includes 'CRICKET HAVEN' brand name with flexbox layout for navigation. Include product title, price, detailed description, features list, color/size selectors, 'Add to Cart' and 'Buy Now' CTAs. Add customer testimonials section with the verbatim quote 'Great value for the money.' and other reviews. Include an ECharts scatter chart container (path: assets/chart_performance.html, width: 100%, height: 380px) titled 'Performance Metrics' showing Power vs Control for five bat models. Every <img> tag must have exceptionally detailed alt attributes describing the product's appearance, texture, color, angle, and context. Output only the complete HTML code with no extra explanation."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/product_view_45deg.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce with sienna brown and beige palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural wood tones with neutral background",
+                "composition": "centered product, 45-degree rotation from front view",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A wooden cricket bat holder cage made of light bamboo wood, showing a 45-degree rotated view from the front. The product has a double-chamber design with vertical wooden slats forming two cylindrical compartments, a flat oval top with a decorative brass flower-shaped handle in the center, and a matching oval base. The wood shows natural grain texture in light tan/beige color. Shot against a neutral gray background with soft studio lighting, professional product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_view_90deg.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce with sienna brown and beige palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural wood tones with neutral background",
+                "composition": "centered product, 90-degree side view",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A wooden cricket bat holder cage made of light bamboo wood, showing a 90-degree side view. The product displays its profile with vertical wooden slats forming the cylindrical compartments, the flat oval top with decorative brass flower handle visible from the side, and the oval base. The wood shows natural grain texture in light tan/beige color. Shot against a neutral gray background with soft studio lighting, professional product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_view_135deg.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce with sienna brown and beige palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural wood tones with neutral background",
+                "composition": "centered product, 135-degree rotation showing back-three-quarter view",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A wooden cricket bat holder cage made of light bamboo wood, showing a 135-degree rotated view from the back-three-quarter angle. The product reveals the rear perspective of the double-chamber design with vertical wooden slats, the flat oval top with decorative brass flower handle, and the oval base. The wood shows natural grain texture in light tan/beige color. Shot against a neutral gray background with soft studio lighting, professional product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_view_180deg.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce with sienna brown and beige palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural wood tones with neutral background",
+                "composition": "centered product, 180-degree back view",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A wooden cricket bat holder cage made of light bamboo wood, showing the complete 180-degree back view. The product displays the rear of the double-chamber design with vertical wooden slats forming two cylindrical compartments, the flat oval top with decorative brass flower-shaped handle visible from behind, and the matching oval base. The wood shows natural grain texture in light tan/beige color. Shot against a neutral gray background with soft studio lighting, professional product photography style.",
+            "size": "1024x1024"
+        }
+    ],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_performance.html",
+            "context": {
+                "section": "product performance metrics",
+                "role": "analytical comparison",
+                "page_style": "modern e-commerce with sienna brown and beige palette"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean and professional",
+                "chart_type": "scatter chart with trend line",
+                "color_palette": "sienna brown for data points, beige for trend line",
+                "visual_emphasis": "data point distribution and performance correlation"
+            },
+            "prompt": "Create an ECharts scatter chart titled 'Performance Metrics' with the following specifications: Plot five data points representing different cricket bat models with coordinates for Power (X-axis) vs Control (Y-axis): Model A (8.5, 7.2), Model B (7.8, 8.6), Model C (9.2, 6.8), Model D (8.0, 9.0), and Model E (9.5, 8.2). Data points should be colored in sienna brown (#A0522D). Add a trend line in beige (#F5F5DC) showing the correlation. X-axis labeled 'Power', Y-axis labeled 'Control'. Chart container must be exactly 100% width and 380px height. Use clean, professional styling with appropriate grid lines and labels.",
+            "source_data": "| Model | Power (X) | Control (Y) |\n|-------|-----------|-------------|\n| Model A | 8.5 | 7.2 |\n| Model B | 7.8 | 8.6 |\n| Model C | 9.2 | 6.8 |\n| Model D | 8.0 | 9.0 |\n| Model E | 9.5 | 8.2 |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/100.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. A series of images creating a uniform rotational view of the product on its vertical axis, smoothly turning 180 degrees from front to back. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage consists of sienna brown and beige, with 'Playfair Display' used for headings and 'Open Sans' for body text. The header includes the quoted text \"CRICKET HAVEN\" as the brand name. The customer testimonials section presents reviews from users, highlighting their satisfaction and experiences with the product. The customer reviews section contains the verbatim quote \"Great value for the money.\" from a review. The image gallery features a grid layout with images and descriptions arranged in a two-column format for easy viewing. The main product image is centrally aligned and has a fixed maximum width of 600px with an auto height. The layout of the header includes a flexible flexbox arrangement for navigation and product title alignment. The page includes an ECharts scatter chart titled \"Performance Metrics\" plotting five data points representing different bat models with coordinates for Power vs. Control: Model A (8.5, 7.2), Model B (7.8, 8.6), Model C (9.2, 6.8), Model D (8.0, 9.0), and Model E (9.5, 8.2), with points colored in sienna brown, a trend line in beige, axis labels for Power (X) and Control (Y), and the chart container set to exactly 100% width and 380px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

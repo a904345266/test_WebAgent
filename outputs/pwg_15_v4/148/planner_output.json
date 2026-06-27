@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for 'MODERN STYLES' brand showcasing loose-fit, high-waisted wide-leg denim jeans. The page uses a coral gray (#C47A6A / #B8756A) and white color palette. Typography: Source Sans Pro for body text, Didot Decor for headings.\n\n**Header/Navigation**: Sticky top header with brand name 'MODERN STYLES' in Didot Decor font, centered. Navigation links: Home, Shop, Collections, About, Contact. Clean minimal style with white background and coral gray accents.\n\n**Hero Section**: Full-width banner with the source product image (path: source_images/148.jpg, width: 100%, max-width: 600px, height: auto) displayed prominently on the left side. Right side contains product title 'Autumn/Winter Wide-Leg Denim Pants', price '$89.99', star rating (4.8/5, 234 reviews), color selector (3 color swatches: Classic Blue, Faded Indigo, Stone Wash), size selector (S, M, L, XL, XXL buttons), quantity selector, and two CTAs: 'Add to Cart' (coral gray filled button) and 'Buy Now' (white button with coral gray border). Below: product description with the quoted text 'Embrace effortless style with our 2023 Autumn/Winter street-style inspired loose-fit, high-waisted wide-leg pants' in italic.\n\n**Detailed Product Imagery Section**: Two-column grid layout. Left column contains 4 additional product showcase images in a 2x2 grid (each image path: assets/model_front.png, assets/model_side.png, assets/model_back.png, assets/model_casual.png; each width: 100%, height: 400px, object-fit: cover). Right column contains detailed feature descriptions: 'Premium Denim Fabric', 'Adjustable Drawstring Waist', 'Relaxed Wide-Leg Fit', 'Street-Style Versatility', 'Durable Construction'. Each feature has a small coral gray icon and description text.\n\n**Features Section**: Three-column layout with icons showing: Free Shipping, 30-Day Returns, Quality Guarantee. Coral gray icons on white cards with subtle shadow.\n\n**Reviews Section**: Customer review cards with star ratings, reviewer names, dates, and review text. Average rating display (4.8 stars). Review submission form.\n\n**Revenue Chart Section**: Section titled 'Brand Performance' containing an ECharts line chart (path: assets/chart_revenue.html, width: 100%, height: 280px) titled '6-Month Revenue Trend' showing Jan-Jun revenue data.\n\n**Footer**: Dark coral gray background (#8B6B5E). Three columns: Brand Information (logo text 'MODERN STYLES', short brand description), Quick Links (Home, Shop, Collections, About, Contact, FAQ), Subscription Form (email input + 'Subscribe' button in coral gray). Bottom bar with '&copy; 2023 MODERN STYLES. All rights reserved.' and links to Privacy Policy, Terms of Service, Contact Details. All text in Source Sans Pro, white color.\n\nEvery <img> tag must have an exceptionally detailed alt attribute describing the product appearance, texture, color, angle, model pose, and context. Total of exactly 5 <img> tags: 1 source image + 4 model showcase images."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/model_front.png",
+            "context": {
+                "section": "detailed product imagery grid",
+                "role": "product showcase",
+                "page_style": "modern minimal e-commerce, coral gray and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "muted coral gray and denim blue tones",
+                "composition": "centered full-body shot, front-facing pose",
+                "lighting": "soft natural studio lighting"
+            },
+            "prompt": "A photorealistic fashion photograph of a young male model standing front-facing, wearing loose-fit high-waisted wide-leg blue denim jeans with a drawstring waist and cream-colored drawstrings. The jeans are medium-wash blue denim with a relaxed, baggy silhouette that tapers slightly at the ankles. The model is wearing a simple white t-shirt tucked in to show the high waist. He has a confident relaxed expression, looking directly at the camera. Clean white studio background. The denim texture is clearly visible with natural fading and subtle whiskering. Professional fashion photography quality, sharp focus on the jeans.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_side.png",
+            "context": {
+                "section": "detailed product imagery grid",
+                "role": "product showcase",
+                "page_style": "modern minimal e-commerce, coral gray and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "muted coral gray and denim blue tones",
+                "composition": "full-body side profile, three-quarter angle",
+                "lighting": "soft natural studio lighting"
+            },
+            "prompt": "A photorealistic fashion photograph of a young male model in a three-quarter side profile pose, walking casually, wearing loose-fit high-waisted wide-leg blue denim jeans with drawstring waist. The side view clearly shows the wide-leg silhouette and how the jeans drape and flow. The model wears a light coral gray oversized sweater. His face is visible in profile with a natural relaxed expression. Clean white studio background. The denim fabric shows natural creasing and movement. Professional fashion photography, medium-wash blue denim with visible texture and stitching details.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_back.png",
+            "context": {
+                "section": "detailed product imagery grid",
+                "role": "product showcase",
+                "page_style": "modern minimal e-commerce, coral gray and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "muted coral gray and denim blue tones",
+                "composition": "full-body back view, slightly turned",
+                "lighting": "soft natural studio lighting"
+            },
+            "prompt": "A photorealistic fashion photograph of a young male model viewed from behind, slightly turned to show a three-quarter back angle, wearing loose-fit high-waisted wide-leg blue denim jeans. The back view shows the high waistband with drawstring, back pockets, and how the wide legs fall. The model wears a white crew-neck t-shirt. His head is turned slightly to the side showing partial face profile. Clean white studio background. The denim shows natural fading on the seat area and subtle distressing. Professional fashion photography quality with sharp detail on the denim construction and stitching.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_casual.png",
+            "context": {
+                "section": "detailed product imagery grid",
+                "role": "product showcase",
+                "page_style": "modern minimal e-commerce, coral gray and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle fashion photography",
+                "color_tone": "muted coral gray and denim blue tones with warm accents",
+                "composition": "medium-full body shot, dynamic casual pose, hands in pockets",
+                "lighting": "warm natural outdoor lighting"
+            },
+            "prompt": "A photorealistic lifestyle fashion photograph of a young male model in a casual street-style pose, standing with hands in the pockets of his loose-fit high-waisted wide-leg blue denim jeans, one leg slightly bent. He wears a coral gray hoodie and white sneakers. His face shows a cool, confident expression looking slightly away from camera. Urban street background softly blurred - concrete wall and warm afternoon sunlight. The wide-leg jeans are the focal point, showing the relaxed fit, drawstring waist detail, and medium-wash blue denim with natural texture. Street-style fashion photography with warm golden hour lighting.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_revenue.html",
+            "context": {
+                "section": "brand performance / revenue chart section",
+                "role": "analytical",
+                "page_style": "modern minimal e-commerce, coral gray and white palette"
+            },
+            "compiled_attributes": {
+                "chart_type": "line chart",
+                "chart_style": "clean, presentation-oriented",
+                "color_palette": "coral (#C47A6A) line on white background with gray grid",
+                "visual_emphasis": "upward revenue trend with smooth curve and data point markers"
+            },
+            "prompt": "Create an ECharts line chart titled '6-Month Revenue Trend' with the following specifications: X-axis shows months Jan, Feb, Mar, Apr, May, Jun. Y-axis shows revenue in dollars from $0 to $10,000. Data points: Jan=$4,200, Feb=$5,100, Mar=$4,800, Apr=$6,300, May=$7,200, Jun=$8,100. The line should be a smooth curve (smooth: true) in coral color (#C47A6A) with a line width of 3px. Each data point should have a circular marker (symbol: 'circle', symbolSize: 8) filled with white and bordered in coral. The chart background should be white. Grid lines should be light gray (#E0E0E0) dashed. Title should be in Didot Decor font style, centered, dark gray color. The chart container must be exactly 100% width and 280px height. Add a subtle area fill under the line with coral color at 10% opacity. Tooltip should show month and revenue value on hover. No legend needed.",
+            "source_data": "| Month | Revenue ($) |\n|-------|-------------|\n| Jan   | 4200        |\n| Feb   | 5100        |\n| Mar   | 4800        |\n| Apr   | 6300        |\n| May   | 7200        |\n| Jun   | 8100        |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/148.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Each image features a real-life model, showing his face and wearing these jeans, posing in different positions to showcase it. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette consists of coral gray and white with Source Sans Pro used for body text and Didot Decor for headings. The footer contains sections for brand information quick links and a subscription form for updates. The footer contains copyright information and links to privacy policy terms of service and contact details. The quoted text 'MODERN STYLES' appears in the header as the brand name, and the footer includes the quoted text '&copy; 2023 MODERN STYLES. All rights reserved.' The detailed product imagery section uses a grid layout to present product images and descriptions in two columns. The product description includes the quoted text 'Embrace effortless style with our 2023 Autumn/Winter street-style inspired loose-fit, high-waisted wide-leg pants'. The page includes an ECharts line chart titled \"6-Month Revenue Trend\" displaying revenue data for Jan through Jun at $4,200, $5,100, $4,800, $6,300, $7,200, and $8,100, with a smooth curve line in coral color, data point markers, and the chart container set to exactly 100% width and 280px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

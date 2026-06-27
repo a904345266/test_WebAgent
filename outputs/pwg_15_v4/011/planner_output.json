@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for a 4K Ultra HD camera with studio microphone. The page uses light grey blue (#B8C6D4) and dark navy (#1B2A4A) as primary colors, with Montserrat for body text and Playfair Display for headings.\n\nHEADER: Flexbox header that stacks in a column on small screens and arranges in a row on larger screens. Contains a logo text 'CAMERA PRO' on the left, navigation links (Home, Products, Reviews, Contact) in the center, and a cart icon on the right. Background: dark navy, text: light grey blue.\n\nHERO / MAIN PRODUCT SECTION: Two-column layout. Left column contains the main product image (path: source_images/11.jpg, width: 100%, max-width: 600px, height: auto) showing a black 4K camera with mounted shotgun microphone on a woven sisal rug with olive green sofa background. Right column contains: product title '4K Ultra HD Camera with Studio Microphone' in Playfair Display, price '$199.99' in large bold text, star rating (4.8/5), detailed product description paragraph, feature bullet points, color selector (Matte Black, Silver), size selector dropdown, quantity selector, 'Buy Now' button (dark navy background, white text, full width), and 'Add to Cart' button (outlined style).\n\nADDITIONAL SHOWCASE IMAGES SECTION: A horizontal gallery row of 4 thumbnail images below the main product section, each 250px wide and 200px tall:\n- Image 1 (path: assets/showcase_side_angle.png): side angle view of the camera on sisal rug with olive green sofa background\n- Image 2 (path: assets/showcase_top_view.png): top-down view of the camera showing the microphone mount and lens\n- Image 3 (path: assets/showcase_microphone_detail.png): close-up detail of the shotgun microphone with foam windscreen\n- Image 4 (path: assets/showcase_lifestyle.png): wider lifestyle shot showing camera on rug with more of the olive green sofa visible\n\nFEATURES SECTION: Three feature cards in a row with icons (using CSS shapes/Unicode), each card with a title and description: '4K Ultra HD Recording', 'Studio-Grade Audio', 'Long Battery Life'. Cards have light grey blue background with dark navy text.\n\nCHART SECTION: A section titled 'Feature Breakdown' containing an ECharts pie chart (path: assets/chart_feature_importance.html, width: 350px, height: 300px) centered in the section, titled 'Feature Importance'.\n\nTESTIMONIALS SECTION: Three review cards for Jessica L. (5 stars, dated March 15, 2024), Samuel T. (4 stars, dated February 28, 2024), and Emily R. (5 stars, dated January 10, 2024). Each card shows reviewer name, star rating, date, and review text. Cards have white background with subtle shadow.\n\nFOOTER: Three-column layout with dark navy background and light grey blue text. Column 1: Company Information (About Us, Careers, Press). Column 2: Quick Links (Shipping Policy, Returns, FAQ, Support). Column 3: Newsletter subscription form with email input and 'Subscribe' button.\n\nEvery <img> tag must have an exceptionally detailed alt attribute describing the product appearance, texture, color, angle, and surrounding context. The page must contain exactly 5 <img> tags total."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_side_angle.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern minimal e-commerce with light grey blue and dark navy palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural with muted beige and olive green accents",
+                "composition": "side angle shot, product centered, shallow depth of field",
+                "lighting": "soft natural daylight"
+            },
+            "prompt": "A photorealistic product photograph of a black 4K Ultra HD digital camera with a mounted shotgun microphone featuring a black foam windscreen, viewed from a side angle. The camera sits on a woven coarse sisal rug in natural beige tone. In the background, a portion of a tufted vibrant olive green sofa is visible and softly out of focus. The camera body is matte black with visible lens markings reading '4K ULTRA HD' and 'ZOOM'. A coiled cable connects the microphone to the camera. Natural soft daylight illuminates the scene. Professional product photography style with shallow depth of field.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_top_view.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern minimal e-commerce with light grey blue and dark navy palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural with muted beige and olive green accents",
+                "composition": "top-down overhead view, product centered",
+                "lighting": "soft natural daylight"
+            },
+            "prompt": "A photorealistic top-down overhead view photograph of a black 4K Ultra HD digital camera with a mounted shotgun microphone with black foam windscreen. The camera is positioned on a woven coarse sisal rug in natural beige tone, showing the texture of the rug clearly. The top of the camera body shows the hot shoe mount, microphone attachment, and lens barrel. A portion of a tufted vibrant olive green sofa is visible at the top edge of the frame, slightly out of focus. Soft natural daylight from above. Professional product photography.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_microphone_detail.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern minimal e-commerce with light grey blue and dark navy palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro product photography",
+                "color_tone": "natural with muted beige and olive green accents",
+                "composition": "close-up cropped detail, microphone as focal point",
+                "lighting": "soft natural daylight with subtle highlights"
+            },
+            "prompt": "A photorealistic close-up macro photograph focusing on the shotgun microphone mounted on top of a black 4K camera. The microphone has a cylindrical black foam windscreen with visible porous texture. The metal mounting bracket and adjustment screws are clearly visible. The coiled cable connecting to the camera body is in view. The camera sits on a woven coarse sisal rug in natural beige tone. In the softly blurred background, a tufted vibrant olive green sofa is partially visible. Soft natural daylight with subtle highlights on the microphone surface. Professional product detail photography.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_lifestyle.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern minimal e-commerce with light grey blue and dark navy palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle product photography",
+                "color_tone": "natural with muted beige and olive green accents",
+                "composition": "wide shot, product in lower third, more background context",
+                "lighting": "soft natural daylight"
+            },
+            "prompt": "A photorealistic wide lifestyle product photograph of a black 4K Ultra HD digital camera with mounted shotgun microphone sitting on a woven coarse sisal rug in natural beige tone. This is a wider shot showing more of the environment - a larger portion of the tufted vibrant olive green sofa is visible in the background, slightly out of focus. The camera is positioned in the lower-center of the frame. The sisal rug texture is clearly visible extending across the foreground. Warm, inviting home studio atmosphere with soft natural daylight. Professional lifestyle product photography.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_feature_importance.html",
+            "context": {
+                "section": "feature breakdown",
+                "role": "analytical",
+                "page_style": "modern minimal e-commerce with light grey blue and dark navy palette"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean presentation-oriented",
+                "chart_type": "pie chart",
+                "color_palette": "shades of light grey blue and dark navy",
+                "visual_emphasis": "4K Video Recording segment as largest"
+            },
+            "prompt": "Create an ECharts pie chart titled 'Feature Importance' with exactly 350px width and 300px height. The chart has 5 segments: '4K Video Recording' at 35%, 'Studio-Grade Audio' at 25%, 'Battery Life' at 20%, 'Display Quality' at 12%, and 'Connectivity' at 8%. Use a color palette of shades of light grey blue (#B8C6D4, #8FA3B8, #6B8299) and dark navy (#1B2A4A, #2C3E5A). The chart should have a clean, minimal style with labels showing both name and percentage. Use Montserrat font for labels. The title 'Feature Importance' should be centered at the top in Playfair Display font, dark navy color. Add a subtle legend at the bottom. Background should be transparent or white.",
+            "source_data": "| Feature | Percentage |\n|---|---|\n| 4K Video Recording | 35% |\n| Studio-Grade Audio | 25% |\n| Battery Life | 20% |\n| Display Quality | 12% |\n| Connectivity | 8% |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/11.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, the product is consistently placed on a woven, coarse sisal rug in a natural beige tone, with a portion of a tufted, vibrant olive green sofa visible and out of focus in the background. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette includes light grey blue and dark navy with Montserrat used for body text and Playfair Display for headings. The customer testimonials section contains reviews from users like Jessica L., Samuel T., and Emily R. with star ratings and review dates. The main product showcase section uses a two-column layout with the product image on one side and product details on the other. The header layout has a flexbox structure that arranges content in a column on smaller screens and a row on larger screens. The footer contains three distinct columns of content with sections for company information, quick links, and a newsletter subscription form. The product details section quotes the text \"$199.99\" as the product price, and the main product section features a button with the text \"Buy Now\". The page includes an ECharts pie chart titled \"Feature Importance\" showing five segments: 4K Video Recording (35%), Studio-Grade Audio (25%), Battery Life (20%), Display Quality (12%), and Connectivity (8%), with segment colors using shades of light grey blue and dark navy, and the chart container set to exactly 350px width and 300px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for a white NY Yankees baseball cap by ELITEGUARD. The page must contain EXACTLY five <img> tags total: one for the source product image (source_images/105.jpg) and four for additional product showcase images (assets/cap_side_view.png, assets/cap_back_view.png, assets/cap_detail_view.png, assets/cap_lifestyle_view.png). Every <img> tag MUST include an exceptionally clear, detailed, and descriptive alt attribute describing the product's appearance, texture, color, angle, and context. Each image in the series must have a recurring identical solid black square consistently positioned in the bottom-left corner.\n\nColor palette: sage green (#9CAF88) and dark gray (#3A3A3A). Headings use 'Didot Display' font, body text uses 'Source Sans Pro'.\n\nHeader: Fixed position at top, full width, with shadow. Flexbox layout with gradient background (sage green to dark gray). Three sections: navigation (Home, Shop All, About Us, Contact, Cart), search bar, and user account options. Brand name 'ELITEGUARD' prominently displayed.\n\nMain product section: Two-column layout. Left side has the large product image (source_images/105.jpg, width: 500px, height: 500px). Right side has product title 'Classic NY Yankees Cap', price '$49.99', detailed description about the premium cotton cap with embroidered NY logo, color selector (White, Navy, Black), size selector (S/M, L/XL), 'Add to Cart' button (sage green), and 'Add to Wishlist' button (dark gray outline).\n\nProduct image gallery section: Caption 'Discover Your Perfect Shade' above a row of 4 thumbnail images (assets/cap_side_view.png, assets/cap_back_view.png, assets/cap_detail_view.png, assets/cap_lifestyle_view.png), each 150px x 150px.\n\nFeatures section: Icons and text for UV Protection, Breathable Fabric, Adjustable Fit, Premium Quality.\n\nUV Protection Rating chart: Embed assets/chart_uv_gauge.html (width: 300px, height: 350px) in a dedicated section.\n\nCustomer review section: Contains the quoted review 'Absolutely love this cap! It's become my go-to for sunny days and quick errands.' with 5-star rating display.\n\nFooter: Dark gray background with sage green accents, copyright info, social links.\n\nNo other <img> tags are permitted on the page. Output only the complete HTML code."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/cap_side_view.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase thumbnail",
+                "page_style": "modern minimal e-commerce with sage green and dark gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "neutral white and light gray with sage green accents",
+                "composition": "centered object, side angle view, clean background",
+                "lighting": "soft studio lighting"
+            },
+            "prompt": "A white NY Yankees baseball cap photographed from a side angle view showing the curved brim profile and side panel. The cap features a white embroidered NY logo on the front. The cap is made of premium cotton twill fabric with visible stitching details. Shot against a clean light gray background with soft studio lighting. A small solid black square is placed in the bottom-left corner of the image. Product photography style, high resolution, sharp focus on the cap texture and embroidery details.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/cap_back_view.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase thumbnail",
+                "page_style": "modern minimal e-commerce with sage green and dark gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "neutral white and light gray with sage green accents",
+                "composition": "centered object, rear view, clean background",
+                "lighting": "soft studio lighting"
+            },
+            "prompt": "A white NY Yankees baseball cap photographed from the back showing the adjustable metal buckle strap closure and the curved back panels. The cap is made of premium white cotton twill fabric with visible stitching. Shot against a clean light gray background with soft studio lighting. A small solid black square is placed in the bottom-left corner of the image. Product photography style, high resolution, showing the adjustable strap mechanism clearly.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/cap_detail_view.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase thumbnail",
+                "page_style": "modern minimal e-commerce with sage green and dark gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro product photography",
+                "color_tone": "neutral white and light gray with sage green accents",
+                "composition": "cropped detail, close-up of logo embroidery",
+                "lighting": "soft studio lighting with slight directional highlight"
+            },
+            "prompt": "An extreme close-up macro shot of the white embroidered NY Yankees logo on a white baseball cap. The intricate stitching details of the interlocking N and Y letters are clearly visible, showing the raised 3D texture of the embroidery. The cotton twill fabric weave is visible around the logo. Shot against a clean light gray background with soft directional studio lighting creating subtle shadows that highlight the embroidery depth. A small solid black square is placed in the bottom-left corner of the image. Product detail photography style, ultra high resolution.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/cap_lifestyle_view.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase thumbnail",
+                "page_style": "modern minimal e-commerce with sage green and dark gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic flat lay lifestyle photography",
+                "color_tone": "neutral white and light gray with sage green accents",
+                "composition": "flat lay, top-down view with surrounding accessories",
+                "lighting": "soft natural overhead lighting"
+            },
+            "prompt": "A flat lay top-down lifestyle photograph of a white NY Yankees baseball cap placed on a clean white marble surface, surrounded by minimal accessories including a pair of white sunglasses, a sage green wristband, and a small potted succulent plant. The cap is positioned at a slight angle showing the front NY logo clearly. Soft natural overhead lighting creates gentle shadows. A small solid black square is placed in the bottom-left corner of the image. Lifestyle product photography style, clean and minimal aesthetic, high resolution.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_uv_gauge.html",
+            "context": {
+                "section": "UV Protection Rating section",
+                "role": "analytical product feature display",
+                "page_style": "modern minimal e-commerce with sage green and dark gray palette"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean presentation-oriented gauge",
+                "chart_type": "gauge chart",
+                "color_palette": "sage green (#9CAF88) for 0-60, dark gray (#3A3A3A) for 60-90, dark green (#2D5A27) for 90-100",
+                "visual_emphasis": "needle pointing to 92, highlighting superior UV protection"
+            },
+            "prompt": "Create an ECharts gauge chart titled 'UV Protection Rating' with a single gauge. The gauge displays value 92 out of 100. The gauge is divided into three color segments: sage green (#9CAF88) for the 0-60 range, dark gray (#3A3A3A) for the 60-90 range, and dark green (#2D5A27) for the 90-100 range. A needle points to the value 92. The chart container must be exactly 300px width and 350px height. Use clean minimal styling with no unnecessary decorations. The title 'UV Protection Rating' should be displayed above the gauge in Didot Display font style. The gauge should have a semi-circular arc design with clear segment boundaries. Include the numeric value '92' displayed prominently in the center of the gauge.",
+            "source_data": "UV Protection Rating: 92 out of 100\nRange segments:\n- 0 to 60: sage green (#9CAF88)\n- 60 to 90: dark gray (#3A3A3A)\n- 90 to 100: dark green (#2D5A27)\nCurrent value: 92"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/105.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. In every image of the series, a recurring identical solid black square is consistently positioned in the bottom-left corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. Use a color palette of sage green and dark gray with 'Didot Display' for headings and 'Source Sans Pro' for body text. The header prominently features the brand name 'ELITEGUARD' and navigation links for Home, Shop All, About Us, Contact, and Cart. The header has a fixed position at the top with a shadow and spans the full width of the page. The header layout uses a flexbox design with a gradient background and is divided into three sections for navigation, search, and user account options. The customer review section contains the quoted review \"Absolutely love this cap! It's become my go-to for sunny days and quick errands.\\ The product image gallery section includes the caption \"Discover Your Perfect Shade\". The main product information area features a large image of the product, a detailed description, pricing information, and buttons to add to cart or wishlist. The page includes an ECharts gauge chart titled \"UV Protection Rating\" displaying a single gauge with value 92 out of 100, colored in sage green for the 0-60 range, dark gray for the 60-90 range, and dark green for the 90-100 range, with a needle pointing to 92, and the chart container set to exactly 300px width and 350px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

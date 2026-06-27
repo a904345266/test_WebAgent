@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML product page with the following structure and specifications:\n\n**Overall Styling:**\n- Primary color palette: pink (#E8A0BF), purple (#9B7EBD), gray (#6B6B6B)\n- Font family: 'Source Sans Pro' for body text, 'Playfair Display' for headings (import from Google Fonts)\n- Clean, modern e-commerce layout\n\n**Header Section:**\n- Logo on the left (text-based: 'Boutique')\n- Navigation links: New Arrivals, Dresses, Tops, Accessories\n- Search bar with search icon\n- Icons for account, wishlist, and cart on the right\n- Background: white with subtle shadow\n\n**Main Product Section:**\n- Two-column layout: image on left, details on right\n- Source product image: source_images/101.jpg (width: 500px, height: 600px)\n- Product title: 'Serenity' Chic Black Midi Dress\n- Price: $59.99 (original $89.99, crossed out)\n- Promotional text: 'Save 33% today!' in pink\n- Stock status: 'In Stock' with green indicator\n- Review stars: ★★★★★ (5 stars) with '4.8 (127 reviews)'\n- Color selector: Black, White, Navy (circular swatches)\n- Size selector: XS, S, M, L, XL (button-style)\n- Quantity selector with +/- buttons\n- CTA buttons: 'Add to Cart' (purple) and 'Buy Now' (pink)\n- Product description paragraph\n\n**Gallery Section:**\n- Grid layout with 4 product showcase images\n- Each image card with hover effect (slight scale up: transform: scale(1.05))\n- Images: assets/gallery_front.png, assets/gallery_side.png, assets/gallery_detail.png, assets/gallery_back.png (each 300px x 350px)\n- Each card has a small description below the image\n\n**Features Section:**\n- 3-column grid with icons and text\n- Features: Premium Fabric, Easy Care, Perfect Fit\n\n**Reviews Section:**\n- Sample customer reviews with star ratings\n- Review cards with customer name, date, and comment\n\n**Price Breakdown Chart:**\n- ECharts doughnut chart container (path: assets/chart_price_breakdown.html, width: 380px, height: 320px)\n- Centered in its own section with title 'Price Breakdown'\n\n**Footer:**\n- Grid layout with 4 responsive columns\n- Columns: About Us, Customer Service, Quick Links, Newsletter\n- Social media icons\n- Copyright text\n\n**Image Requirements:**\n- Exactly 5 <img> tags total in the entire page\n- 1 source image: source_images/101.jpg\n- 4 generated images: assets/gallery_front.png, assets/gallery_side.png, assets/gallery_detail.png, assets/gallery_back.png\n- Every <img> tag MUST have an exceptionally clear, detailed, and descriptive alt attribute describing the product's appearance, texture, color, angle, and surrounding elements (light beige upholstered sofa with light-grained wooden frame, large vibrant green tropical plant in natural wooden planter box to the left)\n\nOutput only the complete HTML code with embedded CSS and JavaScript (no external files except Google Fonts and ECharts CDN)."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/gallery_front.png",
+            "context": {
+                "section": "gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce, pink purple gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural with soft lighting",
+                "composition": "centered product, full body shot",
+                "lighting": "soft natural studio lighting"
+            },
+            "prompt": "Front view product photography of a child's outfit featuring a black and white checkered gingham top with ruffled short sleeves and a tie-back detail, paired with white ruffled hem shorts. The outfit is displayed on a light beige upholstered sofa with a light-grained wooden frame. A large vibrant green tropical plant (bird of paradise or similar) in a natural wooden planter box is positioned immediately to the left of the sofa. The scene is well-lit with soft natural lighting, showing the full outfit from the front angle. Clean, professional e-commerce product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_side.png",
+            "context": {
+                "section": "gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce, pink purple gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural with soft lighting",
+                "composition": "three-quarter angle view",
+                "lighting": "soft natural studio lighting"
+            },
+            "prompt": "Three-quarter side angle product photography of a child's outfit featuring a black and white checkered gingham top with ruffled short sleeves and white ruffled hem shorts. The outfit is displayed on a light beige upholstered sofa with a light-grained wooden frame. A large vibrant green tropical plant in a natural wooden planter box is positioned immediately to the left of the sofa. The angle shows the side profile of the outfit, highlighting the fit and silhouette. Clean, professional e-commerce product photography with soft natural lighting.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_detail.png",
+            "context": {
+                "section": "gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce, pink purple gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural with soft lighting",
+                "composition": "close-up detail shot",
+                "lighting": "soft natural studio lighting"
+            },
+            "prompt": "Close-up detail product photography showing the fabric texture and construction details of a black and white checkered gingham top with ruffled sleeves. The detail shot shows the tie-back knot detail and the ruffled sleeve edges. The outfit rests on a light beige upholstered sofa with light-grained wooden frame visible in the background. A large vibrant green tropical plant in a natural wooden planter box is partially visible to the left. The close-up highlights the quality of the fabric, stitching, and design details. Professional e-commerce detail photography with soft lighting.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_back.png",
+            "context": {
+                "section": "gallery",
+                "role": "product showcase",
+                "page_style": "modern e-commerce, pink purple gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural with soft lighting",
+                "composition": "back view, centered",
+                "lighting": "soft natural studio lighting"
+            },
+            "prompt": "Back view product photography of a child's outfit featuring a black and white checkered gingham top with a decorative tie-back detail at the upper back, paired with white ruffled hem shorts. The outfit is displayed on a light beige upholstered sofa with a light-grained wooden frame. A large vibrant green tropical plant in a natural wooden planter box is positioned immediately to the left of the sofa. The back view prominently shows the crisscross tie-back design of the top. Clean, professional e-commerce product photography with soft natural lighting.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_price_breakdown.html",
+            "context": {
+                "section": "price breakdown",
+                "role": "analytical",
+                "page_style": "modern e-commerce, pink purple gray palette"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean, presentation-oriented",
+                "chart_type": "doughnut chart",
+                "color_palette": "pink (#E8A0BF), purple (#9B7EBD), gray (#6B6B6B)",
+                "visual_emphasis": "center text showing 33% OFF, segment proportions"
+            },
+            "prompt": "Create an ECharts doughnut chart titled 'Price Breakdown' with the following specifications:\n- Chart type: doughnut/pie chart with hollow center\n- Container size: exactly 380px width and 320px height\n- Three segments:\n  1. Original Price $89.99 (55%) - color: gray (#6B6B6B)\n  2. Discount Amount $29.70 (18%) - color: purple (#9B7EBD)\n  3. Final Price $59.99 (27%) - color: pink (#E8A0BF)\n- Center text: '33% OFF' in bold, large font\n- Legend below the chart showing each segment with its label and percentage\n- Clean, modern styling matching the pink/purple/gray color palette\n- Smooth animations on load\n- Rounded segment edges for a polished look",
+            "source_data": "| Segment | Value | Percentage |\n|---------|-------|------------|\n| Original Price | $89.99 | 55% |\n| Discount Amount | $29.70 | 18% |\n| Final Price | $59.99 | 27% |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/101.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. In every image, the product is consistently presented on the exact same light beige upholstered sofa with a light-grained wooden frame, with a large, vibrant green tropical plant in a natural wooden planter box positioned immediately to its left. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage includes pink, purple, and gray, with the font family 'Source Sans Pro' for body text and 'Playfair Display' for headings. The header region includes a logo, navigation links for sections like New Arrivals and Dresses, and a search bar with icons for account, wishlist, and cart. The main product section highlights the 'Serenity' Chic Black Midi Dress with its price and stock status. The gallery section arranges images and descriptions in a grid format, with a hover effect that slightly scales up the cards. The promotional text highlights \"Save 33% today!\" and the review stars in the main section display \"★★★★★\" as a rating. The footer is organized in a grid layout with responsive columns for different informational sections. The page includes an ECharts doughnut chart titled \"Price Breakdown\" showing three segments: Original Price $89.99 (55%), Discount Amount $29.70 (18%), and Final Price $59.99 (27%), with segment colors in pink, purple, and gray respectively, a center text showing \"33% OFF\", and the chart container set to exactly 380px width and 320px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

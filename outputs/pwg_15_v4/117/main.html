@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enchanting Ceramic Backflow Incense Burner — Artisan Ceramics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: #1a1a1a;
+            background-color: #fafafa;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header / Navigation */
+        .header {
+            background: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 18px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #1a1a1a;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #2e7d52;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #2e7d52;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Product Section */
+        .hero-product {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .hero-image-wrapper img {
+            width: 500px;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-oval {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 70px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.55);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .product-details {
+            padding-top: 10px;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.25;
+            margin-bottom: 16px;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2e7d52;
+            margin-bottom: 12px;
+        }
+
+        .star-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 24px;
+        }
+
+        .stars {
+            color: #d4a017;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .rating-text {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .product-description {
+            font-size: 1rem;
+            color: #444;
+            line-height: 1.75;
+            margin-bottom: 28px;
+        }
+
+        .features-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .features-list li {
+            padding: 6px 0;
+            font-size: 0.95rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .features-list li::before {
+            content: '✦';
+            color: #2e7d52;
+            font-size: 0.8rem;
+        }
+
+        .selector-group {
+            margin-bottom: 24px;
+        }
+
+        .selector-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .color-swatches {
+            display: flex;
+            gap: 14px;
+        }
+
+        .swatch {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: border-color 0.3s ease, transform 0.2s ease;
+            position: relative;
+        }
+
+        .swatch:hover {
+            transform: scale(1.1);
+        }
+
+        .swatch.active {
+            border-color: #2e7d52;
+        }
+
+        .swatch-jade {
+            background: #2e7d52;
+        }
+
+        .swatch-celadon {
+            background: #d4ddd2;
+        }
+
+        .swatch-midnight {
+            background: #1a1a1a;
+        }
+
+        .swatch-label {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 4px;
+            color: #666;
+        }
+
+        .swatch-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 12px;
+        }
+
+        .size-btn {
+            padding: 10px 24px;
+            border: 2px solid #ddd;
+            background: #fff;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            color: #333;
+        }
+
+        .size-btn:hover {
+            border-color: #2e7d52;
+            color: #2e7d52;
+        }
+
+        .size-btn.active {
+            border-color: #2e7d52;
+            background: #2e7d52;
+            color: #fff;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .btn-add-cart {
+            padding: 16px 36px;
+            background: #2e7d52;
+            color: #ffffff;
+            border: none;
+            font-family: 'Raleway', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-add-cart:hover {
+            background: #256b45;
+            transform: translateY(-2px);
+        }
+
+        .btn-buy-now {
+            padding: 16px 36px;
+            background: #1a1a1a;
+            color: #ffffff;
+            border: none;
+            font-family: 'Raleway', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-buy-now:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+
+        /* Image Gallery Section */
+        .gallery-section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 60px 40px 80px;
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            color: #1a1a1a;
+            margin-bottom: 48px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+
+        .gallery-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gallery-image-wrapper {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .gallery-image-wrapper img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            margin-top: 14px;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #444;
+            text-align: center;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 60px 40px 80px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .testimonial-card {
+            max-width: 720px;
+            width: 100%;
+            background: #ffffff;
+            border-left: 5px solid #2e7d52;
+            border-radius: 8px;
+            padding: 48px 52px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '\201C';
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: #2e7d52;
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            left: 24px;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 1.15rem;
+            font-style: italic;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #2e7d52;
+        }
+
+        /* Chart Section */
+        .chart-section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 40px 80px;
+        }
+
+        .chart-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            color: #1a1a1a;
+            margin-bottom: 36px;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 260px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+        }
+
+        .chart-container iframe {
+            width: 100%;
+            height: 260px;
+            border: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #0f2b1a 0%, #1a1a1a 100%);
+            color: #ccc;
+            padding: 64px 40px 32px;
+        }
+
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 14px;
+        }
+
+        .footer-desc {
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: #aaa;
+            margin-bottom: 24px;
+        }
+
+        .subscribe-form {
+            display: flex;
+            gap: 0;
+        }
+
+        .subscribe-input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 1px solid #3a5a44;
+            border-right: none;
+            border-radius: 6px 0 0 6px;
+            background: rgba(255,255,255,0.07);
+            color: #fff;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .subscribe-input::placeholder {
+            color: #777;
+        }
+
+        .subscribe-input:focus {
+            border-color: #2e7d52;
+        }
+
+        .subscribe-btn {
+            padding: 14px 28px;
+            background: #2e7d52;
+            color: #fff;
+            border: none;
+            border-radius: 0 6px 6px 0;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .subscribe-btn:hover {
+            background: #38945f;
+        }
+
+        .footer-nav-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 18px;
+        }
+
+        .footer-nav-list {
+            list-style: none;
+        }
+
+        .footer-nav-list li {
+            margin-bottom: 10px;
+        }
+
+        .footer-nav-list a {
+            font-size: 0.9rem;
+            color: #aaa;
+            transition: color 0.3s;
+        }
+
+        .footer-nav-list a:hover {
+            color: #2e7d52;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #ccc;
+            transition: background 0.3s, color 0.3s;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: #2e7d52;
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1100px) {
+            .hero-product {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-image-wrapper {
+                width: 100%;
+                max-width: 500px;
+                height: auto;
+                aspect-ratio: 1;
+            }
+            .hero-image-wrapper img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">Artisan Ceramics</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#community">Community</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Product Section -->
+    <section class="hero-product">
+        <div class="hero-image-wrapper">
+            <img src="source_images/117.jpg" width="500" height="500" alt="A handcrafted ceramic pen holder featuring an intricate crackle glaze finish in deep jade green tones, displaying a network of fine fissure lines across its surface. Several dark calligraphy brushes with tapered tips rest inside the cylindrical vessel. The piece sits atop a polished dark walnut wooden stand, set against a pure black background that accentuates the textured glaze and the warm wood grain beneath.">
+            <div class="image-oval"></div>
+        </div>
+        <div class="product-details">
+            <h1 class="product-title">Enchanting Ceramic Backflow Incense Burner</h1>
+            <div class="product-price">$89.00</div>
+            <div class="star-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">4.8 / 5 (126 reviews)</span>
+            </div>
+            <p class="product-description">
+                Discover the mesmerizing beauty of our Enchanting Ceramic Backflow Incense Burner, where ancient artistry meets modern elegance. Each piece is meticulously handcrafted by skilled artisans, featuring a stunning crackle glaze finish that creates a unique network of delicate fissures across the surface — no two pieces are ever alike. The backflow incense design allows cascading smoke to waterfall downward through the ceramic channels, creating a captivating visual meditation experience. Whether used as a functional incense burner or an elegant pen holder, this versatile piece brings tranquility and artistic sophistication to any space.
+            </p>
+            <h3 class="features-title">Key Features</h3>
+            <ul class="features-list">
+                <li>Handcrafted crackle glaze finish</li>
+                <li>Premium ceramic construction</li>
+                <li>Elegant dark wood base</li>
+                <li>Versatile pen holder &amp; incense burner</li>
+                <li>Unique artistic design</li>
+            </ul>
+            <div class="selector-group">
+                <span class="selector-label">Color</span>
+                <div class="color-swatches">
+                    <div class="swatch-item">
+                        <div class="swatch swatch-jade active" title="Jade Green"></div>
+                        <span class="swatch-label">Jade Green</span>
+                    </div>
+                    <div class="swatch-item">
+                        <div class="swatch swatch-celadon" title="Celadon White"></div>
+                        <span class="swatch-label">Celadon White</span>
+                    </div>
+                    <div class="swatch-item">
+                        <div class="swatch swatch-midnight" title="Midnight Black"></div>
+                        <span class="swatch-label">Midnight Black</span>
+                    </div>
+                </div>
+            </div>
+            <div class="selector-group">
+                <span class="selector-label">Size</span>
+                <div class="size-options">
+                    <button class="size-btn">Small</button>
+                    <button class="size-btn active">Medium</button>
+                    <button class="size-btn">Large</button>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn-add-cart">Add to Cart</button>
+                <button class="btn-buy-now">Buy Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery Section -->
+    <section class="gallery-section">
+        <h2 class="gallery-title">Product Showcase</h2>
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <div class="gallery-image-wrapper">
+                    <img src="assets/showcase_closeup.png" width="300" height="300" alt="An extreme close-up macro photograph of the ceramic crackle glaze texture, revealing an intricate web of fine hairline fractures in warm jade green and ivory tones. The glaze surface shows depth with translucent layers where the darker ceramic body shows through the cracked outer layer, creating a mosaic-like pattern of irregular polygonal shapes. Soft directional lighting highlights the raised edges of each crackle segment, emphasizing the three-dimensional tactile quality of the handcrafted finish.">
+                    <div class="image-oval"></div>
+                </div>
+                <p class="gallery-caption">Intricate Crackle Glaze Detail</p>
+            </div>
+            <div class="gallery-card">
+                <div class="gallery-image-wrapper">
+                    <img src="assets/showcase_angle.png" width="300" height="300" alt="A side angle three-quarter view of the cylindrical ceramic holder photographed at approximately 45 degrees, showcasing its elegant curved profile and the smooth transition from the wide base to the slightly narrower rim. The crackle glaze pattern is visible across the entire exterior surface in muted green and cream tones. The dark walnut wood base is clearly visible at the bottom, providing a warm contrasting foundation. The background is a clean neutral gray, allowing the form and texture of the piece to stand out prominently.">
+                    <div class="image-oval"></div>
+                </div>
+                <p class="gallery-caption">Elegant Side Profile</p>
+            </div>
+            <div class="gallery-card">
+                <div class="gallery-image-wrapper">
+                    <img src="assets/showcase_lifestyle.png" width="300" height="300" alt="A lifestyle photograph of the ceramic incense burner and pen holder placed on a polished wooden desk in a serene study room setting. The scene includes warm ambient lighting from a nearby table lamp, stacked leather-bound books in the background, a small potted succulent, and soft natural light filtering through sheer curtains. The ceramic piece sits prominently on the desk surface, its jade green crackle glaze complementing the warm wood tones of the room. The atmosphere conveys calm, creativity, and refined taste.">
+                    <div class="image-oval"></div>
+                </div>
+                <p class="gallery-caption">Perfect for Your Study Space</p>
+            </div>
+            <div class="gallery-card">
+                <div class="gallery-image-wrapper">
+                    <img src="assets/showcase_topdown.png" width="300" height="300" alt="A top-down overhead bird's-eye view photograph looking directly into the interior of the ceramic holder, revealing the smooth glazed inner walls with subtle crackle patterns in lighter celadon tones. The circular opening shows the depth of the vessel with a gently curved interior basin at the bottom where incense cones would be placed. The rim of the holder forms a perfect circle framed by the crackle-glazed exterior edge, and the dark wood base creates a thin border ring around the outer circumference. The background is a matte dark surface.">
+                    <div class="image-oval"></div>
+                </div>
+                <p class="gallery-caption">Crafted Interior View</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="testimonial-card">
+            <p class="testimonial-text">
+                Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person.
+            </p>
+            <p class="testimonial-author">— Sarah M., Verified Buyer</p>
+        </div>
+    </section>
+
+    <!-- Artisan Community Growth Chart Section -->
+    <section class="chart-section" id="community">
+        <h2 class="chart-title">Our Growing Artisan Community</h2>
+        <div class="chart-container">
+            <iframe src="assets/chart_community.html" width="100%" height="260" title="Monthly artisan community member growth area chart"></iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div>
+                    <h3 class="footer-heading">Join Our Artisan Community</h3>
+                    <p class="footer-desc">
+                        Subscribe to receive exclusive offers, early access to new collections, artisan stories, and curated inspiration delivered straight to your inbox. Be part of a growing community that celebrates handcrafted beauty.
+                    </p>
+                    <form class="subscribe-form" onsubmit="return false;">
+                        <input type="email" class="subscribe-input" placeholder="Enter your email address" aria-label="Email address">
+                        <button type="submit" class="subscribe-btn">Subscribe</button>
+                    </form>
+                </div>
+                <div>
+                    <h4 class="footer-nav-title">Quick Links</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="#shop">Shop</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#community">Community</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-nav-title">Support</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#shipping">Shipping</a></li>
+                    </ul>
+                    <h4 class="footer-nav-title" style="margin-top: 28px;">Follow Us</h4>
+                    <div class="social-icons">
+                        <div class="social-icon" title="Facebook">f</div>
+                        <div class="social-icon" title="Instagram">✦</div>
+                        <div class="social-icon" title="Twitter">𝕏</div>
+                        <div class="social-icon" title="Pinterest">P</div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Artisan Ceramics. All rights reserved. Handcrafted with care.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

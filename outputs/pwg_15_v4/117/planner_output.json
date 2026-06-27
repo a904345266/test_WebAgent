@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for the 'Enchanting Ceramic Backflow Incense Burner' with a green, white, and black color palette. Use 'Playfair Display' for headings and 'Raleway' for body text (import via Google Fonts). The page must contain EXACTLY five <img> tags total — no more, no less.\n\n**Page Structure:**\n\n1. **Header/Navigation Bar**: Minimal nav with logo text 'Artisan Ceramics' in Playfair Display, navigation links (Shop, About, Community, Contact) in Raleway. White background with black text, green accent on hover.\n\n2. **Hero Product Section**: Two-column layout. Left side shows the source product image (path: source_images/117.jpg, width: 500px, height: 500px, object-fit: cover) with alt text describing the crackle glaze ceramic pen holder with calligraphy brushes on a dark wooden stand against a black background. Right side contains:\n   - Product title: 'Enchanting Ceramic Backflow Incense Burner' in Playfair Display, large, black\n   - Price: '$89.00' in green, bold\n   - Star rating (4.8/5)\n   - Detailed product description paragraph about the crackle glaze finish, artisan craftsmanship, and backflow incense functionality\n   - Key features list: Handcrafted crackle glaze finish, Premium ceramic construction, Elegant dark wood base, Versatile pen holder & incense burner, Unique artistic design\n   - Color selector (3 color swatches: jade green, celadon white, midnight black)\n   - Size selector (Small, Medium, Large)\n   - 'Add to Cart' button (green background, white text) and 'Buy Now' button (black background, white text)\n\n3. **Image Gallery Section**: Grid layout with 4 images per row, each image and description card centered and evenly spaced. The four additional showcase images are:\n   - Image 1 (path: assets/showcase_closeup.png, width: 300px, height: 300px): Close-up of crackle glaze texture with caption 'Intricate Crackle Glaze Detail'\n   - Image 2 (path: assets/showcase_angle.png, width: 300px, height: 300px): Side angle view of ceramic holder with caption 'Elegant Side Profile'\n   - Image 3 (path: assets/showcase_lifestyle.png, width: 300px, height: 300px): Product in a serene study room setting with caption 'Perfect for Your Study Space'\n   - Image 4 (path: assets/showcase_topdown.png, width: 300px, height: 300px): Top-down view showing interior with caption 'Crafted Interior View'\n   Each image has a semi-transparent white oval shape consistently placed in the top-right corner. Each image has a caption below it in Raleway font.\n\n4. **Testimonials Section**: Centered quote card with the text: 'Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person.' — attributed to a customer. Green accent border, white background.\n\n5. **Artisan Community Growth Chart Section**: Section titled 'Our Growing Artisan Community' with an ECharts area chart (path: assets/chart_community.html, width: 100%, height: 260px) showing monthly member growth.\n\n6. **Footer**: Dark green/black background. Contains:\n   - 'Join Our Artisan Community' heading in Playfair Display\n   - Description about exclusive offers and early access\n   - Email subscription input field with 'Subscribe' button\n   - Navigation links: Shop, About Us, Community, Contact, FAQ, Shipping\n   - Social media icons\n   - Copyright text\n\n**Critical constraints**: Exactly 5 <img> tags. All images must have exceptionally detailed alt attributes describing appearance, texture, color, angle, and context. The semi-transparent white oval appears in the top-right corner of all 5 images."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_closeup.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - close-up detail",
+                "page_style": "elegant artisan product page with green, white, black palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "muted celadon green and white with dark accents",
+                "composition": "extreme close-up centered on crackle glaze texture, shallow depth of field",
+                "lighting": "soft studio lighting highlighting the crackle pattern"
+            },
+            "prompt": "Extreme close-up product photograph of a ceramic vessel surface showing intricate crackle glaze texture in celadon green and pale white tones. The fine network of dark crack lines creates a beautiful mosaic pattern across the smooth glazed surface. Soft studio lighting from the upper left creates subtle shadows within the crackle lines, emphasizing depth and texture. The background is softly blurred in dark tones. A semi-transparent white oval shape is placed in the top-right corner of the image. The overall mood is elegant and artisanal, showcasing the craftsmanship of traditional ceramic glazing techniques.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_angle.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - side angle view",
+                "page_style": "elegant artisan product page with green, white, black palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "muted celadon green with dark wood and black background",
+                "composition": "three-quarter angle view, product centered with negative space",
+                "lighting": "dramatic side lighting creating elegant shadows"
+            },
+            "prompt": "Product photograph of a cylindrical ceramic pen holder with crackle glaze finish in pale celadon green, viewed from a three-quarter side angle. The holder sits on a dark carved wooden base. The crackle glaze pattern is visible across the entire surface. The background is deep black, creating dramatic contrast. Soft directional lighting from the left side creates elegant shadows and highlights the cylindrical form. A semi-transparent white oval shape is placed in the top-right corner of the image. The composition is clean and minimal, emphasizing the product's elegant silhouette and artisan craftsmanship.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_lifestyle.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - lifestyle setting",
+                "page_style": "elegant artisan product page with green, white, black palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle photography",
+                "color_tone": "warm muted tones with celadon green accent, natural wood",
+                "composition": "wide shot of study desk scene, product as focal point",
+                "lighting": "soft natural window light from the side"
+            },
+            "prompt": "Lifestyle photograph of a serene traditional study room desk scene. A celadon green crackle glaze ceramic pen holder sits on a dark wooden stand on a textured gray fabric surface. The holder contains several calligraphy brushes with wooden handles. Nearby are a small ceramic mountain-shaped rest, an open book with dark cover, and scattered writing implements. Soft natural light streams in from the left side, creating a peaceful, contemplative atmosphere. The background shows a dark wooden shelf with subtle details. A semi-transparent white oval shape is placed in the top-right corner of the image. The overall mood is tranquil and scholarly, evoking traditional East Asian aesthetics.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_topdown.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - top-down view",
+                "page_style": "elegant artisan product page with green, white, black palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "celadon green interior with dark wood rim, neutral background",
+                "composition": "bird's eye view centered on circular opening",
+                "lighting": "even overhead lighting with soft shadows inside"
+            },
+            "prompt": "Top-down bird's eye view photograph of a cylindrical ceramic pen holder with crackle glaze finish. The circular opening reveals the smooth pale celadon green interior with subtle crackle pattern continuing inside. The rim shows the thickness of the ceramic wall. The dark carved wooden base is visible around the bottom edge. The holder sits on a neutral gray textured surface. Even overhead lighting illuminates the interior clearly while casting soft shadows along the inner walls. A semi-transparent white oval shape is placed in the top-right corner of the image. The composition is perfectly centered and symmetrical, showcasing the craftsmanship of the ceramic vessel from above.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_community.html",
+            "context": {
+                "section": "artisan community growth section",
+                "role": "analytical - showing community growth over time",
+                "page_style": "elegant artisan product page with green, white, black palette"
+            },
+            "compiled_attributes": {
+                "chart_type": "area chart",
+                "chart_style": "clean, minimal, presentation-oriented",
+                "color_palette": "green fill with dark axes and labels on white background",
+                "visual_emphasis": "upward growth trend with smooth curve and green filled area"
+            },
+            "prompt": "Create an ECharts area chart titled 'Artisan Community Growth' with the following specifications:\n- Chart type: Area chart with smooth curve\n- X-axis: Months from January to June (categories: 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun')\n- Y-axis: Member count, starting from 0, with appropriate intervals\n- Data series: [120, 185, 240, 310, 420, 580]\n- Area fill color: Green (#2E7D32 or similar) at 40% opacity\n- Line color: Dark green (#1B5E20), 2px width\n- Smooth curve enabled (smooth: true)\n- Show data points as small circles\n- Background: White\n- Title: 'Artisan Community Growth' in Playfair Display font, centered, dark color\n- Grid with subtle borders\n- Container dimensions: 100% width, 260px height\n- Tooltip enabled showing month and member count\n- Clean, minimal design matching the elegant artisan aesthetic",
+            "source_data": "| Month | Member Count |\n|-------|-------------|\n| Jan   | 120         |\n| Feb   | 185         |\n| Mar   | 240         |\n| Apr   | 310         |\n| May   | 420         |\n| Jun   | 580         |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/117.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images in the series, an identical semi-transparent white oval shape is consistently placed in the top-right corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of green, white, and black, with 'Playfair Display' for headings and 'Raleway' for body text. The footer region invites users to join an artisan community, offering exclusive offers and featuring subscription and navigation links. The testimonials section includes the quoted text \"Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person.\" The main product area showcases the Enchanting Ceramic Backflow Incense Burner with a detailed description and a list of key features. The image gallery is organized in a grid layout with each image and description card centered and evenly spaced. The product gallery section is arranged in a grid layout with four images per row, each image having a caption below it. The page includes an ECharts area chart titled \"Artisan Community Growth\" showing monthly member count from January to June at 120, 185, 240, 310, 420, and 580, with the area filled in green at 40% opacity, a smooth curve, and the chart container set to exactly 100% width and 260px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

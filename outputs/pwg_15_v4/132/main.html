@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Chic Transitions Blazer - Ocean Blue Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Roboto Slab', serif;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #1e3a5f;
+            padding: 1.2rem 2rem;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .store-name {
+            font-family: 'Roboto Slab', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Noto Sans', sans-serif;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .product-image-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .product-image-container img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-details {
+            padding: 1rem;
+        }
+
+        .product-title {
+            font-size: 2.5rem;
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            color: #1e3a5f;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-description {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .option-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .option-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1e3a5f;
+        }
+
+        .color-options, .size-options {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .color-option, .size-option {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            font-size: 0.9rem;
+        }
+
+        .color-option:hover, .size-option:hover {
+            border-color: #1e3a5f;
+        }
+
+        .color-option.selected, .size-option.selected {
+            border-color: #1e3a5f;
+            background-color: #1e3a5f;
+            color: white;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Noto Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: #1e3a5f;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #152a45;
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: #1e3a5f;
+            border: 2px solid #1e3a5f;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f5f5f5;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #1e3a5f;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            display: flex;
+            justify-content: center;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            max-width: 400px;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Detailed Description Section */
+        .description-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 3rem 2rem;
+            background: white;
+            border-top: 3px solid #1e3a5f;
+            border-bottom: 3px solid #1e3a5f;
+        }
+
+        .description-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .description-column h3 {
+            font-size: 1.5rem;
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+        }
+
+        .description-column p {
+            margin-bottom: 1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .description-column ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .description-column li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        /* Chart Section */
+        .chart-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 3rem 2rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .chart-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #1e3a5f;
+            margin-bottom: 2rem;
+        }
+
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #qualityChart {
+            width: 400px;
+            height: 400px;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 3rem 2rem;
+            background: #e8f0f7;
+            border-radius: 8px;
+        }
+
+        .reviews-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #1e3a5f;
+            margin-bottom: 2rem;
+        }
+
+        .review-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .review-quote {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .review-stars {
+            color: #f5a623;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-author {
+            font-weight: 600;
+            color: #1e3a5f;
+        }
+
+        .review-date {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1e3a5f;
+            color: white;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section,
+            .description-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="store-name">OCEAN BLUE STORE</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="product-image-container">
+                <img src="source_images/132.jpg" alt="The Chic Transitions Blazer - A sophisticated checkered pattern blazer featuring a classic black and white houndstooth design with structured shoulders, single-button closure, and flap pockets, displayed on a clean white background showcasing the premium wool blend fabric texture and tailored fit">
+            </div>
+            <div class="product-details">
+                <h1 class="product-title">The Chic Transitions Blazer</h1>
+                <div class="product-price">$189.00</div>
+                <p class="product-description">
+                    Elevate your wardrobe with our signature Chic Transitions Blazer. Crafted from premium materials with meticulous attention to detail, this versatile piece seamlessly transitions from professional settings to evening occasions. The structured silhouette and timeless checkered pattern make it a must-have addition to any sophisticated wardrobe.
+                </p>
+
+                <div class="option-group">
+                    <div class="option-label">Color:</div>
+                    <div class="color-options">
+                        <div class="color-option selected">Black/White Check</div>
+                        <div class="color-option">Navy Check</div>
+                        <div class="color-option">Gray Check</div>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <div class="option-label">Size:</div>
+                    <div class="size-options">
+                        <div class="size-option">XS</div>
+                        <div class="size-option">S</div>
+                        <div class="size-option selected">M</div>
+                        <div class="size-option">L</div>
+                        <div class="size-option">XL</div>
+                    </div>
+                </div>
+
+                <div class="cta-buttons">
+                    <button class="btn btn-primary">Add to Cart</button>
+                    <button class="btn btn-secondary">Buy Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section">
+            <h2 class="gallery-title">Product Showcase</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/model_front.png" alt="Professional model standing upright facing directly forward, wearing the black and white checkered Chic Transitions Blazer with structured shoulders and single-button closure, the premium wool blend fabric displays a crisp houndstooth pattern texture, paired with tailored trousers, soft studio lighting highlighting the blazer's tailored fit and flap pocket details against a neutral gray backdrop">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/model_side.png" alt="Model captured in elegant side profile view showcasing the blazer's structured shoulder construction and tailored sleeve length, the navy check variant reveals the depth of the pattern weave and satin lining peeking at the collar, the model's posture demonstrates the blazer's comfortable fit through the armhole and chest area, natural lighting emphasizing the fabric's texture and the single-button closure's placement">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/model_back.png" alt="Model photographed from behind displaying the blazer's back construction with precise seam detailing and structured back panel, the gray check pattern visible across the back shows consistent pattern matching at the seams, the model's relaxed stance illustrates the blazer's ease of movement and the quality of the back vent construction, soft shadows highlighting the garment's three-dimensional shape">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/model_angled.png" alt="Model positioned at a three-quarter angle revealing both the front lapel structure and side profile simultaneously, the black and white check pattern creates dynamic visual interest across the blazer's surface, the model's confident pose showcases how the structured shoulders create a powerful silhouette while the tailored waist provides a flattering fit, professional lighting accentuating the premium wool blend texture and the quality of the flap pocket construction">
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Description Section -->
+        <section class="description-section">
+            <div class="description-grid">
+                <div class="description-column">
+                    <h3>Craftsmanship & Materials</h3>
+                    <p>
+                        The Chic Transitions Blazer represents the pinnacle of modern tailoring, combining traditional craftsmanship with contemporary design sensibilities. Each piece is meticulously constructed using premium materials sourced from the finest suppliers.
+                    </p>
+                    <ul>
+                        <li><strong>Premium Wool Blend:</strong> 70% wool, 30% polyester blend offers superior warmth, breathability, and durability while maintaining a luxurious hand feel</li>
+                        <li><strong>Satin Lining:</strong> Full satin lining ensures smooth layering over shirts and blouses, providing comfort and ease of movement throughout the day</li>
+                        <li><strong>Structured Shoulders:</strong> Lightly padded shoulders create a polished, professional silhouette that flatters all body types</li>
+                        <li><strong>Single-Button Closure:</strong> Classic single-button front closure with reinforced buttonhole for secure, elegant fastening</li>
+                        <li><strong>Flap Pockets:</strong> Two front flap pockets with precise stitching provide both functionality and refined aesthetic detail</li>
+                    </ul>
+                </div>
+                <div class="description-column">
+                    <h3>Fit, Care & Styling</h3>
+                    <p>
+                        <strong>Fit:</strong> This blazer features a modern slim fit that follows the natural contours of the body without being restrictive. The tailored waist and structured shoulders create a flattering silhouette suitable for both professional and casual settings.
+                    </p>
+                    <p>
+                        <strong>Care Instructions:</strong>
+                    </p>
+                    <ul>
+                        <li>Dry clean only to maintain fabric integrity and structure</li>
+                        <li>Store on padded hangers to preserve shoulder shape</li>
+                        <li>Steam lightly to remove wrinkles; avoid direct iron contact</li>
+                        <li>Keep in breathable garment bag when not in use</li>
+                    </ul>
+                    <p>
+                        <strong>Styling Tips:</strong>
+                    </p>
+                    <ul>
+                        <li>Pair with tailored trousers and a crisp white shirt for classic office wear</li>
+                        <li>Layer over a silk camisole and dark jeans for sophisticated evening looks</li>
+                        <li>Combine with a midi dress for a polished, fashion-forward ensemble</li>
+                        <li>Add statement jewelry to elevate the blazer for special occasions</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section class="chart-section">
+            <h2 class="chart-title">Product Quality Assessment</h2>
+            <div class="chart-container">
+                <div id="qualityChart"></div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews-section">
+            <h2 class="reviews-title">What Our Customers Say</h2>
+            <div class="review-card">
+                <p class="review-quote">
+                    "Absolutely love this blazer! The fit is impeccably perfect, truly tailored."
+                </p>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-author">Sarah M.</div>
+                <div class="review-date">Verified Purchase • December 15, 2024</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="store-name">OCEAN BLUE STORE</div>
+            <div>&copy; 2024 Ocean Blue Store. All rights reserved.</div>
+            <ul class="footer-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- ECharts Library -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    
+    <!-- Initialize Chart -->
+    <script>
+        // Initialize ECharts
+        var chartDom = document.getElementById('qualityChart');
+        var myChart = echarts.init(chartDom);
+        
+        // Chart configuration
+        var option = {
+            title: {
+                text: 'Quality Metrics',
+                left: 'center',
+                textStyle: {
+                    fontFamily: 'Roboto Slab',
+                    fontSize: 16,
+                    color: '#1e3a5f'
+                }
+            },
+            tooltip: {},
+            radar: {
+                indicator: [
+                    { name: 'Material Quality', max: 100 },
+                    { name: 'Stitching', max: 100 },
+                    { name: 'Fit', max: 100 },
+                    { name: 'Durability', max: 100 },
+                    { name: 'Design', max: 100 },
+                    { name: 'Comfort', max: 100 }
+                ],
+                shape: 'polygon',
+                splitNumber: 5,
+                axisName: {
+                    color: '#1e3a5f',
+                    fontFamily: 'Noto Sans',
+                    fontSize: 12
+                },
+                splitLine: {
+                    lineStyle: {
+                        color: ['#e0e0e0']
+                    }
+                },
+                splitArea: {
+                    areaStyle: {
+                        color: ['#f8f9fa', '#ffffff']
+                    }
+                },
+                axisLine: {
+                    lineStyle: {
+                        color: '#1e3a5f'
+                    }
+                }
+            },
+            series: [{
+                name: 'Quality Assessment',
+                type: 'radar',
+                data: [
+                    {
+                        value: [95, 92, 94, 90, 96, 93],
+                        name: 'The Chic Transitions Blazer',
+                        areaStyle: {
+                            color: 'rgba(30, 58, 95, 0.3)'
+                        },
+                        lineStyle: {
+                            color: '#1e3a5f',
+                            width: 2
+                        },
+                        itemStyle: {
+                            color: '#1e3a5f'
+                        }
+                    }
+                ]
+            }]
+        };
+        
+        // Render chart
+        myChart.setOption(option);
+        
+        // Responsive chart
+        window.addEventListener('resize', function() {
+            myChart.resize();
+        });
+
+        // Color and size selector functionality
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        document.querySelectorAll('.size-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.size-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+    </script>
+</body>
+</html>

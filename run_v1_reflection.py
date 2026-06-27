@@ -90,15 +90,77 @@ def call_qwen(prompt, system_prompt=None, max_tokens=4096, timeout=120):
 # ============================================================
 
 def generate_screenshot(html_path, screenshot_path, force=True):
-    """用 Playwright 从 HTML 生成截图。"""
+    """用 Playwright 从 HTML 生成截图（支持 iframe/内联 ECharts + CDN 渲染）。
+
+    修复要点：
+    1. 拦截 Google Fonts 请求避免超时
+    2. 用 domcontentloaded + 手动等待 ECharts CDN 加载
+    3. 同时处理 iframe 内和内联 ECharts 实例
+    4. 滚动页面触发 ECharts 懒渲染
+    5. 强制 chart div 宽度（修复 iframe 0 宽度问题）
+    6. 用高 viewport 截图（避免 full_page resize 清空 canvas）
+    """
     if not force and os.path.exists(screenshot_path):
         return True
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width": 1280, "height": 900})
-            page.goto(f"file://{os.path.abspath(html_path)}", wait_until="load", timeout=30000)
+
+            # 0. 拦截 Google Fonts 请求（防止截图超时）
+            def _block_fonts(route):
+                url = route.request.url
+                if 'fonts.googleapis.com' in url or 'fonts.gstatic.com' in url:
+                    route.abort()
+                else:
+                    route.continue_()
+            page.route("**/*", _block_fonts)
+
+            page.goto(f"file://{os.path.abspath(html_path)}", wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_timeout(5000)  # 等待 ECharts CDN 加载
+
+            # 1. 检测 ECharts 类型（iframe 或内联）
+            chart_iframes = [f for f in page.frames if f != page.main_frame]
+            has_inline = page.evaluate("typeof echarts !== 'undefined'")
+
+            # 2. 滚动整个页面触发 ECharts 懒渲染
+            try:
+                page_height = page.evaluate("document.body.scrollHeight")
+                for y in range(0, page_height + 800, 800):
+                    page.evaluate(f"window.scrollTo(0, {y})")
+                    page.wait_for_timeout(300)
+                page.evaluate("window.scrollTo(0, 0)")
+            except Exception:
+                pass
+            page.wait_for_timeout(500)
+
+            # 3. 等待 iframe ECharts 加载并 resize 所有实例
+            _resize_js = """
+                () => {
+                    if (typeof echarts === 'undefined') return;
+                    document.querySelectorAll('div, canvas').forEach(el => {
+                        const inst = echarts.getInstanceByDom(el);
+                        if (inst) {
+                            // 强制设置宽度（修复 iframe 0 宽度问题）
+                            if (el.offsetWidth === 0) {
+                                el.style.width = '1200px';
+                            }
+                            inst.resize();
+                        }
+                    });
+                }
+            """
+            for iframe in chart_iframes:
+                try:
+                    iframe.wait_for_function("typeof echarts !== 'undefined'", timeout=15000)
+                    iframe.evaluate(_resize_js)
+                except Exception:
+                    pass
+            if has_inline:
+                page.evaluate(_resize_js)
             page.wait_for_timeout(2000)
+
+            # 4. 强制显示隐藏元素
             page.evaluate("""
                 () => {
                     document.querySelectorAll('*').forEach(el => {
@@ -117,7 +179,28 @@ def generate_screenshot(html_path, screenshot_path, force=True):
                 }
             """)
             page.wait_for_timeout(1000)
-            page.screenshot(path=screenshot_path, full_page=True)
+
+            # 5. 设置高 viewport 覆盖整个页面（避免 full_page resize 清空 canvas）
+            try:
+                page_height = page.evaluate("document.body.scrollHeight")
+            except Exception:
+                page_height = 3000
+            new_height = min(page_height + 100, 16384)
+            page.set_viewport_size({"width": 1280, "height": new_height})
+            page.wait_for_timeout(2000)
+
+            # 6. viewport 变化后再次 resize 所有 ECharts
+            for iframe in [f for f in page.frames if f != page.main_frame]:
+                try:
+                    iframe.evaluate(_resize_js)
+                except Exception:
+                    pass
+            if has_inline:
+                page.evaluate(_resize_js)
+            page.wait_for_timeout(2000)
+
+            # 7. 截取 viewport（此时 viewport 已覆盖整个页面）
+            page.screenshot(path=screenshot_path, full_page=False)
             browser.close()
         return True
     except Exception as e:

@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for 'Audio Ascent' brand showcasing a premium braided audio cable. The page uses a red and white color palette. Headings use sans-serif font, body text uses 'sans' font family.\n\nHEADER: Flexbox layout with 'Audio Ascent' brand logo/name on the left and navigation links (Home, Audio Devices, Accessories, Cables) on the right. Background white with red accent border bottom.\n\nMAIN PRODUCT SECTION: Two-column layout. Left column contains the main product image (path: source_images/17.jpg, width: 100%, max-width: 600px, height: auto). Right column contains: product title 'Audio Ascent Premium Braided Audio Cable', price '$49.99', detailed product description, feature list including 'Universal Compatibility: Seamlessly connects with a wide range of devices', color/size selectors, and a red 'Buy Now' button.\n\nPRODUCT GALLERY SECTION: Four additional product showcase images in a grid (2x2), each showing the cable from different angles on the same dark gray brushed metal desktop with black wireless charging pad to the left:\n- Image 1: Close-up of 3.5mm gold-plated connector (path: assets/cable_connector_closeup.png, width: 100%, height: 300px)\n- Image 2: Top-down view of coiled cable (path: assets/cable_topdown.png, width: 100%, height: 300px)\n- Image 3: Side angle showing braided texture (path: assets/cable_side_angle.png, width: 100%, height: 300px)\n- Image 4: USB-C connector detail (path: assets/cable_usbc_detail.png, width: 100%, height: 300px)\n\nFEATURES SECTION: Three feature cards with icons describing build quality, compatibility, and durability.\n\nCHART SECTION: ECharts horizontal bar chart titled 'Device Compatibility Scores' (path: assets/chart_compatibility.html, width: 100%, height: 360px) showing connection quality ratings for six device types.\n\nREVIEW SECTION: Customer review with quoted text 'This is truly an exceptional product that perfectly complements any setup.' with star rating and reviewer name.\n\nFOOTER: Simple footer with brand name and copyright.\n\nEvery img tag must have an exceptionally detailed alt attribute describing the product appearance, texture, color, angle, and surrounding elements including the dark gray brushed metal desktop and black wireless charging pad."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/cable_connector_closeup.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern minimal, red and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark metallic with gold accent",
+                "composition": "close-up detail shot, centered connector",
+                "lighting": "studio lighting with soft shadows"
+            },
+            "prompt": "A close-up product photograph of a premium braided audio cable's 3.5mm gold-plated connector end, resting on a sleek dark gray brushed metal desktop surface. To the left of the cable, a single out-of-focus minimalist black wireless charging pad is visible. The braided cable texture is clearly visible with its woven metallic-gray pattern. The gold-plated 3.5mm jack connector gleams under studio lighting. Shot from a low angle focusing on the connector detail. Professional product photography style with shallow depth of field.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/cable_topdown.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern minimal, red and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark metallic monochrome",
+                "composition": "top-down flat lay, cable coiled in center",
+                "lighting": "even studio lighting from above"
+            },
+            "prompt": "A top-down flat lay product photograph of a premium braided audio cable coiled in a neat circular arrangement on a sleek dark gray brushed metal desktop surface. To the left of the coiled cable, a single out-of-focus minimalist black wireless charging pad is visible. The cable shows its braided metallic-gray texture with both 3.5mm and USB-C connector ends visible. Even overhead studio lighting creates minimal shadows. Professional product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/cable_side_angle.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern minimal, red and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark metallic with subtle highlights",
+                "composition": "three-quarter angle, cable draped naturally",
+                "lighting": "directional studio lighting creating texture highlights"
+            },
+            "prompt": "A three-quarter angle product photograph of a premium braided audio cable draped naturally across a sleek dark gray brushed metal desktop surface. The braided texture of the cable is prominently highlighted by directional studio lighting, showing the woven metallic-gray pattern in detail. To the left of the cable, a single out-of-focus minimalist black wireless charging pad is visible. Both connector ends (3.5mm jack and USB-C) are visible at the cable ends. Professional product photography with dramatic lighting emphasizing texture.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/cable_usbc_detail.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern minimal, red and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark metallic with silver accents",
+                "composition": "close-up detail shot, USB-C connectors centered",
+                "lighting": "studio lighting with reflective highlights"
+            },
+            "prompt": "A close-up product photograph of a premium braided audio cable's USB-C connector ends, resting on a sleek dark gray brushed metal desktop surface. Two USB-C connectors are shown side by side with their metallic silver housing and black cable entry points. The braided cable texture extends from the connectors. To the left, a single out-of-focus minimalist black wireless charging pad is visible. Studio lighting creates subtle reflective highlights on the metallic connector surfaces. Professional product photography with shallow depth of field.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_compatibility.html",
+            "context": {
+                "section": "chart section",
+                "role": "analytical, showing device compatibility ratings",
+                "page_style": "modern minimal, red and white palette"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean, presentation-oriented",
+                "chart_type": "horizontal bar chart",
+                "color_palette": "red and white gradient bars, dark text",
+                "visual_emphasis": "bar lengths showing relative compatibility scores, value labels on each bar"
+            },
+            "prompt": "Create an ECharts horizontal bar chart titled 'Device Compatibility Scores'. The chart displays connection quality ratings for six device types as horizontal bars. Data: Smartphones (9.5), Tablets (9.0), Laptops (8.8), Smart TVs (8.2), Gaming Consoles (7.5), Speakers (9.2). Bars should use a red to white gradient fill. Each bar must have its numerical value label displayed at the end. X-axis shows scores from 0 to 10. Y-axis lists the six device types. Chart container must be exactly 100% width and 360px height. Use clean sans-serif typography. Background should be white or transparent. Grid lines should be subtle gray.",
+            "source_data": "| Device Type | Score |\n|---|---|\n| Smartphones | 9.5 |\n| Tablets | 9.0 |\n| Laptops | 8.8 |\n| Smart TVs | 8.2 |\n| Gaming Consoles | 7.5 |\n| Speakers | 9.2 |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/17.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For each image, the product is consistently presented on the exact same surface of a sleek, dark gray brushed metal desktop, accompanied by a single, identical, out-of-focus, minimalist black wireless charging pad positioned to the left. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of red and white, with headings in a sans-serif font and body text in the font family sans. The header region prominently features the brand name 'Audio Ascent' along with navigation links such as Home, Audio Devices, Accessories, and Cables. The header contains a flexbox layout with the brand logo on the left and navigation links on the right. One of the product features listed is 'Universal Compatibility: Seamlessly connects with a wide range of devices. The main product showcase section uses a two-column layout with the product image on one side and product details on the other. The customer review section contains the quoted text 'This is truly an exceptional product that perfectly complements any setup.' The main product section features a button with the text \"Buy Now\". The page includes an ECharts horizontal bar chart titled \"Device Compatibility Scores\" showing connection quality ratings for six device types: Smartphones (9.5), Tablets (9.0), Laptops (8.8), Smart TVs (8.2), Gaming Consoles (7.5), and Speakers (9.2), with bars colored in red and white gradient, value labels on each bar, and the chart container set to exactly 100% width and 360px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Performance Metrics</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  #chart {
+    width: 100%;
+    height: 380px;
+  }
+</style>
+</head>
+<body>
+<div id="chart"></div>
+<script>
+  (function () {
+    var chart = echarts.init(document.getElementById('chart'), null, { renderer: 'canvas' });
+
+    var data = [
+      { name: 'Model A', value: [8.5, 7.2] },
+      { name: 'Model B', value: [7.8, 8.6] },
+      { name: 'Model C', value: [9.2, 6.8] },
+      { name: 'Model D', value: [8.0, 9.0] },
+      { name: 'Model E', value: [9.5, 8.2] }
+    ];
+
+    // Linear regression for trend line
+    var n = data.length;
+    var sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;
+    data.forEach(function (d) {
+      sumX += d.value[0];
+      sumY += d.value[1];
+      sumXY += d.value[0] * d.value[1];
+      sumX2 += d.value[0] * d.value[0];
+    });
+    var slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+    var intercept = (sumY - slope * sumX) / n;
+    var xMin = 7.2, xMax = 10.0;
+    var trendLine = [
+      [xMin, slope * xMin + intercept],
+      [xMax, slope * xMax + intercept]
+    ];
+
+    var option = {
+      backgroundColor: 'transparent',
+      title: {
+        text: 'Performance Metrics',
+        left: 'center',
+        top: 12,
+        textStyle: {
+          color: '#A0522D',
+          fontSize: 18,
+          fontWeight: 600,
+          fontFamily: 'Arial, Helvetica, sans-serif'
+        }
+      },
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: 'rgba(255,255,255,0.95)',
+        borderColor: '#A0522D',
+        borderWidth: 1,
+        textStyle: { color: '#333' },
+        formatter: function (p) {
+          if (p.seriesIndex === 1) return 'Trend Line';
+          return p.data.name + '<br/>Power: ' + p.data.value[0] + '<br/>Control: ' + p.data.value[1];
+        }
+      },
+      legend: {
+        data: ['Bat Models', 'Trend Line'],
+        top: 40,
+        textStyle: { color: '#555' },
+        itemStyle: { borderWidth: 0 }
+      },
+      grid: {
+        left: 60,
+        right: 30,
+        top: 80,
+        bottom: 55
+      },
+      xAxis: {
+        type: 'value',
+        name: 'Power',
+        nameLocation: 'middle',
+        nameGap: 30,
+        nameTextStyle: { color: '#A0522D', fontSize: 13, fontWeight: 600 },
+        min: 7,
+        max: 10,
+        splitNumber: 6,
+        axisLine: { lineStyle: { color: '#A0522D' } },
+        axisTick: { lineStyle: { color: '#A0522D' } },
+        axisLabel: { color: '#555' },
+        splitLine: { lineStyle: { color: 'rgba(160,82,45,0.12)', type: 'dashed' } }
+      },
+      yAxis: {
+        type: 'value',
+        name: 'Control',
+        nameLocation: 'middle',
+        nameGap: 40,
+        nameTextStyle: { color: '#A0522D', fontSize: 13, fontWeight: 600 },
+        min: 6,
+        max: 10,
+        splitNumber: 4,
+        axisLine: { lineStyle: { color: '#A0522D' } },
+        axisTick: { lineStyle: { color: '#A0522D' } },
+        axisLabel: { color: '#555' },
+        splitLine: { lineStyle: { color: 'rgba(160,82,45,0.12)', type: 'dashed' } }
+      },
+      series: [
+        {
+          name: 'Bat Models',
+          type: 'scatter',
+          symbolSize: 16,
+          data: data,
+          itemStyle: {
+            color: '#A0522D',
+            borderColor: '#fff',
+            borderWidth: 2,
+            shadowBlur: 6,
+            shadowColor: 'rgba(160,82,45,0.35)'
+          },
+          emphasis: {
+            itemStyle: {
+              shadowBlur: 12,
+              shadowColor: 'rgba(160,82,45,0.6)'
+            }
+          },
+          label: {
+            show: true,
+            position: 'top',
+            formatter: function (p) { return p.data.name; },
+            color: '#A0522D',
+            fontSize: 11,
+            fontWeight: 600
+          }
+        },
+        {
+          name: 'Trend Line',
+          type: 'line',
+          showSymbol: false,
+          smooth: false,
+          data: trendLine,
+          lineStyle: {
+            color: '#F5F5DC',
+            width: 3,
+            type: 'solid',
+            shadowBlur: 4,
+            shadowColor: 'rgba(160,82,45,0.25)'
+          },
+          itemStyle: { color: '#F5F5DC' }
+        }
+      ]
+    };
+
+    chart.setOption(option);
+    window.addEventListener('resize', function () { chart.resize(); });
+  })();
+</script>
+</body>
+</html>

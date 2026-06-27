@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Price Breakdown</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #chart {
+      width: 380px;
+      height: 320px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    var chart = echarts.init(document.getElementById('chart'));
+
+    var option = {
+      backgroundColor: 'transparent',
+      title: {
+        text: 'Price Breakdown',
+        left: 'center',
+        top: 4,
+        textStyle: {
+          fontSize: 15,
+          fontWeight: '600',
+          color: '#4A4A4A',
+          fontFamily: 'Arial, Helvetica, sans-serif'
+        }
+      },
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: 'rgba(255,255,255,0.96)',
+        borderColor: '#E8A0BF',
+        borderWidth: 1,
+        textStyle: {
+          color: '#4A4A4A',
+          fontSize: 13
+        },
+        formatter: function(params) {
+          return '<b>' + params.name.split(' $')[0] + '</b><br/>' + params.name.split('$')[1] + '<br/>' + params.value + '%';
+        }
+      },
+      legend: {
+        bottom: 2,
+        left: 'center',
+        itemWidth: 12,
+        itemHeight: 12,
+        itemGap: 14,
+        icon: 'circle',
+        textStyle: {
+          fontSize: 11,
+          color: '#5A5A5A',
+          fontFamily: 'Arial, Helvetica, sans-serif'
+        },
+        data: [
+          { name: 'Original $89.99 (55%)' },
+          { name: 'Discount $29.70 (18%)' },
+          { name: 'Final $59.99 (27%)' }
+        ]
+      },
+      graphic: [
+        {
+          type: 'text',
+          left: 'center',
+          top: '36%',
+          z: 100,
+          style: {
+            text: '33%',
+            fontSize: 28,
+            fontWeight: 'bold',
+            fill: '#9B7EBD',
+            textAlign: 'center',
+            fontFamily: 'Arial, Helvetica, sans-serif',
+            textShadowColor: 'rgba(155, 126, 189, 0.15)',
+            textShadowBlur: 4
+          }
+        },
+        {
+          type: 'text',
+          left: 'center',
+          top: '48%',
+          z: 100,
+          style: {
+            text: 'OFF',
+            fontSize: 16,
+            fontWeight: 'bold',
+            fill: '#E8A0BF',
+            textAlign: 'center',
+            fontFamily: 'Arial, Helvetica, sans-serif',
+            letterSpacing: 2
+          }
+        }
+      ],
+      series: [
+        {
+          name: 'Price Breakdown',
+          type: 'pie',
+          radius: ['52%', '76%'],
+          center: ['50%', '46%'],
+          avoidLabelOverlap: false,
+          padAngle: 2,
+          itemStyle: {
+            borderRadius: 8,
+            borderColor: 'transparent',
+            borderWidth: 2
+          },
+          label: {
+            show: false
+          },
+          emphasis: {
+            scale: true,
+            scaleSize: 6,
+            itemStyle: {
+              shadowBlur: 12,
+              shadowColor: 'rgba(0,0,0,0.15)'
+            }
+          },
+          animationType: 'expansion',
+          animationDuration: 1200,
+          animationEasing: 'cubicOut',
+          data: [
+            {
+              value: 55,
+              name: 'Original $89.99 (55%)',
+              itemStyle: {
+                color: {
+                  type: 'linear',
+                  x: 0, y: 0, x2: 1, y2: 1,
+                  colorStops: [
+                    { offset: 0, color: '#7A7A7A' },
+                    { offset: 1, color: '#5C5C5C' }
+                  ]
+                }
+              }
+            },
+            {
+              value: 18,
+              name: 'Discount $29.70 (18%)',
+              itemStyle: {
+                color: {
+                  type: 'linear',
+                  x: 0, y: 0, x2: 1, y2: 1,
+                  colorStops: [
+                    { offset: 0, color: '#B08FD4' },
+                    { offset: 1, color: '#8A6BAE' }
+                  ]
+                }
+              }
+            },
+            {
+              value: 27,
+              name: 'Final $59.99 (27%)',
+              itemStyle: {
+                color: {
+                  type: 'linear',
+                  x: 0, y: 0, x2: 1, y2: 1,
+                  colorStops: [
+                    { offset: 0, color: '#F2B8D2' },
+                    { offset: 1, color: '#D98BAB' }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', function() {
+      chart.resize();
+    });
+  </script>
+</body>
+</html>

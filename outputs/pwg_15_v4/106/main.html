@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redwood Console Table - ArtistryCrafts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #4a4a4a;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #3a3a3a;
+            padding: 1rem 2rem;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #d4a017;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: #d4d4d4;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #e8b84b;
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: #3a3a3a;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #d4a017;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            color: #d4d4d4;
+            font-style: italic;
+        }
+        
+        /* Main Product Area */
+        .product-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .product-gallery {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .thumbnail-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        
+        .thumbnail {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .thumbnail:hover {
+            transform: scale(1.05);
+        }
+        
+        .product-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 2.5rem;
+            color: #4a4a4a;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            color: #d4a017;
+            font-weight: 700;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .stars {
+            color: #e8b84b;
+            font-size: 1.2rem;
+        }
+        
+        .color-selector, .size-selector, .quantity-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .color-swatches {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .swatch {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #d4d4d4;
+        }
+        
+        .swatch.amber { background: #d4a017; }
+        .swatch.light-amber { background: #e8b84b; }
+        .swatch.gray { background: #8a8a8a; }
+        
+        select, input[type="number"] {
+            padding: 0.75rem;
+            border: 1px solid #d4d4d4;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+        }
+        
+        .btn-primary {
+            background: #d4a017;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #b8860b;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #4a4a4a;
+            border: 2px solid #6b6b6b;
+        }
+        
+        .btn-secondary:hover {
+            background: #6b6b6b;
+            color: white;
+        }
+        
+        /* Extended Description */
+        .extended-description {
+            background: #f5f5f5;
+            padding: 4rem 2rem;
+        }
+        
+        .description-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .description-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .description-card h3 {
+            color: #d4a017;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .description-card p {
+            color: #6b6b6b;
+            line-height: 1.8;
+        }
+        
+        .detail-image {
+            width: 300px;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 4rem 2rem;
+            background: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: #d4a017;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-item h4 {
+            color: #4a4a4a;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Reviews Section */
+        .reviews {
+            padding: 4rem 2rem;
+            background: #f5f5f5;
+        }
+        
+        .reviews-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .review {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .reviewer-name {
+            font-weight: 700;
+            color: #4a4a4a;
+        }
+        
+        .review-stars {
+            color: #e8b84b;
+        }
+        
+        /* Funnel Chart Section */
+        .funnel-section {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: white;
+        }
+        
+        .funnel-section h2 {
+            color: #4a4a4a;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+        
+        .chart-container {
+            display: inline-block;
+            width: 360px;
+            height: 300px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #3a3a3a;
+            color: #d4d4d4;
+            padding: 3rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .footer-section h4 {
+            color: #e8b84b;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section a {
+            color: #d4d4d4;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a:hover {
+            color: #e8b84b;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #6b6b6b;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .product-area {
+                grid-template-columns: 1fr;
+            }
+            
+            .description-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .thumbnail-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .thumbnail {
+                width: 100%;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">ArtistryCrafts</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#shop">Shop All</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#about">About Us</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <h1>Redwood Console Table</h1>
+        <p>Exquisite Hand-Carved Furniture</p>
+    </section>
+    
+    <section class="product-area">
+        <div class="product-gallery">
+            <img src="source_images/106.jpg" alt="Two intricately carved dark reddish-brown spherical wooden objects featuring elaborate floral lotus patterns with deep relief carving, displayed on a dark slate surface against a neutral gray background, showcasing masterful craftsmanship and rich mahogany finish with detailed petal formations and organic textures" class="main-image">
+            <div class="thumbnail-row">
+                <img src="assets/rotation_0deg.png" alt="Front view of hand-carved reddish-brown wooden sphere with intricate lotus floral pattern, showing symmetrical petal formations in deep relief carving against dark background, rich mahogany finish with detailed organic textures and masterful craftsmanship visible in every carved detail" width="200" height="200" class="thumbnail">
+                <img src="assets/rotation_60deg.png" alt="60-degree rotated view of artisan-crafted dark reddish-brown wooden sphere displaying elaborate floral lotus motifs with pronounced relief carving, revealing the depth and dimension of each petal formation against dark slate surface, showcasing premium mahogany wood grain and expert hand-carving techniques" width="200" height="200" class="thumbnail">
+                <img src="assets/rotation_120deg.png" alt="120-degree angle view of exquisitely carved mahogany wooden sphere featuring intricate lotus flower design with deep relief details, showing the three-dimensional quality of carved petals and organic patterns against neutral gray background, highlighting the rich reddish-brown wood tone and masterful artisan craftsmanship" width="200" height="200" class="thumbnail">
+                <img src="assets/rotation_180deg.png" alt="Back view of hand-carved dark reddish-brown wooden sphere with elaborate floral lotus pattern in deep relief, displaying the reverse side of the intricate petal formations and organic textures against dark slate surface, showcasing the consistent quality of mahogany finish and expert carving work from all angles" width="200" height="200" class="thumbnail">
+            </div>
+        </div>
+        
+        <div class="product-details">
+            <h2 class="product-title">Redwood Console Table</h2>
+            <div class="rating">
+                <span class="stars">★★★★★</span>
+                <span>4.8/5 (127 reviews)</span>
+            </div>
+            <div class="price">$59.99</div>
+            
+            <div class="color-selector">
+                <label><strong>Color:</strong></label>
+                <div class="color-swatches">
+                    <div class="swatch amber"></div>
+                    <div class="swatch light-amber"></div>
+                    <div class="swatch gray"></div>
+                </div>
+            </div>
+            
+            <div class="size-selector">
+                <label for="size"><strong>Size:</strong></label>
+                <select id="size">
+                    <option>Small - 36" W</option>
+                    <option>Medium - 48" W</option>
+                    <option>Large - 60" W</option>
+                </select>
+            </div>
+            
+            <div class="quantity-selector">
+                <label for="quantity"><strong>Quantity:</strong></label>
+                <input type="number" id="quantity" value="1" min="1">
+            </div>
+            
+            <div class="buttons">
+                <button class="btn btn-primary">Add to Cart</button>
+                <button class="btn btn-secondary">Buy Now</button>
+            </div>
+        </div>
+    </section>
+    
+    <section class="extended-description">
+        <div class="description-grid">
+            <div class="description-card">
+                <h3>Craftsmanship Details</h3>
+                <p>Each piece is meticulously hand-carved by master artisans using traditional techniques passed down through generations. The intricate floral motifs feature deep relief carving that creates stunning shadows and dimension, while the rich mahogany finish enhances the natural beauty of the premium hardwood. Every curve and petal is carefully shaped to achieve perfect symmetry and organic flow.</p>
+                <div class="detail-image" style="background-image: url('assets/rotation_60deg.png');"></div>
+            </div>
+            
+            <div class="description-card">
+                <h3>Ample Storage Solutions</h3>
+                <p>Beyond its artistic beauty, this console table offers practical functionality with thoughtful storage design. The spacious surface provides ample room for decorative items, while the lower shelf offers additional storage space for books, baskets, or display pieces. The sturdy construction ensures stability and durability for everyday use, making it both a statement piece and a practical addition to your home.</p>
+                <div class="detail-image" style="background-image: url('assets/rotation_120deg.png');"></div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🎨</div>
+                <h4>Handcrafted</h4>
+                <p>Made by skilled artisans</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🌳</div>
+                <h4>Premium Wood</h4>
+                <p>High-quality mahogany</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">✨</div>
+                <h4>Unique Design</h4>
+                <p>One-of-a-kind pieces</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🚚</div>
+                <h4>Free Shipping</h4>
+                <p>Fast delivery included</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="reviews">
+        <div class="reviews-container">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #4a4a4a;">Customer Reviews</h2>
+            
+            <div class="review">
+                <div class="review-header">
+                    <span class="reviewer-name">Sarah M.</span>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <p>Absolutely stunning piece! The craftsmanship is incredible and the wood grain is beautiful. It's the centerpiece of our living room and everyone who visits comments on it.</p>
+            </div>
+            
+            <div class="review">
+                <div class="review-header">
+                    <span class="reviewer-name">Michael T.</span>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <p>Exceeded my expectations. The detail in the carving is remarkable and the finish is flawless. Great value for the quality you're getting.</p>
+            </div>
+            
+            <div class="review">
+                <div class="review-header">
+                    <span class="reviewer-name">Jennifer L.</span>
+                    <span class="review-stars">★★★★☆</span>
+                </div>
+                <p>Beautiful table with excellent craftsmanship. Took off one star because delivery took longer than expected, but the product itself is perfect.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="funnel-section">
+        <h2>Customer Purchase Journey</h2>
+        <div class="chart-container">
+            <iframe src="assets/chart_funnel.html" width="360" height="300" frameborder="0"></iframe>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Policies</h4>
+                <ul>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="#returns">Return Policy</a></li>
+                    <li><a href="#shipping">Shipping Info</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="#facebook">📘</a>
+                    <a href="#instagram">📷</a>
+                    <a href="#twitter">🐦</a>
+                    <a href="#pinterest">📌</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@artistrycrafts.com</p>
+                <p>Phone: (555) 123-4567</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2024 ArtistryCrafts. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

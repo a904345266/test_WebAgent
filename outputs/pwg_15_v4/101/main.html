@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serenity Chic Black Midi Dress | Boutique</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Sans Pro', sans-serif;
+    color: #6B6B6B;
+    background: #fafafa;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: #333; }
+  a { text-decoration: none; color: inherit; }
+
+  /* Header */
+  header {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 24px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700; color: #9B7EBD;
+    letter-spacing: 1px;
+  }
+  nav ul { display: flex; gap: 28px; list-style: none; }
+  nav a { font-weight: 600; transition: color .2s; }
+  nav a:hover { color: #E8A0BF; }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .search-bar {
+    display: flex; align-items: center;
+    border: 1px solid #ddd; border-radius: 20px;
+    padding: 6px 14px; background: #f7f7f7;
+  }
+  .search-bar input {
+    border: none; background: transparent; outline: none;
+    font-family: inherit; width: 160px;
+  }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #f3eef7; color: #9B7EBD; cursor: pointer;
+    transition: background .2s;
+  }
+  .icon-btn:hover { background: #E8A0BF; color: #fff; }
+
+  /* Product Section */
+  .product-section {
+    max-width: 1200px; margin: 40px auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 50px;
+    padding: 0 24px;
+  }
+  .product-image {
+    background: #fff; border-radius: 12px;
+    padding: 20px; text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+  }
+  .product-image img {
+    width: 500px; height: 600px; object-fit: cover;
+    border-radius: 8px;
+  }
+  .product-details h1 {
+    font-size: 34px; margin-bottom: 14px;
+  }
+  .price-row { display: flex; align-items: baseline; gap: 12px; margin: 12px 0; }
+  .price { font-size: 30px; font-weight: 700; color: #9B7EBD; }
+  .original-price { text-decoration: line-through; color: #aaa; font-size: 18px; }
+  .promo { color: #E8A0BF; font-weight: 600; margin-bottom: 14px; }
+  .stock { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .stock-dot {
+    width: 10px; height: 10px; border-radius: 50%; background: #4CAF50;
+  }
+  .reviews { margin-bottom: 20px; color: #f5b74a; font-size: 18px; }
+  .reviews span { color: #6B6B6B; font-size: 14px; margin-left: 8px; }
+
+  .option-group { margin: 18px 0; }
+  .option-group label { display: block; font-weight: 600; margin-bottom: 8px; color: #444; }
+  .swatches { display: flex; gap: 12px; }
+  .swatch {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 2px solid #ddd; cursor: pointer;
+    transition: transform .2s;
+  }
+  .swatch:hover { transform: scale(1.1); }
+  .swatch.black { background: #1a1a1a; }
+  .swatch.white { background: #fff; }
+  .swatch.navy { background: #1a2a55; }
+
+  .sizes { display: flex; gap: 10px; flex-wrap: wrap; }
+  .size-btn {
+    padding: 8px 16px; border: 1px solid #ccc;
+    background: #fff; border-radius: 6px; cursor: pointer;
+    font-family: inherit; font-weight: 600;
+    transition: all .2s;
+  }
+  .size-btn:hover, .size-btn.active {
+    background: #9B7EBD; color: #fff; border-color: #9B7EBD;
+  }
+
+  .quantity { display: flex; align-items: center; gap: 10px; }
+  .qty-btn {
+    width: 34px; height: 34px; border: 1px solid #ccc;
+    background: #fff; border-radius: 6px; cursor: pointer;
+    font-size: 18px; font-weight: 600;
+  }
+  .qty-display {
+    width: 50px; text-align: center; font-weight: 600;
+    border: 1px solid #ccc; padding: 6px; border-radius: 6px;
+  }
+
+  .cta-buttons { display: flex; gap: 14px; margin-top: 24px; }
+  .btn {
+    flex: 1; padding: 14px; border: none; border-radius: 8px;
+    color: #fff; font-family: inherit; font-weight: 600;
+    font-size: 16px; cursor: pointer; letter-spacing: .5px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.15); }
+  .btn-purple { background: #9B7EBD; }
+  .btn-pink { background: #E8A0BF; }
+
+  .description { margin-top: 22px; color: #6B6B6B; font-size: 15px; }
+
+  /* Gallery */
+  .section-title {
+    text-align: center; font-size: 32px; margin: 60px 0 30px;
+    color: #333;
+  }
+  .gallery {
+    max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .gallery-card {
+    background: #fff; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transition: transform .3s;
+    text-align: center;
+  }
+  .gallery-card:hover { transform: scale(1.05); }
+  .gallery-card img {
+    width: 300px; height: 350px; object-fit: cover;
+    display: block; margin: 0 auto;
+  }
+  .gallery-card p {
+    padding: 14px; font-weight: 600; color: #444;
+  }
+
+  /* Features */
+  .features {
+    max-width: 1200px; margin: 60px auto; padding: 0 24px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+  }
+  .feature-card {
+    background: #fff; padding: 30px; border-radius: 12px;
+    text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+  .feature-icon {
+    width: 60px; height: 60px; margin: 0 auto 14px;
+    background: #f3eef7; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; color: #9B7EBD;
+  }
+  .feature-card h3 { margin-bottom: 8px; }
+
+  /* Reviews */
+  .reviews-section {
+    max-width: 1200px; margin: 60px auto; padding: 0 24px;
+  }
+  .review-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    margin-top: 30px;
+  }
+  .review-card {
+    background: #fff; padding: 24px; border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+  .review-card .stars { color: #f5b74a; margin-bottom: 8px; }
+  .review-meta {
+    display: flex; justify-content: space-between;
+    font-size: 13px; color: #999; margin-bottom: 10px;
+  }
+  .review-card h4 { font-family: 'Source Sans Pro', sans-serif; color: #333; }
+
+  /* Chart */
+  .chart-section {
+    max-width: 1200px; margin: 60px auto; padding: 0 24px;
+    text-align: center;
+  }
+  #priceChart {
+    width: 380px; height: 320px; margin: 20px auto;
+    background: #fff; border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  /* Footer */
+  footer {
+    background: #2b2233; color: #ddd;
+    margin-top: 60px; padding: 50px 24px 20px;
+  }
+  .footer-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;
+  }
+  footer h4 { color: #E8A0BF; margin-bottom: 14px; font-size: 18px; }
+  footer ul { list-style: none; }
+  footer li { margin-bottom: 8px; font-size: 14px; }
+  footer a:hover { color: #E8A0BF; }
+  .newsletter input {
+    padding: 8px; border: none; border-radius: 4px 0 0 4px;
+    width: 65%; font-family: inherit;
+  }
+  .newsletter button {
+    padding: 8px 14px; border: none; border-radius: 0 4px 4px 0;
+    background: #E8A0BF; color: #fff; cursor: pointer;
+    font-family: inherit; font-weight: 600;
+  }
+  .socials { display: flex; gap: 12px; margin-top: 14px; }
+  .socials a {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: #9B7EBD; display: flex; align-items: center;
+    justify-content: center; color: #fff; font-size: 14px;
+    transition: background .2s;
+  }
+  .socials a:hover { background: #E8A0BF; }
+  .copyright {
+    text-align: center; margin-top: 30px; padding-top: 20px;
+    border-top: 1px solid #444; font-size: 13px; color: #aaa;
+  }
+
+  @media (max-width: 900px) {
+    .product-section, .gallery, .features, .review-grid, .footer-grid {
+      grid-template-columns: 1fr;
+    }
+    .product-image img, .gallery-card img { width: 100%; height: auto; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">Boutique</div>
+    <nav>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Dresses</a></li>
+        <li><a href="#">Tops</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <div class="search-bar">
+        <input type="text" placeholder="Search...">
+        <span>🔍</span>
+      </div>
+      <div class="icon-btn" title="Account">👤</div>
+      <div class="icon-btn" title="Wishlist">♡</div>
+      <div class="icon-btn" title="Cart">🛒</div>
+    </div>
+  </div>
+</header>
+
+<section class="product-section">
+  <div class="product-image">
+    <img src="source_images/101.jpg" alt="Elegant black midi dress displayed on a light beige upholstered sofa with a light-grained wooden frame, accompanied by a large vibrant green tropical plant in a natural wooden planter box to the left, showcasing the dress's sleek silhouette, matte fabric texture, and knee-length hem under soft natural lighting">
+  </div>
+  <div class="product-details">
+    <h1>'Serenity' Chic Black Midi Dress</h1>
+    <div class="price-row">
+      <span class="price">$59.99</span>
+      <span class="original-price">$89.99</span>
+    </div>
+    <div class="promo">Save 33% today!</div>
+    <div class="stock"><span class="stock-dot"></span> In Stock</div>
+    <div class="reviews">★★★★★ <span>4.8 (127 reviews)</span></div>
+
+    <div class="option-group">
+      <label>Color</label>
+      <div class="swatches">
+        <div class="swatch black" title="Black"></div>
+        <div class="swatch white" title="White"></div>
+        <div class="swatch navy" title="Navy"></div>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <label>Size</label>
+      <div class="sizes">
+        <button class="size-btn">XS</button>
+        <button class="size-btn active">S</button>
+        <button class="size-btn">M</button>
+        <button class="size-btn">L</button>
+        <button class="size-btn">XL</button>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <label>Quantity</label>
+      <div class="quantity">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <div class="qty-display" id="qty">1</div>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+
+    <div class="cta-buttons">
+      <button class="btn btn-purple">Add to Cart</button>
+      <button class="btn btn-pink">Buy Now</button>
+    </div>
+
+    <p class="description">
+      Embrace timeless elegance with the 'Serenity' Chic Black Midi Dress. Crafted from a premium blend of soft, breathable fabric, this dress features a flattering A-line silhouette, a modest V-neckline, and a knee-length hem that drapes beautifully. Perfect for office meetings, evening dinners, or weekend brunches — pair it with heels or flats for effortless sophistication.
+    </p>
+  </div>
+</section>
+
+<h2 class="section-title">Gallery</h2>
+<section class="gallery">
+  <div class="gallery-card">
+    <img src="assets/gallery_front.png" alt="Front view of the black midi dress hanging against a light beige upholstered sofa with a light-grained wooden frame, with a large vibrant green tropical plant in a natural wooden planter box to the left, highlighting the V-neckline, button detailing, and flowing A-line silhouette">
+    <p>Front View</p>
+  </div>
+  <div class="gallery-card">
+    <img src="assets/gallery_side.png" alt="Side profile view of the black midi dress resting on a light beige upholstered sofa with a light-grained wooden frame, next to a large vibrant green tropical plant in a natural wooden planter box to the left, showing the tailored waist seam and graceful drape of the fabric">
+    <p>Side View</p>
+  </div>
+  <div class="gallery-card">
+    <img src="assets/gallery_detail.png" alt="Close-up detail shot of the black midi dress fabric texture and stitching on a light beige upholstered sofa with a light-grained wooden frame, with a large vibrant green tropical plant in a natural wooden planter box softly blurred in the background to the left">
+    <p>Fabric Detail</p>
+  </div>
+  <div class="gallery-card">
+    <img src="assets/gallery_back.png" alt="Back view of the black midi dress displayed on a light beige upholstered sofa with a light-grained wooden frame, accompanied by a large vibrant green tropical plant in a natural wooden planter box to the left, revealing the concealed back zipper and smooth rear silhouette">
+    <p>Back View</p>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature-card">
+    <div class="feature-icon">✦</div>
+    <h3>Premium Fabric</h3>
+    <p>Crafted from high-quality, breathable material that feels luxurious against the skin.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">✧</div>
+    <h3>Easy Care</h3>
+    <p>Machine washable and wrinkle-resistant — designed for effortless everyday elegance.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">❋</div>
+    <h3>Perfect Fit</h3>
+    <p>Tailored silhouette with a flattering cut that complements every body type.</p>
+  </div>
+</section>
+
+<section class="reviews-section">
+  <h2 class="section-title">Customer Reviews</h2>
+  <div class="review-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <h4>Emma L.</h4>
+      <div class="review-meta"><span>Verified Buyer</span><span>March 12, 2025</span></div>
+      <p>Absolutely stunning dress! The fabric is so soft and the fit is perfect. I've received so many compliments.</p>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <h4>Sophia R.</h4>
+      <div class="review-meta"><span>Verified Buyer</span><span>March 5, 2025</span></div>
+      <p>True to size and the quality is excellent for the price. The black color is rich and doesn't fade after washing.</p>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <h4>Olivia M.</h4>
+      <div class="review-meta"><span>Verified Buyer</span><span>February 28, 2025</span></div>
+      <p>Beautiful dress, very elegant. Runs slightly long for my height but overall I love it. Will buy in other colors!</p>
+    </div>
+  </div>
+</section>
+
+<section class="chart-section">
+  <h2 class="section-title">Price Breakdown</h2>
+  <div id="priceChart"></div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>About Us</h4>
+      <p style="font-size:14px;">Boutique brings you timeless fashion with modern flair. Curated collections for every occasion.</p>
+      <div class="socials">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">ig</a>
+        <a href="#" title="Twitter">t</a>
+        <a href="#" title="Pinterest">p</a>
+      </div>
+    </div>
+    <div>
+      <h4>Customer Service</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">Sale</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+    <div class="newsletter">
+      <h4>Newsletter</h4>
+      <p style="font-size:14px; margin-bottom:12px;">Subscribe for exclusive offers and updates.</p>
+      <div>
+        <input type="email" placeholder="Your email">
+        <button>Join</button>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">© 2025 Boutique. All rights reserved.</div>
+</footer>
+
+<script>
+  function changeQty(delta) {
+    const el = document.getElementById('qty');
+    let v = parseInt(el.textContent) + delta;
+    if (v < 1) v = 1;
+    el.textContent = v;
+  }
+  document.querySelectorAll('.size-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // ECharts doughnut
+  const chart = echarts.init(document.getElementById('priceChart'));
+  chart.setOption({
+    tooltip: { trigger: 'item', formatter: '{b}: ${c} ({d}%)' },
+    legend: { bottom: 10, textStyle: { color: '#6B6B6B' } },
+    color: ['#9B7EBD', '#E8A0BF', '#b8a3cc', '#d4b8c9', '#6B6B6B'],
+    series: [{
+      name: 'Price Breakdown',
+      type: 'pie',
+      radius: ['45%', '70%'],
+      center: ['50%', '45%'],
+      avoidLabelOverlap: false,
+      itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 2 },
+      label: { show: false },
+      emphasis: {
+        label: { show: true, fontSize: 14, fontWeight: 'bold' }
+      },
+      data: [
+        { value: 22, name: 'Materials' },
+        { value: 12, name: 'Labor' },
+        { value: 8, name: 'Shipping' },
+        { value: 6, name: 'Marketing' },
+        { value: 11.99, name: 'Profit' }
+      ]
+    }]
+  });
+  window.addEventListener('resize', () => chart.resize());
+</script>
+
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Classic NY Yankees Cap | ELITEGUARD</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Sans Pro', sans-serif;
+    color: #3A3A3A;
+    background: #fafaf7;
+    padding-top: 90px;
+  }
+  h1, h2, h3, .brand {
+    font-family: 'Didot Display', 'Didot', 'Bodoni MT', serif;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  /* Header */
+  header {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #9CAF88 0%, #3A3A3A 100%);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    z-index: 1000;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+  }
+  .brand {
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: #fff;
+  }
+  nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+  nav a:hover { opacity: 0.75; }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .search-bar {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-family: inherit;
+    width: 200px;
+  }
+  .search-bar::placeholder { color: rgba(255,255,255,0.8); }
+  .user-icons {
+    display: flex;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .user-icons span {
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+  .user-icons span:hover { background: rgba(255,255,255,0.15); }
+
+  /* Main product */
+  .product-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .img-frame {
+    position: relative;
+    display: inline-block;
+    background: #fff;
+    border: 1px solid #e5e5e0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .img-frame img { display: block; }
+  .black-square {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    width: 22px;
+    height: 22px;
+    background: #000;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .product-info h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+    color: #3A3A3A;
+  }
+  .price {
+    font-size: 26px;
+    color: #9CAF88;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  .description {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    color: #555;
+  }
+  .option-group {
+    margin-bottom: 22px;
+  }
+  .option-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #3A3A3A;
+  }
+  .swatches {
+    display: flex;
+    gap: 12px;
+  }
+  .swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #ddd;
+    transition: border-color 0.2s;
+  }
+  .swatch:hover { border-color: #9CAF88; }
+  .swatch.white { background: #fff; }
+  .swatch.navy { background: #1a2a4a; }
+  .swatch.black { background: #111; }
+  .sizes {
+    display: flex;
+    gap: 10px;
+  }
+  .size-btn {
+    padding: 10px 20px;
+    border: 1px solid #ccc;
+    background: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .size-btn:hover, .size-btn.active {
+    border-color: #9CAF88;
+    background: #9CAF88;
+    color: #fff;
+  }
+  .actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .btn {
+    padding: 14px 30px;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: #9CAF88;
+    color: #fff;
+  }
+  .btn-primary:hover { background: #8a9d77; }
+  .btn-secondary {
+    background: transparent;
+    color: #3A3A3A;
+    border: 2px solid #3A3A3A;
+  }
+  .btn-secondary:hover {
+    background: #3A3A3A;
+    color: #fff;
+  }
+
+  /* Gallery */
+  .gallery-section {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 40px;
+    text-align: center;
+  }
+  .gallery-section h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #3A3A3A;
+  }
+  .gallery-row {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .thumb-frame {
+    position: relative;
+    display: inline-block;
+    background: #fff;
+    border: 1px solid #e5e5e0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .thumb-frame .black-square {
+    width: 14px;
+    height: 14px;
+    bottom: 6px;
+    left: 6px;
+  }
+
+  /* Features */
+  .features-section {
+    background: #fff;
+    padding: 70px 40px;
+    margin: 60px 0;
+  }
+  .features-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    text-align: center;
+  }
+  .feature-item .icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 16px;
+    background: #9CAF88;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .feature-item h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #3A3A3A;
+  }
+  .feature-item p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  /* UV Chart */
+  .uv-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 40px;
+    text-align: center;
+  }
+  .uv-section h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #3A3A3A;
+  }
+  .uv-chart-wrap {
+    display: inline-block;
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #e5e5e0;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  /* Review */
+  .review-section {
+    max-width: 800px;
+    margin: 80px auto;
+    padding: 50px 40px;
+    background: #fff;
+    border-left: 5px solid #9CAF88;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  .stars {
+    color: #f5b400;
+    font-size: 26px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+  }
+  .review-quote {
+    font-family: 'Didot Display', 'Didot', serif;
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.5;
+    color: #3A3A3A;
+    margin-bottom: 18px;
+  }
+  .review-author {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #9CAF88;
+    font-weight: 600;
+  }
+
+  /* Footer */
+  footer {
+    background: #3A3A3A;
+    color: #ccc;
+    padding: 50px 40px 24px;
+    margin-top: 80px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #9CAF88;
+  }
+  .footer-inner h4 {
+    font-family: 'Didot Display', 'Didot', serif;
+    color: #9CAF88;
+    font-size: 20px;
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+  }
+  .footer-inner p, .footer-inner a {
+    font-size: 14px;
+    color: #bbb;
+    line-height: 1.9;
+    text-decoration: none;
+    display: block;
+  }
+  .footer-inner a:hover { color: #9CAF88; }
+  .social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .social-links a {
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    background: #9CAF88;
+    color: #fff !important;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .copyright {
+    text-align: center;
+    padding-top: 20px;
+    font-size: 13px;
+    color: #888;
+  }
+
+  @media (max-width: 900px) {
+    .product-section { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-inner { grid-template-columns: 1fr; }
+    header { padding: 14px 20px; flex-wrap: wrap; }
+    nav ul { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">ELITEGUARD</div>
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Shop All</a></li>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Cart</a></li>
+    </ul>
+  </nav>
+  <div class="header-right">
+    <input type="text" class="search-bar" placeholder="Search...">
+    <div class="user-icons">
+      <span>Account</span>
+      <span>♡ Wishlist</span>
+    </div>
+  </div>
+</header>
+
+<section class="product-section">
+  <div class="img-frame">
+    <img src="source_images/105.jpg" alt="Front-facing product photograph of a crisp white ELITEGUARD baseball cap featuring the iconic navy blue interlocking NY Yankees logo embroidered in raised chain-stitch thread on the crown. The cap displays a structured six-panel design with a curved brim casting a soft shadow, visible ventilation eyelets along the panels, and a clean matte cotton twill texture against a neutral light gray studio backdrop. The image is shot straight-on at eye level with soft diffused lighting highlighting the fabric weave and the precise stitching of the NY insignia, with a small solid black square marker consistently positioned in the bottom-left corner of the frame." width="500" height="500">
+    <div class="black-square"></div>
+  </div>
+
+  <div class="product-info">
+    <h1>Classic NY Yankees Cap</h1>
+    <div class="price">$49.99</div>
+    <p class="description">
+      Elevate your everyday style with the ELITEGUARD Classic NY Yankees Cap — a premium cotton twill baseball cap crafted for comfort, durability, and timeless streetwear appeal. Featuring the legendary interlocking NY logo embroidered in rich navy chain-stitch thread, this cap combines heritage baseball aesthetics with modern construction. The structured six-panel crown, reinforced curved brim, and brass-toned ventilation eyelets deliver a refined silhouette, while the adjustable strap ensures a personalized fit for all-day wear.
+    </p>
+
+    <div class="option-group">
+      <label>Color</label>
+      <div class="swatches">
+        <div class="swatch white" title="White"></div>
+        <div class="swatch navy" title="Navy"></div>
+        <div class="swatch black" title="Black"></div>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <label>Size</label>
+      <div class="sizes">
+        <button class="size-btn active">S/M</button>
+        <button class="size-btn">L/XL</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-secondary">Add to Wishlist</button>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <h2>Discover Your Perfect Shade</h2>
+  <div class="gallery-row">
+    <div class="thumb-frame">
+      <img src="assets/cap_side_view.png" alt="Side-profile view of the white ELITEGUARD NY Yankees baseball cap, showcasing the curved brim's elegant arc, the structured panel seam running vertically from crown to brim, the visible brass ventilation eyelet, and the adjustable strap peeking from the rear. The navy NY logo is partially visible on the front panel, with soft studio lighting revealing the matte cotton twill texture and subtle stitching detail, all set against a neutral backdrop with a small solid black square marker consistently positioned in the bottom-left corner of the frame." width="150" height="150">
+      <div class="black-square"></div>
+    </div>
+    <div class="thumb-frame">
+      <img src="assets/cap_back_view.png" alt="Rear three-quarter view of the white ELITEGUARD NY Yankees baseball cap highlighting the adjustable fabric strap closure with metal buckle hardware at the back, the symmetrical rear panel stitching, and the clean white cotton twill crown. The image captures the structured silhouette from behind with soft directional lighting emphasizing the fabric weave and the precise tailoring of the closure mechanism, framed against a neutral studio background with a small solid black square marker consistently positioned in the bottom-left corner of the frame." width="150" height="150">
+      <div class="black-square"></div>
+    </div>
+    <div class="thumb-frame">
+      <img src="assets/cap_detail_view.png" alt="Extreme close-up macro detail shot of the navy blue interlocking NY Yankees logo embroidered in raised chain-stitch thread on the crisp white cotton twill crown of the ELITEGUARD cap. The image reveals the intricate texture of the embroidery, the precise stitch density, the subtle sheen of the thread, and the fine weave of the underlying fabric, with shallow depth of field blurring the surrounding white panels and a small solid black square marker consistently positioned in the bottom-left corner of the frame." width="150" height="150">
+      <div class="black-square"></div>
+    </div>
+    <div class="thumb-frame">
+      <img src="assets/cap_lifestyle_view.png" alt="Lifestyle photograph of the white ELITEGUARD NY Yankees baseball cap being worn casually by a model outdoors on a bright sunny day, capturing the cap's curved brim casting a natural shadow across the forehead, the navy NY logo prominently displayed on the front crown, and the structured silhouette complementing a relaxed streetwear outfit. Warm natural sunlight illuminates the cotton twill texture while a soft bokeh background suggests an urban setting, with a small solid black square marker consistently positioned in the bottom-left corner of the frame." width="150" height="150">
+      <div class="black-square"></div>
+    </div>
+  </div>
+</section>
+
+<section class="features-section">
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="icon">☀</div>
+      <h3>UV Protection</h3>
+      <p>UPF 50+ fabric shields your skin from harmful sun rays all day long.</p>
+    </div>
+    <div class="feature-item">
+      <div class="icon">✦</div>
+      <h3>Breathable Fabric</h3>
+      <p>Premium cotton twill with ventilation eyelets for all-day comfort.</p>
+    </div>
+    <div class="feature-item">
+      <div class="icon">⚙</div>
+      <h3>Adjustable Fit</h3>
+      <p>Customizable strap closure delivers a secure, personalized fit.</p>
+    </div>
+    <div class="feature-item">
+      <div class="icon">★</div>
+      <h3>Premium Quality</h3>
+      <p>Hand-finished embroidery and reinforced stitching built to last.</p>
+    </div>
+  </div>
+</section>
+
+<section class="uv-section">
+  <h2>UV Protection Rating</h2>
+  <div class="uv-chart-wrap">
+    <iframe src="assets/chart_uv_gauge.html" width="300" height="350" style="border:none;" title="UV Protection Gauge Chart"></iframe>
+  </div>
+</section>
+
+<section class="review-section">
+  <div class="stars">★ ★ ★ ★ ★</div>
+  <p class="review-quote">"Absolutely love this cap! It's become my go-to for sunny days and quick errands."</p>
+  <div class="review-author">— Verified Customer</div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>ELITEGUARD</h4>
+      <p>Premium headwear crafted for those who demand quality, style, and performance in every detail.</p>
+      <div class="social-links">
+        <a href="#" title="Instagram">IG</a>
+        <a href="#" title="Twitter">TW</a>
+        <a href="#" title="Facebook">FB</a>
+        <a href="#" title="Pinterest">PN</a>
+      </div>
+    </div>
+    <div>
+      <h4>SHOP</h4>
+      <a href="#">New Arrivals</a>
+      <a href="#">Caps</a>
+      <a href="#">Accessories</a>
+      <a href="#">Sale</a>
+    </div>
+    <div>
+      <h4>SUPPORT</h4>
+      <a href="#">Contact Us</a>
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">FAQ</a>
+    </div>
+  </div>
+  <div class="copyright">© 2025 ELITEGUARD. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for 'The Chic Transitions Blazer' with the following structure and requirements:\n\n**Global Styles:**\n- Primary color palette: dark blue-gray (#1e3a5f / blue-900) and white (#ffffff)\n- Body text font: Noto Sans (imported from Google Fonts)\n- Heading font: Roboto Slab (imported from Google Fonts)\n- Clean, modern, professional e-commerce aesthetic\n\n**Header (Fixed, full-width):**\n- Background: blue-900 (#1e3a5f)\n- Store name 'OCEAN BLUE STORE' prominently displayed in white, Roboto Slab font\n- Navigation links: Home, Products, About Us, Contact (white text, Noto Sans)\n- Sticky/fixed at top of page\n\n**Hero / Product Overview Section (Two-column layout):**\n- Left column: Large product image of the checkered blazer (path: source_images/132.jpg, width: 100%, max-width: 600px, height: auto)\n- Right column: Product title 'The Chic Transitions Blazer' in Roboto Slab, price '$189.00', detailed description of style, color selectors (Black/White Check, Navy Check, Gray Check), size selectors (XS, S, M, L, XL), and CTAs ('Add to Cart' button in blue-900, 'Buy Now' button in white with blue-900 border)\n\n**Product Showcase Gallery Section:**\n- Four additional model images in a grid or carousel layout showing the blazer on a real-life model:\n  1. (path: assets/model_front.png, width: 100%, max-width: 400px, height: 500px) - Model facing front\n  2. (path: assets/model_side.png, width: 100%, max-width: 400px, height: 500px) - Model in side profile\n  3. (path: assets/model_back.png, width: 100%, max-width: 400px, height: 500px) - Model showing back\n  4. (path: assets/model_angled.png, width: 100%, max-width: 400px, height: 500px) - Model at three-quarter angle\n- Each image must have an exceptionally detailed `alt` attribute describing the model's pose, the blazer's appearance, texture, color, angle, and context\n\n**Detailed Description Section (Two-column layout):**\n- Left column: Paragraphs and bullet lists about craftsmanship, materials (premium wool blend, satin lining, structured shoulders, single-button closure, flap pockets)\n- Right column: Additional details about fit, care instructions, and styling tips\n- Background: white with subtle blue-gray accent borders\n\n**Product Quality Assessment Chart Section:**\n- ECharts radar chart embedded (path: assets/chart_quality.html, width: 400px, height: 400px)\n- Title: 'Product Quality Assessment'\n- Centered in its section with a subtle background\n\n**Customer Reviews Section:**\n- Heading: 'What Our Customers Say' in Roboto Slab\n- Review card with the quote: 'Absolutely love this blazer! The fit is impeccably perfect, truly tailored.'\n- Star rating display (5 stars)\n- Reviewer name and date\n- Background: light blue-gray tint\n\n**Footer:**\n- Dark blue-gray background matching header\n- Store name, copyright, and quick links\n\n**IMPORTANT:** Exactly 5 `<img>` tags total. No more, no less. Each must have a comprehensive `alt` attribute. The page must be fully self-contained with inline CSS and JavaScript for the ECharts integration."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/model_front.png",
+            "context": {
+                "section": "product showcase gallery",
+                "role": "product modeling image",
+                "page_style": "modern minimal e-commerce, dark blue-gray and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "neutral with high contrast, black and white checkered pattern prominent",
+                "composition": "centered full-body to mid-thigh shot, model facing camera directly",
+                "lighting": "soft studio lighting, even illumination"
+            },
+            "prompt": "A professional fashion photograph of a young woman facing the camera directly, wearing a black and white houndstooth checkered blazer with structured shoulders, notched lapels, single black button closure, and flap pockets. The blazer has a tailored fit with a satin black lining visible at the collar. The model has a confident, elegant pose with her hands resting naturally at her sides or one hand in the pocket. She is wearing the blazer over a simple white top. Clean white or light gray studio background. High-end fashion editorial style photography with soft, even studio lighting. The checkered pattern is crisp and clearly visible. Shot from waist-up to show the full blazer silhouette.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_side.png",
+            "context": {
+                "section": "product showcase gallery",
+                "role": "product modeling image",
+                "page_style": "modern minimal e-commerce, dark blue-gray and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "neutral with high contrast, black and white checkered pattern prominent",
+                "composition": "side profile view, model turned 90 degrees showing the blazer's side silhouette",
+                "lighting": "soft studio lighting, subtle shadows defining the tailored shape"
+            },
+            "prompt": "A professional fashion photograph of a young woman in side profile, turned 90 degrees to show the side silhouette of a black and white houndstooth checkered blazer. The blazer features structured shoulders, a tailored waist, notched lapels, and flap pockets. The side view clearly shows the blazer's fitted cut and how it drapes along the body. The model has an elegant, poised stance with one arm slightly forward. She wears the blazer over a white top. Clean white or light gray studio background. High-end fashion editorial style with soft studio lighting that creates subtle shadows to define the garment's tailored shape. The checkered pattern wraps naturally around the body's contours.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_back.png",
+            "context": {
+                "section": "product showcase gallery",
+                "role": "product modeling image",
+                "page_style": "modern minimal e-commerce, dark blue-gray and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "neutral with high contrast, black and white checkered pattern prominent",
+                "composition": "rear view, model facing away from camera showing the back of the blazer",
+                "lighting": "soft studio lighting, even illumination on the back of the garment"
+            },
+            "prompt": "A professional fashion photograph of a young woman facing away from the camera, showing the back of a black and white houndstooth checkered blazer. The back view reveals the blazer's tailored construction with a center vent or side vents, structured shoulders, and the checkered pattern continuing seamlessly across the back panel. The model has an elegant posture, standing straight with arms relaxed at her sides. She wears the blazer over a white top, with her hair styled neatly to not obscure the garment. Clean white or light gray studio background. High-end fashion editorial photography with soft, even studio lighting. The checkered pattern is crisp and the tailoring details on the back are clearly visible.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_angled.png",
+            "context": {
+                "section": "product showcase gallery",
+                "role": "product modeling image",
+                "page_style": "modern minimal e-commerce, dark blue-gray and white palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "neutral with high contrast, black and white checkered pattern prominent",
+                "composition": "three-quarter angle view, model slightly turned showing depth and dimension of the blazer",
+                "lighting": "soft studio lighting with subtle directional light creating depth"
+            },
+            "prompt": "A professional fashion photograph of a young woman at a three-quarter angle, slightly turned to her left, showcasing a black and white houndstooth checkered blazer with dynamic depth and dimension. The blazer features structured shoulders, notched lapels, a single black button, and flap pockets. The model is captured mid-pose with one hand lightly touching the lapel or resting on her hip, conveying confidence and style. She wears the blazer over a white top with dark trousers or jeans. Clean white or light gray studio background. High-end fashion editorial style with soft directional studio lighting that creates subtle shadows and highlights, emphasizing the blazer's tailored fit and the crisp checkered pattern. The angle shows both the front and side of the garment simultaneously.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_quality.html",
+            "context": {
+                "section": "product quality assessment",
+                "role": "analytical comparison chart",
+                "page_style": "modern minimal e-commerce, dark blue-gray and white palette"
+            },
+            "compiled_attributes": {
+                "chart_type": "radar chart",
+                "chart_style": "clean, presentation-oriented, minimal",
+                "color_palette": "dark blue-gray (#1e3a5f) for the radar area fill at 30% opacity, white background, dark text",
+                "visual_emphasis": "Style dimension should stand out as the highest rating (9.5)"
+            },
+            "prompt": "Create an ECharts radar chart titled 'Product Quality Assessment' with the following specifications:\n- Chart type: Radar chart\n- Five dimensions: Comfort (8.5), Durability (9.0), Fit (8.8), Style (9.5), Value (8.2)\n- Maximum value: 10\n- Radar area filled with dark blue-gray color (#1e3a5f) at 30% opacity\n- Radar area border: dark blue-gray (#1e3a5f) solid line, 2px width\n- Data points marked with small circles in dark blue-gray\n- Background: white (#ffffff)\n- Title: 'Product Quality Assessment' in Roboto Slab font, dark blue-gray color, centered above chart\n- Axis labels in Noto Sans font, dark gray color\n- Container dimensions: exactly 400px width and 400px height\n- The chart should have 5 concentric rings (grid lines) in light gray\n- Split area between rings should have alternating subtle shading\n- Clean, minimal aesthetic matching the dark blue-gray and white webpage theme",
+            "source_data": "| Dimension | Rating |\n|-----------|--------|\n| Comfort   | 8.5    |\n| Durability| 9.0    |\n| Fit       | 8.8    |\n| Style     | 9.5    |\n| Value     | 8.2    |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/132.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Each image features a real-life model, showing her face and wearing this suit, posing in different positions to showcase it. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The primary color palette of the webpage is dark blue-gray and white with Noto Sans used for body text and Roboto Slab for headings. The product overview section features a large image of the checkered blazer along with a detailed description of its style and price, organized in a two-column layout with images on one side and text on the other. The primary product information area features the product name 'The Chic Transitions Blazer' with a detailed description and pricing information, divided into two columns with the image on the left and product details on the right. The header is fixed at the top with a full-width layout featuring a background color of blue-900 and prominently displays the store name 'OCEAN BLUE STORE' with navigation links such as Home, Products, About Us, and Contact. \"What Our Customers Say\" is a heading in the customer reviews section, which includes the review \"Absolutely love this blazer! The fit is impeccably perfect, truly tailored.\" The detailed description section employs a two-column layout with lists and paragraphs to convey information about the jacket's craftsmanship and materials. The page includes an ECharts radar chart titled \"Product Quality Assessment\" comparing ratings across five dimensions: Comfort (8.5), Durability (9.0), Fit (8.8), Style (9.5), and Value (8.2), with the radar area filled in dark blue-gray at 30% opacity and the chart container set to exactly 400px width and 400px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

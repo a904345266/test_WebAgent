@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Bat Holder - Cricket Haven</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #F5F5DC;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: #A0522D;
+        }
+
+        /* Header */
+        header {
+            background-color: #A0522D;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #F5F5DC;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #F5F5DC;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: opacity 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Hero / Main Product Section */
+        .product-hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, #F5F5DC 0%, #ede8d0 100%);
+        }
+
+        .product-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #A0522D;
+        }
+
+        .product-hero .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #A0522D;
+            margin-bottom: 20px;
+        }
+
+        .main-product-image {
+            display: block;
+            margin: 0 auto;
+            max-width: 600px;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(160, 82, 45, 0.25);
+        }
+
+        /* Product Details Section */
+        .product-details {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .product-details h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #A0522D;
+            padding-bottom: 10px;
+        }
+
+        .product-details p {
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 20px 0;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1rem;
+            border-bottom: 1px solid rgba(160, 82, 45, 0.15);
+        }
+
+        .features-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #A0522D;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Selectors */
+        .selectors {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .selector-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .selector-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #A0522D;
+            font-size: 0.95rem;
+        }
+
+        .selector-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #A0522D;
+            border-radius: 8px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            background-color: #fff;
+            color: #333;
+            cursor: pointer;
+            appearance: auto;
+        }
+
+        /* CTAs */
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            margin: 35px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Open Sans', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-add-cart {
+            background-color: #F5F5DC;
+            color: #A0522D;
+            border: 2px solid #A0522D;
+        }
+
+        .btn-add-cart:hover {
+            background-color: #A0522D;
+            color: #F5F5DC;
+        }
+
+        .btn-buy-now {
+            background-color: #A0522D;
+            color: #F5F5DC;
+        }
+
+        .btn-buy-now:hover {
+            background-color: #8B4513;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(160, 82, 45, 0.4);
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 50px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .gallery-section h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(160, 82, 45, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Performance Chart Section */
+        .chart-section {
+            padding: 50px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .chart-section h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 380px;
+            border: 2px solid #A0522D;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .chart-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 60px 20px;
+            background-color: #A0522D;
+            margin-top: 40px;
+        }
+
+        .testimonials-section h2 {
+            text-align: center;
+            color: #F5F5DC;
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background-color: #F5F5DC;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .testimonial-card .stars {
+            color: #DAA520;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-card .quote {
+            font-style: italic;
+            font-size: 1rem;
+            color: #444;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .testimonial-card .author {
+            font-weight: 600;
+            color: #A0522D;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #3d1f0d;
+            color: #F5F5DC;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #F5F5DC;
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .product-hero h1 {
+                font-size: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .selectors {
+                flex-direction: column;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="brand-name">CRICKET HAVEN</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">Collections</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#">Cart (0)</a>
+        </nav>
+    </header>
+
+    <!-- Main Product Hero -->
+    <section class="product-hero">
+        <h1>Premium Cricket Bat Holder</h1>
+        <p class="price">$49.99</p>
+        <img 
+            src="source_images/100.jpg" 
+            alt="Premium handcrafted cricket bat holder displayed centrally against a clean beige studio backdrop, featuring rich sienna-brown polished hardwood construction with visible natural wood grain texture running vertically along the frame, reinforced brass corner brackets with an antique finish, padded interior lining in cream-colored microfiber to protect bat surfaces from scratches, adjustable elastic retention straps with quick-release buckles, wall-mountable design with pre-drilled keyhole mounting slots on the rear panel, measuring approximately 90cm in height and 20cm in width, product photographed from a straight-on frontal perspective with soft diffused studio lighting highlighting the wood's warm tones and subtle sheen" 
+            class="main-product-image"
+        >
+    </section>
+
+    <!-- Product Details -->
+    <section class="product-details">
+        <h2>Product Description</h2>
+        <p>
+            Elevate your cricket gear organization with our Premium Cricket Bat Holder, meticulously crafted from sustainably sourced hardwood and finished with a rich sienna-brown lacquer that complements any room or locker space. Designed for the discerning cricketer who values both functionality and aesthetics, this holder features a padded interior cradle that securely grips your bat without causing surface damage, while the elegant wall-mounted design keeps your prized equipment safely off the ground and on display.
+        </p>
+        <p>
+            Whether you're storing an English willow blade or a Kashmir willow training bat, the adjustable retention system accommodates bats of all standard sizes from Harrow to Short Handle and beyond. The reinforced construction ensures years of reliable use, while the timeless design adds a touch of sophistication to your cricket room, garage, or sports facility.
+        </p>
+
+        <h3 style="margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Key Features</h3>
+        <ul class="features-list">
+            <li>Handcrafted from sustainably sourced premium hardwood with sienna-brown lacquer finish</li>
+            <li>Padded cream microfiber interior lining prevents scratches and surface damage to bats</li>
+            <li>Adjustable elastic retention straps with quick-release brass buckles for secure holding</li>
+            <li>Accommodates all standard bat sizes from Harrow through to Full Size (SH)</li>
+            <li>Wall-mountable design with pre-drilled keyhole slots and included mounting hardware</li>
+            <li>Reinforced brass corner brackets with antique finish for enhanced durability</li>
+            <li>Natural wood grain texture visible through the semi-transparent protective coating</li>
+            <li>Compact footprint — only 20cm wide, ideal for narrow spaces and locker rooms</li>
+            <li>UV-resistant finish prevents color fading from prolonged sunlight exposure</li>
+            <li>Easy to clean — simply wipe with a soft damp cloth to maintain the polished appearance</li>
+        </ul>
+
+        <!-- Color and Size Selectors -->
+        <div class="selectors">
+            <div class="selector-group">
+                <label for="color-select">Color</label>
+                <select id="color-select">
+                    <option value="sienna-brown">Sienna Brown (Classic)</option>
+                    <option value="dark-oak">Dark Oak</option>
+                    <option value="natural-pine">Natural Pine</option>
+                    <option value="mahogany">Mahogany</option>
+                    <option value="ebony-black">Ebony Black</option>
+                </select>
+            </div>
+            <div class="selector-group">
+                <label for="size-select">Size</label>
+                <select id="size-select">
+                    <option value="single">Single Bat Holder</option>
+                    <option value="double">Double Bat Holder</option>
+                    <option value="triple">Triple Bat Holder</option>
+                    <option value="quad">Quad Bat Holder (Pro)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="cta-buttons">
+            <button class="btn btn-add-cart">Add to Cart</button>
+            <button class="btn btn-buy-now">Buy Now</button>
+        </div>
+    </section>
+
+    <!-- Rotational Views Gallery -->
+    <section class="gallery-section">
+        <h2>Rotational Views</h2>
+        <div class="gallery-grid">
+            <img 
+                src="assets/product_view_45deg.png" 
+                alt="Cricket bat holder captured at a precise 45-degree oblique angle from the front-right perspective, revealing the three-dimensional depth of the sienna-brown hardwood frame with its smooth polished surface reflecting ambient light, the brass corner brackets clearly visible at this angle showing their curved decorative profile and antique patina, the padded cream microfiber interior lining partially visible along the inner channel, the wall-mounting keyhole slots observable on the rear edge, natural wood grain patterns running diagonally across the visible face creating an elegant organic texture, photographed on a neutral beige surface with soft directional lighting from the upper left casting gentle shadows that emphasize the holder's dimensional form and craftsmanship details"
+            >
+            <img 
+                src="assets/product_view_90deg.png" 
+                alt="Cricket bat holder photographed in a perfect 90-degree side profile view showing the narrow 20cm width dimension of the sienna-brown stained hardwood construction, the full vertical height of approximately 90cm displayed from top to bottom, the cross-sectional depth of the bat cradle channel visible with its cream-colored padded lining, brass reinforcement brackets at top and bottom corners gleaming under studio lighting, the smooth sanded edges and rounded corners of the wooden frame clearly defined against a clean beige background, wood grain texture running vertically creating parallel lines of varying density and tone from dark amber to light honey, demonstrating the slim space-saving profile ideal for wall mounting in compact areas"
+            >
+            <img 
+                src="assets/product_view_135deg.png" 
+                alt="Cricket bat holder viewed from a 135-degree rear-three-quarter angle exposing the back panel construction with two precision-drilled keyhole mounting slots positioned at upper and lower thirds for secure wall attachment, the reverse side of the sienna-brown hardwood showing a slightly more matte finish compared to the front face, brass corner brackets visible from behind showing their screw attachment points and structural reinforcement function, the adjustable elastic retention straps with quick-release buckles seen extending from the front edge, natural wood grain patterns creating a unique organic landscape across the rear surface, the overall silhouette and proportional balance of the holder evident from this technical perspective, photographed with even studio illumination against a warm beige backdrop"
+            >
+            <img 
+                src="assets/product_view_180deg.png" 
+                alt="Cricket bat holder captured at a complete 180-degree rear-facing view showing exclusively the back panel designed for wall mounting, the sienna-brown lacquered hardwood surface displaying the reverse side of the natural wood grain pattern in a mirror-reversed orientation from the front, two large keyhole-shaped mounting slots centered vertically with reinforced brass grommets preventing wood splitting, the manufacturer's branded label affixed to the lower center featuring the Cricket Haven logo embossed in gold foil on dark leather, serial number and care instructions printed in small text, the smooth finished edges visible around the perimeter confirming the quality of craftsmanship throughout all surfaces including hidden areas, photographed flat against a beige surface with overhead lighting eliminating shadows to show the full back panel detail"
+            >
+        </div>
+    </section>
+
+    <!-- Performance Metrics Chart -->
+    <section class="chart-section">
+        <h2>Performance Metrics</h2>
+        <p style="margin-bottom: 20px; color: #555;">Power vs Control comparison across five premium bat models</p>
+        <div class="chart-container">
+            <iframe src="assets/chart_performance.html" title="Performance Metrics Scatter Chart - Power vs Control for five bat models"></iframe>
+        </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section class="testimonials-section">
+        <h2>What Our Customers Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="quote">"Great value for the money."</p>
+                <p class="author">— Rahul S., Verified Buyer</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="quote">"The craftsmanship is outstanding. The wood grain is beautiful and the padding keeps my English willow completely safe. Mounted it in my cricket room and it looks absolutely stunning."</p>
+                <p class="author">— James T., Verified Buyer</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★☆</div>
+                <p class="quote">"Solid construction and the brass fittings add a premium touch. Only giving 4 stars because delivery took a bit longer than expected, but the product itself is top-notch and worth the wait."</p>
+                <p class="author">— Priya M., Verified Buyer</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="quote">"Bought the triple holder for our club locker room. All the lads love it — keeps bats organized and off the floor. The sienna brown finish matches our club colors perfectly. Highly recommend!"</p>
+                <p class="author">— David K., Club Captain</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="quote">"I've tried several bat holders over the years and this is by far the best. The adjustable straps grip my bat securely without any marks, and it looks like a piece of furniture rather than sports equipment."</p>
+                <p class="author">— Anika R., Verified Buyer</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★☆</div>
+                <p class="quote">"Excellent quality hardwood and the mounting was straightforward with the included hardware. The microfiber lining is a nice touch that shows attention to detail. Would buy again for my other bats."</p>
+                <p class="author">— Marcus L., Verified Buyer</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Cricket Haven. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Shipping Info</a></p>
+    </footer>
+
+</body>
+</html>

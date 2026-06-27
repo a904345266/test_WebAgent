@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for 'LHHOMME Classic Comfort Tee' with the following structure:\n\n**Header:** Fixed at top, full width, shadow effect, flex layout containing logo (text 'LHHOMME' in Roboto Slab, red color), navigation links (Home, Shop, About, Contact in Noto Sans), and a search bar. Background: white.\n\n**Hero/Product Showcase Section:** Two-column grid layout. Left column: main product image (path: source_images/10.jpg, width: 100%, max-width: 500px, height: auto) showing a model wearing a white T-shirt. Right column: product details including title 'LHHOMME Classic Comfort Tee' (Roboto Slab, large), price '$29.99' (red, bold), color selectors (circles for Midnight Black, Sky Blue, Golden Mustard, White), size selectors (S, M, L, XL), quantity selector, 'Add to Cart' button (red background, white text) and 'Buy Now' button (yellow background, black text), and description text including the quote 'Free shipping on orders over $50!' in italic gray text.\n\n**Product Gallery Section:** Four-column grid layout on medium+ screens (responsive). Contains 4 product showcase images with descriptions:\n- Image 1: Classic Navy variant (path: assets/gallery_navy.png, width: 100%, height: auto) with text 'Classic Navy - Timeless sophistication'\n- Image 2: Vibrant Red variant (path: assets/gallery_red.png, width: 100%, height: auto) with text 'Vibrant Red - Bold and confident'\n- Image 3: Elegant Black variant (path: assets/gallery_black.png, width: 100%, height: auto) with text 'Elegant Black - Understated luxury'\n- Image 4: Refreshing Aqua Blue variant (path: assets/gallery_aqua.png, width: 100%, height: auto) with text 'Refreshing Aqua Blue - Cool and casual'\n\n**Features Section:** Three-column layout highlighting features: Premium Cotton Fabric, Breathable Comfort, Easy Care - with icons and descriptions.\n\n**Sales Chart Section:** Contains ECharts bar chart (path: assets/chart_sales.html, width: 100%, height: 320px) titled 'Color Variant Sales This Month'.\n\n**Reviews Section:** Customer reviews with star ratings and testimonials.\n\n**Footer:** Dark gray background with links and copyright.\n\nColor palette: gray (#666, #f5f5f5), white (#fff), yellow (#FFD700), red (#DC143C). Headings use 'Roboto Slab', body uses 'Noto Sans'. All 5 img tags must have exceptionally detailed alt attributes describing the product appearance, texture, color, angle, and surrounding elements (dark wooden room divider, antique-style table with lamp, brown upholstered chair)."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/gallery_navy.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern e-commerce product page with gray white yellow red palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "deep navy blue with warm ambient tones",
+                "composition": "medium shot, centered model, three-quarter view",
+                "lighting": "soft natural warm lighting from lamp"
+            },
+            "prompt": "A photorealistic image of a male model wearing a Classic Navy blue crew-neck T-shirt with a relaxed fit, standing in a three-quarter pose with hands in pockets. The model wears light blue jeans and a silver chain necklace with a black pendant. The background features a dark wooden room divider with carved panels, an antique-style wooden table with a vintage lamp that has a pleated cream shade casting warm light, and a brown upholstered velvet chair with button tufting. On the table there is a coffee cup and a small can. The T-shirt fabric appears soft cotton with natural folds and texture. The lighting is warm and ambient, creating a cozy vintage atmosphere.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/gallery_red.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern e-commerce product page with gray white yellow red palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "vibrant red with warm ambient tones",
+                "composition": "medium shot, centered model, three-quarter view",
+                "lighting": "soft natural warm lighting from lamp"
+            },
+            "prompt": "A photorealistic image of a male model wearing a Vibrant Red crew-neck T-shirt with a relaxed fit, standing in a three-quarter pose with hands in pockets. The model wears light blue jeans and a silver chain necklace with a black pendant. The background features a dark wooden room divider with carved panels, an antique-style wooden table with a vintage lamp that has a pleated cream shade casting warm light, and a brown upholstered velvet chair with button tufting. On the table there is a coffee cup and a small can. The T-shirt fabric appears soft cotton with natural folds and texture. The lighting is warm and ambient, creating a cozy vintage atmosphere.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/gallery_black.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern e-commerce product page with gray white yellow red palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "elegant black with warm ambient tones",
+                "composition": "medium shot, centered model, three-quarter view",
+                "lighting": "soft natural warm lighting from lamp"
+            },
+            "prompt": "A photorealistic image of a male model wearing an Elegant Black crew-neck T-shirt with a relaxed fit, standing in a three-quarter pose with hands in pockets. The model wears light blue jeans and a silver chain necklace with a black pendant. The background features a dark wooden room divider with carved panels, an antique-style wooden table with a vintage lamp that has a pleated cream shade casting warm light, and a brown upholstered velvet chair with button tufting. On the table there is a coffee cup and a small can. The T-shirt fabric appears soft cotton with natural folds and texture. The lighting is warm and ambient, creating a cozy vintage atmosphere.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/gallery_aqua.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "modern e-commerce product page with gray white yellow red palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "refreshing aqua blue with warm ambient tones",
+                "composition": "medium shot, centered model, three-quarter view",
+                "lighting": "soft natural warm lighting from lamp"
+            },
+            "prompt": "A photorealistic image of a male model wearing a Refreshing Aqua Blue crew-neck T-shirt with a relaxed fit, standing in a three-quarter pose with hands in pockets. The model wears light blue jeans and a silver chain necklace with a black pendant. The background features a dark wooden room divider with carved panels, an antique-style wooden table with a vintage lamp that has a pleated cream shade casting warm light, and a brown upholstered velvet chair with button tufting. On the table there is a coffee cup and a small can. The T-shirt fabric appears soft cotton with natural folds and texture. The lighting is warm and ambient, creating a cozy vintage atmosphere.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_sales.html",
+            "context": {
+                "section": "sales chart section",
+                "role": "analytical",
+                "page_style": "modern e-commerce product page with gray white yellow red palette"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean presentation-oriented",
+                "chart_type": "bar chart",
+                "color_palette": "Midnight Black (#1a1a1a), Sky Blue (#87CEEB), Golden Mustard (#DAA520), White (#f0f0f0 with border)",
+                "visual_emphasis": "Midnight Black bar as highest value, clear comparison across all four variants"
+            },
+            "prompt": "Create an ECharts bar chart titled 'Color Variant Sales This Month' with the following specifications: The chart displays units sold for four T-shirt colors. X-axis categories: Midnight Black, Sky Blue, Golden Mustard, White. Y-axis: units sold (0-400). Data values: Midnight Black=320, Sky Blue=275, Golden Mustard=180, White=245. Bar colors must match each variant name: Midnight Black bar in dark black (#1a1a1a), Sky Blue bar in light blue (#87CEEB), Golden Mustard bar in golden yellow (#DAA520), White bar in light gray (#e0e0e0) with a dark border. The chart container must be exactly 100% width and 320px height. Use Roboto Slab for the title font. Background should be white. Include value labels on top of each bar. Add a subtle grid. The chart should have rounded bar corners for a modern look. Include a legend if appropriate. The overall style should be clean and professional, matching an e-commerce product page aesthetic.",
+            "source_data": "| Color Variant | Units Sold |\n|---|---|\n| Midnight Black | 320 |\n| Sky Blue | 275 |\n| Golden Mustard | 180 |\n| White | 245 |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/10.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For every image in the series, the exact same photo-realistic model is featured, and each image shares an identical background featuring a dark wooden room divider, an antique-style table with a lamp, and a brown upholstered chair. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful. Organize and combine elements as you see fit to make an effective product page. The webpage uses a primary color palette of gray white yellow and red with 'Roboto Slab' for headings and 'Noto Sans' for body text. The product image gallery highlights various color options of the T-shirt, including Midnight Black, Sky Blue, and Golden Mustard, displayed with descriptive text. The product gallery section showcases images and descriptions of Classic Navy, Vibrant Red, Elegant Black, and Refreshing Aqua Blue color variants. The product image gallery uses a four-column grid layout for displaying images on medium and larger screens. The product showcase section is laid out in a two-column grid with images on the left and product details on the right. The header has a shadow effect, uses a flex layout to arrange the logo, navigation, and search bar, and is fixed at the top of the page spanning the full width. \"LHHOMME Classic Comfort Tee\" is prominently displayed in the main product showcase, and the quoted text \"Free shipping on orders over $50!\" is found in the product details description area. The page includes an ECharts bar chart titled \"Color Variant Sales This Month\" showing units sold for four T-shirt colors: Midnight Black (320), Sky Blue (275), Golden Mustard (180), and White (245), with bar colors matching each variant name and the chart container set to exactly 100% width and 320px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}
