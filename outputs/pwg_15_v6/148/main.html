@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Denim Jeans [MS-DN-048] | MODERN STYLES Denim Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  @import url('https://fonts.cdnfonts.com/css/didot');
+  :root{
+    --coral:#E07A6E;
+    --coral-dark:#C4615A;
+    --coral-light:#F4A39A;
+    --green:#4CAF50;
+    --ink:#2C2C2C;
+    --muted:#8a8a8a;
+    --line:#f0f0f0;
+    --bg:#faf7f5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Source Sans Pro',-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .serif{font-family:'Didot','Playfair Display',Georgia,serif;letter-spacing:.5px}
+
+  /* Announcement */
+  .announce{
+    background:var(--coral-dark);
+    color:#fff;
+    text-align:center;
+    padding:10px 20px;
+    font-size:13px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+
+  /* Header */
+  header{
+    background:#fff;
+    border-bottom:1px solid var(--line);
+    padding:18px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;top:0;z-index:100;
+  }
+  .brand{
+    font-family:'Didot','Playfair Display',Georgia,serif;
+    color:var(--coral);
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:3px;
+  }
+  nav ul{list-style:none;display:flex;gap:34px;align-items:center}
+  nav a{
+    color:var(--ink);
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    position:relative;
+    padding:6px 0;
+    transition:color .25s;
+  }
+  nav a:hover{color:var(--coral)}
+  nav a::after{
+    content:'';position:absolute;left:0;bottom:0;height:2px;width:0;
+    background:var(--coral);transition:width .3s;
+  }
+  nav a:hover::after{width:100%}
+  .dropdown{position:relative}
+  .dropdown-menu{
+    position:absolute;top:100%;left:-10px;
+    background:#fff;border:1px solid var(--line);
+    min-width:180px;padding:10px 0;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    opacity:0;visibility:hidden;transform:translateY(8px);
+    transition:all .25s;
+  }
+  .dropdown:hover .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+  .dropdown-menu a{display:block;padding:10px 20px;font-size:13px;text-transform:none;letter-spacing:.3px}
+  .dropdown-menu a::after{display:none}
+  .cart{
+    position:relative;cursor:pointer;font-size:20px;color:var(--ink);
+  }
+  .cart-badge{
+    position:absolute;top:-8px;right:-12px;
+    background:var(--coral);color:#fff;
+    width:20px;height:20px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;
+  }
+  .menu-toggle{display:none;font-size:24px;cursor:pointer;background:none;border:none;color:var(--ink)}
+
+  /* Body Positive Banner */
+  .bp-banner{
+    background:linear-gradient(135deg,var(--coral) 0%,var(--coral-light) 100%);
+    color:#fff;text-align:center;padding:28px 20px;
+    font-size:20px;font-weight:600;letter-spacing:1px;
+  }
+  .bp-banner span{font-family:'Didot','Playfair Display',Georgia,serif;font-style:italic;font-weight:400}
+
+  /* Shipping Bar */
+  .ship-bar{
+    background:var(--green);color:#fff;text-align:center;
+    padding:14px;font-size:14px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  }
+
+  /* Breadcrumb */
+  .crumb{
+    padding:16px 40px;
+    font-size:13px;
+    color:var(--coral);
+    background:#fff;
+    border-bottom:1px solid var(--line);
+  }
+  .crumb a{color:var(--coral);text-decoration:none;margin:0 6px}
+  .crumb a:hover{text-decoration:underline}
+  .crumb span{color:var(--muted)}
+
+  /* Hero Grid - Full Width */
+  .hero{
+    display:grid;
+    grid-template-columns:1fr;
+    position:relative;
+    width:100%;
+    max-width:100%;
+    margin:0;
+    padding:0;
+  }
+  .hero-img{
+    grid-column:1;
+    grid-row:1;
+    width:100%;
+    height:85vh;
+    overflow:hidden;
+    position:relative;
+    background:#fff;
+  }
+  .hero-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .tension-overlay{
+    position:absolute;inset:0;pointer-events:none;
+    opacity:0;transition:opacity .3s;
+    z-index:1;
+  }
+  .tension-overlay.active{opacity:1}
+  .tension-overlay::before{
+    content:'STRETCH SIMULATOR ACTIVE';
+    position:absolute;top:20px;left:20px;
+    background:rgba(224,122,110,.9);color:#fff;
+    padding:6px 12px;font-size:11px;letter-spacing:2px;font-weight:700;
+    border-radius:3px;
+  }
+
+  .specs{
+    grid-column:1;
+    grid-row:1;
+    justify-self:end;
+    align-self:center;
+    width:35%;
+    margin-right:40px;
+    position:relative;
+    z-index:2;
+    padding:30px;
+    background:rgba(255,255,255,0.96);
+    backdrop-filter:blur(12px);
+    border:1px solid var(--line);
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+    max-height:80vh;
+    overflow-y:auto;
+  }
+  .specs .cat{font-size:12px;letter-spacing:3px;color:var(--coral);text-transform:uppercase;margin-bottom:12px}
+  .specs h1{
+    font-family:'Didot','Playfair Display',Georgia,serif;
+    font-size:48px;line-height:1.05;font-weight:400;
+    margin-bottom:16px;
+  }
+  .specs .price{font-size:32px;color:var(--coral);font-weight:600;margin-bottom:10px}
+  .stock{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--green);font-weight:600;margin-bottom:24px}
+  .stock::before{content:'';width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(76,175,80,.6)}50%{box-shadow:0 0 0 8px rgba(76,175,80,0)}}
+
+  .opt-group{margin-bottom:22px}
+  .opt-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:10px;color:var(--ink)}
+  .colors{display:flex;gap:10px}
+  .swatch{
+    width:34px;height:34px;border-radius:50%;cursor:pointer;
+    border:2px solid transparent;transition:all .2s;
+    position:relative;
+  }
+  .swatch:hover{transform:scale(1.1)}
+  .swatch.active{border-color:var(--coral);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--coral)}
+  .sw-indigo{background:#2c3e6b}
+  .sw-washed{background:#7a92b5}
+  .sw-black{background:#1a1a1a}
+
+  .sizes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .size-btn{
+    padding:10px 0;border:1px solid var(--line);background:#fff;
+    font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;
+  }
+  .size-btn:hover{border-color:var(--coral);color:var(--coral)}
+  .size-btn.active{background:var(--coral);color:#fff;border-color:var(--coral)}
+
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+  .btn{
+    padding:16px;font-size:13px;letter-spacing:2px;text-transform:uppercase;
+    font-weight:700;cursor:pointer;transition:all .25s;border:none;
+  }
+  .btn-primary{background:var(--coral);color:#fff}
+  .btn-primary:hover{background:var(--coral-dark);transform:translateY(-2px);box-shadow:0 10px 20px rgba(224,122,110,.35)}
+  .btn-outline{background:#fff;color:var(--coral);border:2px solid var(--coral)}
+  .btn-outline:hover{background:var(--coral);color:#fff}
+
+  .quiz-link{
+    display:block;text-align:center;margin-top:16px;
+    font-size:13px;color:var(--coral);text-decoration:underline;cursor:pointer;
+    font-weight:600;letter-spacing:.5px;
+  }
+  .quiz-link:hover{color:var(--coral-dark)}
+
+  /* Fit Comparison */
+  .fit-section{
+    max-width:1400px;margin:80px auto;padding:0 40px;
+  }
+  .section-title{
+    font-family:'Didot','Playfair Display',Georgia,serif;
+    font-size:42px;text-align:center;margin-bottom:12px;font-weight:400;
+  }
+  .section-sub{text-align:center;color:var(--muted);margin-bottom:50px;font-size:15px}
+  .fit-grid{display:flex;gap:24px}
+  .fit-card{
+    flex:1;background:#fff;border:1px solid var(--line);
+    padding:24px;transition:all .3s;
+  }
+  .fit-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.08)}
+  .fit-card .fit-img{
+    aspect-ratio:3/4;background:var(--bg);margin-bottom:20px;
+    overflow:hidden;
+  }
+  .fit-card .fit-img img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .4s;
+  }
+  .fit-card:hover .fit-img img{transform:scale(1.03)}
+  .fit-card h3{font-family:'Didot','Playfair Display',Georgia,serif;font-size:24px;margin-bottom:8px}
+  .fit-card p{color:var(--muted);font-size:14px;margin-bottom:16px;min-height:44px}
+  .fit-card .fit-foot{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+  .fit-card .fit-price{color:var(--coral);font-weight:700;font-size:18px}
+  .fit-card .fit-stock{font-size:12px;color:var(--green);font-weight:600}
+
+  /* Reviews */
+  .reviews{
+    background:#fff;padding:80px 40px;margin-top:80px;
+  }
+  .reviews-inner{max-width:1100px;margin:0 auto}
+  .rating-summary{display:grid;grid-template-columns:200px 1fr;gap:50px;margin-top:40px;margin-bottom:50px}
+  .rating-big{text-align:center}
+  .rating-big .num{font-family:'Didot','Playfair Display',Georgia,serif;font-size:72px;color:var(--coral);line-height:1}
+  .rating-big .stars{color:#f5b041;font-size:20px;margin:8px 0;letter-spacing:2px}
+  .rating-big .count{color:var(--muted);font-size:13px}
+  .bars .bar-row{display:grid;grid-template-columns:70px 1fr 50px;gap:14px;align-items:center;margin-bottom:10px}
+  .bar-row .label{font-size:13px;color:var(--muted)}
+  .bar-track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+  .bar-fill{height:100%;background:var(--coral);border-radius:5px;transition:width 1.2s ease}
+  .bar-row .pct{font-size:13px;font-weight:600;text-align:right}
+
+  .testimonials{border-top:1px solid var(--line);padding-top:30px}
+  .test-item{border-bottom:1px solid var(--line)}
+  .test-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 0;cursor:pointer;
+  }
+  .test-head h4{font-size:16px;font-weight:600}
+  .test-head .meta{color:var(--muted);font-size:13px}
+  .test-toggle{
+    width:28px;height:28px;border-radius:50%;border:1px solid var(--coral);
+    color:var(--coral);display:flex;align-items:center;justify-content:center;
+    font-size:16px;transition:all .25s;background:#fff;
+  }
+  .test-item.open .test-toggle{background:var(--coral);color:#fff;transform:rotate(45deg)}
+  .test-body{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--muted);font-size:14px}
+  .test-item.open .test-body{max-height:200px;padding-bottom:18px}
+
+  /* Denim Breakdown */
+  .breakdown{
+    max-width:1400px;margin:80px auto;padding:0 40px;
+    display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;
+  }
+  .breakdown h2{
+    font-family:'Didot','Playfair Display',Georgia,serif;
+    font-size:36px;font-weight:400;margin-bottom:24px;line-height:1.2;
+  }
+  .breakdown p{color:var(--muted);margin-bottom:20px;font-size:15px}
+  .fabric-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+  .stat{padding:20px;background:#fff;border:1px solid var(--line);text-align:center}
+  .stat .num{font-family:'Didot','Playfair Display',Georgia,serif;font-size:32px;color:var(--coral)}
+  .stat .lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+  /* Infographic */
+  .infographic{
+    background:#fff;padding:80px 40px;margin-top:80px;
+  }
+  .infographic-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .chart-svg{width:100%;background:var(--bg);padding:30px;border:1px solid var(--line)}
+  .chart-svg svg{width:100%;height:auto;display:block}
+  .pocket-table{width:100%;border-collapse:collapse}
+  .pocket-table th,.pocket-table td{padding:16px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+  .pocket-table th{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .pocket-table td:last-child{font-weight:600;color:var(--ink)}
+  .pocket-img{margin-top:24px;border:1px solid var(--line);overflow:hidden}
+  .pocket-img img{display:block;width:100%;height:auto}
+
+  /* Revenue Chart Section */
+  .revenue-chart-section{
+    max-width:1400px;margin:80px auto;padding:0 40px;
+  }
+  .revenue-chart-section h2{
+    font-family:'Didot','Playfair Display',Georgia,serif;
+    font-size:36px;font-weight:400;margin-bottom:24px;text-align:center;
+  }
+  #revenueChart{
+    width:100%;
+    height:280px;
+  }
+
+  /* Parallax denim texture */
+  .parallax{
+    position:relative;
+    height:300px;margin-top:80px;
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;text-align:center;padding:0 20px;
+  }
+  .parallax-bg{
+    position:absolute;
+    top:-50%;left:0;right:0;bottom:-50%;
+    background:
+      linear-gradient(rgba(44,44,44,.55),rgba(44,44,44,.55)),
+      repeating-linear-gradient(45deg,#3a4a6b 0,#3a4a6b 2px,#2c3e5f 2px,#2c3e5f 4px);
+    background-size:cover,8px 8px;
+    will-change:transform;
+    z-index:0;
+  }
+  .parallax > div:last-child{
+    position:relative;
+    z-index:1;
+  }
+  .parallax h2{font-family:'Didot','Playfair Display',Georgia,serif;font-size:40px;font-weight:400;max-width:700px;line-height:1.2}
+  .parallax p{margin-top:14px;font-size:15px;opacity:.85;letter-spacing:1px}
+
+  /* Footer */
+  footer{background:var(--ink);color:#fff;padding:70px 40px 0;margin-top:80px}
+  .foot-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1.5fr;gap:50px;padding-bottom:50px}
+  .foot-col h4{font-family:'Didot','Playfair Display',Georgia,serif;font-size:20px;color:var(--coral);margin-bottom:20px;font-weight:400}
+  .foot-col p{color:#bbb;font-size:14px;line-height:1.7}
+  .foot-col ul{list-style:none}
+  .foot-col ul li{margin-bottom:10px}
+  .foot-col ul a{color:#bbb;text-decoration:none;font-size:14px;transition:color .2s}
+  .foot-col ul a:hover{color:var(--coral)}
+  .subscribe{display:flex;margin-top:10px}
+  .subscribe input{
+    flex:1;padding:14px;background:transparent;border:1px solid #555;color:#fff;
+    font-family:inherit;font-size:13px;outline:none;transition:border-color .2s;
+  }
+  .subscribe input:focus{border-color:var(--coral)}
+  .subscribe input::placeholder{color:#888}
+  .subscribe button{
+    padding:14px 20px;background:var(--coral);color:#fff;border:none;
+    font-family:inherit;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+    font-weight:700;cursor:pointer;transition:background .2s;
+  }
+  .subscribe button:hover{background:var(--coral-dark)}
+  .foot-bottom{
+    border-top:1px solid #444;padding:24px 0;text-align:center;
+    color:#888;font-size:13px;
+  }
+
+  /* Scroll to top */
+  .to-top{
+    position:fixed;bottom:-60px;right:30px;
+    width:50px;height:50px;border-radius:50%;
+    background:
+      repeating-linear-gradient(45deg,#3a4a6b 0,#3a4a6b 2px,#2c3e5f 2px,#2c3e5f 4px);
+    color:#fff;border:2px solid var(--coral);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;font-size:18px;z-index:90;
+    transition:bottom .4s,transform .2s;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+  }
+  .to-top.show{bottom:30px}
+  .to-top:hover{transform:translateY(-4px)}
+
+  /* Modal */
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(0,0,0,.6);
+    display:none;align-items:center;justify-content:center;z-index:200;padding:20px;
+  }
+  .modal-backdrop.open{display:flex}
+  .modal{
+    background:#fff;max-width:520px;width:100%;padding:40px;position:relative;
+    max-height:90vh;overflow-y:auto;
+  }
+  .modal h3{font-family:'Didot','Playfair Display',Georgia,serif;font-size:28px;margin-bottom:8px;font-weight:400}
+  .modal .sub{color:var(--muted);margin-bottom:24px;font-size:14px}
+  .modal label{display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin:18px 0 8px}
+  .modal input,.modal select{
+    width:100%;padding:12px;border:1px solid var(--line);font-family:inherit;font-size:14px;
+    outline:none;transition:border-color .2s;
+  }
+  .modal input:focus,.modal select:focus{border-color:var(--coral)}
+  .modal-close{
+    position:absolute;top:14px;right:18px;background:none;border:none;
+    font-size:24px;cursor:pointer;color:var(--muted);
+  }
+  .modal-close:hover{color:var(--coral)}
+  .modal .btn{width:100%;margin-top:24px}
+
+  /* Responsive */
+  @media (max-width:768px){
+    header{padding:14px 20px;flex-wrap:wrap}
+    .brand{font-size:22px}
+    nav{order:3;width:100%;display:none;margin-top:14px}
+    nav.open{display:block}
+    nav ul{flex-direction:column;gap:0;align-items:flex-start}
+    nav ul li{width:100%;border-top:1px solid var(--line)}
+    nav a{display:block;padding:14px 0}
+    .dropdown-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;padding-left:20px;display:none}
+    .dropdown.open .dropdown-menu{display:block}
+    .menu-toggle{display:block}
+    .crumb{padding:14px 20px;font-size:12px}
+    .hero{display:flex;flex-direction:column}
+    .hero-img{height:60vh}
+    .specs{position:static;width:100%;margin:0;max-height:none;transform:none;border-radius:0;justify-self:stretch;align-self:stretch}
+    .bp-banner{font-size:16px;padding:20px}
+    .fit-section,.breakdown{padding:0 20px;margin:50px auto}
+    .section-title{font-size:30px}
+    .fit-grid{flex-direction:column}
+    .reviews{padding:50px 20px}
+    .rating-summary{grid-template-columns:1fr;gap:30px}
+    .infographic{padding:50px 20px}
+    .infographic-inner{grid-template-columns:1fr;gap:30px}
+    .breakdown{grid-template-columns:1fr;gap:30px}
+    .fabric-stats{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr;gap:34px}
+    footer{padding:50px 20px 0}
+    .parallax h2{font-size:28px}
+    .revenue-chart-section{padding:0 20px;margin:50px auto}
+  }
+  @media (max-width:480px){
+    .brand{font-size:18px;letter-spacing:2px}
+    .sizes{grid-template-columns:repeat(4,1fr)}
+    .btn-row{grid-template-columns:1fr}
+    .specs h1{font-size:28px}
+    .section-title{font-size:26px}
+    .bar-row{grid-template-columns:50px 1fr 40px;gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">Free Shipping on Orders Over $50</div>
+
+<header>
+  <div class="brand">MODERN STYLES</div>
+  <button class="menu-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')">☰</button>
+  <nav id="mainNav">
+    <ul>
+      <li><a href="#">Shop</a></li>
+      <li class="dropdown">
+        <a href="#">Fit Guide ▾</a>
+        <div class="dropdown-menu">
+          <a href="#">Slim</a>
+          <a href="#">Straight</a>
+          <a href="#">Relaxed</a>
+        </div>
+      </li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="cart" title="Cart">🛍<span class="cart-badge">2</span></div>
+</header>
+
+<div class="bp-banner">
+  Denim for Every Body — <span>Buy 2 Get 1 Free</span> Denim Event
+</div>
+
+<div class="ship-bar">✓ Free Shipping Over $50</div>
+
+<div class="crumb">
+  <a href="#">Home</a> <span>›</span>
+  <a href="#">Men</a> <span>›</span>
+  <a href="#">Jeans</a> <span>›</span>
+  <a href="#">Slim Fit</a> <span>›</span>
+  <span style="color:var(--ink)">MS-DN-048</span>
+</div>
+
+<section class="hero">
+  <div class="hero-img" id="heroImg">
+    <img src="source_images/148.jpg" alt="Magazine-style full-width hero image of a male model showing his face and wearing MODERN STYLES Premium Denim Jeans in raw indigo blue denim with elastic drawstring waistband, standing in a confident relaxed pose against a clean studio background, showcasing the 12oz stretch denim fabric texture, tapered leg silhouette, and mid-rise fit from head to toe" width="100%" height="auto">
+    <div class="tension-overlay" id="tensionOverlay"></div>
+  </div>
+
+  <aside class="specs">
+    <div class="cat">MS-DN-048 · Slim Taper</div>
+    <h1>Premium<br>Denim Jeans</h1>
+    <div class="price">$79.99</div>
+    <div class="stock">In Stock · Ships in 24h</div>
+
+    <div class="opt-group">
+      <div class="opt-label">Color · <span id="colorName">Indigo</span></div>
+      <div class="colors">
+        <div class="swatch sw-indigo active" data-name="Indigo" onclick="pickColor(this)"></div>
+        <div class="swatch sw-washed" data-name="Washed Blue" onclick="pickColor(this)"></div>
+        <div class="swatch sw-black" data-name="Black" onclick="pickColor(this)"></div>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <div class="opt-label">Waist Size</div>
+      <div class="sizes">
+        <button class="size-btn" onclick="pickSize(this)">28</button>
+        <button class="size-btn" onclick="pickSize(this)">30</button>
+        <button class="size-btn active" onclick="pickSize(this)">32</button>
+        <button class="size-btn" onclick="pickSize(this)">34</button>
+        <button class="size-btn" onclick="pickSize(this)">36</button>
+        <button class="size-btn" onclick="pickSize(this)">38</button>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-outline">Buy Now</button>
+    </div>
+    <a class="quiz-link" onclick="openQuiz()">→ Find Your Perfect Fit</a>
+  </aside>
+</section>
+
+<section class="fit-section">
+  <h2 class="section-title">Find Your Fit</h2>
+  <p class="section-sub">Three silhouettes, one uncompromising standard of comfort.</p>
+  <div class="fit-grid">
+    <div class="fit-card slim">
+      <div class="fit-img"><img src="assets/model_front.png" alt="Front-facing male model showing his face and wearing MODERN STYLES Premium Denim Jeans in indigo blue slim fit with hands in pockets, standing upright against a white studio background demonstrating the tapered leg cut, mid-rise silhouette, drawstring waistband, and stretch-denim comfort with visible fabric texture and antique copper rivets"></div>
+      <h3>Slim</h3>
+      <p>Stretch-denim comfort through a tapered leg that moves with you.</p>
+      <div class="fit-foot"><span class="fit-price">$79.99</span><span class="fit-stock">● In Stock</span></div>
+    </div>
+    <div class="fit-card">
+      <div class="fit-img"><img src="assets/model_back.png" alt="Three-quarter back view of a male model showing his face in profile wearing MODERN STYLES Premium Denim Jeans in raw indigo denim, displaying back pocket stitching detail, antique copper rivets, and athletic fit through the seat and thigh with stretch-denim comfort and mid-rise waistband"></div>
+      <h3>Athletic</h3>
+      <p>Room through the thigh with a clean taper — engineered for movement.</p>
+      <div class="fit-foot"><span class="fit-price">$79.99</span><span class="fit-stock">● In Stock</span></div>
+    </div>
+    <div class="fit-card relaxed">
+      <div class="fit-img"><img src="assets/model_casual.png" alt="Casual seated pose of a male model showing his face and wearing MODERN STYLES Premium Denim Jeans with legs crossed, demonstrating fabric stretch and recovery at the knee in washed indigo blue denim with relaxed fit, drawstring waist detail, and soft hand-feel stretch-denim comfort"></div>
+      <h3>Relaxed</h3>
+      <p>Generous cut with soft hand-feel stretch denim for all-day ease.</p>
+      <div class="fit-foot"><span class="fit-price">$79.99</span><span class="fit-stock">● In Stock</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="reviews-inner">
+    <h2 class="section-title">Customer Reviews</h2>
+    <p class="section-sub">Honest feedback from the denim community.</p>
+
+    <div class="rating-summary">
+      <div class="rating-big">
+        <div class="num">4.6</div>
+        <div class="stars">★★★★★</div>
+        <div class="count">Based on 198 buyers</div>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span class="label">★★★★★ 5</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><span class="pct">82%</span></div>
+        <div class="bar-row"><span class="label">★★★★ 4</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div><span class="pct">12%</span></div>
+        <div class="bar-row"><span class="label">★★★ 3</span><div class="bar-track"><div class="bar-fill" style="width:4%"></div></div><span class="pct">4%</span></div>
+        <div class="bar-row"><span class="label">★★ 2</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="pct">1%</span></div>
+        <div class="bar-row"><span class="label">★ 1</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="pct">1%</span></div>
+      </div>
+    </div>
+
+    <div class="testimonials">
+      <div class="test-item open">
+        <div class="test-head" onclick="toggleTest(this)">
+          <div>
+            <h4>"Perfect stretch"</h4>
+            <div class="meta">David K. · Verified Buyer · ★★★★★</div>
+          </div>
+          <div class="test-toggle">+</div>
+        </div>
+        <div class="test-body">
+          <p>These are the most comfortable jeans I've ever owned. The 2% elastane gives just enough give without losing structure, and the mid-rise sits perfectly. Worth every penny.</p>
+        </div>
+      </div>
+      <div class="test-item">
+        <div class="test-head" onclick="toggleTest(this)">
+          <div>
+            <h4>"Finally, a real slim fit"</h4>
+            <div class="meta">Marcus T. · Verified Buyer · ★★★★</div>
+          </div>
+          <div class="test-toggle">+</div>
+        </div>
+        <div class="test-body">
+          <p>Tapered without being skin-tight. The indigo wash has held up through six washes and the copper rivets are a nice touch. Sizing runs true.</p>
+        </div>
+      </div>
+      <div class="test-item">
+        <div class="test-head" onclick="toggleTest(this)">
+          <div>
+            <h4>"Everyday staple"</h4>
+            <div class="meta">Rachel P. · Verified Buyer · ★★★★★</div>
+          </div>
+          <div class="test-toggle">+</div>
+        </div>
+        <div class="test-body">
+          <p>Bought these for my husband and he hasn't taken them off since. The drawstring waist is a game changer for comfort. Already ordered a second pair.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="breakdown">
+  <div>
+    <h2>12oz Stretch Denim Breakdown</h2>
+    <p>Our signature 12oz weight hits the sweet spot between structure and softness — heavy enough to hold its shape through a full day, light enough to move without restriction.</p>
+    <p>Woven on shuttle looms in small batches, each pair develops a unique fade pattern that's entirely your own.</p>
+  </div>
+  <div class="fabric-stats">
+    <div class="stat"><div class="num">12oz</div><div class="lbl">Fabric Weight</div></div>
+    <div class="stat"><div class="num">98%</div><div class="lbl">Cotton</div></div>
+    <div class="stat"><div class="num">2%</div><div class="lbl">Elastane</div></div>
+  </div>
+</section>
+
+<section class="infographic">
+  <div class="infographic-inner">
+    <div>
+      <h2 class="section-title" style="text-align:left;font-size:32px;margin-bottom:20px">How Our Stretch Denim Moves With You</h2>
+      <p style="color:var(--muted);margin-bottom:24px">Experience all-day comfort without losing structure — engineered for real life, from morning commutes to late-night plans.</p>
+      <div class="chart-svg">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gradFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E07A6E" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="#E07A6E" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- grid -->
+          <g stroke="#e8e8e8" stroke-width="1">
+            <line x1="40" y1="40" x2="380" y2="40"/>
+            <line x1="40" y1="90" x2="380" y2="90"/>
+            <line x1="40" y1="140" x2="380" y2="140"/>
+            <line x1="40" y1="190" x2="380" y2="190"/>
+          </g>
+          <!-- axes -->
+          <line x1="40" y1="30" x2="40" y2="190" stroke="#2C2C2C" stroke-width="1.5"/>
+          <line x1="40" y1="190" x2="380" y2="190" stroke="#2C2C2C" stroke-width="1.5"/>
+          <!-- area -->
+          <path d="M40,150 C90,130 130,100 180,95 C230,90 270,70 320,55 C350,45 370,40 380,38 L380,190 L40,190 Z" fill="url(#gradFill)"/>
+          <!-- line -->
+          <path d="M40,150 C90,130 130,100 180,95 C230,90 270,70 320,55 C350,45 370,40 380,38" fill="none" stroke="#E07A6E" stroke-width="2.5"/>
+          <!-- points -->
+          <g fill="#E07A6E">
+            <circle cx="40" cy="150" r="4"/>
+            <circle cx="110" cy="118" r="4"/>
+            <circle cx="180" cy="95" r="4"/>
+            <circle cx="250" cy="78" r="4"/>
+            <circle cx="320" cy="55" r="4"/>
+            <circle cx="380" cy="38" r="4"/>
+          </g>
+          <!-- labels -->
+          <g font-family="Source Sans Pro" font-size="10" fill="#8a8a8a">
+            <text x="40" y="208">Day 1</text>
+            <text x="110" y="208">Day 100</text>
+            <text x="180" y="208">Day 200</text>
+            <text x="250" y="208">Day 300</text>
+            <text x="320" y="208">Day 400</text>
+            <text x="370" y="208">Day 500</text>
+          </g>
+          <text x="10" y="25" font-family="Source Sans Pro" font-size="10" fill="#8a8a8a">Comfort</text>
+          <text x="10" y="195" font-family="Source Sans Pro" font-size="10" fill="#8a8a8a">Structure</text>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:'Didot','Playfair Display',Georgia,serif;font-size:24px;font-weight:400;margin-bottom:20px">Pocket & Construction Detail</h3>
+      <table class="pocket-table">
+        <tr><th>Specification</th><th>Detail</th></tr>
+        <tr><td>Material</td><td>98% Cotton · 2% Elastane</td></tr>
+        <tr><td>Rise</td><td>Mid-rise</td></tr>
+        <tr><td>Inseam</td><td>32 in</td></tr>
+        <tr><td>Hardware</td><td>Antique copper rivets</td></tr>
+        <tr><td>Stitch</td><td>Contrast tonal top-stitch</td></tr>
+      </table>
+      <div class="pocket-img">
+        <img src="assets/model_side.png" alt="Side view of a male model showing his face in profile wearing MODERN STYLES Premium Denim Jeans showing antique copper rivet and pocket stitching detail in raw indigo denim with mid-rise fit, highlighting the contrast tonal top-stitch and stretch-denim fabric texture at the hip and thigh area" width="100%" height="auto">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="revenue-chart-section">
+  <h2>6-Month Revenue Trend</h2>
+  <div id="revenueChart"></div>
+</section>
+
+<div class="parallax" id="parallaxSection">
+  <div class="parallax-bg" id="parallaxBg"></div>
+  <div>
+    <h2>Crafted for the modern silhouette.</h2>
+    <p>12oz Japanese-milled stretch denim · Hand-finished in small batches.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>MODERN STYLES</h4>
+      <p>Premium denim engineered for the modern silhouette. Each pair is cut, sewn, and finished with an uncompromising attention to fabric, fit, and fade.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">Fit Guide</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Returns</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Stay in the Loop</h4>
+      <p>Be first to know about new drops, exclusive fits, and member-only denim events.</p>
+      <form class="subscribe" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓'">
+        <input type="email" placeholder="your@email.com" required>
+        <button type="submit">Get Style Updates</button>
+      </form>
+    </div>
+  </div>
+  <div class="foot-bottom">&copy; 2023 MODERN STYLES. All rights reserved.</div>
+</footer>
+
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+<!-- Fit Quiz Modal -->
+<div class="modal-backdrop" id="quizModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeQuiz()">×</button>
+    <h3>Find Your Perfect Fit</h3>
+    <p class="sub">Answer three quick questions — we'll match you in seconds.</p>
+    <label>Waist (inches)</label>
+    <input type="number" placeholder="e.g. 32" min="26" max="42">
+    <label>Inseam (inches)</label>
+    <select>
+      <option>30</option><option selected>32</option><option>34</option><option>36</option>
+    </select>
+    <label>Preferred Fit</label>
+    <select>
+      <option>Slim Taper</option><option>Athletic</option><option>Relaxed</option>
+    </select>
+    <button class="btn btn-primary" onclick="closeQuiz()">Get My Recommendation</button>
+  </div>
+</div>
+
+<script>
+  // Color picker
+  function pickColor(el){
+    document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('colorName').textContent=el.dataset.name;
+  }
+  // Size picker
+  function pickSize(el){
+    document.querySelectorAll('.size-btn').forEach(s=>s.classList.remove('active'));
+    el.classList.add('active');
+  }
+  // Testimonial accordion
+  function toggleTest(head){
+    head.parentElement.classList.toggle('open');
+  }
+  // Scroll to top
+  const toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',()=>{
+    if(window.scrollY>500) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  });
+  // Modal
+  function openQuiz(){document.getElementById('quizModal').classList.add('open')}
+  function closeQuiz(){document.getElementById('quizModal').classList.remove('open')}
+  document.getElementById('quizModal').addEventListener('click',e=>{
+    if(e.target.id==='quizModal') closeQuiz();
+  });
+  // Dropdown mobile toggle
+  document.querySelectorAll('.dropdown > a').forEach(a=>{
+    a.addEventListener('click',e=>{
+      if(window.innerWidth<=768){e.preventDefault();a.parentElement.classList.toggle('open')}
+    });
+  });
+
+  // Real-time stretch simulator
+  const heroImgContainer = document.getElementById('heroImg');
+  const tensionOverlay = document.getElementById('tensionOverlay');
+  heroImgContainer.addEventListener('mousemove', function(e) {
+    const rect = heroImgContainer.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    tensionOverlay.classList.add('active');
+    tensionOverlay.style.background =
+      'radial-gradient(ellipse at ' + x + '% ' + y + '%, rgba(224,122,110,0.22) 0%, transparent 28%),' +
+      'radial-gradient(ellipse at ' + Math.max(0, x - 18) + '% ' + Math.min(100, y + 22) + '%, rgba(224,122,110,0.14) 0%, transparent 24%),' +
+      'radial-gradient(ellipse at ' + Math.min(100, x + 18) + '% ' + Math.max(0, y - 18) + '%, rgba(224,122,110,0.10) 0%, transparent 20%)';
+  });
+  heroImgContainer.addEventListener('mouseleave', function() {
+    tensionOverlay.classList.remove('active');
+    tensionOverlay.style.background = '';
+  });
+
+  // Parallax scroll at 0.5x speed
+  const parallaxBg = document.getElementById('parallaxBg');
+  let parallaxTicking = false;
+  window.addEventListener('scroll', function() {
+    if (!parallaxTicking) {
+      window.requestAnimationFrame(function() {
+        const scrolled = window.scrollY;
+        const section = document.getElementById('parallaxSection');
+        const sectionTop = section.offsetTop;
+        const windowHeight = window.innerHeight;
+        if (scrolled + windowHeight > sectionTop && scrolled < sectionTop + section.offsetHeight) {
+          const offset = (scrolled - sectionTop + windowHeight) * 0.5;
+          parallaxBg.style.transform = 'translateY(' + offset + 'px)';
+        }
+        parallaxTicking = false;
+      });
+      parallaxTicking = true;
+    }
+  }, { passive: true });
+
+  // ECharts Revenue Chart
+  (function() {
+    var chartDom = document.getElementById('revenueChart');
+    var myChart = echarts.init(chartDom);
+    var option = {
+      title: {
+        text: '6-Month Revenue Trend',
+        left: 'center',
+        textStyle: {
+          fontFamily: 'Source Sans Pro',
+          fontSize: 16,
+          fontWeight: 600,
+          color: '#2C2C2C'
+        }
+      },
+      tooltip: {
+        trigger: 'axis',
+        formatter: function(params) {
+          return params[0].name + '<br/>Revenue: $' + params[0].value.toLocaleString();
+        }
+      },
+      grid: {
+        left: '8%',
+        right: '5%',
+        bottom: '12%',
+        top: '18%'
+      },
+      xAxis: {
+        type: 'category',
+        data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        axisLine: { lineStyle: { color: '#e8e8e8' } },
+        axisLabel: { color: '#8a8a8a', fontFamily: 'Source Sans Pro' }
+      },
+      yAxis: {
+        type: 'value',
+        axisLine: { lineStyle: { color: '#e8e8e8' } },
+        axisLabel: {
+          color: '#8a8a8a',
+          fontFamily: 'Source Sans Pro',
+          formatter: function(value) { return '$' + (value / 1000).toFixed(1) + 'k'; }
+        },
+        splitLine: { lineStyle: { color: '#f0f0f0' } }
+      },
+      series: [{
+        data: [4200, 5100, 4800, 6300, 7200, 8100],
+        type: 'line',
+        smooth: true,
+        lineStyle: {
+          color: '#E07A6E',
+          width: 3
+        },
+        itemStyle: {
+          color: '#E07A6E',
+          borderWidth: 2,
+          borderColor: '#fff'
+        },
+        symbolSize: 10,
+        showSymbol: true,
+        areaStyle: {
+          color: {
+            type: 'linear',
+            x: 0, y: 0, x2: 0, y2: 1,
+            colorStops: [
+              { offset: 0, color: 'rgba(224,122,110,0.25)' },
+              { offset: 1, color: 'rgba(224,122,110,0.02)' }
+            ]
+          }
+        }
+      }]
+    };
+    myChart.setOption(option);
+    window.addEventListener('resize', function() { myChart.resize(); });
+  })();
+</script>
+
+</body>
+</html>

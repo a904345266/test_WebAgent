@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intricately Carved Sphere | ArtistryCrafts Gallery Collection - Edition 23/50</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --gray-dark: #2d2d2d;
+    --gray-mid: #4a4a4a;
+    --gray-soft: #6b6b6b;
+    --gray-light: #e8e8e8;
+    --gray-pale: #f5f5f5;
+    --amber: #d4a017;
+    --amber-dark: #c8960c;
+    --amber-light: #f5c842;
+    --refraction-x: 50%;
+    --refraction-y: 50%;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--gray-mid);
+    background: var(--gray-pale);
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle 600px at var(--refraction-x) var(--refraction-y), rgba(245, 200, 66, 0.12), rgba(212, 160, 23, 0.04) 40%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+    transition: background 0.1s ease-out;
+  }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--gray-dark); }
+
+  /* Header */
+  header.site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: var(--gray-dark);
+    border-bottom: 1px solid var(--amber);
+    z-index: 1000;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: 0.5px;
+    text-decoration: none;
+  }
+  nav.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+  nav.main-nav a {
+    color: var(--gray-light);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  nav.main-nav a:hover { color: var(--amber); }
+  nav.main-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -6px;
+    width: 0; height: 1px;
+    background: var(--amber);
+    transition: width 0.3s;
+  }
+  nav.main-nav a:hover::after { width: 100%; }
+  .dropdown { position: relative; }
+  .dropdown-trigger { cursor: pointer; }
+  .dropdown-trigger::before { content: '▾ '; font-size: 10px; }
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gray-dark);
+    border: 1px solid var(--amber);
+    min-width: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+    transform: translateX(-50%) translateY(-10px);
+    padding: 8px 0;
+  }
+  .dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  .dropdown-menu a {
+    display: block;
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+  .dropdown-menu a:hover { background: rgba(212, 160, 23, 0.1); }
+
+  /* Banner */
+  .exhibition-banner {
+    margin-top: 68px;
+    background: linear-gradient(135deg, var(--amber-dark) 0%, var(--amber) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 22px 20px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    padding: 18px 40px;
+    font-size: 13px;
+    color: var(--gray-soft);
+    position: relative;
+    z-index: 2;
+    background: var(--gray-pale);
+  }
+  .breadcrumb a { color: var(--gray-soft); text-decoration: none; transition: color 0.3s; }
+  .breadcrumb a:hover { color: var(--amber); }
+  .breadcrumb span { margin: 0 8px; color: var(--gray-light); }
+
+  /* Main Product */
+  .product-section {
+    max-width: 1280px;
+    margin: 20px auto 60px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 60% 40%;
+    gap: 50px;
+    background: #fff;
+    position: relative;
+    z-index: 2;
+  }
+  .orbit-viewer {
+    perspective: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, var(--gray-light) 0%, #fff 70%);
+    padding: 30px;
+    border: 1px solid var(--gray-light);
+  }
+  .orbit-image-wrapper {
+    width: 500px;
+    height: 500px;
+    max-width: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .orbit-image-wrapper:hover {
+    transform: rotateY(45deg);
+  }
+  .orbit-image-wrapper img {
+    width: 500px;
+    height: 500px;
+    max-width: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .orbit-btn {
+    margin-top: 24px;
+    background: var(--amber);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+  .orbit-btn:hover {
+    background: var(--amber-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(200, 150, 12, 0.3);
+  }
+
+  .product-info h1 {
+    font-size: 32px;
+    color: var(--gray-dark);
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--amber);
+    margin-bottom: 20px;
+  }
+  .description {
+    font-size: 15px;
+    color: var(--gray-mid);
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+  .tagline-card {
+    background: var(--gray-light);
+    border: 2px solid var(--amber);
+    padding: 18px 24px;
+    margin-bottom: 24px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--gray-dark);
+    text-align: center;
+    position: relative;
+  }
+  .tagline-card::before {
+    content: '❖';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 0 10px;
+    color: var(--amber);
+    font-size: 18px;
+  }
+  .note {
+    font-size: 14px;
+    color: var(--gray-soft);
+    margin-bottom: 16px;
+    padding-left: 16px;
+    border-left: 2px solid var(--amber);
+  }
+  .toggle-stand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--gray-pale);
+    border: 1px solid var(--gray-light);
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: border-color 0.3s, background 0.3s;
+    user-select: none;
+  }
+  .toggle-stand:hover { border-color: var(--amber); background: #fff; }
+  .toggle-stand input { display: none; }
+  .toggle-check {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--gray-soft);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+  .toggle-check::after {
+    content: '✓';
+    color: #fff;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .toggle-stand input:checked + .toggle-check {
+    background: var(--amber);
+    border-color: var(--amber);
+  }
+  .toggle-stand input:checked + .toggle-check::after { opacity: 1; }
+  .toggle-label { font-size: 14px; color: var(--gray-dark); font-weight: 500; }
+  .toggle-label span { color: var(--amber); font-weight: 700; }
+
+  .add-cart-btn {
+    width: 100%;
+    background: var(--amber);
+    color: #fff;
+    border: none;
+    padding: 18px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    margin-bottom: 18px;
+  }
+  .add-cart-btn:hover {
+    background: var(--amber-dark);
+    box-shadow: 0 10px 25px rgba(200, 150, 12, 0.35);
+    transform: translateY(-1px);
+  }
+  .brand-mark {
+    font-size: 12px;
+    color: var(--gray-soft);
+    text-align: center;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-style: italic;
+  }
+
+  /* Gallery Wall */
+  .gallery-section {
+    padding: 80px 40px;
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .section-heading {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--gray-dark);
+  }
+  .section-heading::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: var(--amber);
+    margin: 16px auto 0;
+  }
+  .section-subtitle {
+    text-align: center;
+    color: var(--gray-soft);
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .gallery-card {
+    background: #fff;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+    cursor: pointer;
+  }
+  .gallery-card::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 0; height: 0;
+    background: radial-gradient(circle, rgba(245, 200, 66, 0.3) 0%, rgba(212, 160, 23, 0.15) 40%, transparent 70%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.5s, width 0.5s, height 0.5s;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .gallery-card:hover::before {
+    opacity: 1;
+    width: 150%;
+    height: 150%;
+  }
+  .gallery-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(45, 45, 45, 0.15);
+  }
+  .gallery-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 2;
+  }
+  .gallery-caption {
+    margin-top: 16px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--gray-dark);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .gallery-caption small {
+    display: block;
+    font-family: 'Roboto', sans-serif;
+    font-style: normal;
+    font-size: 11px;
+    color: var(--gray-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* Viewing Guide */
+  .viewing-guide {
+    padding: 70px 40px;
+    background: #fff;
+    position: relative;
+    z-index: 2;
+  }
+  .viewing-guide-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .markers {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    margin-top: 50px;
+    padding: 0 20px;
+  }
+  .markers::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: var(--amber);
+    z-index: 0;
+  }
+  .marker {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    padding: 0 10px;
+  }
+  .marker-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--amber);
+    margin: 0 auto 18px;
+    box-shadow: 0 0 0 6px rgba(212, 160, 23, 0.2);
+    transition: transform 0.3s;
+  }
+  .marker:hover .marker-dot { transform: scale(1.15); }
+  .marker-text {
+    font-size: 14px;
+    color: var(--gray-dark);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* Spec Card */
+  .spec-section {
+    padding: 60px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .spec-card {
+    background: var(--gray-pale);
+    border-left: 4px solid var(--amber);
+    padding: 40px 50px;
+    position: relative;
+  }
+  .spec-card h3 {
+    font-size: 24px;
+    margin-bottom: 24px;
+    color: var(--gray-dark);
+  }
+  .spec-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 40px;
+    margin-bottom: 30px;
+  }
+  .spec-list li {
+    font-size: 14px;
+    color: var(--gray-mid);
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--gray-light);
+  }
+  .spec-list li strong {
+    color: var(--gray-dark);
+    font-weight: 500;
+    margin-right: 8px;
+  }
+  .certificate {
+    font-size: 12px;
+    color: var(--gray-soft);
+    font-style: italic;
+    letter-spacing: 1px;
+    padding-top: 20px;
+    border-top: 1px solid var(--gray-light);
+  }
+
+  /* Reviews */
+  .reviews-section {
+    padding: 80px 40px;
+    background: #fff;
+    position: relative;
+    z-index: 2;
+  }
+  .reviews-inner { max-width: 1200px; margin: 0 auto; }
+  .rating-summary {
+    text-align: center;
+    margin: 20px 0 50px;
+  }
+  .stars {
+    color: var(--amber);
+    font-size: 28px;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+  .rating-text {
+    font-size: 14px;
+    color: var(--gray-soft);
+    letter-spacing: 1px;
+  }
+  .rating-text strong { color: var(--gray-dark); font-size: 18px; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .review-card {
+    background: #fff;
+    border-left: 3px solid var(--amber);
+    padding: 28px;
+    box-shadow: 0 4px 20px rgba(45, 45, 45, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(45, 45, 45, 0.12);
+  }
+  .review-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--gray-dark);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    position: relative;
+    padding-left: 20px;
+  }
+  .review-quote::before {
+    content: '"';
+    position: absolute;
+    left: -4px;
+    top: -10px;
+    font-size: 48px;
+    color: var(--amber);
+    font-family: 'Playfair Display', serif;
+  }
+  .review-author {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gray-dark);
+    margin-bottom: 4px;
+  }
+  .review-meta {
+    font-size: 12px;
+    color: var(--gray-soft);
+    line-height: 1.5;
+  }
+
+  /* Funnel */
+  .funnel-section {
+    padding: 70px 40px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .funnel-container {
+    width: 360px;
+    height: 300px;
+    margin: 40px auto 0;
+    position: relative;
+  }
+  .funnel-container iframe {
+    width: 360px;
+    height: 300px;
+    border: none;
+    background: #fff;
+  }
+
+  /* Footer */
+  footer.site-footer {
+    background: var(--gray-dark);
+    color: var(--gray-light);
+    padding: 60px 40px 0;
+    position: relative;
+    z-index: 2;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+  .footer-col h4 {
+    color: var(--amber);
+    font-size: 16px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li {
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: #bbb;
+    line-height: 1.5;
+  }
+  .footer-col a {
+    color: #bbb;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--amber); }
+  .footer-form input, .footer-form button {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border: 1px solid #555;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-family: 'Roboto', sans-serif;
+    font-size: 13px;
+    border-radius: 3px;
+  }
+  .footer-form input::placeholder { color: #888; }
+  .footer-form input:focus {
+    outline: none;
+    border-color: var(--amber);
+  }
+  .footer-form button {
+    background: var(--amber);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 12px;
+    transition: background 0.3s;
+  }
+  .footer-form button:hover { background: var(--amber-dark); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 50px auto 0;
+    padding: 24px 0;
+    border-top: 1px solid #444;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #888;
+  }
+  .social-links { display: flex; gap: 16px; }
+  .social-links a {
+    color: #888;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s;
+  }
+  .social-links a:hover { color: var(--amber); }
+
+  /* Scroll to top */
+  .scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 56px;
+    height: 56px;
+    background: var(--amber);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s, visibility 0.4s, transform 0.3s, background 0.3s;
+    z-index: 999;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+  .scroll-top:hover {
+    background: var(--amber-dark);
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(212, 160, 23, 0.6);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    header.site-header { padding: 14px 20px; }
+    nav.main-nav ul { gap: 18px; }
+    nav.main-nav a { font-size: 12px; }
+    .logo { font-size: 20px; }
+    .product-section {
+      grid-template-columns: 1fr;
+      padding: 20px;
+      gap: 30px;
+    }
+    .orbit-image-wrapper, .orbit-image-wrapper img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+    }
+    .gallery-grid, .reviews-grid {
+      grid-template-columns: 1fr;
+    }
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .spec-list { grid-template-columns: 1fr; }
+    .markers { flex-direction: column; gap: 30px; }
+    .markers::before { display: none; }
+    .breadcrumb { padding: 14px 20px; font-size: 12px; }
+    .exhibition-banner { font-size: 12px; letter-spacing: 1px; }
+    .section-heading { font-size: 28px; }
+    .product-info h1 { font-size: 26px; }
+    .price { font-size: 36px; }
+    .spec-card { padding: 28px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+  @media (max-width: 560px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    nav.main-nav ul { gap: 12px; }
+    nav.main-nav a { font-size: 11px; letter-spacing: 0.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="#" class="logo">ArtistryCrafts</a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Shop All</a></li>
+      <li class="dropdown">
+        <a href="#" class="dropdown-trigger">Collections</a>
+        <div class="dropdown-menu">
+          <a href="#">Sculptures</a>
+          <a href="#">Relief Art</a>
+          <a href="#">Carved Vessels</a>
+          <a href="#">Artist Series</a>
+        </div>
+      </li>
+      <li><a href="#">About Us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="exhibition-banner">
+  Gallery Collection — Limited Edition Carved Pieces — Only 50 Made!
+</div>
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="#">Home</a><span>›</span>
+  <a href="#">Collections</a><span>›</span>
+  <a href="#">Sculptures</a><span>›</span>
+  <a href="#">ArtistryCrafts Series</a><span>›</span>
+  <span style="color: var(--amber);">Intricately Carved Sphere</span>
+</nav>
+
+<main>
+  <section class="product-section" aria-label="Product details">
+    <div class="orbit-viewer">
+      <div class="orbit-image-wrapper">
+        <img src="source_images/106.jpg" width="500" height="500"
+             alt="Intricately carved spherical sculpture showing detailed floral patterns in gray and amber stone, 360-degree view from 0 degrees">
+      </div>
+      <button class="orbit-btn" aria-label="View product in 360 degrees">View in 360 Degrees</button>
+    </div>
+
+    <div class="product-info">
+      <h1>Intricately Carved Sphere</h1>
+      <div class="price" aria-label="Price: $59.99">$59.99</div>
+      <p class="description">Hand-carved premium stone sphere featuring intricate floral patterns. Each piece is uniquely crafted by master artisans.</p>
+      <div class="tagline-card">Sculpted Beauty in Every Dimension</div>
+      <p class="note">Display stand included.</p>
+      <label class="toggle-stand" for="displayStand">
+        <input type="checkbox" id="displayStand">
+        <span class="toggle-check"></span>
+        <span class="toggle-label">Add Display Stand <span>(+$12)</span></span>
+      </label>
+      <button class="add-cart-btn" type="button">Add to Cart</button>
+      <p class="brand-mark">ArtistryCrafts incised on sphere base</p>
+    </div>
+  </section>
+
+  <section class="gallery-section" aria-label="Gallery collection">
+    <h2 class="section-heading">Gallery Collection</h2>
+    <p class="section-subtitle">Edition 23 of 50 · Rotation Sequence</p>
+    <div class="gallery-grid">
+      <article class="gallery-card">
+        <img src="assets/sphere_0deg.png" width="400" height="400"
+             alt="Front view of intricately carved spherical stone sculpture at 0 degrees showing detailed floral petal patterns radiating from center medallion, deep amber and gray stone tones, resting on dark slate surface against neutral gray background">
+        <div class="gallery-caption">
+          Front View · 0°
+          <small>Center Medallion</small>
+        </div>
+      </article>
+      <article class="gallery-card">
+        <img src="assets/sphere_60deg.png" width="400" height="400"
+             alt="Three-quarter view of intricately carved spherical stone sculpture at 60 degrees rotation showing floral patterns from side angle, revealing depth of carving and layered petal details in amber-gray stone">
+        <div class="gallery-caption">
+          Three-Quarter · 60°
+          <small>Layered Petals</small>
+        </div>
+      </article>
+      <article class="gallery-card">
+        <img src="assets/sphere_120deg.png" width="400" height="400"
+             alt="Side-rear view of intricately carved spherical stone sculpture at 120 degrees rotation showing continuation of floral carving pattern, polished smooth finish catching light on curved stone surface">
+        <div class="gallery-caption">
+          Side-Rear · 120°
+          <small>Polished Finish</small>
+        </div>
+      </article>
+      <article class="gallery-card">
+        <img src="assets/sphere_180deg.png" width="400" height="400"
+             alt="Direct back view of intricately carved spherical stone sculpture at 180 degrees showing reverse side of floral pattern carving, symmetrical design with ArtistryCrafts brand mark incised on base, gray and amber stone">
+        <div class="gallery-caption">
+          Reverse View · 180°
+          <small>Brand Mark</small>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="viewing-guide" aria-label="Viewing guide">
+    <div class="viewing-guide-inner">
+      <h2 class="section-heading">Viewing Guide: Rotate to Explore</h2>
+      <p class="section-subtitle">Three checkpoints of craftsmanship</p>
+      <div class="markers">
+        <div class="marker">
+          <div class="marker-dot"></div>
+          <div class="marker-text">Hand-carved<br>premium material</div>
+        </div>
+        <div class="marker">
+          <div class="marker-dot"></div>
+          <div class="marker-text">360-degree<br>artistic design</div>
+        </div>
+        <div class="marker">
+          <div class="marker-dot"></div>
+          <div class="marker-text">Polished<br>smooth finish</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spec-section" aria-label="Artistic specifications">
+    <div class="spec-card">
+      <h3>Artistic Specifications</h3>
+      <ul class="spec-list">
+        <li><strong>Material:</strong> Natural stone</li>
+        <li><strong>Diameter:</strong> 8cm</li>
+        <li><strong>Weight:</strong> 750g</li>
+        <li><strong>Finish:</strong> Hand-polished</li>
+      </ul>
+      <p class="certificate">© 2023 ArtistryCrafts. All rights reserved — Certificate of Authenticity included with each numbered edition.</p>
+    </div>
+  </section>
+
+  <section class="reviews-section" aria-label="Collector reviews">
+    <div class="reviews-inner">
+      <h2 class="section-heading">Collector Reviews</h2>
+      <div class="rating-summary">
+        <div class="stars" aria-label="4.9 out of 5 stars">★★★★★</div>
+        <div class="rating-text"><strong>4.9</strong> · from 78 collectors</div>
+      </div>
+      <div class="reviews-grid">
+        <article class="review-card">
+          <p class="review-quote">The carving detail is breathtaking from every angle — a true conversation piece.</p>
+          <div class="review-author">Diana W.</div>
+          <div class="review-meta">Gallery Owner · Acquired March 2023 · Displayed in Portland</div>
+        </article>
+        <article class="review-card">
+          <p class="review-quote">Exceptional craftsmanship that elevates any collection.</p>
+          <div class="review-author">Marcus T.</div>
+          <div class="review-meta">Private Collector · Acquired January 2023 · Displayed in London</div>
+        </article>
+        <article class="review-card">
+          <p class="review-quote">The floral patterns reveal new details with each viewing.</p>
+          <div class="review-author">Elena R.</div>
+          <div class="review-meta">Museum Curator · Acquired February 2023 · Displayed in Florence</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="funnel-section" aria-label="Customer purchase journey">
+    <h2 class="section-heading">Customer Purchase Journey</h2>
+    <p class="section-subtitle">From discovery to ownership</p>
+    <div class="funnel-container" id="funnel-chart">
+      <iframe src="assets/chart_funnel.html" width="360" height="300"
+              title="Customer purchase funnel chart showing five stages: Page Views 100 percent, Product Interest 68 percent, Added to Cart 42 percent, Checkout 25 percent, Purchased 15 percent, with alternating gray and amber segments"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Upcoming Exhibitions</h4>
+      <ul>
+        <li>June 15 — New York Gallery</li>
+        <li>July 22 — London Art House</li>
+        <li>August 10 — Tokyo Museum</li>
+        <li>September 5 — Paris Atelier</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Membership Application</h4>
+      <form class="footer-form" onsubmit="event.preventDefault(); alert('Application received.');">
+        <input type="text" placeholder="Full Name" required aria-label="Full name">
+        <input type="email" placeholder="Email Address" required aria-label="Email address">
+        <button type="submit">Apply for Membership</button>
+      </form>
+    </div>
+    <div class="footer-col">
+      <h4>Care Guide Links</h4>
+      <ul>
+        <li><a href="#">Cleaning Instructions</a></li>
+        <li><a href="#">Storage Recommendations</a></li>
+        <li><a href="#">Display Tips</a></li>
+        <li><a href="#">Long-term Preservation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter Signup</h4>
+      <form class="footer-form" onsubmit="event.preventDefault(); alert('Subscribed.');">
+        <input type="email" placeholder="Your email" required aria-label="Newsletter email">
+        <button type="submit">Subscribe for Collection Previews</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2023 ArtistryCrafts. All rights reserved.</div>
+    <div class="social-links">
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">Facebook</a>
+      <a href="#">Twitter</a>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">▲</button>
+
+<script>
+  // Scroll-to-top visibility
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  // Light refraction effect
+  const root = document.documentElement;
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const maxScroll = document.body.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? scrollY / maxScroll : 0;
+
+    // Scroll top button
+    if (scrollY > 400) {
+      scrollTopBtn.classList.add('visible');
+    } else {
+      scrollTopBtn.classList.remove('visible');
+    }
+
+    // Light refraction — shift amber glow based on scroll
+    const x = 50 + Math.sin(progress * Math.PI * 2) * 30;
+    const y = 20 + progress * 60;
+    root.style.setProperty('--refraction-x', x + '%');
+    root.style.setProperty('--refraction-y', y + '%');
+  }, { passive: true });
+
+  scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Add to cart feedback
+  document.querySelector('.add-cart-btn').addEventListener('click', function() {
+    const original = this.textContent;
+    this.textContent = '✓ Added to Cart';
+    this.style.background = '#2d2d2d';
+    setTimeout(() => {
+      this.textContent = original;
+      this.style.background = '';
+    }, 1800);
+  });
+</script>
+
+</body>
+</html>

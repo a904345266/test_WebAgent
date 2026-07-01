@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audio Ascent AA-17 | Premium High-Fidelity Audio Device</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --red: #E63946;
+    --white: #FFFFFF;
+    --dark: #1A1A1A;
+    --dark2: #2D2D2D;
+    --gray: #888;
+    --light-gray: #e5e5e5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: #0f0f0f;
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+  }
+  a { color: inherit; text-decoration: none; transition: color .25s; }
+  button { font-family: inherit; cursor: pointer; border: none; transition: all .25s; }
+
+  /* HEADER */
+  header.site-header {
+    background: var(--dark);
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #2a2a2a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .brand {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--white);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand::before {
+    content: "";
+    width: 10px; height: 10px;
+    background: var(--red);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--red);
+  }
+  nav.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+  }
+  nav.main-nav a {
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    padding: 6px 0;
+  }
+  nav.main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 2px;
+    background: var(--red);
+    transition: width .3s;
+  }
+  nav.main-nav a:hover { color: var(--red); }
+  nav.main-nav a:hover::after { width: 100%; }
+
+  /* BREADCRUMB */
+  .breadcrumb {
+    background: #141414;
+    padding: 12px 40px;
+    font-size: 13px;
+    color: var(--gray);
+    border-bottom: 1px solid #1f1f1f;
+  }
+  .breadcrumb a:hover { color: var(--red); }
+  .breadcrumb .sep { margin: 0 8px; color: #555; }
+
+  /* HERO DASHBOARD */
+  .hero-dashboard {
+    display: grid;
+    grid-template-columns: 65% 35%;
+    gap: 20px;
+    padding: 30px 40px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  .product-viewer {
+    background: linear-gradient(135deg, #1a1a1a 0%, #222 100%);
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-viewer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(230,57,70,0.08), transparent 60%);
+    pointer-events: none;
+  }
+  .viewer-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .main-display {
+    background: #0a0a0a;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 420px;
+    position: relative;
+    border: 1px solid #222;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .main-display img {
+    max-width: 100%;
+    max-height: 380px;
+    object-fit: contain;
+    transition: transform .5s ease;
+  }
+  .main-display.waveform-pulse {
+    animation: waveformPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes waveformPulse {
+    0%, 100% { box-shadow: inset 0 0 0 1px rgba(230,57,70,0.2); }
+    50% { box-shadow: inset 0 0 30px 2px rgba(230,57,70,0.35); }
+  }
+
+  .thumbnails {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .thumb {
+    width: 90px;
+    height: 90px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    background: #111;
+    transition: all .3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .thumb:hover { border-color: var(--red); transform: translateY(-3px); }
+  .thumb.active { border-color: var(--red); box-shadow: 0 0 15px rgba(230,57,70,0.5); }
+  .thumb .angle-label {
+    position: absolute;
+    bottom: 2px; right: 4px;
+    font-size: 10px;
+    color: #fff;
+    background: rgba(0,0,0,0.7);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .sound-description {
+    margin-top: 24px;
+    padding: 18px 20px;
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid var(--red);
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.7;
+  }
+  .price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .price {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--red);
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  }
+  .compat-icons {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .compat-icons .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #222;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #bbb;
+    border: 1px solid #333;
+  }
+  .compat-icons svg { width: 16px; height: 16px; fill: var(--red); }
+
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 13px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary { background: var(--red); color: #fff; }
+  .btn-primary:hover { background: #c92c39; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(230,57,70,0.4); }
+  .btn-outline-red { background: #fff; color: var(--red); border: 2px solid var(--red); }
+  .btn-outline-red:hover { background: var(--red); color: #fff; }
+  .btn-dark { background: var(--dark); color: #fff; border: 1px solid #333; }
+  .btn-dark:hover { border-color: var(--red); color: var(--red); }
+  .btn-ghost { background: transparent; color: #ccc; border: 1px solid #444; }
+  .btn-ghost:hover { color: var(--red); border-color: var(--red); }
+
+  /* SPEC SIDEBAR */
+  .spec-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .spec-card {
+    background: var(--dark2);
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 22px;
+  }
+  .spec-card h3 {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .spec-card h3::before {
+    content: "";
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--red);
+  }
+  .spec-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #3a3a3a;
+    position: relative;
+  }
+  .spec-item:last-child { border-bottom: none; }
+  .spec-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #ccc;
+  }
+  .spec-icon {
+    width: 32px; height: 32px;
+    background: #1a1a1a;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: all .3s;
+  }
+  .spec-icon:hover { background: var(--red); }
+  .spec-icon svg { width: 16px; height: 16px; fill: #fff; }
+  .spec-value { font-weight: 700; color: #fff; font-size: 14px; }
+
+  /* EQ bars animation - frequency response curve */
+  .eq-bars {
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 3px;
+    align-items: flex-end;
+    height: 24px;
+    opacity: 0;
+    transition: opacity .3s;
+    pointer-events: none;
+  }
+  .spec-item:hover .eq-bars { opacity: 1; }
+  .eq-bars span {
+    display: block;
+    width: 3px;
+    background: var(--red);
+    border-radius: 1px;
+  }
+  .eq-bars span:nth-child(1) { animation: eqPulse1 0.8s ease-in-out infinite; }
+  .eq-bars span:nth-child(2) { animation: eqPulse2 0.8s ease-in-out infinite; }
+  .eq-bars span:nth-child(3) { animation: eqPulse3 0.8s ease-in-out infinite; }
+  .eq-bars span:nth-child(4) { animation: eqPulse4 0.8s ease-in-out infinite; }
+  .eq-bars span:nth-child(5) { animation: eqPulse5 0.8s ease-in-out infinite; }
+  .eq-bars span:nth-child(6) { animation: eqPulse6 0.8s ease-in-out infinite; }
+  @keyframes eqPulse1 {
+    0%, 100% { height: 4px; }
+    50% { height: 10px; }
+  }
+  @keyframes eqPulse2 {
+    0%, 100% { height: 6px; }
+    50% { height: 16px; }
+  }
+  @keyframes eqPulse3 {
+    0%, 100% { height: 8px; }
+    50% { height: 22px; }
+  }
+  @keyframes eqPulse4 {
+    0%, 100% { height: 6px; }
+    50% { height: 18px; }
+  }
+  @keyframes eqPulse5 {
+    0%, 100% { height: 4px; }
+    50% { height: 12px; }
+  }
+  @keyframes eqPulse6 {
+    0%, 100% { height: 3px; }
+    50% { height: 8px; }
+  }
+
+  /* COMPARISON STRIP */
+  .comparison-strip {
+    grid-column: 1 / -1;
+    background: var(--dark2);
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .comparison-strip h4 {
+    font-size: 16px;
+    color: #fff;
+    flex: 1;
+    min-width: 220px;
+  }
+  .comparison-strip h4 span { color: var(--red); }
+  .competitors {
+    display: flex;
+    gap: 14px;
+  }
+  .competitor {
+    width: 90px;
+    height: 90px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 11px;
+    text-align: center;
+    padding: 8px;
+    transition: all .3s;
+    cursor: pointer;
+  }
+  .competitor:hover { border-color: var(--red); color: #fff; transform: translateY(-3px); }
+
+  /* COUNTDOWN */
+  .countdown-section {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    padding: 50px 40px;
+    text-align: center;
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+    position: relative;
+    overflow: hidden;
+  }
+  .countdown-section::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+  }
+  .countdown-section h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .countdown-section .promo {
+    color: var(--red);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .timer {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .timer-unit {
+    background: var(--dark2);
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 20px 26px;
+    min-width: 110px;
+    position: relative;
+  }
+  .timer-unit::after {
+    content: "";
+    position: absolute;
+    bottom: -1px; left: 20%; right: 20%;
+    height: 2px;
+    background: var(--red);
+    border-radius: 2px;
+  }
+  .timer-num {
+    font-size: 42px;
+    font-weight: 900;
+    color: #fff;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1;
+  }
+  .timer-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  /* PRODUCT NAME DISPLAY */
+  .product-name-display {
+    text-align: center;
+    padding: 80px 40px 60px;
+    position: relative;
+  }
+  .product-name-display h1 {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #fff;
+    display: inline-block;
+    padding-bottom: 14px;
+    position: relative;
+    text-shadow: 0 0 20px rgba(230,57,70,0.3);
+  }
+  .product-name-display h1::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 10%; right: 10%;
+    height: 4px;
+    background: var(--red);
+    border-radius: 2px;
+    box-shadow: 0 0 20px var(--red), 0 0 40px rgba(230,57,70,0.5);
+  }
+  .tagline {
+    font-style: italic;
+    color: #aaa;
+    font-size: 18px;
+    margin-top: 18px;
+    letter-spacing: 1px;
+  }
+
+  /* FEATURES */
+  .features-section {
+    padding: 60px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .features-section > h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .feature-box {
+    background: var(--dark2);
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 30px 28px;
+    transition: all .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-box::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 100%;
+    background: linear-gradient(90deg, rgba(230,57,70,0.1), transparent);
+    transition: width .4s;
+  }
+  .feature-box:hover { transform: translateY(-5px); }
+  .feature-box:hover::before { width: 100%; }
+  .feature-icon {
+    width: 50px; height: 50px;
+    background: rgba(230,57,70,0.15);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .feature-icon svg { width: 26px; height: 26px; fill: var(--red); }
+  .feature-box h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+  .feature-box p {
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* SPECS SECTION */
+  .specs-section {
+    padding: 60px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .specs-section > h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .specs-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .spec-table {
+    background: var(--dark2);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #333;
+  }
+  .spec-table table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .spec-table tr { border-bottom: 1px solid #333; }
+  .spec-table tr:last-child { border-bottom: none; }
+  .spec-table td {
+    padding: 16px 22px;
+    font-size: 14px;
+  }
+  .spec-table td:first-child {
+    color: var(--gray);
+    width: 40%;
+    font-weight: 500;
+  }
+  .spec-table td:last-child {
+    color: #fff;
+    font-weight: 600;
+  }
+  .spec-table tr:hover { background: rgba(230,57,70,0.05); }
+  .chart-frame {
+    background: var(--dark2);
+    border: 1px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .chart-frame #freqChart {
+    display: block;
+    width: 100%;
+    height: 300px;
+    background: #0f0f0f;
+  }
+
+  /* COMPATIBILITY CHART */
+  .compat-section {
+    padding: 60px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .compat-section > h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .compat-chart {
+    background: var(--dark2);
+    border: 1px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .compat-chart #compatChart {
+    display: block;
+    width: 100%;
+    height: 360px;
+    background: #0f0f0f;
+  }
+
+  /* REVIEWS */
+  .reviews-section {
+    padding: 60px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .reviews-section > h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .reviews-overview {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    margin-bottom: 40px;
+  }
+  .rating-card {
+    background: var(--dark2);
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+  }
+  .rating-big {
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  }
+  .rating-big small { font-size: 24px; color: #888; }
+  .stars {
+    color: #FFD700;
+    font-size: 22px;
+    margin: 10px 0;
+    letter-spacing: 2px;
+  }
+  .rating-card .count {
+    font-size: 13px;
+    color: #aaa;
+  }
+  .freq-scores {
+    background: var(--dark2);
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 30px;
+  }
+  .freq-scores h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+  .freq-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 50px;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .freq-label { font-size: 13px; color: #ccc; }
+  .freq-bar {
+    height: 10px;
+    background: #1a1a1a;
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+  }
+  .freq-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), #ff6b75);
+    border-radius: 5px;
+    transition: width 1s ease;
+  }
+  .freq-score {
+    font-weight: 700;
+    color: #fff;
+    font-size: 14px;
+  }
+  .freq-stars {
+    color: #FFD700;
+    font-size: 12px;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .review-card {
+    background: var(--dark2);
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 24px;
+    transition: all .3s;
+  }
+  .review-card:hover { border-color: var(--red); transform: translateY(-3px); }
+  .review-card.featured {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #2D2D2D 0%, #1f1f1f 100%);
+    border-left: 4px solid var(--red);
+  }
+  .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--red), #ff6b75);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .reviewer-info .name { font-weight: 700; color: #fff; font-size: 15px; }
+  .reviewer-info .verified { font-size: 11px; color: #4CAF50; }
+  .review-stars { color: #FFD700; font-size: 16px; }
+  .review-text { color: #ccc; font-size: 14px; line-height: 1.7; }
+  .review-note {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: rgba(230,57,70,0.1);
+    border-left: 2px solid var(--red);
+    font-size: 12px;
+    color: #bbb;
+    border-radius: 4px;
+  }
+
+  /* FOOTER */
+  footer.site-footer {
+    background: var(--dark);
+    padding: 50px 40px 20px;
+    margin-top: 60px;
+    border-top: 2px solid var(--red);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto 30px;
+  }
+  .footer-col h4 {
+    font-size: 15px;
+    color: var(--red);
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .footer-col p { font-size: 13px; color: #aaa; margin-bottom: 14px; }
+  .footer-col input {
+    width: 100%;
+    padding: 11px 14px;
+    background: #0f0f0f;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 13px;
+    margin-bottom: 10px;
+    font-family: inherit;
+    transition: border-color .25s;
+  }
+  .footer-col input:focus {
+    outline: none;
+    border-color: var(--red);
+  }
+  .footer-col button {
+    width: 100%;
+    padding: 11px;
+    background: var(--red);
+    color: #fff;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .footer-col button:hover { background: #c92c39; }
+  .driver-links {
+    list-style: none;
+  }
+  .driver-links li {
+    padding: 10px 14px;
+    background: #0f0f0f;
+    border: 1px solid #333;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all .25s;
+  }
+  .driver-links li:hover { border-color: var(--red); color: var(--red); }
+  .driver-links .os { color: #888; font-size: 11px; }
+  .copyright {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid #222;
+    font-size: 12px;
+    color: #666;
+  }
+
+  /* FLOATING ELEMENTS */
+  .scroll-top {
+    position: fixed;
+    bottom: 90px;
+    right: 24px;
+    width: 50px;
+    height: 50px;
+    background: var(--dark);
+    border: 1px solid #444;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 99;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .3s;
+  }
+  .scroll-top.visible { opacity: 1; pointer-events: auto; }
+  .scroll-top:hover { background: var(--red); border-color: var(--red); transform: translateY(-3px); }
+  .scroll-top svg { width: 22px; height: 22px; fill: #fff; }
+
+  .chat-bubble {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 58px;
+    height: 58px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 99;
+    box-shadow: 0 4px 20px rgba(230,57,70,0.5);
+    transition: all .3s;
+  }
+  .chat-bubble:hover { transform: scale(1.1); box-shadow: 0 6px 25px rgba(230,57,70,0.7); }
+  .chat-bubble::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--red);
+    animation: chatPulse 2s infinite;
+  }
+  @keyframes chatPulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+  .chat-bubble svg { width: 26px; height: 26px; fill: #fff; }
+
+  /* USER MANUAL SECTION */
+  .user-manual-section {
+    padding: 60px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .user-manual-section > h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .manual-content {
+    background: var(--dark2);
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 40px;
+  }
+  .manual-content h3 {
+    font-size: 20px;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+  .manual-content p {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  .manual-copyright {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    font-size: 12px;
+    color: #888;
+    text-align: center;
+  }
+
+  /* COMPARISON MODAL */
+  .comparison-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+  }
+  .comparison-modal.active {
+    display: flex;
+  }
+  .comparison-modal-content {
+    background: var(--dark2);
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 40px;
+    max-width: 1200px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+  .comparison-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+  }
+  .comparison-modal-close:hover {
+    background: #c92c39;
+  }
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  .comparison-table th,
+  .comparison-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+  }
+  .comparison-table th {
+    background: var(--dark);
+    color: var(--red);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .comparison-table td {
+    color: #ccc;
+    font-size: 14px;
+  }
+  .comparison-table tr:hover {
+    background: rgba(230,57,70,0.05);
+  }
+
+  /* AUDIO PLAYER MODAL */
+  .audio-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+  }
+  .audio-modal.active {
+    display: flex;
+  }
+  .audio-modal-content {
+    background: var(--dark2);
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+  }
+  .audio-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+  }
+  .audio-modal-close:hover {
+    background: #c92c39;
+  }
+  .audio-player {
+    margin-top: 20px;
+  }
+  .audio-player h3 {
+    color: var(--red);
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  .audio-track {
+    background: var(--dark);
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .audio-track-info {
+    flex: 1;
+  }
+  .audio-track-name {
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .audio-track-desc {
+    color: #888;
+    font-size: 12px;
+  }
+  .audio-play-btn {
+    width: 40px;
+    height: 40px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all .3s;
+  }
+  .audio-play-btn:hover {
+    background: #c92c39;
+    transform: scale(1.1);
+  }
+  .audio-play-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: #fff;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    header.site-header { padding: 14px 20px; flex-direction: column; gap: 14px; }
+    nav.main-nav ul { gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .breadcrumb { padding: 10px 20px; font-size: 12px; }
+    .hero-dashboard { grid-template-columns: 1fr; padding: 20px; }
+    .product-name-display h1 { font-size: 34px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .specs-content { grid-template-columns: 1fr; }
+    .reviews-overview { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .countdown-section { padding: 40px 20px; }
+    .timer-unit { min-width: 80px; padding: 16px 18px; }
+    .timer-num { font-size: 32px; }
+    .features-section, .specs-section, .compat-section, .reviews-section, .user-manual-section { padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">Audio Ascent</div>
+  <nav class="main-nav">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Audio Devices</a></li>
+      <li><a href="#">Accessories</a></li>
+      <li><a href="#">Cables</a></li>
+      <li><a href="#">Support</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="breadcrumb">
+  <a href="#">Home</a><span class="sep">&gt;</span>
+  <a href="#">Audio Devices</a><span class="sep">&gt;</span>
+  <a href="#">Over-Ear Series</a><span class="sep">&gt;</span>
+  <span style="color:#fff;">Audio Ascent AA-17</span>
+</div>
+
+<section class="hero-dashboard">
+  <div class="product-viewer">
+    <div class="viewer-label">◉ 360° Product Viewer</div>
+    <div class="main-display" id="mainDisplay">
+      <img id="mainImage" src="source_images/17.jpg" width="100%" height="auto"
+           alt="Audio Ascent AA-17 premium over-ear headphones viewed from the front 0-degree angle, featuring matte black ear cups with brushed aluminum accents, plush memory foam cushions, a padded headband with red stitching detail, and the Audio Ascent brand name laser-etched as quoted text on the aluminum housing, resting on a dark gray brushed metal desktop surface with an out-of-focus, minimalist black wireless charging pad visible to the left of the device.">
+    </div>
+    <div class="thumbnails" id="thumbnails">
+      <div class="thumb active" data-angle="60" data-src="assets/showcase_60deg.png">
+        <img src="assets/showcase_60deg.png" width="200" height="200"
+             alt="Audio Ascent device on dark gray brushed metal desktop with wireless charging pad at 60-degree angle">
+        <span class="angle-label">60°</span>
+      </div>
+      <div class="thumb" data-angle="120" data-src="assets/showcase_120deg.png">
+        <img src="assets/showcase_120deg.png" width="200" height="200"
+             alt="Audio Ascent AA-17 headphones rotated to a 120-degree side-right angle, showcasing the sleek profile of the matte black ear cup, the red accent line along the headband, the USB-C port on the bottom edge, and the textured grip surface, positioned on a dark gray brushed metal desktop with an out-of-focus, minimalist black wireless charging pad to the left.">
+        <span class="angle-label">120°</span>
+      </div>
+      <div class="thumb" data-angle="180" data-src="assets/showcase_180deg.png">
+        <img src="assets/showcase_180deg.png" width="200" height="200"
+             alt="Audio Ascent AA-17 headphones viewed from the rear 180-degree angle, displaying the back of the matte black ear cups with the Audio Ascent logo centered, the adjustable headband slider mechanism in brushed aluminum, the red stitching detail on the padded headband, and the plush inner cushion structure, resting on a dark gray brushed metal desktop with an out-of-focus, minimalist black wireless charging pad to the left.">
+        <span class="angle-label">180°</span>
+      </div>
+      <div class="thumb" data-angle="300" data-src="assets/showcase_300deg.png">
+        <img src="assets/showcase_300deg.png" width="200" height="200"
+             alt="Audio Ascent AA-17 headphones rotated to a 300-degree three-quarter front-left angle, showcasing the left ear cup profile, the red accent ring around the driver grille, the plush memory foam cushion, and the brushed aluminum hinge mechanism, resting on a dark gray brushed metal desktop with an out-of-focus, minimalist black wireless charging pad to the left.">
+        <span class="angle-label">300°</span>
+      </div>
+    </div>
+
+    <div class="sound-description">
+      Experience pristine audio reproduction with our precision-engineered transducers delivering crystal-clear sound across the entire frequency spectrum. The Audio Ascent AA-17 comes in premium packaging with the tagline 'Sound That Elevates' printed on the packaging sleeve, reflecting our commitment to elevating your audio experience to new heights.
+    </div>
+
+    <div class="price-row">
+      <div class="price">$129.99</div>
+      <div class="compat-icons">
+        <span class="chip">
+          <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 0-4 4v4a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4zm-2 4a2 2 0 1 1 4 0v4a2 2 0 1 1-4 0V6zm-2 12a4 4 0 0 0 8 0h2a6 6 0 0 1-5 5.91V23h-2v-1.09A6 6 0 0 1 6 18h2z"/></svg>
+          USB-C
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" fill="none" stroke="#E63946" stroke-width="2"/></svg>
+          3.5mm
+        </span>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn btn-primary">🛒 Add to Cart</button>
+      <button class="btn btn-outline-red">⚡ Buy Now</button>
+      <button class="btn btn-dark" id="playDemoBtn">▶ Play Sound Demo</button>
+      <button class="btn btn-ghost" id="compareBtn">⇄ Compare with Other Models</button>
+    </div>
+  </div>
+
+  <aside class="spec-sidebar">
+    <div class="spec-card">
+      <h3>Quick Specs</h3>
+      <div class="spec-item">
+        <div class="spec-label">
+          <div class="spec-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <span>Driver</span>
+          <div class="eq-bars"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <span class="spec-value">40mm</span>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">
+          <div class="spec-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 3-12 2 6h6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span>Frequency</span>
+          <div class="eq-bars"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <span class="spec-value">20Hz-20kHz</span>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">
+          <div class="spec-icon">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" fill="#fff"/></svg>
+          </div>
+          <span>Impedance</span>
+          <div class="eq-bars"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <span class="spec-value">32Ω</span>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">
+          <div class="spec-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 12c0-4 4-8 8-8s8 4 8 8-4 8-8 8-8-4-8-8zm4 0a4 4 0 1 0 8 0 4 4 0 0 0-8 0z" fill="none" stroke="#fff" stroke-width="2"/></svg>
+          </div>
+          <span>Cable</span>
+          <div class="eq-bars"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <span class="spec-value">1.2m</span>
+      </div>
+    </div>
+
+    <div class="spec-card" style="background: linear-gradient(135deg, #2D2D2D 0%, #1a1a1a 100%);">
+      <h3>Launch Status</h3>
+      <p style="font-size: 13px; color: #ccc; margin-bottom: 12px;">In Stock • Ships in 24h</p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <span style="background: rgba(230,57,70,0.15); color: var(--red); padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600;">★ BESTSELLER</span>
+        <span style="background: rgba(76,175,80,0.15); color: #4CAF50; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600;">✓ VERIFIED</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="comparison-strip">
+    <h4>⇄ <span>Compare with Other Models</span> — See how AA-17 stacks up</h4>
+    <div class="competitors">
+      <div class="competitor">Model<br>X-200</div>
+      <div class="competitor">SoundPro<br>Elite</div>
+      <div class="competitor">AudioMax<br>Pro 5</div>
+    </div>
+    <button class="btn btn-ghost" id="compareBtn2">View Full Comparison</button>
+  </div>
+</section>
+
+<section class="countdown-section">
+  <h2>⏱ Limited Launch Offer</h2>
+  <div class="promo">Launch Special — Free Carrying Case with Every Order This Week</div>
+  <div class="timer" id="timer">
+    <div class="timer-unit">
+      <div class="timer-num" id="days">00</div>
+      <div class="timer-label">Days</div>
+    </div>
+    <div class="timer-unit">
+      <div class="timer-num" id="hours">00</div>
+      <div class="timer-label">Hours</div>
+    </div>
+    <div class="timer-unit">
+      <div class="timer-num" id="minutes">00</div>
+      <div class="timer-label">Minutes</div>
+    </div>
+    <div class="timer-unit">
+      <div class="timer-num" id="seconds">00</div>
+      <div class="timer-label">Seconds</div>
+    </div>
+  </div>
+</section>
+
+<section class="product-name-display">
+  <h1>AUDIO ASCENT</h1>
+  <p class="tagline">Sound That Elevates</p>
+</section>
+
+<section class="features-section">
+  <h2>Engineered for Excellence</h2>
+  <div class="features-grid">
+    <div class="feature-box">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+      </div>
+      <h3>Universal Compatibility</h3>
+      <p>Seamlessly connects with a wide range of devices through dual USB-C and 3.5mm connectivity options.</p>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 3-12 2 6 2-4h4" fill="none" stroke="#E63946" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h3>High-Fidelity Sound</h3>
+      <p>Precision-engineered 40mm drivers deliver studio-quality audio with exceptional clarity across the spectrum.</p>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+      </div>
+      <h3>Noise Isolation</h3>
+      <p>Advanced passive noise isolation for immersive listening, blocking out ambient distractions completely.</p>
+    </div>
+  </div>
+</section>
+
+<section class="specs-section">
+  <h2>Technical Specifications</h2>
+  <div class="specs-content">
+    <div class="spec-table">
+      <table>
+        <tr><td>Driver</td><td>40mm Dynamic</td></tr>
+        <tr><td>Frequency Response</td><td>20Hz - 20kHz</td></tr>
+        <tr><td>Impedance</td><td>32Ω</td></tr>
+        <tr><td>Cable Length</td><td>1.2m Detachable</td></tr>
+        <tr><td>Weight</td><td>285g</td></tr>
+        <tr><td>Connector</td><td>USB-C / 3.5mm</td></tr>
+      </table>
+    </div>
+    <div class="chart-frame">
+      <div id="freqChart"></div>
+    </div>
+  </div>
+</section>
+
+<section class="compat-section">
+  <h2>Device Compatibility Scores</h2>
+  <div class="compat-chart">
+    <div id="compatChart"></div>
+  </div>
+</section>
+
+<section class="reviews-section">
+  <h2>Audiophile Reviews</h2>
+  <div class="reviews-overview">
+    <div class="rating-card">
+      <div class="rating-big">4.9<small>/5</small></div>
+      <div class="stars">★★★★★</div>
+      <div class="count">From 456 verified buyers</div>
+    </div>
+    <div class="freq-scores">
+      <h3>Frequency Analysis Scores</h3>
+      <div class="freq-row">
+        <div class="freq-label">Bass</div>
+        <div class="freq-bar"><div class="freq-fill" style="width: 98%;"></div></div>
+        <div>
+          <div class="freq-score">4.9</div>
+          <div class="freq-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="freq-row">
+        <div class="freq-label">Mids</div>
+        <div class="freq-bar"><div class="freq-fill" style="width: 96%;"></div></div>
+        <div>
+          <div class="freq-score">4.8</div>
+          <div class="freq-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="freq-row">
+        <div class="freq-label">Highs</div>
+        <div class="freq-bar"><div class="freq-fill" style="width: 100%;"></div></div>
+        <div>
+          <div class="freq-score">5.0</div>
+          <div class="freq-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card featured">
+      <div class="review-header">
+        <div class="reviewer">
+          <div class="avatar">K</div>
+          <div class="reviewer-info">
+            <div class="name">Kevin R.</div>
+            <div class="verified">✓ Verified Buyer • Audiophile</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <div class="review-text">
+        "The sound clarity is unreal — best audio device I have owned. The detail retrieval in the highs is astonishing, and the bass has this tight, controlled punch that never muddies the mids. Truly reference-grade at this price point."
+      </div>
+      <div class="review-note">📊 Includes EQ profile screenshot — custom flat-response curve optimized for studio monitoring.</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer">
+          <div class="avatar">M</div>
+          <div class="reviewer-info">
+            <div class="name">Maria T.</div>
+            <div class="verified">✓ Verified Buyer</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <div class="review-text">
+        "Comfortable for long sessions and the noise isolation is fantastic. I use these for mixing and they reveal details I never heard before."
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer">
+          <div class="avatar">J</div>
+          <div class="reviewer-info">
+            <div class="name">James L.</div>
+            <div class="verified">✓ Verified Buyer</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <div class="review-text">
+        "Build quality is premium. The brushed aluminum accents and plush cushions feel like a $500 headset. Sound is crisp and balanced."
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer">
+          <div class="avatar">S</div>
+          <div class="reviewer-info">
+            <div class="name">Sarah K.</div>
+            <div class="verified">✓ Verified Buyer</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★☆</div>
+      </div>
+      <div class="review-text">
+        "Great all-rounder. Works perfectly with my laptop and phone. The dual connectivity is a game-changer for multi-device workflows."
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer">
+          <div class="avatar">D</div>
+          <div class="reviewer-info">
+            <div class="name">David P.</div>
+            <div class="verified">✓ Verified Buyer</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <div class="review-text">
+        "Upgraded from a budget pair and the difference is night and day. The soundstage is wide and imaging is precise. Highly recommend."
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="user-manual-section">
+  <h2>User Manual</h2>
+  <div class="manual-content">
+    <h3>Getting Started with Audio Ascent AA-17</h3>
+    <p>Welcome to the Audio Ascent family. Your AA-17 premium headphones are designed to deliver exceptional audio quality with universal compatibility. Before use, please read this manual carefully to ensure optimal performance and longevity of your device.</p>
+    
+    <h3>Package Contents</h3>
+    <p>Your Audio Ascent AA-17 package includes: the AA-17 headphones, USB-C charging cable, 3.5mm audio cable, premium carrying case, and this user manual. The tagline 'Sound That Elevates' is printed on the packaging sleeve, reflecting our commitment to premium audio experiences.</p>
+    
+    <h3>Connection Instructions</h3>
+    <p>For USB-C connection: Simply plug the provided USB-C cable into the port on the left ear cup and connect to your device. For 3.5mm connection: Use the included audio cable and connect to the 3.5mm jack on the right ear cup. Both connections support high-fidelity audio transmission.</p>
+    
+    <h3>Care and Maintenance</h3>
+    <p>To maintain the premium quality of your Audio Ascent AA-17, store them in the provided carrying case when not in use. Clean the ear cushions regularly with a soft, dry cloth. Avoid exposure to extreme temperatures or moisture. The brushed aluminum housing with laser-etched branding requires gentle handling to preserve its finish.</p>
+    
+    <div class="manual-copyright">
+      &copy; 2023 Audio Ascent. All rights reserved
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Warranty Registration</h4>
+      <p>Activate your 2-year premium warranty coverage.</p>
+      <input type="text" placeholder="Enter Serial Number (e.g. AA17-XXXXX)">
+      <button>Register Warranty</button>
+    </div>
+    <div class="footer-col">
+      <h4>Driver Download</h4>
+      <p>Latest audio drivers for optimal performance.</p>
+      <ul class="driver-links">
+        <li><span>Windows 10/11 Driver</span><span class="os">v3.2.1</span></li>
+        <li><span>macOS Driver</span><span class="os">v2.8.4</span></li>
+        <li><span>Linux Driver</span><span class="os">v1.5.0</span></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Firmware & Audio Tips</h4>
+      <p>Get notified about firmware updates and receive our free EQ preset guide.</p>
+      <input type="email" placeholder="Your email address">
+      <button>Subscribe for Audio Tips</button>
+    </div>
+  </div>
+  <div class="copyright">© 2023 Audio Ascent. All rights reserved</div>
+</footer>
+
+<div class="scroll-top" id="scrollTop" title="Scroll to top">
+  <svg viewBox="0 0 24 24">
+    <path d="M12 2C8 2 5 5 5 9v3c-1 0-2 1-2 2v5c0 1 1 2 2 2h1v-5c0-1 1-2 2-2h1V9c0-2 1.5-3.5 3-3.5S15 7 15 9v5h1c1 0 2 1 2 2v5h1c1 0 2-1 2-2v-5c0-1-1-2-2-2V9c0-4-3-7-7-7z"/>
+    <circle cx="9" cy="17" r="1.5"/>
+    <circle cx="15" cy="17" r="1.5"/>
+  </svg>
+</div>
+
+<div class="chat-bubble" title="Live Chat Support">
+  <svg viewBox="0 0 24 24">
+    <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/>
+    <circle cx="8" cy="11" r="1"/>
+    <circle cx="12" cy="11" r="1"/>
+    <circle cx="16" cy="11" r="1"/>
+  </svg>
+</div>
+
+<!-- Comparison Modal -->
+<div class="comparison-modal" id="comparisonModal">
+  <div class="comparison-modal-content">
+    <div class="comparison-modal-close" id="comparisonModalClose">×</div>
+    <h2 style="color: var(--red); margin-bottom: 20px;">Side-by-Side Specification Comparison</h2>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Specification</th>
+          <th>Audio Ascent AA-17</th>
+          <th>Model X-200</th>
+          <th>SoundPro Elite</th>
+          <th>AudioMax Pro 5</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Driver Size</td>
+          <td style="color: var(--red); font-weight: 700;">40mm</td>
+          <td>35mm</td>
+          <td>40mm</td>
+          <td>45mm</td>
+        </tr>
+        <tr>
+          <td>Frequency Response</td>
+          <td style="color: var(--red); font-weight: 700;">20Hz - 20kHz</td>
+          <td>20Hz - 18kHz</td>
+          <td>15Hz - 22kHz</td>
+          <td>18Hz - 20kHz</td>
+        </tr>
+        <tr>
+          <td>Impedance</td>
+          <td style="color: var(--red); font-weight: 700;">32Ω</td>
+          <td>32Ω</td>
+          <td>38Ω</td>
+          <td>40Ω</td>
+        </tr>
+        <tr>
+          <td>Cable Length</td>
+          <td style="color: var(--red); font-weight: 700;">1.2m</td>
+          <td>1.0m</td>
+          <td>1.5m</td>
+          <td>1.2m</td>
+        </tr>
+        <tr>
+          <td>Weight</td>
+          <td style="color: var(--red); font-weight: 700;">285g</td>
+          <td>260g</td>
+          <td>310g</td>
+          <td>340g</td>
+        </tr>
+        <tr>
+          <td>Connectivity</td>
+          <td style="color: var(--red); font-weight: 700;">USB-C / 3.5mm</td>
+          <td>3.5mm only</td>
+          <td>USB-C / 3.5mm</td>
+          <td>USB-C only</td>
+        </tr>
+        <tr>
+          <td>Noise Isolation</td>
+          <td style="color: var(--red); font-weight: 700;">Advanced Passive</td>
+          <td>Basic</td>
+          <td>Active</td>
+          <td>Advanced Passive</td>
+        </tr>
+        <tr>
+          <td>Price</td>
+          <td style="color: var(--red); font-weight: 700;">$129.99</td>
+          <td>$99.99</td>
+          <td>$179.99</td>
+          <td>$199.99</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Audio Player Modal -->
+<div class="audio-modal" id="audioModal">
+  <div class="audio-modal-content">
+    <div class="audio-modal-close" id="audioModalClose">×</div>
+    <div class="audio-player">
+      <h3>Sound Demo Samples</h3>
+      <p style="color: #ccc; font-size: 14px; margin-bottom: 20px;">Experience the Audio Ascent AA-17's audio quality with these demo tracks optimized for our 40mm drivers.</p>
+      
+      <div class="audio-track">
+        <div class="audio-track-info">
+          <div class="audio-track-name">Bass Test - Deep Sub Frequencies</div>
+          <div class="audio-track-desc">20Hz - 100Hz frequency sweep</div>
+        </div>
+        <div class="audio-play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      
+      <div class="audio-track">
+        <div class="audio-track-info">
+          <div class="audio-track-name">Mid-Range Clarity - Vocal Test</div>
+          <div class="audio-track-desc">200Hz - 2kHz vocal range</div>
+        </div>
+        <div class="audio-play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      
+      <div class="audio-track">
+        <div class="audio-track-info">
+          <div class="audio-track-name">High-Frequency Detail - Cymbals</div>
+          <div class="audio-track-desc">5kHz - 20kHz detail test</div>
+        </div>
+        <div class="audio-play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      
+      <div class="audio-track">
+        <div class="audio-track-info">
+          <div class="audio-track-name">Full Spectrum - Orchestral Piece</div>
+          <div class="audio-track-desc">Complete frequency range demonstration</div>
+        </div>
+        <div class="audio-play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Countdown Timer - 7 days from now
+  (function() {
+    const target = new Date();
+    target.setDate(target.getDate() + 7);
+    target.setHours(23, 59, 59, 0);
+
+    function update() {
+      const now = new Date();
+      let diff = target - now;
+      if (diff < 0) diff = 0;
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    update();
+    setInterval(update, 1000);
+  })();
+
+  // Angle selector with 6 rotation angles
+  (function() {
+    const thumbs = document.querySelectorAll('.thumb');
+    const mainImage = document.getElementById('mainImage');
+    const mainDisplay = document.getElementById('mainDisplay');
+
+    const angles = [
+      { angle: 0, src: 'source_images/17.jpg', alt: 'Audio Ascent AA-17 premium over-ear headphones viewed from the front 0-degree angle, featuring matte black ear cups with brushed aluminum accents, plush memory foam cushions, a padded headband with red stitching detail, and the Audio Ascent brand name laser-etched as quoted text on the aluminum housing, resting on a dark gray brushed metal desktop surface with an out-of-focus, minimalist black wireless charging pad visible to the left of the device.' },
+      { angle: 60, src: 'assets/showcase_60deg.png', alt: 'Audio Ascent device on dark gray brushed metal desktop with wireless charging pad at 60-degree angle' },
+      { angle: 120, src: 'assets/showcase_120deg.png', alt: 'Audio Ascent AA-17 headphones rotated to a 120-degree side-right angle, showcasing the sleek profile of the matte black ear cup, the red accent line along the headband, the USB-C port on the bottom edge, and the textured grip surface, positioned on a dark gray brushed metal desktop with an out-of-focus, minimalist black wireless charging pad to the left.' },
+      { angle: 180, src: 'assets/showcase_180deg.png', alt: 'Audio Ascent AA-17 headphones viewed from the rear 180-degree angle, displaying the back of the matte black ear cups with the Audio Ascent logo centered, the adjustable headband slider mechanism in brushed aluminum, the red stitching detail on the padded headband, and the plush inner cushion structure, resting on a dark gray brushed metal desktop with an out-of-focus, minimalist black wireless charging pad to the left.' },
+      { angle: 240, src: 'assets/showcase_240deg.png', alt: 'Audio Ascent AA-17 headphones rotated to a 240-degree three-quarter rear-left angle, revealing the 3.5mm audio jack, the coiled detachable cable connector, the red accent trim on the ear cup edge, the textured matte black finish, and the premium build quality of the headband yoke, positioned on a dark gray brushed metal desktop with an out-of-focus, minimalist black wireless charging pad to the left.' },
+      { angle: 300, src: 'assets/showcase_300deg.png', alt: 'Audio Ascent AA-17 headphones rotated to a 300-degree three-quarter front-left angle, showcasing the left ear cup profile, the red accent ring around the driver grille, the plush memory foam cushion, and the brushed aluminum hinge mechanism, resting on a dark gray brushed metal desktop with an out-of-focus, minimalist black wireless charging pad to the left.' }
+    ];
+
+    let currentAngleIndex = 0;
+
+    thumbs.forEach(thumb => {
+      thumb.addEventListener('click', (e) => {
+        e.stopPropagation();
+        thumbs.forEach(t => t.classList.remove('active'));
+        thumb.classList.add('active');
+        const angle = parseInt(thumb.getAttribute('data-angle'));
+        const angleData = angles.find(a => a.angle === angle);
+        if (angleData) {
+          currentAngleIndex = angles.indexOf(angleData);
+          mainImage.style.opacity = '0';
+          setTimeout(() => {
+            mainImage.src = angleData.src;
+            mainImage.alt = angleData.alt;
+            mainImage.style.opacity = '1';
+          }, 200);
+        }
+      });
+    });
+
+    mainImage.style.transition = 'opacity 0.3s';
+
+    // Cycle through all 6 angles when clicking main display
+    mainDisplay.addEventListener('click', () => {
+      currentAngleIndex = (currentAngleIndex + 1) % angles.length;
+      const angleData = angles[currentAngleIndex];
+      mainImage.style.opacity = '0';
+      setTimeout(() => {
+        mainImage.src = angleData.src;
+        mainImage.alt = angleData.alt;
+        mainImage.style.opacity = '1';
+      }, 200);
+      
+      // Update active thumbnail
+      thumbs.forEach(t => {
+        t.classList.remove('active');
+        if (parseInt(t.getAttribute('data-angle')) === angleData.angle) {
+          t.classList.add('active');
+        }
+      });
+    });
+  })();
+
+  // Scroll-to-top visibility
+  (function() {
+    const btn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        btn.classList.add('visible');
+      } else {
+        btn.classList.remove('visible');
+      }
+    });
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+
+  // Waveform pulse on scroll
+  (function() {
+    const mainDisplay = document.getElementById('mainDisplay');
+    let lastScroll = 0;
+    let ticking = false;
+
+    function handleScroll() {
+      const scrollY = window.scrollY;
+      const delta = Math.abs(scrollY - lastScroll);
+      if (delta > 5) {
+        mainDisplay.classList.add('waveform-pulse');
+      }
+      lastScroll = scrollY;
+      clearTimeout(window._pulseTimeout);
+      window._pulseTimeout = setTimeout(() => {
+        mainDisplay.classList.remove('waveform-pulse');
+      }, 800);
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(handleScroll);
+        ticking = true;
+      }
+    });
+  })();
+
+  // Comparison Modal
+  (function() {
+    const compareBtn = document.getElementById('compareBtn');
+    const compareBtn2 = document.getElementById('compareBtn2');
+    const modal = document.getElementById('comparisonModal');
+    const closeBtn = document.getElementById('comparisonModalClose');
+
+    function openModal() {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    compareBtn.addEventListener('click', openModal);
+    compareBtn2.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+  })();
+
+  // Audio Player Modal
+  (function() {
+    const playBtn = document.getElementById('playDemoBtn');
+    const modal = document.getElementById('audioModal');
+    const closeBtn = document.getElementById('audioModalClose');
+
+    function openModal() {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    playBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    // Audio play buttons
+    const playButtons = modal.querySelectorAll('.audio-play-btn');
+    playButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Toggle play/pause visual state
+        const svg = btn.querySelector('svg');
+        const isPlaying = btn.classList.contains('playing');
+        
+        if (isPlaying) {
+          svg.innerHTML = '<path d="M8 5v14l11-7z"/>';
+          btn.classList.remove('playing');
+        } else {
+          svg.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+          btn.classList.add('playing');
+        }
+      });
+    });
+  })();
+
+  // Initialize ECharts
+  window.addEventListener('load', () => {
+    // Device Compatibility Scores Chart
+    const compatChart = echarts.init(document.getElementById('compatChart'));
+    const compatOption = {
+      backgroundColor: '#0f0f0f',
+      title: {
+        text: 'Device Compatibility Scores',
+        textStyle: { color: '#fff', fontFamily: 'Segoe UI, Helvetica Neue, Arial, sans-serif', fontSize: 16 }
+      },
+      grid: {
+        left: '18%',
+        right: '12%',
+        top: '18%',
+        bottom: '10%'
+      },
+      xAxis: {
+        type: 'value',
+        max: 10,
+        axisLabel: { color: '#fff' },
+        splitLine: { lineStyle: { color: '#333' } }
+      },
+      yAxis: {
+        type: 'category',
+        data: ['Gaming Consoles', 'Smart TVs', 'Laptops', 'Speakers', 'Tablets', 'Smartphones'],
+        axisLabel: { color: '#fff', fontSize: 12 }
+      },
+      series: [{
+        type: 'bar',
+        data: [7.5, 8.2, 8.8, 9.2, 9.0, 9.5],
+        itemStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+            { offset: 0, color: '#E63946' },
+            { offset: 1, color: '#ffffff' }
+          ]),
+          borderRadius: [0, 4, 4, 0]
+        },
+        label: {
+          show: true,
+          position: 'right',
+          color: '#fff',
+          formatter: '{c}',
+          fontSize: 12,
+          fontWeight: 'bold'
+        },
+        barWidth: '50%'
+      }]
+    };
+    compatChart.setOption(compatOption);
+
+    // Frequency Response Chart
+    const freqChart = echarts.init(document.getElementById('freqChart'));
+    const freqOption = {
+      backgroundColor: '#0f0f0f',
+      title: {
+        text: 'Frequency Response',
+        textStyle: { color: '#fff', fontFamily: 'Segoe UI, Helvetica Neue, Arial, sans-serif', fontSize: 16 }
+      },
+      grid: {
+        left: '10%',
+        right: '5%',
+        top: '18%',
+        bottom: '18%'
+      },
+      xAxis: {
+        type: 'category',
+        data: ['20Hz', '50Hz', '100Hz', '200Hz', '500Hz', '1kHz', '2kHz', '5kHz', '10kHz', '20kHz'],
+        axisLabel: { color: '#fff', rotate: 45, fontSize: 11 },
+        axisLine: { lineStyle: { color: '#555' } }
+      },
+      yAxis: {
+        type: 'value',
+        name: 'dB',
+        nameTextStyle: { color: '#fff' },
+        axisLabel: { color: '#fff' },
+        splitLine: { lineStyle: { color: '#333' } },
+        axisLine: { lineStyle: { color: '#555' } }
+      },
+      series: [{
+        type: 'line',
+        data: [0, 1.5, 3, 4.5, 5.5, 6, 5, 3.5, 2, 0],
+        lineStyle: { color: '#E63946', width: 2 },
+        itemStyle: { color: '#E63946' },
+        smooth: true,
+        areaStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: 'rgba(230, 57, 70, 0.3)' },
+            { offset: 1, color: 'rgba(230, 57, 70, 0.02)' }
+          ])
+        }
+      }]
+    };
+    freqChart.setOption(freqOption);
+
+    // Resize charts on window resize
+    window.addEventListener('resize', () => {
+      compatChart.resize();
+      freqChart.resize();
+    });
+  });
+</script>
+
+</body>
+</html>

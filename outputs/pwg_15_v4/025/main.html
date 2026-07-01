@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Golden Delight Egg Pancake Biscuits — Premium Freeze-Dried Figs</title>
+<title>Golden Delight Egg Pancake Biscuits — Artisan Crispy Wafer Snack</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@500;700;900&display=swap" rel="stylesheet">
@@ -76,6 +76,13 @@
     margin-bottom: 18px;
     color: #1a1a1a;
   }
+  .price-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
   .price {
     font-size: 2rem;
     font-weight: 900;
@@ -83,14 +90,71 @@
     background: #FFD700;
     display: inline-block;
     padding: 6px 18px;
-    margin-bottom: 22px;
     border-radius: 4px;
+  }
+  .price-original {
+    font-size: 1.2rem;
+    color: #888;
+    text-decoration: line-through;
+  }
+  .price-save {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    background: #1a1a1a;
+    padding: 4px 10px;
+    border-radius: 3px;
   }
   .description {
     color: #444;
-    margin-bottom: 28px;
+    margin-bottom: 20px;
     font-size: 1rem;
   }
+  .urgency-bar {
+    background: #fff8e1;
+    border: 1px solid #FFD700;
+    border-radius: 4px;
+    padding: 10px 16px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .urgency-bar span.icon { font-size: 1.1rem; }
+  .trust-badges {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #555;
+    background: #f5f5f5;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid #e5e5e5;
+  }
+  .trust-badge .badge-icon {
+    font-size: 1rem;
+  }
+  .shipping-info {
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    background: #f9f9f9;
+    border-radius: 4px;
+    border-left: 3px solid #FFD700;
+  }
+  .shipping-info strong { color: #1a1a1a; }
   .variant-label, .qty-label {
     font-weight: 700;
     display: block;
@@ -114,6 +178,16 @@
     cursor: pointer;
     border-radius: 4px;
     transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .variant-btn .color-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    display: inline-block;
   }
   .variant-btn:hover, .variant-btn.active {
     background: #FFD700;
@@ -153,6 +227,7 @@
     display: flex;
     gap: 14px;
     flex-wrap: wrap;
+    margin-bottom: 10px;
   }
   .btn {
     padding: 14px 32px;
@@ -169,16 +244,71 @@
   .btn-primary {
     background: #FFD700;
     color: #1a1a1a;
+    flex: 1;
   }
   .btn-primary:hover {
     background: #1a1a1a;
     color: #FFD700;
   }
   .btn-secondary {
+    background: #fff;
+    color: #1a1a1a;
+    border: 2px solid #1a1a1a;
+  }
+  .btn-secondary:hover {
     background: #1a1a1a;
     color: #FFD700;
   }
-  .btn-secondary:hover {
+  .cta-microcopy {
+    font-size: 0.8rem;
+    color: #777;
+    margin-top: 6px;
+  }
+
+  /* Bundle Offer */
+  .bundle-offer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 40px;
+  }
+  .bundle-card {
+    background: linear-gradient(135deg, #fff8e1 0%, #ffffff 100%);
+    border: 2px solid #FFD700;
+    border-radius: 8px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .bundle-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+  }
+  .bundle-card p {
+    color: #555;
+    font-size: 0.95rem;
+  }
+  .bundle-card .bundle-price {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #1a1a1a;
+  }
+  .bundle-card .bundle-btn {
+    padding: 12px 28px;
+    background: #1a1a1a;
+    color: #FFD700;
+    border: none;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  }
+  .bundle-card .bundle-btn:hover {
     background: #FFD700;
     color: #1a1a1a;
   }
@@ -226,9 +356,10 @@
     background: #fff;
   }
   .specs th, .specs td {
-    padding: 16px 20px;
+    padding: 18px 20px;
     text-align: left;
     border-bottom: 1px solid #e5e5e5;
+    vertical-align: top;
   }
   .specs th {
     background: #1a1a1a;
@@ -248,8 +379,14 @@
   }
   .nutrition h2 {
     font-size: 2rem;
-    margin-bottom: 30px;
+    margin-bottom: 10px;
     text-align: center;
+  }
+  .nutrition .chart-subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 30px;
   }
   .chart-container {
     max-width: 1200px;
@@ -264,6 +401,22 @@
     height: 420px;
     border: none;
     display: block;
+  }
+  .chart-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 0.8rem;
+    color: #666;
+  }
+  .legend-gradient {
+    width: 150px;
+    height: 14px;
+    border-radius: 3px;
+    background: linear-gradient(to right, #ffffff, #FFD700, #1a1a1a);
+    border: 1px solid #ddd;
   }
 
   /* Reviews */
@@ -280,9 +433,16 @@
   .rating-summary {
     text-align: center;
     margin-bottom: 40px;
-    color: #FFD700;
     font-size: 1.5rem;
+  }
+  .rating-summary .stars-display {
+    color: #e6a800;
     letter-spacing: 4px;
+  }
+  .rating-summary .rating-text {
+    color: #555;
+    font-size: 1rem;
+    margin-left: 8px;
   }
   .review-list {
     display: grid;
@@ -315,7 +475,7 @@
   }
   .reviewer-info strong { display: block; }
   .reviewer-info small { color: #888; }
-  .stars { color: #FFD700; margin-bottom: 10px; letter-spacing: 2px; }
+  .stars { color: #e6a800; margin-bottom: 10px; letter-spacing: 2px; }
   .review-text { color: #444; font-size: 0.95rem; }
 
   /* Footer */
@@ -338,7 +498,7 @@
     font-size: 1.1rem;
   }
   .footer-col a {
-    color: #cccccc;
+    color: #e0e0e0;
     text-decoration: none;
     display: block;
     margin-bottom: 8px;
@@ -346,12 +506,12 @@
     transition: color 0.2s;
   }
   .footer-col a:hover { color: #FFD700; }
-  .footer-col p { color: #cccccc; font-size: 0.9rem; }
+  .footer-col p { color: #e0e0e0; font-size: 0.9rem; }
   .copyright {
     text-align: center;
     border-top: 1px solid #333;
     padding-top: 20px;
-    color: #888;
+    color: #bbb;
     font-size: 0.85rem;
   }
 
@@ -361,6 +521,7 @@
     .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     header { padding: 14px 20px; flex-direction: column; gap: 10px; }
     nav ul { gap: 16px; }
+    .bundle-card { flex-direction: column; text-align: center; }
   }
 </style>
 </head>
@@ -383,18 +544,38 @@
     <img src="source_images/25.jpg" alt="A tall, artfully stacked pyramid of golden egg pancake biscuits viewed from a slightly elevated three-quarter angle; each round, crisp wafer showcases a delicate lattice of tiny bubbles formed during baking and is generously studded with glossy black sesame seeds that contrast against the warm honey-gold surface, with soft natural lighting revealing the subtle toasted edges and flaky, shatteringly crisp texture of the topmost biscuit.">
   </div>
   <div class="hero-details">
-    <h1>Premium Freeze-Dried Figs: Crispy Fruit Snack – 500g Large Pack</h1>
-    <div class="price">$24.99</div>
+    <h1>Golden Delight Egg Pancake Biscuits – 500g Large Pack</h1>
+    <div class="price-row">
+      <div class="price">$24.99</div>
+      <span class="price-original">$32.99</span>
+      <span class="price-save">Save 24%</span>
+    </div>
     <p class="description">
-      Indulge in the irresistible crunch of our Golden Delight Egg Pancake Biscuits — a masterful fusion of traditional craftsmanship and modern freeze-drying technology. Each golden disc is hand-laminated with farm-fresh eggs, dusted with aromatic black sesame, and gently dehydrated to lock in the natural sweetness of premium figs. The result is a light, airy, shatteringly crisp biscuit that melts on the tongue while delivering a deep, caramelized flavor. Perfect for afternoon tea, lunchbox treats, or as a sophisticated pairing with artisan cheese.
+      Indulge in the irresistible crunch of our Golden Delight Egg Pancake Biscuits — a masterful fusion of traditional craftsmanship and artisan baking. Each golden disc is hand-laminated with farm-fresh eggs, dusted with aromatic black sesame seeds, and baked to a shatteringly crisp perfection. The result is a light, airy biscuit that melts on the tongue while delivering a deep, caramelized flavor with nutty sesame undertones. Perfect for afternoon tea, lunchbox treats, or as a sophisticated pairing with artisan cheese and dried fruits.
     </p>
+
+    <div class="urgency-bar">
+      <span class="icon">🔥</span>
+      Limited Stock: Only 23 packs remaining — Order within 2h 14m for same-day dispatch
+    </div>
+
+    <div class="trust-badges">
+      <div class="trust-badge"><span class="badge-icon">🔒</span> Secure Checkout</div>
+      <div class="trust-badge"><span class="badge-icon">🚚</span> Free Shipping $35+</div>
+      <div class="trust-badge"><span class="badge-icon">↩️</span> 30-Day Returns</div>
+      <div class="trust-badge"><span class="badge-icon">✓</span> Non-GMO Certified</div>
+    </div>
+
+    <div class="shipping-info">
+      <strong>📦 Free shipping</strong> on orders over $35 · Delivers in 2–4 business days · <strong>Easy 30-day returns</strong> if you're not completely satisfied.
+    </div>
 
     <span class="variant-label">Flavor Variant</span>
     <div class="variants">
-      <button class="variant-btn active">Original</button>
-      <button class="variant-btn">Honey</button>
-      <button class="variant-btn">Matcha</button>
-      <button class="variant-btn">Chocolate</button>
+      <button class="variant-btn active"><span class="color-dot" style="background:#e6c35a;"></span> Original</button>
+      <button class="variant-btn"><span class="color-dot" style="background:#d4a017;"></span> Honey</button>
+      <button class="variant-btn"><span class="color-dot" style="background:#6b8e5a;"></span> Matcha</button>
+      <button class="variant-btn"><span class="color-dot" style="background:#4a2c2a;"></span> Chocolate</button>
     </div>
 
     <span class="qty-label">Quantity</span>
@@ -410,16 +591,30 @@
       <button class="btn btn-primary">Add to Cart</button>
       <button class="btn btn-secondary">Buy Now</button>
     </div>
+    <p class="cta-microcopy">🚚 Ships within 24 hours · 🔒 256-bit SSL encrypted payment</p>
+  </div>
+</section>
+
+<section class="bundle-offer">
+  <div class="bundle-card">
+    <div>
+      <h3>🎁 Gift Pack Bundle — Save 30%</h3>
+      <p>Get all 4 flavor variants (Original, Honey, Matcha, Chocolate) in a premium gift box. Perfect for sharing or gifting.</p>
+    </div>
+    <div style="text-align:center;">
+      <div class="bundle-price">$69.99 <span style="font-size:0.9rem;color:#888;text-decoration:line-through;">$99.96</span></div>
+      <button class="bundle-btn">Shop Gift Pack</button>
+    </div>
   </div>
 </section>
 
 <section class="gallery">
   <h2>Product Gallery</h2>
   <div class="gallery-grid">
-    <img src="assets/rotate_0.png" alt="Initial angled view of the golden egg pancake biscuit at 0 degrees rotation, photographed against a clean neutral white background; the biscuit is tilted slightly toward the viewer, revealing the full golden-brown surface dotted with glossy black sesame seeds, with soft directional lighting casting a gentle shadow that highlights the delicate bubbly lattice texture and the crisp, slightly caramelized edges of the wafer.">
-    <img src="assets/rotate_60.png" alt="The golden egg pancake biscuit captured at a 60-degree rotation from its starting position, shown against a simple light gray background; at this angle the side profile becomes more prominent, exposing the thin, flaky cross-section of the freeze-dried dough while the top surface still displays the signature pattern of black sesame seeds scattered across the warm honey-gold crust, with subtle shading emphasizing the three-dimensional roundness of the biscuit.">
-    <img src="assets/rotate_120.png" alt="The golden egg pancake biscuit rotated 120 degrees from the original orientation, presented on a neutral white backdrop; this mid-rotation perspective reveals a different facet of the biscuit where the toasted edges curve gracefully into view and the black sesame seeds catch the light from a new direction, showcasing the uniform golden color and the fine, porous interior structure visible along the slightly irregular rim.">
-    <img src="assets/rotate_180.png" alt="Final opposing angled view of the golden egg pancake biscuit after a full 180-degree rotation, photographed against a soft light gray background; this reversed perspective mirrors the original composition while exposing the underside of the biscuit, where a slightly paler golden hue and a denser concentration of black sesame seeds can be observed, completing the comprehensive visual tour of the product's craftsmanship.">
+    <img src="assets/rotate_0.png" alt="Front-facing close-up of a single golden egg pancake biscuit at 0 degrees rotation, photographed against a clean neutral white background; the biscuit is centered and tilted slightly toward the viewer, revealing the full golden-brown surface dotted with glossy black sesame seeds, with soft directional lighting casting a gentle shadow that highlights the delicate bubbly lattice texture and the crisp, slightly caramelized edges of the wafer.">
+    <img src="assets/rotate_60.png" alt="Side profile view of the golden egg pancake biscuit captured at a 60-degree rotation from its starting position, shown against a simple light gray background; at this angle the thin, flaky cross-section of the baked dough is prominently visible, exposing the airy interior structure while the top surface still displays the signature pattern of black sesame seeds scattered across the warm honey-gold crust, with subtle shading emphasizing the three-dimensional roundness.">
+    <img src="assets/rotate_120.png" alt="Three-quarter rear view of the golden egg pancake biscuit rotated 120 degrees from the original orientation, presented on a neutral white backdrop; this mid-rotation perspective reveals the underside texture where a slightly paler golden hue is visible along with a denser concentration of black sesame seeds, showcasing the fine, porous interior structure along the slightly irregular rim and the even baking color.">
+    <img src="assets/rotate_180.png" alt="Final opposing angled view of the golden egg pancake biscuit after a full 180-degree rotation, photographed against a soft light gray background; this reversed perspective mirrors the original composition while exposing the opposite face of the biscuit, where the sesame seed pattern appears in a complementary arrangement, completing the comprehensive 180-degree visual tour of the product's artisan craftsmanship.">
   </div>
 </section>
 
@@ -431,7 +626,7 @@
     </thead>
     <tbody>
       <tr><td>Net Weight</td><td>"Net Weight: 500g (Large Family Pack)"</td></tr>
-      <tr><td>Ingredients</td><td>Wheat flour, fresh eggs (28%), freeze-dried figs (12%), cane sugar, black sesame seeds, butter, sea salt, natural vanilla extract.</td></tr>
+      <tr><td>Ingredients</td><td>Wheat flour, fresh eggs (28%), cane sugar, black sesame seeds, butter, sea salt, natural vanilla extract.</td></tr>
       <tr><td>Storage Instructions</td><td>Store in a cool, dry place away from direct sunlight. Reseal the package after opening and consume within 14 days for optimal crispness.</td></tr>
       <tr><td>Origin</td><td>Crafted in small batches at our artisan bakery in Kyoto, Japan.</td></tr>
       <tr><td>Allergen Information</td><td>Contains wheat, eggs, sesame, and dairy. Produced in a facility that handles tree nuts.</td></tr>
@@ -442,14 +637,23 @@
 
 <section class="nutrition">
   <h2>Nutritional Comparison</h2>
+  <p class="chart-subtitle">Relative nutrient intensity per 100g serving across four biscuit variants (scale: 0–100). Values represent proportional nutrient density for quick comparison.</p>
   <div class="chart-container">
     <iframe src="assets/chart_nutrition.html" title="Nutritional Comparison Heatmap"></iframe>
+    <div class="chart-legend">
+      <span>Low</span>
+      <div class="legend-gradient"></div>
+      <span>High</span>
+    </div>
   </div>
 </section>
 
 <section class="reviews">
   <h2>Customer Reviews</h2>
-  <div class="rating-summary">★★★★★ 4.9 / 5</div>
+  <div class="rating-summary">
+    <span class="stars-display">★★★★★</span>
+    <span class="rating-text">4.9 / 5 based on 127 reviews</span>
+  </div>
   <div class="review-list">
     <div class="review-card">
       <div class="reviewer">
@@ -460,7 +664,7 @@
         </div>
       </div>
       <div class="stars">★★★★★</div>
-      <p class="review-text">"Absolutely divine! The fig flavor is subtle yet unmistakable, and the black sesame adds such a beautiful nutty finish. These have become my go-to afternoon treat with Earl Grey."</p>
+      <p class="review-text">"Absolutely divine! The sesame flavor is subtle yet unmistakable, and the crisp texture adds such a beautiful nutty finish. These have become my go-to afternoon treat with Earl Grey."</p>
     </div>
     <div class="review-card">
       <div class="reviewer">
@@ -482,7 +686,40 @@
         </div>
       </div>
       <div class="stars">★★★★☆</div>
-      <p class="review-text">"Beautiful packaging and the biscuits are genuinely artisanal. Only four stars because I wish there were more fig pieces visible, but the flavor more than makes up for it."</p>
+      <p class="review-text">"Beautiful packaging and the biscuits are genuinely artisanal. Only four stars because I wish there were more sesame seeds visible on each biscuit, but the flavor more than makes up for it."</p>
+    </div>
+    <div class="review-card">
+      <div class="reviewer">
+        <div class="avatar">RP</div>
+        <div class="reviewer-info">
+          <strong>Rachel Patel</strong>
+          <small>Verified Buyer</small>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Bought the gift pack for my parents' anniversary and they were thrilled. Each flavor is distinct and delicious. The chocolate variant is especially addictive — rich without being overly sweet."</p>
+    </div>
+    <div class="review-card">
+      <div class="reviewer">
+        <div class="avatar">DW</div>
+        <div class="reviewer-info">
+          <strong>David Wong</strong>
+          <small>Verified Buyer</small>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"These remind me of the egg waffles I had in Hong Kong as a kid, but in a beautiful biscuit form. The craftsmanship is evident in every bite. Fast shipping too — arrived in 2 days."</p>
+    </div>
+    <div class="review-card">
+      <div class="reviewer">
+        <div class="avatar">AT</div>
+        <div class="reviewer-info">
+          <strong>Amara Thompson</strong>
+          <small>Verified Buyer</small>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Perfect for my charcuterie boards! Guests always ask where I got these. The honey variant pairs beautifully with brie and fig jam. Already on my third order."</p>
     </div>
   </div>
 </section>

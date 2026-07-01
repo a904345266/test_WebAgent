@@ -77,19 +77,43 @@
     font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
     margin:18px 0 10px;color:var(--text);
   }
-  .swatches{display:flex;gap:12px;}
+  .swatches{display:flex;gap:18px;align-items:center;}
   .swatch{
-    width:34px;height:34px;border-radius:50%;
+    width:38px;height:38px;border-radius:50%;
     border:2px solid #fff;box-shadow:0 0 0 1px #ccc;
     cursor:pointer;position:relative;
+    transition:all .2s ease;
   }
-  .swatch.active{box-shadow:0 0 0 2px var(--coral);}
+  .swatch:hover{transform:scale(1.08);}
+  .swatch.active{
+    box-shadow:0 0 0 3px var(--coral), 0 0 0 5px var(--white), 0 0 0 7px var(--coral);
+    transform:scale(1.1);
+  }
+  .swatch.active::after{
+    content:'✓';
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    color:#fff;font-size:16px;font-weight:700;
+    text-shadow:0 1px 3px rgba(0,0,0,.4);
+  }
   .swatch[data-color="Classic Blue"]{background:#2b4a7a;}
   .swatch[data-color="Faded Indigo"]{background:#5a6f95;}
   .swatch[data-color="Stone Wash"]{background:#b8b2a8;}
   .swatch-tip{
-    position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);
-    font-size:11px;white-space:nowrap;color:var(--muted);
+    position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);
+    font-size:11px;white-space:nowrap;color:var(--text);
+    background:#fff;padding:5px 10px;border-radius:4px;
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+    opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;
+    transform:translateX(-50%) translateY(4px);
+    z-index:10;
+  }
+  .swatch-tip::after{
+    content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);
+    border:5px solid transparent;border-top-color:#fff;
+  }
+  .swatch:hover .swatch-tip{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
   }
 
   .sizes{display:flex;gap:10px;flex-wrap:wrap;}
@@ -211,11 +235,37 @@
   .review-date{color:var(--muted);font-size:13px;}
   .review-stars{color:#f2b04a;margin-bottom:10px;font-size:14px;}
   .review-text{color:#444;font-size:15px;}
-  .review-form{
-    max-width:640px;margin:0 auto;background:var(--bg);
-    padding:30px;border-radius:6px;
+  .review-form-wrap{
+    max-width:640px;margin:0 auto;
   }
-  .review-form h3{font-size:22px;margin-bottom:16px;}
+  .review-form-wrap details{
+    background:var(--bg);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .review-form-wrap summary{
+    padding:16px 24px;
+    font-family:inherit;font-size:16px;font-weight:600;
+    cursor:pointer;
+    color:var(--coral-dark);
+    list-style:none;
+    display:flex;align-items:center;gap:8px;
+    transition:background .2s;
+  }
+  .review-form-wrap summary::-webkit-details-marker{display:none;}
+  .review-form-wrap summary::before{
+    content:'✎';font-size:18px;
+  }
+  .review-form-wrap summary::after{
+    content:'▸';margin-left:auto;transition:transform .2s;font-size:14px;
+  }
+  .review-form-wrap details[open] summary::after{
+    transform:rotate(90deg);
+  }
+  .review-form-wrap summary:hover{background:rgba(196,122,106,.08);}
+  .review-form{
+    padding:20px 24px 24px;
+  }
   .review-form input,.review-form textarea{
     width:100%;padding:12px 14px;margin-bottom:14px;
     border:1px solid #ddd;border-radius:4px;
@@ -229,19 +279,6 @@
     border-radius:4px;
   }
   .review-form button:hover{background:var(--coral-dark);}
-
-  /* Chart */
-  .chart-section{
-    background:var(--bg);padding:70px 32px;
-  }
-  .chart-wrap{
-    max-width:1280px;margin:0 auto;
-    background:#fff;border-radius:6px;padding:30px;
-    box-shadow:0 6px 24px -12px rgba(139,107,94,.2);
-  }
-  .chart-wrap iframe{
-    width:100%;height:280px;border:none;display:block;
-  }
 
   /* Footer */
   footer{
@@ -473,21 +510,16 @@
     </div>
   </div>
 
-  <form class="review-form" onsubmit="event.preventDefault();alert('Thank you for your review!');">
-    <h3>Leave a Review</h3>
-    <input type="text" placeholder="Your name" required>
-    <input type="email" placeholder="Your email" required>
-    <textarea placeholder="Share your experience..." required></textarea>
-    <button type="submit">Submit Review</button>
-  </form>
-</section>
-
-<!-- CHART -->
-<section class="chart-section">
-  <h2 class="section-title">Brand Performance</h2>
-  <p class="section-sub">Our growth over the past six months</p>
-  <div class="chart-wrap">
-    <iframe src="assets/chart_revenue.html" title="6-Month Revenue Trend chart showing January through June revenue data"></iframe>
+  <div class="review-form-wrap">
+    <details>
+      <summary>Leave a Review</summary>
+      <form class="review-form" onsubmit="event.preventDefault();alert('Thank you for your review!');">
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="Your email" required>
+        <textarea placeholder="Share your experience..." required></textarea>
+        <button type="submit">Submit Review</button>
+      </form>
+    </details>
   </div>
 </section>
 

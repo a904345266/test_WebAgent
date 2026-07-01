@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UPF Protection Level</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: 'Source Sans Pro', Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 350px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    var chartDom = document.getElementById('chart');
+    var myChart = echarts.init(chartDom);
+
+    var features = [
+      'Lightweight Nylon Build',
+      'Reflective Stripe Safety',
+      'Adjustable Strap Comfort',
+      'Quick-dry Moisture-wicking Fabric',
+      'UPF 50+ Sun Protection'
+    ];
+
+    var scores = [90, 85, 92, 88, 95];
+
+    var baseColor = '#87A96B';
+    var emphasisColor = '#6B8F4E';
+    var textColor = '#3A3A3A';
+    var bgColor = '#F0F5EB';
+
+    var barData = scores.map(function(value, index) {
+      var isEmphasis = index === 4;
+      return {
+        value: value,
+        itemStyle: {
+          color: isEmphasis
+            ? new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                { offset: 0, color: '#6B8F4E' },
+                { offset: 1, color: '#87A96B' }
+              ])
+            : new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                { offset: 0, color: '#87A96B' },
+                { offset: 1, color: '#9BBF7D' }
+              ]),
+          borderRadius: isEmphasis ? [0, 6, 6, 0] : [0, 4, 4, 0],
+          shadowColor: isEmphasis ? 'rgba(107, 143, 78, 0.35)' : 'rgba(135, 169, 107, 0.15)',
+          shadowBlur: isEmphasis ? 10 : 4,
+          shadowOffsetX: isEmphasis ? 3 : 1,
+          shadowOffsetY: isEmphasis ? 2 : 1
+        },
+        label: {
+          show: true,
+          position: 'right',
+          formatter: '{c}',
+          color: isEmphasis ? '#4A6B35' : textColor,
+          fontWeight: isEmphasis ? 700 : 600,
+          fontSize: isEmphasis ? 15 : 13,
+          fontFamily: 'Source Sans Pro, Arial, Helvetica, sans-serif'
+        }
+      };
+    });
+
+    var option = {
+      backgroundColor: bgColor,
+      title: {
+        text: 'UPF Protection Level',
+        left: 'center',
+        top: 12,
+        textStyle: {
+          color: textColor,
+          fontFamily: 'Source Sans Pro, Arial, Helvetica, sans-serif',
+          fontSize: 18,
+          fontWeight: 700,
+          letterSpacing: 0.5
+        }
+      },
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: {
+          type: 'shadow'
+        },
+        backgroundColor: 'rgba(255,255,255,0.95)',
+        borderColor: '#87A96B',
+        borderWidth: 1,
+        textStyle: {
+          color: textColor,
+          fontFamily: 'Source Sans Pro, Arial, Helvetica, sans-serif'
+        },
+        formatter: function(params) {
+          var d = params[0];
+          return '<strong>' + d.name + '</strong><br/>Score: ' + d.value;
+        }
+      },
+      grid: {
+        left: 220,
+        right: 60,
+        top: 55,
+        bottom: 20,
+        containLabel: false
+      },
+      xAxis: {
+        type: 'value',
+        max: 100,
+        min: 70,
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: { show: false },
+        splitLine: {
+          show: true,
+          lineStyle: {
+            color: 'rgba(135, 169, 107, 0.15)',
+            type: 'dashed'
+          }
+        }
+      },
+      yAxis: {
+        type: 'category',
+        data: features,
+        inverse: false,
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: {
+          color: function(value, index) {
+            return index === 4 ? '#4A6B35' : textColor;
+          },
+          fontFamily: 'Source Sans Pro, Arial, Helvetica, sans-serif',
+          fontSize: function(value, index) {
+            return index === 4 ? 14 : 13;
+          },
+          fontWeight: function(value, index) {
+            return index === 4 ? 700 : 400;
+          },
+          formatter: function(value) {
+            return value;
+          }
+        }
+      },
+      series: [
+        {
+          type: 'bar',
+          data: barData,
+          barWidth: function(params) {
+            return params.dataIndex === 4 ? 28 : 22;
+          },
+          barCategoryGap: '35%',
+          animationDuration: 1200,
+          animationEasing: 'cubicOut',
+          animationDelay: function(idx) {
+            return idx * 150;
+          },
+          emphasis: {
+            itemStyle: {
+              shadowBlur: 15,
+              shadowColor: 'rgba(107, 143, 78, 0.5)'
+            }
+          },
+          markLine: {
+            silent: true,
+            symbol: 'none',
+            lineStyle: {
+              color: 'rgba(135, 169, 107, 0.3)',
+              type: 'dashed'
+            },
+            data: []
+          }
+        }
+      ],
+      animationDuration: 1200,
+      animationEasing: 'cubicOut'
+    };
+
+    myChart.setOption(option);
+
+    window.addEventListener('resize', function() {
+      myChart.resize();
+    });
+  </script>
+</body>
+</html>

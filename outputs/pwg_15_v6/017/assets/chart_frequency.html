@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Frequency Response</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 300px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    const chart = echarts.init(document.getElementById('chart'), null, { renderer: 'canvas' });
+
+    const option = {
+      backgroundColor: '#1A1A1A',
+      title: {
+        text: 'Frequency Response',
+        left: 'center',
+        top: 10,
+        textStyle: {
+          color: '#ffffff',
+          fontFamily: 'Arial, Helvetica, sans-serif',
+          fontSize: 16,
+          fontWeight: 600
+        }
+      },
+      tooltip: {
+        trigger: 'axis',
+        backgroundColor: 'rgba(26, 26, 26, 0.9)',
+        borderColor: '#E63946',
+        textStyle: { color: '#ffffff' },
+        formatter: function (params) {
+          const p = params[0];
+          const freq = p.data[0];
+          let label = freq >= 1000 ? (freq / 1000) + 'k Hz' : freq + ' Hz';
+          return label + '<br/>Amplitude: ' + p.data[1] + ' dB';
+        }
+      },
+      grid: {
+        left: 50,
+        right: 30,
+        top: 50,
+        bottom: 40
+      },
+      xAxis: {
+        type: 'log',
+        min: 20,
+        max: 20000,
+        name: 'Frequency (Hz)',
+        nameLocation: 'middle',
+        nameGap: 25,
+        nameTextStyle: {
+          color: '#ffffff',
+          fontSize: 12,
+          fontFamily: 'Arial, Helvetica, sans-serif'
+        },
+        axisLine: {
+          lineStyle: { color: 'rgba(255,255,255,0.3)' }
+        },
+        axisTick: {
+          lineStyle: { color: 'rgba(255,255,255,0.3)' }
+        },
+        axisLabel: {
+          color: '#ffffff',
+          fontSize: 11,
+          fontFamily: 'Arial, Helvetica, sans-serif',
+          formatter: function (value) {
+            const map = {
+              20: '20',
+              50: '50',
+              100: '100',
+              200: '200',
+              500: '500',
+              1000: '1k',
+              2000: '2k',
+              5000: '5k',
+              10000: '10k',
+              20000: '20k'
+            };
+            return map[value] || '';
+          }
+        },
+        splitLine: {
+          show: true,
+          lineStyle: { color: 'rgba(255,255,255,0.1)' }
+        }
+      },
+      yAxis: {
+        type: 'value',
+        min: -10,
+        max: 10,
+        name: 'Amplitude (dB)',
+        nameLocation: 'middle',
+        nameGap: 35,
+        nameTextStyle: {
+          color: '#ffffff',
+          fontSize: 12,
+          fontFamily: 'Arial, Helvetica, sans-serif'
+        },
+        axisLine: {
+          lineStyle: { color: 'rgba(255,255,255,0.3)' }
+        },
+        axisTick: {
+          lineStyle: { color: 'rgba(255,255,255,0.3)' }
+        },
+        axisLabel: {
+          color: '#ffffff',
+          fontSize: 11,
+          fontFamily: 'Arial, Helvetica, sans-serif',
+          formatter: '{value}'
+        },
+        splitLine: {
+          show: true,
+          lineStyle: { color: 'rgba(255,255,255,0.1)' }
+        }
+      },
+      series: [
+        {
+          name: 'Response',
+          type: 'line',
+          smooth: true,
+          symbol: 'circle',
+          symbolSize: 6,
+          showSymbol: false,
+          lineStyle: {
+            color: '#E63946',
+            width: 2.5,
+            shadowColor: 'rgba(230, 57, 70, 0.8)',
+            shadowBlur: 12,
+            shadowOffsetX: 0,
+            shadowOffsetY: 0
+          },
+          itemStyle: {
+            color: '#E63946',
+            shadowColor: 'rgba(230, 57, 70, 0.9)',
+            shadowBlur: 10
+          },
+          areaStyle: {
+            color: {
+              type: 'linear',
+              x: 0, y: 0, x2: 0, y2: 1,
+              colorStops: [
+                { offset: 0, color: 'rgba(230, 57, 70, 0.25)' },
+                { offset: 1, color: 'rgba(230, 57, 70, 0)' }
+              ]
+            }
+          },
+          data: [
+            [20, -2],
+            [30, 0],
+            [50, 1.5],
+            [60, 2],
+            [100, 1],
+            [200, 0.5],
+            [500, 0],
+            [1000, 0],
+            [2000, 0.5],
+            [5000, 0],
+            [10000, -1],
+            [15000, -2],
+            [20000, -3]
+          ]
+        },
+        {
+          type: 'line',
+          smooth: false,
+          symbol: 'none',
+          lineStyle: {
+            color: 'rgba(230, 57, 70, 0.4)',
+            width: 6,
+            shadowColor: 'rgba(230, 57, 70, 0.6)',
+            shadowBlur: 20
+          },
+          silent: true,
+          data: [
+            [20, -2],
+            [30, 0],
+            [50, 1.5],
+            [60, 2],
+            [100, 1],
+            [200, 0.5],
+            [500, 0],
+            [1000, 0],
+            [2000, 0.5],
+            [5000, 0],
+            [10000, -1],
+            [15000, -2],
+            [20000, -3]
+          ],
+          z: 1
+        },
+        {
+          name: 'Response',
+          type: 'line',
+          smooth: true,
+          symbol: 'none',
+          lineStyle: {
+            color: '#E63946',
+            width: 2.5
+          },
+          data: [
+            [20, -2],
+            [30, 0],
+            [50, 1.5],
+            [60, 2],
+            [100, 1],
+            [200, 0.5],
+            [500, 0],
+            [1000, 0],
+            [2000, 0.5],
+            [5000, 0],
+            [10000, -1],
+            [15000, -2],
+            [20000, -3]
+          ],
+          z: 2
+        }
+      ]
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', function () {
+      chart.resize();
+    });
+  </script>
+</body>
+</html>

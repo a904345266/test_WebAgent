@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Quality Assessment</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #chart {
+      width: 400px;
+      height: 400px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    var chart = echarts.init(document.getElementById('chart'), null, { renderer: 'canvas' });
+
+    var option = {
+      backgroundColor: '#ffffff',
+      title: {
+        text: 'Product Quality Assessment',
+        textStyle: {
+          fontFamily: 'Roboto Slab, serif',
+          fontSize: 16,
+          fontWeight: 500,
+          color: '#2C3E50'
+        },
+        left: 'center',
+        top: 8
+      },
+      radar: {
+        center: ['50%', '55%'],
+        radius: '62%',
+        indicator: [
+          { name: 'Comfort', max: 10 },
+          { name: 'Durability', max: 10 },
+          { name: 'Fit', max: 10 },
+          { name: 'Style', max: 10 },
+          { name: 'Value', max: 10 }
+        ],
+        shape: 'polygon',
+        splitNumber: 5,
+        min: 0,
+        max: 10,
+        axisName: {
+          color: '#2C3E50',
+          fontFamily: 'Noto Sans, sans-serif',
+          fontSize: 12,
+          fontWeight: 400,
+          formatter: function(value, indicator) {
+            if (value === 'Style') {
+              return '{highlight|Style}';
+            }
+            return value;
+          },
+          rich: {
+            highlight: {
+              color: '#D4AF37',
+              fontWeight: 600,
+              fontSize: 13,
+              fontFamily: 'Noto Sans, sans-serif'
+            }
+          }
+        },
+        splitLine: {
+          show: true,
+          lineStyle: {
+            color: 'rgba(44, 62, 80, 0.15)',
+            width: 1
+          }
+        },
+        splitArea: {
+          show: true,
+          areaStyle: {
+            color: [
+              'rgba(255, 255, 255, 1)',
+              'rgba(245, 247, 250, 0.6)',
+              'rgba(255, 255, 255, 1)',
+              'rgba(245, 247, 250, 0.6)',
+              'rgba(255, 255, 255, 1)'
+            ]
+          }
+        },
+        axisLine: {
+          show: true,
+          lineStyle: {
+            color: 'rgba(44, 62, 80, 0.2)',
+            width: 1
+          }
+        }
+      },
+      series: [
+        {
+          type: 'radar',
+          symbol: 'circle',
+          symbolSize: 8,
+          data: [
+            {
+              value: [8.5, 9.0, 8.8, 9.5, 8.2],
+              name: 'Product Quality',
+              areaStyle: {
+                color: 'rgba(44, 62, 80, 0.3)'
+              },
+              lineStyle: {
+                color: '#2C3E50',
+                width: 2,
+                type: 'solid'
+              },
+              itemStyle: {
+                color: '#D4AF37',
+                borderColor: '#D4AF37',
+                borderWidth: 2
+              },
+              emphasis: {
+                lineStyle: {
+                  width: 3
+                },
+                areaStyle: {
+                  color: 'rgba(44, 62, 80, 0.4)'
+                }
+              }
+            }
+          ]
+        }
+      ],
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: 'rgba(44, 62, 80, 0.9)',
+        borderColor: '#2C3E50',
+        textStyle: {
+          color: '#ffffff',
+          fontFamily: 'Noto Sans, sans-serif',
+          fontSize: 12
+        },
+        formatter: function(params) {
+          var dimensions = ['Comfort', 'Durability', 'Fit', 'Style', 'Value'];
+          var values = params.value;
+          var result = '<strong>Product Quality</strong><br/>';
+          for (var i = 0; i < dimensions.length; i++) {
+            var marker = dimensions[i] === 'Style' ? '★ ' : '● ';
+            result += marker + dimensions[i] + ': <strong>' + values[i] + '</strong><br/>';
+          }
+          return result;
+        }
+      }
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', function() {
+      chart.resize();
+    });
+  </script>
+</body>
+</html>

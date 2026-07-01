@@ -28,6 +28,16 @@ import argparse
 import time
 import shutil
 import traceback
+import tempfile
+
+# ============================================================
+# 修复 nohup 下 Playwright EPERM 问题：设置可写临时目录
+# ============================================================
+_PLAYWRIGHT_TMP = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".playwright_tmp")
+os.makedirs(_PLAYWRIGHT_TMP, exist_ok=True)
+os.environ["TMPDIR"] = _PLAYWRIGHT_TMP
+os.environ["TMP"] = _PLAYWRIGHT_TMP
+os.environ["TEMP"] = _PLAYWRIGHT_TMP
 import concurrent.futures
 from pathlib import Path
 from datetime import datetime
@@ -44,13 +54,15 @@ from playwright.sync_api import sync_playwright
 # === Prompt 模块 ===
 from prompt.v1_reflection_prompts import (
     V1_HTML_FIX_SYSTEM, V1_HTML_FIX_PROMPT,
+    V1_HTML_CHECK_SYSTEM, V1_HTML_CHECK_PROMPT,
+    V1_IMAGE_CHECK_SYSTEM, V1_IMAGE_CHECK_PROMPT,
 )
 
-# === 从 evaluate_baseline.py 复用评估函数 + issues 提取 ===
+# === 从 evaluate_baseline.py 复用评估函数（仅选优用，不提取 issues）===
 from evaluate_baseline import (
     eval_wca, eval_wdq, eval_wif, eval_vcif, eval_ipq,
     encode_image, parse_int_score, parse_wdq_array,
-    extract_html_issues, extract_image_issues,
+    enrich_html_with_iframes,
 )
 
 # === 从 verify_and_regenerate.py 复用图片重生成 ===
@@ -58,31 +70,108 @@ from verify_and_regenerate import regenerate_image
 
 
 # ============================================================
-# qwen3.7-plus API 配置（evamux）
+# Agent 基模配置（可替换，用于跨基模对比测试）
 # ============================================================
-EVAMUX_URL = os.getenv("OPENAI_BASE_URL", "https://evamux.alibaba-inc.com/v1")
-EVAMUX_KEY = os.getenv("OPENAI_API_KEY", "sk-20l5-nVm44PF94MHMPejQA")
+AGENT_MODEL   = os.getenv("AGENT_MODEL", "qwen3.7-plus")
+AGENT_BASE_URL = os.getenv("AGENT_BASE_URL", "https://evamux.alibaba-inc.com/v1")
+AGENT_API_KEY  = os.getenv("AGENT_API_KEY", "sk-20l5-nVm44PF94MHMPejQA")
+
+# 旧名兼容（其他模块可能引用）
+EVAMUX_URL = AGENT_BASE_URL
+EVAMUX_KEY = AGENT_API_KEY
 
 
 # ============================================================
-# qwen3.7-plus 调用函数
+# 基模调用函数（纯文本 streaming）
 # ============================================================
 
-def call_qwen(prompt, system_prompt=None, max_tokens=4096, timeout=120):
-    """qwen3.7-plus 纯文字调用（HTML 修复用）。"""
-    client = OpenAI(api_key=EVAMUX_KEY, base_url=EVAMUX_URL)
+def call_qwen(prompt, system_prompt=None, max_tokens=4096, timeout=600, max_retries=5):
+    """基模纯文本调用（HTML 自查/修复用）。streaming + timeout=600（read timeout，防hang）。"""
+    client = OpenAI(api_key=AGENT_API_KEY, base_url=AGENT_BASE_URL, timeout=600)
     messages = []
     if system_prompt:
         messages.append({"role": "system", "content": system_prompt})
     messages.append({"role": "user", "content": prompt})
-    resp = client.chat.completions.create(
-        model="qwen3.7-plus",
-        messages=messages,
-        max_tokens=max_tokens,
-        temperature=0.0,
-        timeout=timeout,
-    )
-    return resp.choices[0].message.content
+    for attempt in range(max_retries):
+        try:
+            stream = client.chat.completions.create(
+                model=AGENT_MODEL,
+                messages=messages,
+                max_tokens=max_tokens,
+                temperature=0.0,
+                timeout=600,
+                stream=True,
+            )
+            chunks = []
+            for chunk in stream:
+                if chunk.choices and chunk.choices[0].delta.content:
+                    chunks.append(chunk.choices[0].delta.content)
+            content = "".join(chunks)
+            if content:
+                return content
+            print(f"      [MODEL EMPTY] attempt {attempt+1}/{max_retries}: stream returned empty", flush=True)
+        except Exception as e:
+            err_str = str(e)[:200]
+            print(f"      [MODEL ERROR] attempt {attempt+1}/{max_retries}: {type(e).__name__}: {err_str}", flush=True)
+        if attempt < max_retries - 1:
+            wait = min(10 * (2 ** attempt), 60)
+            print(f"      [MODEL RETRY] waiting {wait}s...", flush=True)
+            time.sleep(wait)
+    print(f"      [MODEL FAILED] after {max_retries} retries", flush=True)
+    return None
+
+
+# ============================================================
+# 基模多模态调用函数（图片自查用）
+# ============================================================
+
+def call_qwen_multimodal(text_prompt, image_paths=None, system_prompt=None, max_tokens=4096, max_retries=5):
+    """基模多模态调用（图片自查用）。送入文字+图片，streaming + timeout=600。"""
+    client = OpenAI(api_key=AGENT_API_KEY, base_url=AGENT_BASE_URL, timeout=600)
+    messages = []
+    if system_prompt:
+        messages.append({"role": "system", "content": system_prompt})
+    # 构建多模态 content
+    content = [{"type": "text", "text": text_prompt}]
+    if image_paths:
+        for img_path in image_paths:
+            if not os.path.exists(img_path):
+                print(f"      [MULTIMODAL] image not found: {img_path}", flush=True)
+                continue
+            with open(img_path, "rb") as f:
+                img_b64 = base64.b64encode(f.read()).decode()
+            content.append({
+                "type": "image_url",
+                "image_url": {"url": f"data:image/jpeg;base64,{img_b64}"}
+            })
+    messages.append({"role": "user", "content": content})
+    for attempt in range(max_retries):
+        try:
+            stream = client.chat.completions.create(
+                model=AGENT_MODEL,
+                messages=messages,
+                max_tokens=max_tokens,
+                temperature=0.0,
+                timeout=600,
+                stream=True,
+            )
+            chunks = []
+            for chunk in stream:
+                if chunk.choices and chunk.choices[0].delta.content:
+                    chunks.append(chunk.choices[0].delta.content)
+            content_str = "".join(chunks)
+            if content_str:
+                return content_str
+            print(f"      [MM EMPTY] attempt {attempt+1}/{max_retries}: stream returned empty", flush=True)
+        except Exception as e:
+            err_str = str(e)[:200]
+            print(f"      [MM ERROR] attempt {attempt+1}/{max_retries}: {type(e).__name__}: {err_str}", flush=True)
+        if attempt < max_retries - 1:
+            wait = min(10 * (2 ** attempt), 60)
+            print(f"      [MM RETRY] waiting {wait}s...", flush=True)
+            time.sleep(wait)
+    print(f"      [MM FAILED] after {max_retries} retries", flush=True)
+    return None
 
 
 # ============================================================
@@ -315,11 +404,40 @@ def add_frozen_images(project_dir, image_names):
 
 
 # ============================================================
-# HTML 修复（基于评估器输出的 issues）
+# HTML 自查（基模对照 design brief 自查，不接触评估器）
+# ============================================================
+
+def check_html(html_code, design_brief):
+    """基模对照 final_user_instruction 自查 HTML，返回问题列表。
+    零指标泄漏：不接触 WCA/WDQ/WIF 等评估维度。"""
+    prompt = V1_HTML_CHECK_PROMPT.format(
+        final_user_instruction=design_brief,
+        html_code=html_code
+    )
+    response = call_qwen(prompt, system_prompt=V1_HTML_CHECK_SYSTEM, max_tokens=4096)
+    if not response:
+        print(f"    [HTML CHECK] model returned None", flush=True)
+        return []
+    response = response.strip()
+    if response.upper() == "ALL_PASS":
+        print(f"    [HTML CHECK] ALL_PASS", flush=True)
+        return []
+    # 解析 [PARTIAL/FAIL] 开头的问题
+    issues = []
+    for line in response.split("\n"):
+        line = line.strip()
+        if line.startswith("[PARTIAL]") or line.startswith("[FAIL]"):
+            issues.append(line)
+    print(f"    [HTML CHECK] found {len(issues)} issues", flush=True)
+    return issues
+
+
+# ============================================================
+# HTML 修复（基于自查发现的问题）
 # ============================================================
 
 def fix_html(html_code, design_brief, issues):
-    """qwen3.7-plus 基于 issues 修复 HTML。"""
+    """基模基于自查 issues 修复 HTML。"""
     issues_text = "\n".join(f"- {issue}" for issue in issues)
     prompt = V1_HTML_FIX_PROMPT.format(
         design_brief=design_brief,
@@ -327,12 +445,14 @@ def fix_html(html_code, design_brief, issues):
         issues_list=issues_text
     )
     try:
-        response = call_qwen(prompt, system_prompt=V1_HTML_FIX_SYSTEM, max_tokens=8192)
+        response = call_qwen(prompt, system_prompt=V1_HTML_FIX_SYSTEM, max_tokens=32768)
     except Exception as e:
         print(f"    [HTML FIX ERROR] {e}")
         return html_code
     if not response:
+        print(f"    [HTML FIX] model returned None", flush=True)
         return html_code
+    print(f"    [HTML FIX] response len={len(response)}, has</html>={'</html>' in response.lower()}", flush=True)
     response = response.strip()
     if response.startswith("```html"):
         response = response[7:]
@@ -347,18 +467,89 @@ def fix_html(html_code, design_brief, issues):
 
 
 # ============================================================
-# 单样本反思（评估驱动，在一个线程中执行）
+# 图片自查（基模多模态对照 VCI + 源图自查）
 # ============================================================
 
-def reflect_one_sample(item, project_dir, html_issues, img_issues):
-    """对单个样本执行一轮评估驱动反思（HTML + 图片）。
-    在线程池中并行调用，多个样本同时执行。
+def check_images(project_dir, source_image_path, vci_instruction):
+    """基模多模态自查图片：送入源图 + 生成图 + VCI指令。
+    返回: (per_image_results, all_issues, all_suggestions)
+    per_image_results: [{"index": 1, "status": "PASS"/"FAIL", "issues": [...], "suggestions": [...]}]
+    零指标泄漏：不接触 VCIF/IPQ 等评估维度。"""
+    # 收集生成图路径
+    planner_path = os.path.join(project_dir, "planner_output.json")
+    planner_output = {}
+    if os.path.exists(planner_path):
+        with open(planner_path, "r", encoding="utf-8") as f:
+            planner_output = json.load(f)
 
-    Args:
-        item: benchmark 数据项
-        project_dir: 样本目录
-        html_issues: 从评估结果提取的 HTML 相关 issues
-        img_issues: 从评估结果提取的图片相关 issues
+    gen_image_paths = []
+    img_task_list = planner_output.get("image_generation", [])
+    for img_task in img_task_list:
+        save_path = os.path.join(project_dir, img_task["save_path"])
+        if os.path.exists(save_path):
+            gen_image_paths.append(save_path)
+
+    if not gen_image_paths:
+        print(f"    [IMG CHECK] no generated images found", flush=True)
+        return [], [], []
+
+    # 构建多模态调用：源图 + 生成图
+    image_paths = [source_image_path] + gen_image_paths
+    prompt = V1_IMAGE_CHECK_PROMPT.format(
+        vci_instruction=vci_instruction,
+        num_images=len(gen_image_paths)
+    )
+
+    response = call_qwen_multimodal(
+        prompt, image_paths=image_paths,
+        system_prompt=V1_IMAGE_CHECK_SYSTEM,
+        max_tokens=4096
+    )
+    if not response:
+        print(f"    [IMG CHECK] model returned None", flush=True)
+        return [], [], []
+
+    # 解析 JSON 输出
+    try:
+        clean = response.strip()
+        if clean.startswith("```"):
+            clean = clean.split("\n", 1)[-1] if "\n" in clean else clean[3:]
+        if clean.endswith("```"):
+            clean = clean[:-3]
+        clean = clean.strip()
+        result = json.loads(clean)
+    except Exception as e:
+        print(f"    [IMG CHECK] JSON parse error: {e}", flush=True)
+        print(f"    [IMG CHECK] raw response: {response[:300]}", flush=True)
+        return [], [], []
+
+    per_image = result.get("images", [])
+    all_issues = []
+    all_suggestions = []
+    for img in per_image:
+        all_issues.extend(img.get("issues", []))
+        all_suggestions.extend(img.get("suggestions", []))
+
+    pass_count = sum(1 for img in per_image if img.get("status") == "PASS")
+    print(f"    [IMG CHECK] {pass_count}/{len(per_image)} PASS", flush=True)
+    return per_image, all_issues, all_suggestions
+
+
+# ============================================================
+# 单样本反思（基模自查驱动，不接收评估器 issues）
+# ============================================================
+
+def reflect_one_sample(item, project_dir):
+    """对单个样本执行一轮基模自查驱动反思（HTML + 图片）。
+    不接收评估器 issues，完全由基模自查发现问题。
+
+    流程:
+      Step 1: 基模对照 design_brief 自查 HTML → 发现 HTML 问题
+      Step 2: 基模基于自查问题修复 HTML
+      Step 3: 基模多模态对照 VCI + 源图 自查图片 → 发现图片问题 + 修复建议
+      Step 4: 冻结自查 status=PASS 的图片
+      Step 5: gpt-image 基于自查修复建议重生成图片
+      Step 6: 重新截图
     """
     index = item["index"]
     design_brief = item["final_user_instruction"]
@@ -366,44 +557,77 @@ def reflect_one_sample(item, project_dir, html_issues, img_issues):
 
     html_path = os.path.join(project_dir, "main.html")
     result = {"index": index, "html_changed": False, "img_changed": False,
-              "html_issues": html_issues, "img_issues": img_issues}
+              "html_issues": [], "img_issues": []}
 
-    # === HTML 反思（基于评估器 issues）===
-    if html_issues:
-        try:
-            with open(html_path, "r", encoding="utf-8") as f:
-                current_html = f.read()
+    # === Step 1-2: HTML 自查 + 修复 ===
+    try:
+        with open(html_path, "r", encoding="utf-8") as f:
+            current_html = f.read()
+        html_issues = check_html(current_html, design_brief)
+        result["html_issues"] = html_issues
+        if html_issues:
             fixed_html = fix_html(current_html, design_brief, html_issues)
             if fixed_html != current_html:
                 with open(html_path, "w", encoding="utf-8") as f:
                     f.write(fixed_html)
                 result["html_changed"] = True
-                print(f"  [{index}] HTML: fixed {len(html_issues)} issues")
+                print(f"  [{index}] HTML: fixed {len(html_issues)} issues (self-check)")
             else:
                 print(f"  [{index}] HTML: {len(html_issues)} issues but fix unchanged")
-        except Exception as e:
-            print(f"  [{index}] HTML ERROR: {e}")
-            traceback.print_exc()
-    else:
-        print(f"  [{index}] HTML: no issues")
+        else:
+            print(f"  [{index}] HTML: self-check ALL_PASS")
+    except Exception as e:
+        print(f"  [{index}] HTML ERROR: {e}")
+        traceback.print_exc()
 
-    # === 图片反思（基于评估器 issues，跳过冻结图片）===
-    if img_issues:
-        try:
+    # === Step 3-5: 图片自查 + 冻结 + 重生成 ===
+    try:
+        source_image_path = os.path.join(project_dir, "source_images", f"{index}.jpg")
+        if not os.path.exists(source_image_path):
+            # fallback: try other extensions
+            for ext in [".png", ".jpeg"]:
+                alt = os.path.join(project_dir, "source_images", f"{index}{ext}")
+                if os.path.exists(alt):
+                    source_image_path = alt
+                    break
+
+        per_image_results, img_issues, img_suggestions = check_images(
+            project_dir, source_image_path, vci_instruction
+        )
+        result["img_issues"] = img_issues
+
+        # 冻结自查 PASS 的图片
+        frozen_images = get_frozen_images(project_dir)
+        new_frozen = []
+        for i, img_result in enumerate(per_image_results):
+            if img_result.get("status") == "PASS":
+                # 映射回实际文件名
+                planner_path = os.path.join(project_dir, "planner_output.json")
+                if os.path.exists(planner_path):
+                    with open(planner_path, "r", encoding="utf-8") as f:
+                        planner_output = json.load(f)
+                    img_tasks = planner_output.get("image_generation", [])
+                    if i < len(img_tasks):
+                        img_name = os.path.basename(img_tasks[i]["save_path"])
+                        if img_name not in frozen_images:
+                            new_frozen.append(img_name)
+        if new_frozen:
+            add_frozen_images(project_dir, new_frozen)
+            print(f"  [{index}] IMG: frozen {len(new_frozen)} new images (self-check PASS)")
+
+        # 重生成未冻结的图片
+        frozen_images = get_frozen_images(project_dir)
+        if img_suggestions:
+            feedback = {
+                "overall_issue": img_issues[0] if img_issues else "",
+                "specific_feedback": img_suggestions,
+                "key_requirements": [vci_instruction[:300]]
+            }
             planner_path = os.path.join(project_dir, "planner_output.json")
             planner_output = {}
             if os.path.exists(planner_path):
                 with open(planner_path, "r", encoding="utf-8") as f:
                     planner_output = json.load(f)
-
-            # 加载冻结状态
-            frozen_images = get_frozen_images(project_dir)
-
-            feedback = {
-                "overall_issue": img_issues[0] if img_issues else "",
-                "specific_feedback": img_issues,
-                "key_requirements": [vci_instruction[:300]]
-            }
             regen_count = 0
             skip_count = 0
             total_imgs = len(planner_output.get("image_generation", []))
@@ -411,7 +635,6 @@ def reflect_one_sample(item, project_dir, html_issues, img_issues):
                 save_path = os.path.join(project_dir, img_task["save_path"])
                 img_name = os.path.basename(save_path)
                 if img_name in frozen_images:
-                    print(f"  [{index}] IMG: {img_name} frozen, skip")
                     skip_count += 1
                     continue
                 original_prompt = img_task.get("prompt", "")
@@ -420,18 +643,20 @@ def reflect_one_sample(item, project_dir, html_issues, img_issues):
                     regen_count += 1
                 time.sleep(1)
             result["img_changed"] = regen_count > 0
-            print(f"  [{index}] IMG: regenerated {regen_count}/{total_imgs}, frozen {skip_count}")
-        except Exception as e:
-            print(f"  [{index}] IMG ERROR: {e}")
-            traceback.print_exc()
-    else:
-        print(f"  [{index}] IMG: no issues")
+            print(f"  [{index}] IMG: regenerated {regen_count}/{total_imgs}, frozen {skip_count} (self-check)")
+        else:
+            print(f"  [{index}] IMG: self-check no issues")
+    except Exception as e:
+        print(f"  [{index}] IMG ERROR: {e}")
+        traceback.print_exc()
 
-    # === 重新截图 ===
+    # === Step 6: 重新截图 ===
     if result["html_changed"] or result["img_changed"]:
         screenshot_path = os.path.join(project_dir, "screenshot.jpg")
-        generate_screenshot(html_path, screenshot_path, force=True)
-        print(f"  [{index}] Screenshot: regenerated")
+        if generate_screenshot(html_path, screenshot_path, force=True):
+            print(f"  [{index}] Screenshot: regenerated")
+        else:
+            print(f"  [{index}] Screenshot: FAILED (keeping old)")
 
     return result
 
@@ -450,6 +675,8 @@ def evaluate_one_sample(item, project_dir):
 
     with open(html_path, "r", encoding="utf-8") as f:
         html_code = f.read()
+    # Enrich HTML with iframe content for chart evaluation
+    html_code = enrich_html_with_iframes(html_code, project_dir)
 
     source_img_dir = os.path.join(project_dir, "source_images")
     source_images = sorted([os.path.join(source_img_dir, f)
@@ -534,15 +761,10 @@ def evaluate_one_sample(item, project_dir):
         result["ipq_raw"] = []
         print(f"  [{index}] IPQ ERROR: {e}")
 
-    # 提取 issues（去掉分数和指标名，只保留问题描述）
-    html_issues = extract_html_issues(result)
-    img_issues = extract_image_issues(result)
-
     print(f"  [{index}] WCA={result.get('wca')} WDQ={result.get('wdq', {}).get('average_score')} "
           f"WIF={result.get('wif', {}).get('score')} VCIF={result.get('vcif', {}).get('score')} "
-          f"IPQ={result.get('ipq', {}).get('average_score')} | "
-          f"HTML issues={len(html_issues)} IMG issues={len(img_issues)}")
-    return result, html_issues, img_issues
+          f"IPQ={result.get('ipq', {}).get('average_score')}")
+    return result
 
 
 # ============================================================
@@ -569,13 +791,11 @@ def composite_score(eval_result):
 # ============================================================
 
 def batch_evaluate(samples, max_workers):
-    """并行对全部样本执行 5 指标评估 + 提取 issues。
-    Returns: (eval_results, html_issues_map, img_issues_map)
+    """并行对全部样本执行 5 指标评估（仅选优用，不提取 issues）。
+    Returns: eval_results
     """
     print(f"  [EVAL] {len(samples)} samples, {max_workers} workers")
     eval_results = {}
-    html_issues_map = {}
-    img_issues_map = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
         future_map = {}
         for item, project_dir in samples:
@@ -584,29 +804,23 @@ def batch_evaluate(samples, max_workers):
         for future in concurrent.futures.as_completed(future_map):
             index = future_map[future]
             try:
-                eval_r, html_iss, img_iss = future.result()
+                eval_r = future.result()
                 eval_results[index] = eval_r
-                html_issues_map[index] = html_iss
-                img_issues_map[index] = img_iss
             except Exception as e:
                 print(f"  [{index}] EVAL ERROR: {e}")
                 eval_results[index] = {"index": index, "error": str(e)}
-                html_issues_map[index] = []
-                img_issues_map[index] = []
-    return eval_results, html_issues_map, img_issues_map
+    return eval_results
 
 
-def batch_reflect(samples, html_issues_map, img_issues_map, max_workers):
-    """并行对全部样本执行评估驱动反思。"""
-    print(f"  [REFLECT] {len(samples)} samples, {max_workers} workers")
+def batch_reflect(samples, max_workers):
+    """串行/并行对全部样本执行基模自查驱动反思。不接收评估器 issues。"""
+    print(f"  [REFLECT] {len(samples)} samples, {max_workers} workers (self-check driven)")
     results = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
         future_map = {}
         for item, project_dir in samples:
             index = item["index"]
-            html_iss = html_issues_map.get(index, [])
-            img_iss = img_issues_map.get(index, [])
-            future = executor.submit(reflect_one_sample, item, project_dir, html_iss, img_iss)
+            future = executor.submit(reflect_one_sample, item, project_dir)
             future_map[future] = index
         for future in concurrent.futures.as_completed(future_map):
             index = future_map[future]
@@ -633,6 +847,7 @@ def main():
     parser.add_argument("--max_workers", type=int, default=4, help="Parallel workers (default: 4)")
     parser.add_argument("--start_index", type=int, default=None)
     parser.add_argument("--end_index", type=int, default=None)
+    parser.add_argument("--skip_r0", action="store_true", help="Load R0 results from eval_result_r0.json instead of re-evaluating")
     args = parser.parse_args()
 
     with open(args.benchmark_path, "r", encoding="utf-8") as f:
@@ -686,7 +901,29 @@ def main():
     print(f"\n{'='*60}")
     print(f"Round 0: Baseline Evaluation (all samples)")
     print(f"{'='*60}")
-    eval_r0, html_iss_r0, img_iss_r0 = batch_evaluate(samples, args.max_workers)
+    if args.skip_r0:
+        r0_path = os.path.join(args.output_dir, "eval_result_r0.json")
+        if os.path.exists(r0_path):
+            print(f"  Loading R0 results from {r0_path}...")
+            with open(r0_path, "r", encoding="utf-8") as f:
+                eval_r0_raw = json.load(f)
+            eval_r0 = {}
+            for item, project_dir in samples:
+                index = item["index"]
+                key = str(index)
+                if key in eval_r0_raw:
+                    eval_r0[index] = eval_r0_raw[key]
+                elif index in eval_r0_raw:
+                    eval_r0[index] = eval_r0_raw[index]
+                else:
+                    print(f"  [{index}] WARNING: not found in R0 results, will evaluate")
+                    eval_r0[index] = {"index": index}
+            print(f"  Loaded {len(eval_r0)} samples from R0 results")
+        else:
+            print(f"  R0 results not found at {r0_path}, evaluating from scratch...")
+            args.skip_r0 = False
+    if not args.skip_r0:
+        eval_r0 = batch_evaluate(samples, args.max_workers)
     all_rounds_eval[0] = eval_r0
     all_rounds_reflect[0] = {}
 
@@ -703,8 +940,8 @@ def main():
             "wif_total": eval_r0.get(index, {}).get("wif", {}).get("total"),
             "vcif": eval_r0.get(index, {}).get("vcif", {}).get("score"),
             "ipq": eval_r0.get(index, {}).get("ipq", {}).get("average_score"),
-            "html_issues_count": len(html_iss_r0.get(index, [])),
-            "img_issues_count": len(img_iss_r0.get(index, [])),
+            "html_issues_count": 0,
+            "img_issues_count": 0,
             "html_changed": False, "img_changed": False,
             "frozen_images": sorted(get_frozen_images(project_dir)),
         })
@@ -720,12 +957,12 @@ def main():
         print(f"Round {round_id}: Evaluation-Driven Reflection (all samples, parallel)")
         print(f"{'='*60}")
 
-        # 1. 全部样本并行反思（基于上一轮评估提取的 issues）
-        reflect_results = batch_reflect(samples, html_iss_r0, img_iss_r0, args.max_workers)
+        # 1. 全部样本基模自查驱动反思（串行避免streaming并行超时）
+        reflect_results = batch_reflect(samples, 1)
         all_rounds_reflect[round_id] = reflect_results
 
-        # 2. 全部样本并行评估 + 提取新 issues
-        eval_results, html_iss_r0, img_iss_r0 = batch_evaluate(samples, args.max_workers)
+        # 2. 全部样本并行评估（仅选优用，不提取 issues）
+        eval_results = batch_evaluate(samples, args.max_workers)
         all_rounds_eval[round_id] = eval_results
 
         # 3. 保存检查点 + 日志
@@ -743,8 +980,8 @@ def main():
                 "wif_total": eval_results.get(index, {}).get("wif", {}).get("total"),
                 "vcif": eval_results.get(index, {}).get("vcif", {}).get("score"),
                 "ipq": eval_results.get(index, {}).get("ipq", {}).get("average_score"),
-                "html_issues_count": len(html_iss_r0.get(index, [])),
-                "img_issues_count": len(img_iss_r0.get(index, [])),
+                "html_issues_count": len(rr.get("html_issues", [])),
+                "img_issues_count": len(rr.get("img_issues", [])),
                 "html_changed": rr.get("html_changed", False),
                 "img_changed": rr.get("img_changed", False),
                 "frozen_images": sorted(get_frozen_images(project_dir)),

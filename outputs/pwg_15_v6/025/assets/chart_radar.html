@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blind Taste-Test Results</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #FFF8E7;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    var chart = echarts.init(document.getElementById('chart'));
+
+    var dimensions = ['Crispiness', 'Sweetness', 'Egg Flavor', 'Texture'];
+    var ratings = [4.8, 4.6, 4.9, 4.7];
+
+    var option = {
+      backgroundColor: 'transparent',
+      title: {
+        text: 'Blind Taste-Test Results',
+        subtext: '412 Snack Lovers',
+        left: 'center',
+        top: 18,
+        textStyle: {
+          fontFamily: 'Playfair Display, Georgia, serif',
+          fontSize: 26,
+          fontWeight: 700,
+          color: '#3E2723'
+        },
+        subtextStyle: {
+          fontFamily: 'Playfair Display, Georgia, serif',
+          fontSize: 15,
+          fontWeight: 400,
+          color: '#6D4C41',
+          lineHeight: 24
+        }
+      },
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: 'rgba(62, 39, 35, 0.92)',
+        borderColor: '#F5C518',
+        borderWidth: 1,
+        textStyle: {
+          fontFamily: 'Playfair Display, Georgia, serif',
+          color: '#FFF8E7',
+          fontSize: 14
+        },
+        formatter: function(params) {
+          var res = '<b>' + params.name + '</b><br/>';
+          for (var i = 0; i < dimensions.length; i++) {
+            res += '★ ' + dimensions[i] + ': <b>' + params.value[i] + '</b> / 5<br/>';
+          }
+          return res;
+        }
+      },
+      radar: {
+        center: ['50%', '56%'],
+        radius: '60%',
+        startAngle: 90,
+        shape: 'polygon',
+        indicator: [
+          { name: '{name|Crispiness}\n{badge|★ }{val|4.8}', max: 5 },
+          { name: '{name|Sweetness}\n{badge|★ }{val|4.6}', max: 5 },
+          { name: '{name|Egg Flavor}\n{badge|★ }{val|4.9}', max: 5 },
+          { name: '{name|Texture}\n{badge|★ }{val|4.7}', max: 5 }
+        ],
+        axisName: {
+          rich: {
+            name: {
+              fontFamily: 'Playfair Display, Georgia, serif',
+              fontSize: 16,
+              fontWeight: 700,
+              color: '#3E2723',
+              lineHeight: 24,
+              align: 'center'
+            },
+            badge: {
+              fontSize: 18,
+              color: '#F5C518',
+              lineHeight: 24,
+              align: 'center',
+              textShadowColor: 'rgba(245, 197, 24, 0.5)',
+              textShadowBlur: 4
+            },
+            val: {
+              fontFamily: 'Playfair Display, Georgia, serif',
+              fontSize: 15,
+              fontWeight: 800,
+              color: '#3E2723',
+              lineHeight: 24,
+              align: 'center'
+            }
+          },
+          padding: [3, 5]
+        },
+        splitNumber: 5,
+        splitArea: {
+          show: true,
+          areaStyle: {
+            color: [
+              'rgba(245, 197, 24, 0.02)',
+              'rgba(245, 197, 24, 0.05)',
+              'rgba(245, 197, 24, 0.02)',
+              'rgba(245, 197, 24, 0.05)',
+              'rgba(245, 197, 24, 0.02)'
+            ]
+          }
+        },
+        splitLine: {
+          show: true,
+          lineStyle: {
+            color: 'rgba(218, 175, 60, 0.25)',
+            width: 1,
+            type: 'solid'
+          }
+        },
+        axisLine: {
+          show: true,
+          lineStyle: {
+            color: 'rgba(218, 175, 60, 0.35)',
+            width: 1
+          }
+        }
+      },
+      series: [
+        {
+          type: 'radar',
+          name: 'Flavor Rating',
+          data: [
+            {
+              value: [4.8, 4.6, 4.9, 4.7],
+              name: '412 Snack Lovers',
+              symbol: 'circle',
+              symbolSize: 10,
+              itemStyle: {
+                color: '#3E2723',
+                borderColor: '#F5C518',
+                borderWidth: 3,
+                shadowColor: 'rgba(62, 39, 35, 0.3)',
+                shadowBlur: 6
+              },
+              lineStyle: {
+                color: '#3E2723',
+                width: 2.5,
+                shadowColor: 'rgba(62, 39, 35, 0.2)',
+                shadowBlur: 4
+              },
+              areaStyle: {
+                color: {
+                  type: 'radial',
+                  x: 0.5,
+                  y: 0.5,
+                  r: 0.5,
+                  colorStops: [
+                    { offset: 0, color: 'rgba(245, 197, 24, 0.7)' },
+                    { offset: 0.7, color: 'rgba(245, 197, 24, 0.5)' },
+                    { offset: 1, color: 'rgba(245, 197, 24, 0.3)' }
+                  ]
+                }
+              },
+              label: {
+                show: true,
+                position: 'top',
+                distance: 12,
+                formatter: function(params) {
+                  return '★ ' + params.value;
+                },
+                fontFamily: 'Playfair Display, Georgia, serif',
+                fontSize: 13,
+                fontWeight: 700,
+                color: '#5D4037',
+                textShadowColor: 'rgba(255, 248, 231, 0.9)',
+                textShadowBlur: 3
+              },
+              emphasis: {
+                lineStyle: {
+                  width: 3.5,
+                  color: '#3E2723'
+                },
+                areaStyle: {
+                  color: 'rgba(245, 197, 24, 0.75)'
+                },
+                itemStyle: {
+                  borderWidth: 4,
+                  shadowBlur: 10
+                }
+              }
+            }
+          ],
+          animationDuration: 1500,
+          animationEasing: 'cubicOut'
+        }
+      ],
+      graphic: [
+        {
+          type: 'text',
+          left: 'center',
+          bottom: 14,
+          style: {
+            text: 'Rated out of 5.0  ·  ★ = Top Score',
+            fontFamily: 'Playfair Display, Georgia, serif',
+            fontSize: 12,
+            fill: '#8D6E63',
+            textAlign: 'center'
+          }
+        }
+      ]
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', function() {
+      chart.resize();
+    });
+
+    var resizeTimeout;
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(function() {
+        chart.resize();
+      }, 100);
+    });
+  </script>
+</body>
+</html>

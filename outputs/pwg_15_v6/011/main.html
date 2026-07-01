@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMIÈRE ProVision 4K | Ultra HD Camera with Studio Microphone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --navy-1:#1a1a2e;
+    --navy-2:#16213e;
+    --navy-3:#0f3460;
+    --grey-blue-1:#a8d8ea;
+    --grey-blue-2:#c9d6df;
+    --grey-blue-3:#e8f1f5;
+    --accent:#4fc3f7;
+    --rec-red:#ff3b3b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--navy-1);color:var(--grey-blue-3);font-family:'Montserrat',sans-serif;line-height:1.6;scroll-behavior:smooth}
+  a{color:var(--grey-blue-1);text-decoration:none;transition:color .25s}
+  a:hover{color:var(--accent)}
+
+  /* Film grain overlay */
+  .grain{position:relative}
+  .grain::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode:overlay;z-index:1;
+  }
+  .grain>*{position:relative;z-index:2}
+
+  /* Header */
+  header.nav{background:linear-gradient(180deg,var(--navy-2),var(--navy-1));padding:18px 32px;border-bottom:1px solid rgba(168,216,234,.15);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  @media(min-width:820px){header.nav{flex-direction:row;justify-content:space-between;align-items:center}}
+  .logo{font-family:'Playfair Display',serif;font-weight:900;font-size:26px;letter-spacing:4px;color:var(--grey-blue-3);display:flex;align-items:center;gap:10px}
+  .logo-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:26px}
+  nav a{font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;position:relative;padding:4px 0}
+  nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--accent);transition:width .3s}
+  nav a:hover::after{width:100%}
+
+  /* Breadcrumb */
+  .breadcrumb{padding:14px 32px;font-size:12px;color:var(--grey-blue-2);letter-spacing:1px;background:rgba(22,33,62,.6)}
+  .breadcrumb span{opacity:.5;margin:0 8px}
+  .breadcrumb .current{color:var(--accent)}
+
+  /* Dashboard grid */
+  .dashboard{display:grid;grid-template-columns:1fr;gap:20px;padding:24px;max-width:1400px;margin:0 auto}
+  @media(min-width:960px){
+    .dashboard{grid-template-columns:2fr 1fr;grid-template-rows:auto auto;grid-template-areas:"hero specs" "gallery gallery"}
+    .hero{grid-area:hero}
+    .specs{grid-area:specs}
+    .gallery-strip{grid-area:gallery}
+  }
+
+  /* Hero panel */
+  .hero{background:linear-gradient(135deg,var(--navy-2),var(--navy-3));border-radius:14px;padding:36px;border:1px solid rgba(168,216,234,.1);overflow:hidden}
+  .hero-title{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,4vw,48px);line-height:1.1;color:var(--grey-blue-3);display:inline-block;position:relative;padding-bottom:14px;margin-bottom:12px}
+  .hero-title::after{
+    content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    animation:glowLine 3s ease-in-out infinite;border-radius:2px;
+    box-shadow:0 0 14px var(--accent),0 0 28px rgba(79,195,247,.5);
+  }
+  @keyframes glowLine{
+    0%,100%{opacity:.6;transform:scaleX(.85)}
+    50%{opacity:1;transform:scaleX(1)}
+  }
+  .tagline{font-size:15px;color:var(--grey-blue-2);letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
+  .price-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-bottom:22px}
+  .price{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:var(--grey-blue-3)}
+  .price small{font-size:14px;color:var(--grey-blue-2);font-weight:400;letter-spacing:2px;margin-left:6px}
+  .port-icons{display:flex;gap:10px}
+  .port{background:rgba(168,216,234,.08);border:1px solid rgba(168,216,234,.2);padding:6px 12px;border-radius:6px;font-size:11px;letter-spacing:1.5px;color:var(--grey-blue-1);font-weight:600;display:flex;align-items:center;gap:6px}
+  .port svg{width:14px;height:14px;fill:var(--accent)}
+
+  /* Product viewer */
+  .viewer{margin-top:20px;display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:640px){.viewer{grid-template-columns:3fr 1fr}}
+  .main-img-wrap{position:relative;border-radius:10px;overflow:hidden;background:#0a0f1f;border:1px solid rgba(168,216,234,.15);aspect-ratio:4/3}
+  .main-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+  .main-img-wrap::after{
+    content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);opacity:0;transition:opacity .4s, transform .4s;pointer-events:none;
+    box-shadow:inset 0 0 40px rgba(79,195,247,.3);
+  }
+  .main-img-wrap.aperture::after{opacity:1;animation:aperture 2.4s ease-in-out}
+  @keyframes aperture{
+    0%{transform:scale(.6);opacity:0}
+    50%{transform:scale(1.05);opacity:1}
+    100%{transform:scale(1);opacity:0}
+  }
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(min-width:640px){.thumbs{grid-template-columns:1fr;grid-auto-rows:1fr}}
+  .thumb{aspect-ratio:1;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:all .25s;background:#0a0f1f;position:relative}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .thumb.active{border-color:var(--accent);box-shadow:0 0 14px rgba(79,195,247,.5)}
+  .thumb-label{position:absolute;bottom:4px;left:6px;font-size:9px;letter-spacing:1px;color:var(--grey-blue-3);background:rgba(0,0,0,.5);padding:2px 6px;border-radius:3px;text-transform:uppercase}
+
+  /* Specs sidebar */
+  .specs{background:linear-gradient(180deg,var(--navy-2),var(--navy-1));border-radius:14px;padding:26px;border:1px solid rgba(168,216,234,.1)}
+  .specs h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--grey-blue-3);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(168,216,234,.15)}
+  .spec-table{width:100%;border-collapse:collapse;font-size:13px}
+  .spec-table td{padding:10px 0;border-bottom:1px dashed rgba(168,216,234,.12);vertical-align:top}
+  .spec-table td:first-child{color:var(--grey-blue-2);font-weight:500;width:42%}
+  .spec-table td:last-child{color:var(--grey-blue-3);font-weight:600;text-align:right}
+  .sensor-diagram{margin-top:22px;background:rgba(15,52,96,.4);border-radius:8px;padding:18px;border:1px solid rgba(168,216,234,.12)}
+  .sensor-diagram h4{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--grey-blue-2);margin-bottom:12px}
+  .sensor-box{width:100%;aspect-ratio:16/10;background:radial-gradient(circle at 50% 50%,#2a4a7a 0%,#0a0f1f 80%);border-radius:6px;position:relative;border:1px solid rgba(168,216,234,.2)}
+  .sensor-box::before{content:"1/2.3\" CMOS";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:600}
+  .sensor-box::after{content:"";position:absolute;inset:12%;border:1px dashed rgba(168,216,234,.3);border-radius:3px}
+
+  /* Gallery strip */
+  .gallery-strip{background:var(--navy-2);border-radius:14px;padding:22px;border:1px solid rgba(168,216,234,.1)}
+  .gallery-strip h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:14px;color:var(--grey-blue-3)}
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .gallery-grid .thumb{aspect-ratio:1}
+
+  /* Countdown */
+  .countdown{max-width:1400px;margin:0 auto 20px;padding:0 24px}
+  .countdown-inner{background:linear-gradient(90deg,var(--navy-3),var(--navy-2));border-radius:14px;padding:22px 28px;border:1px solid rgba(168,216,234,.15);display:flex;flex-wrap:wrap;align-items:center;gap:20px;justify-content:space-between}
+  .countdown-text{font-size:14px;color:var(--grey-blue-3);font-weight:500}
+  .countdown-text strong{color:var(--accent);letter-spacing:1px}
+  .timer{display:flex;gap:10px}
+  .timer-cell{background:rgba(0,0,0,.35);border:1px solid rgba(168,216,234,.2);border-radius:8px;padding:8px 14px;min-width:60px;text-align:center}
+  .timer-cell .num{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--grey-blue-3);display:block}
+  .timer-cell .lbl{font-size:9px;letter-spacing:2px;color:var(--grey-blue-2);text-transform:uppercase}
+
+  /* Callout boxes */
+  .callouts{max-width:1400px;margin:0 auto 20px;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .callout{background:linear-gradient(160deg,var(--navy-2),var(--navy-3));border-radius:12px;padding:22px;border:1px solid rgba(168,216,234,.12);position:relative;transition:transform .3s,border-color .3s;cursor:default}
+  .callout:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .callout-icon{width:48px;height:48px;border-radius:10px;background:rgba(79,195,247,.12);display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative}
+  .callout-icon svg{width:24px;height:24px;fill:var(--accent)}
+  .rec-dot{position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:var(--rec-red);opacity:0;transition:opacity .2s}
+  .callout:hover .rec-dot{opacity:1;animation:recBlink 1s ease-in-out infinite}
+  @keyframes recBlink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,59,59,.6)}50%{opacity:.4;box-shadow:0 0 0 6px rgba(255,59,59,0)}}
+  .callout h4{font-family:'Playfair Display',serif;font-size:18px;color:var(--grey-blue-3);margin-bottom:6px}
+  .callout p{font-size:13px;color:var(--grey-blue-2)}
+
+  /* Section headings */
+  .section{max-width:1400px;margin:0 auto 20px;padding:24px}
+  .section h2{font-family:'Playfair Display',serif;font-size:30px;color:var(--grey-blue-3);margin-bottom:18px;position:relative;padding-bottom:12px;display:inline-block}
+  .section h2::after{content:"";position:absolute;left:0;bottom:0;width:60px;height:2px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+
+  /* Chart + specs layout */
+  .two-col{display:grid;grid-template-columns:1fr;gap:20px}
+  @media(min-width:820px){.two-col{grid-template-columns:1.3fr 1fr}}
+  .chart-wrap{background:var(--navy-2);border-radius:14px;padding:22px;border:1px solid rgba(168,216,234,.1)}
+  #featureChart{width:350px;height:300px;max-width:100%;margin:0 auto}
+
+  /* Buttons */
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{padding:13px 24px;border-radius:8px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),#2196f3);color:#0a0f1f}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(79,195,247,.4)}
+  .btn-secondary{background:transparent;color:var(--grey-blue-3);border:1px solid var(--grey-blue-1)}
+  .btn-secondary:hover{background:rgba(168,216,234,.1);border-color:var(--accent);color:var(--accent)}
+  .btn-ghost{background:rgba(168,216,234,.06);color:var(--grey-blue-2);border:1px solid rgba(168,216,234,.15)}
+  .btn-ghost:hover{background:rgba(168,216,234,.12);color:var(--grey-blue-3)}
+
+  /* Testimonials */
+  .testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .review{background:var(--navy-2);border-radius:12px;padding:22px;border:1px solid rgba(168,216,234,.1);transition:transform .3s}
+  .review:hover{transform:translateY(-3px)}
+  .review-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+  .reviewer{font-weight:600;color:var(--grey-blue-3);font-size:15px}
+  .review-date{font-size:11px;color:var(--grey-blue-2);letter-spacing:1px}
+  .stars{color:#ffb400;font-size:14px;margin-bottom:10px;letter-spacing:2px}
+  .review p{font-size:13px;color:var(--grey-blue-2);line-height:1.7}
+
+  /* Footer */
+  footer{background:var(--navy-2);border-top:1px solid rgba(168,216,234,.12);margin-top:40px;padding:40px 24px 20px}
+  .footer-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px}
+  .footer-col h4{font-family:'Playfair Display',serif;font-size:16px;color:var(--grey-blue-3);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid rgba(168,216,234,.12)}
+  .footer-col p,.footer-col a{font-size:13px;color:var(--grey-blue-2);display:block;margin-bottom:8px}
+  .footer-col a:hover{color:var(--accent)}
+  .footer-col input{width:100%;padding:10px 12px;background:rgba(0,0,0,.3);border:1px solid rgba(168,216,234,.2);border-radius:6px;color:var(--grey-blue-3);font-family:inherit;font-size:13px;margin-bottom:10px}
+  .footer-col input:focus{outline:none;border-color:var(--accent)}
+  .copyright{max-width:1400px;margin:30px auto 0;padding-top:20px;border-top:1px solid rgba(168,216,234,.1);text-align:center;font-size:12px;color:var(--grey-blue-2);letter-spacing:1px}
+
+  /* Floating elements */
+  .float-chat{position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#2196f3);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(79,195,247,.4);z-index:100;transition:transform .25s}
+  .float-chat:hover{transform:scale(1.08)}
+  .float-chat svg{width:26px;height:26px;fill:#0a0f1f}
+  .float-chat::after{content:"";position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--rec-red);border:2px solid var(--navy-1);animation:recBlink 1.5s infinite}
+  .float-top{position:fixed;bottom:92px;right:24px;width:56px;height:56px;border-radius:14px;background:var(--navy-3);border:1px solid rgba(168,216,234,.2);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:100;transition:all .25s}
+  .float-top:hover{background:var(--navy-2);border-color:var(--accent);transform:translateY(-3px)}
+  .float-top svg{width:30px;height:22px;fill:var(--grey-blue-3)}
+
+  /* Video modal */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .modal.open{display:flex}
+  .modal-box{background:var(--navy-2);border-radius:14px;padding:28px;max-width:500px;width:100%;border:1px solid rgba(168,216,234,.2);text-align:center}
+  .modal-box h3{font-family:'Playfair Display',serif;color:var(--grey-blue-3);margin-bottom:10px}
+  .modal-box p{color:var(--grey-blue-2);font-size:14px;margin-bottom:18px}
+  .player-placeholder{aspect-ratio:16/9;background:#000;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;border:1px solid rgba(168,216,234,.15)}
+  .player-placeholder svg{width:60px;height:60px;fill:var(--accent)}
+
+  /* Compare modal */
+  .compare-table{width:100%;border-collapse:collapse;font-size:12px;margin:14px 0}
+  .compare-table th,.compare-table td{padding:8px;border-bottom:1px solid rgba(168,216,234,.1);text-align:left}
+  .compare-table th{color:var(--accent);font-weight:600;letter-spacing:1px}
+  .compare-table td{color:var(--grey-blue-2)}
+</style>
+</head>
+<body>
+
+<header class="nav grain">
+  <div class="logo"><span class="logo-dot"></span>LUMIÈRE</div>
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Cameras</a></li>
+      <li><a href="#">Lenses</a></li>
+      <li><a href="#">Accessories</a></li>
+      <li><a href="#">Support</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="breadcrumb">
+  Home <span>›</span> Cameras <span>›</span> ProVision Series <span>›</span> <span class="current">LUMIÈRE ProVision 4K</span>
+</div>
+
+<main class="dashboard">
+  <!-- HERO -->
+  <section class="hero grain">
+    <h1 class="hero-title">LUMIÈRE ProVision 4K Camera</h1>
+    <p class="tagline">Capture Every Detail in 4K</p>
+
+    <div class="price-row">
+      <div class="price">$199.99 <small>USD</small></div>
+      <div class="port-icons">
+        <div class="port"><svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>USB-C</div>
+        <div class="port"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z M6 9h12v6H6z"/></svg>HDMI</div>
+      </div>
+    </div>
+
+    <div class="viewer">
+      <div class="main-img-wrap" id="mainWrap">
+        <img id="mainImg" src="source_images/11.jpg" alt="LUMIÈRE ProVision 4K camera with mounted shotgun microphone on woven sisal rug with olive green sofa in background, front three-quarter view">
+      </div>
+      <div class="thumbs">
+        <div class="thumb active" data-src="source_images/11.jpg" data-alt="LUMIÈRE ProVision 4K camera with mounted shotgun microphone on woven sisal rug with olive green sofa in background, front three-quarter view">
+          <img src="source_images/11.jpg" alt="LUMIÈRE ProVision 4K camera with mounted shotgun microphone on woven sisal rug with olive green sofa in background, front three-quarter view">
+          <span class="thumb-label">Front</span>
+        </div>
+        <div class="thumb" data-src="assets/camera_side.png" data-alt="LUMIÈRE ProVision 4K camera side profile view on woven coarse sisal rug in natural beige tone with tufted vibrant olive green sofa out of focus in background, showing USB-C and HDMI ports">
+          <img src="assets/camera_side.png" alt="LUMIÈRE ProVision 4K camera side profile view on woven coarse sisal rug in natural beige tone with tufted vibrant olive green sofa out of focus in background, showing USB-C and HDMI ports">
+          <span class="thumb-label">Side</span>
+        </div>
+        <div class="thumb" data-src="assets/camera_top.png" data-alt="LUMIÈRE ProVision 4K camera top-down view on woven sisal rug showing laser-etched LUMIÈRE brand name on camera body top plate with olive green sofa blurred in background">
+          <img src="assets/camera_top.png" alt="LUMIÈRE ProVision 4K camera top-down view on woven sisal rug showing laser-etched LUMIÈRE brand name on camera body top plate with olive green sofa blurred in background">
+          <span class="thumb-label">Top</span>
+        </div>
+        <div class="thumb" data-src="assets/camera_rear.png" data-alt="LUMIÈRE ProVision 4K camera rear view on woven sisal rug displaying LCD screen and control buttons with natural beige rug texture and olive green sofa visible in background">
+          <img src="assets/camera_rear.png" alt="LUMIÈRE ProVision 4K camera rear view on woven sisal rug displaying LCD screen and control buttons with natural beige rug texture and olive green sofa visible in background">
+          <span class="thumb-label">Rear</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS SIDEBAR -->
+  <aside class="specs grain">
+    <h3>Technical Specifications</h3>
+    <table class="spec-table">
+      <tr><td>Sensor</td><td>1/2.3" CMOS</td></tr>
+      <tr><td>Resolution</td><td>3840 × 2160</td></tr>
+      <tr><td>Storage</td><td>SDXC 128GB</td></tr>
+      <tr><td>Battery</td><td>1500mAh</td></tr>
+      <tr><td>Audio</td><td>Studio-grade Mic</td></tr>
+      <tr><td>Stabilization</td><td>Optical OIS</td></tr>
+      <tr><td>Connectivity</td><td>USB-C · HDMI</td></tr>
+    </table>
+    <div class="sensor-diagram">
+      <h4>Sensor Layout</h4>
+      <div class="sensor-box"></div>
+    </div>
+  </aside>
+
+  <!-- GALLERY STRIP -->
+  <section class="gallery-strip grain">
+    <h3>Product Showcase</h3>
+    <div class="gallery-grid">
+      <div class="thumb" data-src="source_images/11.jpg" data-alt="LUMIÈRE ProVision 4K camera with mounted shotgun microphone on woven sisal rug with olive green sofa in background, front three-quarter view">
+        <span class="thumb-label">Front</span>
+      </div>
+      <div class="thumb" data-src="assets/camera_side.png" data-alt="LUMIÈRE ProVision 4K camera side profile view on woven coarse sisal rug in natural beige tone with tufted vibrant olive green sofa out of focus in background, showing USB-C and HDMI ports">
+        <span class="thumb-label">Side</span>
+      </div>
+      <div class="thumb" data-src="assets/camera_top.png" data-alt="LUMIÈRE ProVision 4K camera top-down view on woven sisal rug showing laser-etched LUMIÈRE brand name on camera body top plate with olive green sofa blurred in background">
+        <span class="thumb-label">Top</span>
+      </div>
+      <div class="thumb" data-src="assets/camera_rear.png" data-alt="LUMIÈRE ProVision 4K camera rear view on woven sisal rug displaying LCD screen and control buttons with natural beige rug texture and olive green sofa visible in background">
+        <span class="thumb-label">Rear</span>
+      </div>
+      <div class="thumb" data-src="assets/camera_accessories.png" data-alt="LUMIÈRE ProVision 4K camera with accessories including carrying case and lens cap arranged on woven sisal rug with olive green sofa in background, lifestyle product shot">
+        <span class="thumb-label">Kit</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- COUNTDOWN -->
+<section class="countdown">
+  <div class="countdown-inner grain">
+    <div class="countdown-text"><strong>Launch Special</strong> — Free Carrying Case with Every ProVision Order This Week</div>
+    <div class="timer" id="timer">
+      <div class="timer-cell"><span class="num" id="d">00</span><span class="lbl">Days</span></div>
+      <div class="timer-cell"><span class="num" id="h">00</span><span class="lbl">Hours</span></div>
+      <div class="timer-cell"><span class="num" id="m">00</span><span class="lbl">Min</span></div>
+      <div class="timer-cell"><span class="num" id="s">00</span><span class="lbl">Sec</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CALLOUTS -->
+<section class="callouts">
+  <div class="callout grain">
+    <div class="callout-icon">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16v12H4zM2 18h20v2H2z"/></svg>
+      <span class="rec-dot"></span>
+    </div>
+    <h4>4K Ultra HD</h4>
+    <p>Cinematic 3840×2160 recording at 60fps with HDR10+ support.</p>
+  </div>
+  <div class="callout grain">
+    <div class="callout-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 3v18M8 7v10M4 10v4M16 7v10M20 10v4"/></svg>
+      <span class="rec-dot"></span>
+    </div>
+    <h4>Studio Microphone</h4>
+    <p>Integrated directional shotgun mic with low-noise preamp.</p>
+  </div>
+  <div class="callout grain">
+    <div class="callout-icon">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" style="stroke:var(--accent)"/><circle cx="12" cy="12" r="3"/></svg>
+      <span class="rec-dot"></span>
+    </div>
+    <h4>Optical Stabilization</h4>
+    <p>5-axis OIS for smooth handheld footage in any lighting.</p>
+  </div>
+</section>
+
+<!-- CHART + ACTIONS -->
+<section class="section">
+  <div class="two-col">
+    <div class="chart-wrap grain">
+      <h2>Feature Importance</h2>
+      <div id="featureChart"></div>
+    </div>
+    <div class="chart-wrap grain">
+      <h2>Take Action</h2>
+      <p style="color:var(--grey-blue-2);font-size:14px;margin-bottom:18px">Experience broadcast-grade imaging in a compact, travel-ready body.</p>
+      <div class="actions" style="margin-top:0">
+        <button class="btn btn-primary">Add to Cart</button>
+        <button class="btn btn-primary" style="background:linear-gradient(135deg,#ffb400,#ff8a00);color:#1a1a2e">Buy Now</button>
+        <button class="btn btn-secondary" id="compareBtn">Compare with Other Models</button>
+        <button class="btn btn-ghost" id="watchBtn">Watch 4K Sample Footage</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <h2>Customer Testimonials</h2>
+  <div class="testimonials">
+    <div class="review grain">
+      <div class="review-head">
+        <div class="reviewer">Jessica L.</div>
+        <div class="review-date">Mar 15, 2023</div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p>"The 4K clarity is unreal for this price point. The built-in mic saved me from buying a separate recorder for my vlog."</p>
+    </div>
+    <div class="review grain">
+      <div class="review-head">
+        <div class="reviewer">Samuel T.</div>
+        <div class="review-date">Feb 28, 2023</div>
+      </div>
+      <div class="stars">★★★★☆</div>
+      <p>"Solid build, great stabilization. Battery could be a bit larger for all-day shoots, but otherwise a fantastic compact camera."</p>
+    </div>
+    <div class="review grain">
+      <div class="review-head">
+        <div class="reviewer">Emily R.</div>
+        <div class="review-date">Apr 02, 2023</div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p>"Cinematic footage straight out of the camera. The olive-and-sisal aesthetic of the product shots matches the premium feel."</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="grain">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Warranty Registration</h4>
+      <p>Activate your 2-year international warranty within 30 days of purchase.</p>
+      <a href="#">Register My Camera →</a>
+    </div>
+    <div class="footer-col">
+      <h4>Firmware Downloads</h4>
+      <a href="#">ProVision 4K v2.4.1 (Latest)</a>
+      <a href="#">ProVision 4K v2.3.0</a>
+      <a href="#">Release Notes Archive</a>
+    </div>
+    <div class="footer-col">
+      <h4>Firmware Update Subscription</h4>
+      <p>Subscribe to receive firmware alerts and a free color calibration guide.</p>
+      <input type="email" placeholder="your@email.com">
+      <button class="btn btn-primary" style="width:100%;justify-content:center">Subscribe for Firmware Updates</button>
+    </div>
+  </div>
+  <div class="copyright">&copy; 2023 LUMIÈRE Optics. All rights reserved</div>
+</footer>
+
+<!-- Floating elements -->
+<div class="float-chat" title="Live Chat">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+</div>
+<div class="float-top" id="scrollTop" title="Scroll to top">
+  <svg viewBox="0 0 40 28"><rect x="4" y="6" width="32" height="18" rx="3"/><rect x="10" y="10" width="14" height="10" rx="1" fill="#0f3460"/><circle cx="30" cy="10" r="1.5" fill="#0f3460"/><polygon points="20,2 16,6 24,6" fill="#a8d8ea"/></svg>
+</div>
+
+<!-- Video modal -->
+<div class="modal" id="videoModal">
+  <div class="modal-box grain">
+    <h3>4K Sample Footage</h3>
+    <p>Experience the ProVision 4K in action.</p>
+    <div class="player-placeholder">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </div>
+    <button class="btn btn-secondary" onclick="document.getElementById('videoModal').classList.remove('open')">Close</button>
+  </div>
+</div>
+
+<!-- Compare modal -->
+<div class="modal" id="compareModal">
+  <div class="modal-box grain" style="max-width:640px">
+    <h3>Compare with Other Models</h3>
+    <table class="compare-table">
+      <tr><th>Feature</th><th>ProVision 4K</th><th>ProVision HD</th><th>Lite Edition</th></tr>
+      <tr><td>Resolution</td><td>3840×2160</td><td>1920×1080</td><td>1920×1080</td></tr>
+      <tr><td>Sensor</td><td>1/2.3" CMOS</td><td>1/2.3" CMOS</td><td>1/3" CMOS</td></tr>
+      <tr><td>Microphone</td><td>Studio-grade</td><td>Stereo</td><td>Mono</td></tr>
+      <tr><td>Battery</td><td>1500mAh</td><td>1200mAh</td><td>900mAh</td></tr>
+      <tr><td>Price</td><td>$199.99</td><td>$149.99</td><td>$99.99</td></tr>
+    </table>
+    <button class="btn btn-secondary" onclick="document.getElementById('compareModal').classList.remove('open')">Close</button>
+  </div>
+</div>
+
+<script>
+  // Thumbnail switching
+  const mainImg = document.getElementById('mainImg');
+  const mainWrap = document.getElementById('mainWrap');
+  document.querySelectorAll('.thumb').forEach(t=>{
+    t.addEventListener('click',()=>{
+      mainImg.src = t.dataset.src;
+      mainImg.alt = t.dataset.alt;
+      mainWrap.classList.remove('aperture');
+      void mainWrap.offsetWidth;
+      mainWrap.classList.add('aperture');
+      document.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+
+  // Countdown timer - 7 days from now
+  const target = new Date();
+  target.setDate(target.getDate()+7);
+  function tick(){
+    const diff = target - new Date();
+    if(diff<=0){document.getElementById('timer').innerHTML='<div style="color:var(--accent);font-weight:600">Offer Expired</div>';return}
+    const d=Math.floor(diff/86400000);
+    const h=Math.floor(diff%86400000/3600000);
+    const m=Math.floor(diff%3600000/60000);
+    const s=Math.floor(diff%60000/1000);
+    document.getElementById('d').textContent=String(d).padStart(2,'0');
+    document.getElementById('h').textContent=String(h).padStart(2,'0');
+    document.getElementById('m').textContent=String(m).padStart(2,'0');
+    document.getElementById('s').textContent=String(s).padStart(2,'0');
+  }
+  tick();setInterval(tick,1000);
+
+  // Scroll aperture trigger
+  let lastY=0;
+  window.addEventListener('scroll',()=>{
+    if(Math.abs(window.scrollY-lastY)>80){
+      mainWrap.classList.remove('aperture');
+      void mainWrap.offsetWidth;
+      mainWrap.classList.add('aperture');
+      lastY=window.scrollY;
+    }
+  });
+
+  // Scroll to top
+  document.getElementById('scrollTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  // Modals
+  document.getElementById('watchBtn').addEventListener('click',()=>document.getElementById('videoModal').classList.add('open'));
+  document.getElementById('compareBtn').addEventListener('click',()=>document.getElementById('compareModal').classList.add('open'));
+  document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+
+  // ECharts pie
+  const chart = echarts.init(document.getElementById('featureChart'));
+  chart.setOption({
+    tooltip:{trigger:'item',formatter:'{b}: {d}%'},
+    legend:{bottom:0,textStyle:{color:'#c9d6df',fontSize:10},itemWidth:10,itemHeight:10},
+    series:[{
+      type:'pie',
+      radius:['35%','65%'],
+      center:['50%','45%'],
+      avoidLabelOverlap:true,
+      itemStyle:{borderRadius:4,borderColor:'#16213e',borderWidth:2},
+      label:{color:'#e8f1f5',fontSize:11,formatter:'{b}\n{d}%'},
+      data:[
+        {value:35,name:'4K Video Recording',itemStyle:{color:'#4fc3f7'}},
+        {value:25,name:'Studio-Grade Audio',itemStyle:{color:'#a8d8ea'}},
+        {value:20,name:'Battery Life',itemStyle:{color:'#0f3460'}},
+        {value:12,name:'Display Quality',itemStyle:{color:'#c9d6df'}},
+        {value:8,name:'Connectivity',itemStyle:{color:'#1a1a2e'}}
+      ]
+    }]
+  });
+  window.addEventListener('resize',()=>chart.resize());
+</script>
+</body>
+</html>

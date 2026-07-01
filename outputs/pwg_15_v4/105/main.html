@@ -32,6 +32,11 @@
     justify-content: space-between;
     color: #fff;
   }
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
   .brand {
     font-size: 28px;
     letter-spacing: 4px;
@@ -52,10 +57,9 @@
     transition: opacity 0.2s;
   }
   nav a:hover { opacity: 0.75; }
-  .header-right {
+  .header-search {
     display: flex;
     align-items: center;
-    gap: 18px;
   }
   .search-bar {
     padding: 8px 14px;
@@ -67,6 +71,11 @@
     width: 200px;
   }
   .search-bar::placeholder { color: rgba(255,255,255,0.8); }
+  .header-account {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
   .user-icons {
     display: flex;
     gap: 14px;
@@ -107,23 +116,108 @@
     background: #000;
     border-radius: 2px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .black-square::after {
+    content: 'E';
+    color: #9CAF88;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: 'Source Sans Pro', sans-serif;
+  }
+  .image-marker-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 0.5px;
+  }
+  .image-marker-legend .legend-square {
+    width: 12px;
+    height: 12px;
+    background: #000;
+    border-radius: 1px;
+    display: inline-block;
   }
   .product-info h1 {
     font-size: 42px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     color: #3A3A3A;
+  }
+  .aggregate-review {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: #666;
+  }
+  .aggregate-review .stars-inline {
+    color: #f5b400;
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+  .aggregate-review .review-link {
+    color: #9CAF88;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 600;
   }
   .price {
     font-size: 26px;
     color: #9CAF88;
     font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .stock-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c0392b;
+    letter-spacing: 0.5px;
+  }
+  .stock-indicator .stock-dot {
+    width: 8px;
+    height: 8px;
+    background: #c0392b;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
   }
   .description {
     font-size: 15px;
     line-height: 1.7;
     margin-bottom: 28px;
     color: #555;
+  }
+  .description ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .description ul li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+  .description ul li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: #9CAF88;
+    font-size: 12px;
+    top: 2px;
   }
   .option-group {
     margin-bottom: 22px;
@@ -192,8 +286,10 @@
   .btn-primary {
     background: #9CAF88;
     color: #fff;
+    box-shadow: 0 4px 14px rgba(156,175,136,0.45);
+    border: 2px solid #8a9e76;
   }
-  .btn-primary:hover { background: #8a9d77; }
+  .btn-primary:hover { background: #8a9e76; box-shadow: 0 6px 20px rgba(156,175,136,0.55); transform: translateY(-1px); }
   .btn-secondary {
     background: transparent;
     color: #3A3A3A;
@@ -213,7 +309,7 @@
   }
   .gallery-section h2 {
     font-size: 36px;
-    margin-bottom: 40px;
+    margin-bottom: 12px;
     color: #3A3A3A;
   }
   .gallery-row {
@@ -234,6 +330,9 @@
     height: 14px;
     bottom: 6px;
     left: 6px;
+  }
+  .thumb-frame .black-square::after {
+    font-size: 7px;
   }
 
   /* Features */
@@ -283,48 +382,87 @@
   }
   .uv-section h2 {
     font-size: 32px;
-    margin-bottom: 30px;
+    margin-bottom: 10px;
     color: #3A3A3A;
+  }
+  .uv-context {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 0 auto 30px;
   }
   .uv-chart-wrap {
     display: inline-block;
     background: #fff;
-    padding: 20px;
+    padding: 24px;
     border: 1px solid #e5e5e0;
-    border-radius: 6px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+  .uv-chart-label {
+    margin-top: 14px;
+    font-size: 13px;
+    color: #888;
+    letter-spacing: 0.5px;
+  }
+  .uv-chart-label strong {
+    color: #3A3A3A;
+    font-size: 15px;
   }
 
   /* Review */
   .review-section {
-    max-width: 800px;
+    max-width: 900px;
     margin: 80px auto;
     padding: 50px 40px;
-    background: #fff;
-    border-left: 5px solid #9CAF88;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
     text-align: center;
   }
-  .stars {
-    color: #f5b400;
-    font-size: 26px;
-    letter-spacing: 4px;
-    margin-bottom: 18px;
+  .review-section h2 {
+    font-size: 32px;
+    margin-bottom: 36px;
+    color: #3A3A3A;
   }
-  .review-quote {
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .review-card {
+    background: #fff;
+    border-left: 4px solid #9CAF88;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+    padding: 30px 24px;
+    text-align: center;
+    border-radius: 0 6px 6px 0;
+  }
+  .review-card .stars {
+    color: #f5b400;
+    font-size: 20px;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+  }
+  .review-card .review-quote {
     font-family: 'Didot Display', 'Didot', serif;
-    font-size: 22px;
+    font-size: 16px;
     font-style: italic;
     line-height: 1.5;
     color: #3A3A3A;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
-  .review-author {
-    font-size: 13px;
+  .review-card .review-author {
+    font-size: 12px;
     letter-spacing: 2px;
     text-transform: uppercase;
     color: #9CAF88;
     font-weight: 600;
+  }
+  .review-card.featured {
+    border-left-width: 5px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .review-card.featured .review-quote {
+    font-size: 18px;
   }
 
   /* Footer */
@@ -385,6 +523,7 @@
   @media (max-width: 900px) {
     .product-section { grid-template-columns: 1fr; }
     .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .reviews-grid { grid-template-columns: 1fr; }
     .footer-inner { grid-template-columns: 1fr; }
     header { padding: 14px 20px; flex-wrap: wrap; }
     nav ul { gap: 14px; }
@@ -394,18 +533,22 @@
 <body>
 
 <header>
-  <div class="brand">ELITEGUARD</div>
-  <nav>
-    <ul>
-      <li><a href="#">Home</a></li>
-      <li><a href="#">Shop All</a></li>
-      <li><a href="#">About Us</a></li>
-      <li><a href="#">Contact</a></li>
-      <li><a href="#">Cart</a></li>
-    </ul>
-  </nav>
-  <div class="header-right">
+  <div class="header-nav">
+    <div class="brand">ELITEGUARD</div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop All</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Cart</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="header-search">
     <input type="text" class="search-bar" placeholder="Search...">
+  </div>
+  <div class="header-account">
     <div class="user-icons">
       <span>Account</span>
       <span>♡ Wishlist</span>
@@ -414,17 +557,35 @@
 </header>
 
 <section class="product-section">
-  <div class="img-frame">
-    <img src="source_images/105.jpg" alt="Front-facing product photograph of a crisp white ELITEGUARD baseball cap featuring the iconic navy blue interlocking NY Yankees logo embroidered in raised chain-stitch thread on the crown. The cap displays a structured six-panel design with a curved brim casting a soft shadow, visible ventilation eyelets along the panels, and a clean matte cotton twill texture against a neutral light gray studio backdrop. The image is shot straight-on at eye level with soft diffused lighting highlighting the fabric weave and the precise stitching of the NY insignia, with a small solid black square marker consistently positioned in the bottom-left corner of the frame." width="500" height="500">
-    <div class="black-square"></div>
+  <div>
+    <div class="img-frame">
+      <img src="source_images/105.jpg" alt="Front-facing product photograph of a crisp white ELITEGUARD baseball cap featuring the iconic navy blue interlocking NY Yankees logo embroidered in raised chain-stitch thread on the crown. The cap displays a structured six-panel design with a curved brim casting a soft shadow, visible ventilation eyelets along the panels, and a clean matte cotton twill texture against a neutral light gray studio backdrop. The image is shot straight-on at eye level with soft diffused lighting highlighting the fabric weave and the precise stitching of the NY insignia, with a small solid black square marker consistently positioned in the bottom-left corner of the frame." width="500" height="500">
+      <div class="black-square"></div>
+    </div>
   </div>
 
   <div class="product-info">
     <h1>Classic NY Yankees Cap</h1>
+    <div class="aggregate-review">
+      <span class="stars-inline">★★★★★</span>
+      <span>4.8 out of 5</span>
+      <span class="review-link">(124 reviews)</span>
+    </div>
     <div class="price">$49.99</div>
-    <p class="description">
-      Elevate your everyday style with the ELITEGUARD Classic NY Yankees Cap — a premium cotton twill baseball cap crafted for comfort, durability, and timeless streetwear appeal. Featuring the legendary interlocking NY logo embroidered in rich navy chain-stitch thread, this cap combines heritage baseball aesthetics with modern construction. The structured six-panel crown, reinforced curved brim, and brass-toned ventilation eyelets deliver a refined silhouette, while the adjustable strap ensures a personalized fit for all-day wear.
-    </p>
+    <div class="stock-indicator">
+      <span class="stock-dot"></span>
+      <span>Only 3 left in stock — order soon!</span>
+    </div>
+    <div class="description">
+      <ul>
+        <li>Premium cotton twill baseball cap crafted for comfort, durability, and timeless streetwear appeal</li>
+        <li>Legendary interlocking NY logo embroidered in rich navy chain-stitch thread</li>
+        <li>Structured six-panel crown with reinforced curved brim for a refined silhouette</li>
+        <li>Brass-toned ventilation eyelets deliver breathability for all-day wear</li>
+        <li>Adjustable strap closure ensures a personalized, secure fit</li>
+        <li>UPF 50+ fabric shields your skin from harmful sun rays</li>
+      </ul>
+    </div>
 
     <div class="option-group">
       <label>Color</label>
@@ -499,15 +660,32 @@
 
 <section class="uv-section">
   <h2>UV Protection Rating</h2>
+  <p class="uv-context">Our caps are tested under standardized laboratory conditions to measure their ultraviolet radiation blocking capability. A rating of 92 out of 100 means this cap blocks over 92% of UVA and UVB rays, providing excellent protection during extended outdoor exposure.</p>
   <div class="uv-chart-wrap">
     <iframe src="assets/chart_uv_gauge.html" width="300" height="350" style="border:none;" title="UV Protection Gauge Chart"></iframe>
+    <div class="uv-chart-label"><strong>Score: 92 / 100</strong> — Excellent UV Protection</div>
   </div>
 </section>
 
 <section class="review-section">
-  <div class="stars">★ ★ ★ ★ ★</div>
-  <p class="review-quote">"Absolutely love this cap! It's become my go-to for sunny days and quick errands."</p>
-  <div class="review-author">— Verified Customer</div>
+  <h2>What Our Customers Say</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★ ★ ★ ★ ★</div>
+      <p class="review-quote">"The build quality is outstanding. You can feel the premium materials the moment you pick it up."</p>
+      <div class="review-author">— Marcus T.</div>
+    </div>
+    <div class="review-card featured">
+      <div class="stars">★ ★ ★ ★ ★</div>
+      <p class="review-quote">"Absolutely love this cap! It's become my go-to for sunny days and quick errands."</p>
+      <div class="review-author">— Verified Customer</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★ ★ ★ ★ ★</div>
+      <p class="review-quote">"Perfect fit right out of the box. The adjustable strap makes it super comfortable for all-day wear."</p>
+      <div class="review-author">— Jessica L.</div>
+    </div>
+  </div>
 </section>
 
 <footer>

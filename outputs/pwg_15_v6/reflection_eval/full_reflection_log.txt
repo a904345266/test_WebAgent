@@ -1,0 +1,605 @@
+
+============================================================
+=== v1 Evaluation-Driven Reflection (Batch + Parallel) ===
+============================================================
+Samples: 12
+Max rounds: 3
+Max workers: 4
+Time: 2026-07-01 12:39:02
+============================================================
+
+============================================================
+Pre-generating screenshots for 12 samples
+============================================================
+  [10] Screenshot exists, skip
+  [148] Screenshot exists, skip
+  [132] Screenshot exists, skip
+  [11] Screenshot exists, skip
+  [17] Screenshot exists, skip
+  [101] Screenshot exists, skip
+  [21] Screenshot exists, skip
+  [117] Screenshot exists, skip
+  [105] Screenshot exists, skip
+  [100] Screenshot exists, skip
+  [106] Screenshot exists, skip
+  [25] Screenshot exists, skip
+
+============================================================
+Round 0: Baseline Evaluation (all samples)
+============================================================
+  Loading R0 results from outputs/pwg_15_v6/reflection_eval/eval_result_r0.json...
+  Loaded 12 samples from R0 results
+  [10] Round 0 composite_score = 0.4494
+  [148] Round 0 composite_score = 0.5575
+  [132] Round 0 composite_score = 0.5999
+  [11] Round 0 composite_score = 0.6130
+  [17] Round 0 composite_score = 0.5862
+  [101] Round 0 composite_score = 0.4160
+  [21] Round 0 composite_score = 0.6049
+  [117] Round 0 composite_score = 0.5402
+  [105] Round 0 composite_score = 0.6259
+  [100] Round 0 composite_score = 0.4583
+  [106] Round 0 composite_score = 0.5679
+  [25] Round 0 composite_score = 0.5434
+
+============================================================
+Round 1: Evaluation-Driven Reflection (all samples, parallel)
+============================================================
+  [REFLECT] 12 samples, 1 workers (self-check driven)
+    [HTML CHECK] ALL_PASS
+  [10] HTML: self-check ALL_PASS
+    [IMG CHECK] 3/4 PASS
+  [10] IMG: frozen 2 new images (self-check PASS)
+  [10] IMG: regenerated 0/4, frozen 4 (self-check)
+    [HTML CHECK] ALL_PASS
+  [148] HTML: self-check ALL_PASS
+    [IMG CHECK] 0/4 PASS
+  [ERROR] Image regeneration failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+  [148] IMG: regenerated 3/4, frozen 0 (self-check)
+  [148] Screenshot: regenerated
+    [HTML CHECK] found 2 issues
+    [HTML FIX] response len=41332, has</html>=True
+  [132] HTML: fixed 2 issues (self-check)
+      [MM ERROR] attempt 1/5: APIConnectionError: Connection error.
+      [MM RETRY] waiting 10s...
+    [IMG CHECK] 2/4 PASS
+  [132] IMG: frozen 2 new images (self-check PASS)
+  [132] IMG: regenerated 2/4, frozen 2 (self-check)
+  [132] Screenshot: regenerated
+    [HTML CHECK] found 1 issues
+    [HTML FIX] response len=31279, has</html>=True
+  [11] HTML: fixed 1 issues (self-check)
+      [MULTIMODAL] image not found: outputs/pwg_15_v6/011/source_images/11.jpg
+    [IMG CHECK] 2/3 PASS
+  [11] IMG: frozen 2 new images (self-check PASS)
+  [11] IMG: regenerated 2/4, frozen 2 (self-check)
+  [11] Screenshot: regenerated
+    [HTML CHECK] found 6 issues
+    [HTML FIX] response len=48655, has</html>=True
+  [17] HTML: fixed 6 issues (self-check)
+    [IMG CHECK] 2/4 PASS
+  [17] IMG: frozen 2 new images (self-check PASS)
+  [17] IMG: regenerated 2/4, frozen 2 (self-check)
+  [17] Screenshot: regenerated
+    [HTML CHECK] found 11 issues
+    [HTML FIX] response len=51649, has</html>=True
+  [101] HTML: fixed 11 issues (self-check)
+    [IMG CHECK] 4/4 PASS
+  [101] IMG: frozen 4 new images (self-check PASS)
+  [101] IMG: self-check no issues
+  [101] Screenshot: regenerated
+    [HTML CHECK] found 2 issues
+    [HTML FIX] response len=41093, has</html>=True
+  [21] HTML: fixed 2 issues (self-check)
+    [IMG CHECK] 0/4 PASS
+  [ERROR] Image regeneration failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+  [21] IMG: regenerated 3/4, frozen 0 (self-check)
+  [21] Screenshot: regenerated
+    [HTML CHECK] found 3 issues
+    [HTML FIX] response len=35411, has</html>=True
+  [117] HTML: fixed 3 issues (self-check)
+    [IMG CHECK] 3/4 PASS
+  [117] IMG: frozen 3 new images (self-check PASS)
+  [117] IMG: regenerated 1/4, frozen 3 (self-check)
+  [117] Screenshot: regenerated
+    [HTML CHECK] found 7 issues
+    [HTML FIX] response len=33887, has</html>=True
+  [105] HTML: fixed 7 issues (self-check)
+    [IMG CHECK] 4/4 PASS
+  [105] IMG: frozen 4 new images (self-check PASS)
+  [105] IMG: self-check no issues
+  [105] Screenshot: regenerated
+    [HTML CHECK] found 4 issues
+    [HTML FIX] response len=32103, has</html>=True
+  [100] HTML: fixed 4 issues (self-check)
+      [MULTIMODAL] image not found: outputs/pwg_15_v6/100/source_images/100.jpg
+    [IMG CHECK] 0/3 PASS
+  [100] IMG: regenerated 4/4, frozen 0 (self-check)
+  [100] Screenshot: regenerated
+    [HTML CHECK] found 2 issues
+    [HTML FIX] response len=36447, has</html>=True
+  [106] HTML: fixed 2 issues (self-check)
+    [IMG CHECK] 2/4 PASS
+  [106] IMG: frozen 2 new images (self-check PASS)
+  [106] IMG: regenerated 2/4, frozen 2 (self-check)
+  [106] Screenshot: regenerated
+    [HTML CHECK] found 4 issues
+    [HTML FIX] response len=33365, has</html>=True
+  [25] HTML: fixed 4 issues (self-check)
+    [IMG CHECK] 0/4 PASS
+  [25] IMG: regenerated 4/4, frozen 0 (self-check)
+  [25] Screenshot: regenerated
+  [EVAL] 12 samples, 4 workers
+      [WCA raw] attempt=1 'ISSUES:\n- Main product gallery lacks alternate angles or lifestyle images.\n- Fab'
+      [WCA raw] attempt=1 'ISSUES:\n- Price is disconnected from the main CTA area.\n- Selected color text mi'
+      [WCA raw] attempt=1 'ISSUES:\n- Main product image and first thumbnail are broken.\n- Product Showcase '
+      [WCA raw] attempt=1 'ISSUES:\n- Excessively tall main image forces unnecessary scrolling.\n- Floating p'
+      [WDQ raw] attempt=1 'ISSUES:\n- Harsh red vertical line dividing the page is visually jarring.\n- Two-tone background (gray'
+      [WDQ raw] attempt=1 'ISSUES:\n- Fabric Composition box is missing its content.\n- Radar chart labels are cut off and overla'
+      [WDQ raw] attempt=1 'ISSUES:\n- Main product image and first thumbnail are broken, displaying raw alt text.\n- Product Show'
+      [WDQ raw] attempt=1 'ISSUES:\n- Main product image is severely distorted vertically.\n- Top banners are redundant and clutt'
+      [VCIF raw] attempt=1 'ISSUES:\n- (none)\n\nSCORE: 4'
+      [IPQ] camera_accessories.png: 6 (raw: 'ISSUES:\n- Minor text warping on lens and cap.\n- Bo')
+      [VCIF raw] attempt=1 'ISSUES:\n- Source model is faceless; AI invented a face (though consistent across'
+      [IPQ] camera_rear.png: 6 (raw: 'ISSUES:\n- Minor text and icon malformations on but')
+      [IPQ] tee_golden_mustard.png: 6 (raw: 'ISSUES:\n- Text on shirt is slightly warped.\n- Hand')
+      [VCIF raw] attempt=1 "ISSUES:\n- Model's facial features (jawline, nose, eyes) change completely in eve"
+      [VCIF raw] attempt=1 'ISSUES:\n- Hair style and color vary significantly across images (wavy brown vs. '
+      [IPQ] tee_heather_gray.png: 6 (raw: 'ISSUES:\n- Typographical artifact in the shirt logo')
+      [IPQ] model_angle.png: 6 (raw: 'ISSUES:\n- Minor distortion in suit pattern near fo')
+      [IPQ] camera_side.png: 8 (raw: 'ISSUES:\n- The audio cable from the microphone merg')
+      [IPQ] tee_midnight_black.png: 6 (raw: 'ISSUES:\n- Text on shirt is slightly distorted.\n- L')
+      [IPQ] model_back.png: 5 (raw: 'ISSUES:\n- Asymmetrical and oddly placed back pocke')
+      [IPQ] tee_sky_blue.png: 6 (raw: 'ISSUES:\n- Text on shirt is slightly warped.\n- Hand')
+  [10] WCA=4 WDQ=4.0 WIF=9.41 VCIF=8 IPQ=6.0
+      [IPQ] model_back.png: 6 (raw: 'ISSUES:\n- Minor pattern warping near seams.\n- Hand')
+      [IPQ] model_casual.png: 5 (raw: 'ISSUES:\n- Fused fingers on hands.\n- Unnatural leg ')
+      [IPQ] camera_top.png: 6 (raw: 'ISSUES:\n- Lens focal numbers are mirrored and gibb')
+  [11] Frozen images (IPQ>=8): ['camera_side.png']
+  [11] WCA=4 WDQ=4.6 WIF=7.5 VCIF=8 IPQ=6.5
+      [IPQ] model_front.png: 8 (raw: 'ISSUES:\n- Hands are poorly rendered, with unnatura')
+      [WCA raw] attempt=1 'ISSUES:\n- The primary product image and first thumbnail display only a cable, wh'
+      [WCA raw] attempt=1 "ISSUES:\n- Main product image displays a child's two-piece outfit, completely con"
+      [IPQ] model_front.png: 8 (raw: 'ISSUES:\n- Minor lack of definition and detail in t')
+      [IPQ] model_side.png: 8 (raw: 'ISSUES:\n- Unnatural rendering of the hand and fing')
+  [132] Frozen images (IPQ>=8): ['model_front.png']
+  [132] WCA=6 WDQ=5.0 WIF=7.65 VCIF=4 IPQ=7.0
+      [WDQ raw] attempt=1 'ISSUES:\n- Fourth thumbnail image is broken with overlapping text.\n- Main product image uses an outda'
+      [IPQ] model_side.png: 5 (raw: 'ISSUES:\n- Garbled text on the denim patch.\n- Disto')
+  [148] Frozen images (IPQ>=8): ['model_front.png']
+  [148] WCA=5 WDQ=3.4 WIF=8.75 VCIF=4 IPQ=5.75
+      [WDQ raw] attempt=1 'ISSUES:\n- Main title text lacks contrast against the background.\n- Hero image depicts the wrong prod'
+      [WCA raw] attempt=1 'ISSUES:\n- The interactive "Explore the Crackle Texture" section displays a gener'
+      [WCA raw] attempt=1 'ISSUES:\n- Missing direct "Add to Cart" button in the primary hero section.\n- Reg'
+      [WDQ raw] attempt=1 'ISSUES:\n- Missing media placeholder in the "Before - Raw Clay" section.\n- Fourth gallery image is mi'
+      [WDQ raw] attempt=1 'ISSUES:\n- Exploded-view graphic text is cut off on the layers.\n- Stock distribution chart adds unnec'
+      [VCIF raw] attempt=1 'ISSUES:\n- (none)\n\nSCORE: 4'
+      [VCIF raw] attempt=1 'ISSUES:\n- Image 2 completely ignores the background instruction, featuring an ab'
+      [IPQ] showcase_120deg.png: 6 (raw: 'ISSUES:\n- Inline remote has two "+" buttons.\n- Tex')
+      [VCIF raw] attempt=1 'ISSUES:\n- Watermark is opaque light grey rather than semi-transparent white in m'
+      [IPQ] lookbook_video.png: 6 (raw: 'ISSUES:\n- Distorted and malformed fingers on the m')
+      [IPQ] showcase_180deg.png: 7 (raw: 'ISSUES:\n- Text on inline module is slightly warped')
+      [VCIF raw] attempt=1 'ISSUES:\n- First generated image is missing the watermark entirely.\n- Second, thi'
+      [IPQ] gallery_lifestyle.png: 6 (raw: 'ISSUES:\n- Floating grey oval artifact in the top r')
+      [IPQ] showcase_detail.png: 6 (raw: 'ISSUES:\n- Minor structural blending between wooden')
+      [IPQ] showcase_240deg.png: 5 (raw: 'ISSUES:\n- Inconsistent and gibberish text on conne')
+      [IPQ] drop_test_video.png: 6 (raw: 'ISSUES:\n- Artificial motion blur in bottom panel.\n')
+      [IPQ] showcase_60deg.png: 6 (raw: 'ISSUES:\n- Inconsistent text on connectors ("ASCEIN')
+  [17] WCA=4 WDQ=5.0 WIF=7.65 VCIF=8 IPQ=6.0
+      [IPQ] showcase_front.png: 8 (raw: 'ISSUES:\n- Fingers on the hand resting on the lap a')
+      [IPQ] gallery_macro.png: 4 (raw: 'ISSUES:\n- Unnatural white oval artifact in the top')
+      [IPQ] gallery_angle_view.png: 6 (raw: 'ISSUES:\n- Floating white circle artifact in top ri')
+      [IPQ] showcase_side.png: 6 (raw: 'ISSUES:\n- Malformed hand in pocket.\n- Unnatural to')
+      [IPQ] gallery_side.png: 4 (raw: 'ISSUES:\n- Large gray oval artifact floating in top')
+      [WCA raw] attempt=1 'ISSUES:\n- Main product image logo contradicts the brand name and gallery images.'
+      [IPQ] showcase_styled.png: 6 (raw: 'ISSUES:\n- Mangled toes on both feet.\n- Fingers on ')
+      [IPQ] gallery_back_view.png: 5 (raw: 'ISSUES:\n- White circle artifact in top right corne')
+  [101] WCA=1 WDQ=4.0 WIF=6.67 VCIF=4 IPQ=6.4
+      [WDQ raw] attempt=1 'ISSUES:\n- Main product image displays an NY Yankees cap, which contradicts the "ELITEGUARD" product '
+      [IPQ] gallery_top.png: 6 (raw: 'ISSUES:\n- Large, unnatural grey oval artifact in t')
+  [117] WCA=6 WDQ=5.6 WIF=6.47 VCIF=6 IPQ=5.0
+      [WCA raw] attempt=1 'ISSUES:\n- Main hero product image is broken and only displays alt text.\n- Produc'
+      [IPQ] gallery_flat_view.png: 8 (raw: 'ISSUES:\n- Faint circular artifact visible in the t')
+      [IPQ] gallery_pencil_holder.png: 6 (raw: 'ISSUES:\n- Floating white circle artifact top right')
+  [21] Frozen images (IPQ>=8): ['gallery_flat_view.png']
+  [21] WCA=6 WDQ=6.0 WIF=7.65 VCIF=4 IPQ=6.2
+      [WDQ raw] attempt=1 'ISSUES:\n- Main hero product image is broken, showing raw alt text.\n- Text overlaps awkwardly in the '
+      [WCA raw] attempt=1 'ISSUES:\n- Conflicting display stand text (states it is included, but has a $12 a'
+      [WCA raw] attempt=1 'ISSUES:\n- Missing standard "Add to Cart" button for single item purchase.\n- Flav'
+      [WDQ raw] attempt=1 'ISSUES:\n- Gallery grid layout is unbalanced with an orphaned item on the second row.\n- Internal anal'
+      [WDQ raw] attempt=1 'ISSUES:\n- Radar chart title text overlaps the chart graphic.\n- Bottom right rotation images show vis'
+      [VCIF raw] attempt=1 'ISSUES:\n- (none)\n\nSCORE: 4'
+      [IPQ] showcase_detail.png: 5 (raw: 'ISSUES:\n- Solid black square artifact in the botto')
+      [IPQ] showcase_lifestyle.png: 6 (raw: 'ISSUES:\n- Black square artifact in bottom left.\n- ')
+      [IPQ] showcase_side.png: 6 (raw: 'ISSUES:\n- Black square artifact in bottom left cor')
+      [API ERROR] attempt 1/10: 'content'
+      [IPQ] showcase_top.png: 6 (raw: 'ISSUES:\n- Black square artifact in bottom left cor')
+  [105] WCA=4 WDQ=6.0 WIF=7.06 VCIF=8 IPQ=5.75
+      [VCIF raw] attempt=1 'ISSUES:\n- Inconsistent seed patterns and surface textures across frames break th'
+      [VCIF raw] attempt=1 'ISSUES:\n- Rotation sequences frequently loop a full 360 degrees rather than stop'
+      [IPQ] showcase_angle_1.png: 5 (raw: 'ISSUES:\n- Visible vertical seams separating cracke')
+      [IPQ] sphere_0deg.png: 6 (raw: 'ISSUES:\n- Grid lines are slightly uneven.\n- Carvin')
+      [IPQ] showcase_angle_2.png: 4 (raw: 'ISSUES:\n- Visible vertical seams in the background')
+      [IPQ] sphere_120deg.png: 6 (raw: 'ISSUES:\n- Inconsistent carving details across diff')
+      [IPQ] showcase_angle_3.png: 5 (raw: 'ISSUES:\n- Artificial, plastic-like texture.\n- Seed')
+      [IPQ] showcase_angle_4.png: 5 (raw: 'ISSUES:\n- Visible grid seams between panels.\n- Unn')
+  [25] WCA=5 WDQ=5.2 WIF=6.47 VCIF=6 IPQ=4.75
+      [IPQ] sphere_180deg.png: 8 (raw: 'ISSUES:\n- Slight morphing and inconsistency in the')
+      [VCIF raw] attempt=1 'ISSUES:\n- The generated images depict a completely different product (cricket ba'
+      [IPQ] bat_120_degree.png: 6 (raw: 'ISSUES:\n- Logo/text distorts on angled bats.\n- Bat')
+      [IPQ] sphere_60deg.png: 6 (raw: 'ISSUES:\n- Grid layout format.\n- Pattern inconsiste')
+  [106] Frozen images (IPQ>=8): ['sphere_180deg.png']
+  [106] WCA=5 WDQ=4.6 WIF=9.41 VCIF=4 IPQ=6.5
+      [IPQ] bat_60_degree.png: 6 (raw: 'ISSUES:\n- Text warping on the third bat.\n- Inconsi')
+      [IPQ] bat_back_view.png: 6 (raw: 'ISSUES:\n- Text and logo warping on angled surfaces')
+      [IPQ] bat_front_view.png: 6 (raw: 'ISSUES:\n- Inconsistent logo and text rendering acr')
+  [100] WCA=4 WDQ=4.2 WIF=7.22 VCIF=4 IPQ=6.0
+  [10] Round 1 composite_score = 0.6282
+  [148] Round 1 composite_score = 0.5380
+  [132] Round 1 composite_score = 0.5929
+  [11] Round 1 composite_score = 0.6120
+  [17] Round 1 composite_score = 0.6129
+  [101] Round 1 composite_score = 0.4413
+  [21] Round 1 composite_score = 0.5969
+  [117] Round 1 composite_score = 0.5814
+  [105] Round 1 composite_score = 0.6162
+  [100] Round 1 composite_score = 0.5084
+  [106] Round 1 composite_score = 0.5902
+  [25] Round 1 composite_score = 0.5484
+
+============================================================
+Round 2: Evaluation-Driven Reflection (all samples, parallel)
+============================================================
+  [REFLECT] 12 samples, 1 workers (self-check driven)
+    [HTML CHECK] found 3 issues
+      [MODEL ERROR] attempt 1/5: RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+      [MODEL RETRY] waiting 10s...
+    [HTML FIX] response len=30625, has</html>=True
+  [10] HTML: fixed 3 issues (self-check)
+    [IMG CHECK] 4/4 PASS
+  [10] IMG: self-check no issues
+  [10] Screenshot: regenerated
+    [HTML CHECK] found 1 issues
+    [HTML FIX] response len=38432, has</html>=True
+  [148] HTML: fixed 1 issues (self-check)
+    [IMG CHECK] 0/4 PASS
+  [ERROR] Image regeneration failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+  [148] IMG: regenerated 2/4, frozen 1 (self-check)
+  [148] Screenshot: regenerated
+    [HTML CHECK] found 2 issues
+    [HTML FIX] response len=41071, has</html>=True
+  [132] HTML: fixed 2 issues (self-check)
+    [IMG CHECK] 3/4 PASS
+  [132] IMG: frozen 1 new images (self-check PASS)
+  [132] IMG: regenerated 0/4, frozen 4 (self-check)
+  [132] Screenshot: regenerated
+    [HTML CHECK] found 3 issues
+    [HTML FIX] response len=31319, has</html>=True
+  [11] HTML: fixed 3 issues (self-check)
+    [IMG CHECK] 3/4 PASS
+  [11] IMG: frozen 1 new images (self-check PASS)
+  [11] IMG: regenerated 0/4, frozen 4 (self-check)
+  [11] Screenshot: regenerated
+    [HTML CHECK] found 5 issues
+    [HTML FIX] response len=60945, has</html>=True
+  [17] HTML: fixed 5 issues (self-check)
+    [IMG CHECK] 0/4 PASS
+  [17] IMG: regenerated 2/4, frozen 2 (self-check)
+  [17] Screenshot: regenerated
+    [HTML CHECK] found 1 issues
+      [MODEL ERROR] attempt 1/5: RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+      [MODEL RETRY] waiting 10s...
+      [MODEL ERROR] attempt 2/5: RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+      [MODEL RETRY] waiting 20s...
+    [HTML FIX] response len=52261, has</html>=True
+  [101] HTML: fixed 1 issues (self-check)
+    [IMG CHECK] 4/4 PASS
+  [101] IMG: self-check no issues
+  [101] Screenshot: regenerated
+    [HTML CHECK] found 5 issues
+    [HTML FIX] response len=40863, has</html>=True
+  [21] HTML: fixed 5 issues (self-check)
+    [IMG CHECK] 0/4 PASS
+  [21] IMG: regenerated 3/4, frozen 1 (self-check)
+  [21] Screenshot: regenerated
+    [HTML CHECK] found 2 issues
+    [HTML FIX] response len=39765, has</html>=True
+  [117] HTML: fixed 2 issues (self-check)
+    [IMG CHECK] 4/4 PASS
+  [117] IMG: frozen 1 new images (self-check PASS)
+  [117] IMG: self-check no issues
+  [117] Screenshot: regenerated
+    [HTML CHECK] found 2 issues
+    [HTML FIX] response len=34673, has</html>=True
+  [105] HTML: fixed 2 issues (self-check)
+    [IMG CHECK] 4/4 PASS
+  [105] IMG: self-check no issues
+  [105] Screenshot: regenerated
+    [HTML CHECK] found 1 issues
+      [MODEL ERROR] attempt 1/5: RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+      [MODEL RETRY] waiting 10s...
+      [MODEL ERROR] attempt 2/5: RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+      [MODEL RETRY] waiting 20s...
+    [HTML FIX] response len=32103, has</html>=True
+  [100] HTML: fixed 1 issues (self-check)
+      [MULTIMODAL] image not found: outputs/pwg_15_v6/100/source_images/100.jpg
+    [IMG CHECK] 0/4 PASS
+  [100] IMG: regenerated 4/4, frozen 0 (self-check)
+  [100] Screenshot: regenerated
+    [HTML CHECK] ALL_PASS
+  [106] HTML: self-check ALL_PASS
+    [IMG CHECK] 0/4 PASS
+  [106] IMG: regenerated 1/4, frozen 3 (self-check)
+  [106] Screenshot: regenerated
+    [HTML CHECK] ALL_PASS
+  [25] HTML: self-check ALL_PASS
+    [IMG CHECK] 0/4 PASS
+  [ERROR] Image regeneration failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+  [25] IMG: regenerated 3/4, frozen 0 (self-check)
+  [25] Screenshot: regenerated
+  [EVAL] 12 samples, 4 workers
+      [WCA raw] attempt=1 None
+      [WCA] score parse failed, retrying (attempt=1/50)
+      [WCA raw] attempt=1 'ISSUES:\n- The primary product image is excessively large and awkwardly cropped, '
+      [WCA raw] attempt=1 'ISSUES:\n- Amateur product photography with a distracting background (green couch'
+      [WCA raw] attempt=1 'ISSUES:\n- Price is placed far away from the Add to Cart button.\n- Large amount o'
+      [WDQ raw] attempt=1 'ISSUES:\n- Price is disconnected from the "Add to Cart" button.\n- Split background with a harsh red l'
+      [WDQ raw] attempt=1 'ISSUES:\n- Unexplained blue circle overlay on the main product image.\n- Inconsistent thick white bord'
+      [WCA raw] attempt=2 'ISSUES:\n- Only one product image provided; lacks alternate angles or lifestyle c'
+      [WDQ raw] attempt=1 'ISSUES:\n- The main product image is severely stretched vertically, distorting the appearance of the '
+      [WDQ raw] attempt=1 'ISSUES:\n- Product image lacks lifestyle context.\n- Pie chart labels are truncated.\n- Radar chart tex'
+      [VCIF raw] attempt=1 'ISSUES:\n- Source image is faceless; true source-to-output model verification is '
+      [IPQ] tee_golden_mustard.png: 6 (raw: 'ISSUES:\n- Warped text on shirt.\n- Unnatural hand p')
+      [IPQ] tee_heather_gray.png: 7 (raw: 'ISSUES:\n- Hands in pockets look slightly unnatural')
+      [IPQ] tee_midnight_black.png: 6 (raw: 'ISSUES:\n- Shirt logo text is slightly indistinct.\n')
+      [IPQ] tee_sky_blue.png: 6 (raw: 'ISSUES:\n- Shirt text is slightly warped.\n- Hands i')
+  [10] WCA=5 WDQ=4.2 WIF=9.41 VCIF=6 IPQ=6.25
+      [VCIF raw] attempt=1 'ISSUES:\n- Facial features (jawline, nose, eyes) change noticeably between images'
+      [VCIF raw] attempt=1 'ISSUES:\n- (none)\n\nSCORE: 4'
+      [IPQ] model_back.png: 4 (raw: 'ISSUES:\n- Bizarre double-layered waistband on the ')
+      [WCA raw] attempt=1 'ISSUES:\n- The primary product images display an audio cable instead of the actua'
+      [IPQ] model_casual.png: 5 (raw: 'ISSUES:\n- Distorted fingers on both hands.\n- Unnat')
+      [IPQ] model_front.png: 6 (raw: 'ISSUES:\n- Unnatural hand blending in pockets\n- Fla')
+      [IPQ] camera_accessories.png: 6 (raw: 'ISSUES:\n- Minor text warping on lens and cap.\n- Bo')
+      [WDQ raw] attempt=1 'ISSUES:\n- Thumbnail text overflows and is cut off.\n- Main product image is small within its viewer b'
+      [IPQ] model_side.png: 5 (raw: 'ISSUES:\n- Unnatural arm bend near the pocket.\n- Aw')
+  [148] WCA=5 WDQ=3.0 WIF=7.5 VCIF=4 IPQ=5.0
+      [IPQ] camera_rear.png: 6 (raw: 'ISSUES:\n- Minor text and icon malformations on but')
+      [WCA raw] attempt=1 'ISSUES:\n- Hero image displays a child in unrelated clothing instead of the actua'
+      [IPQ] camera_side.png: 6 (raw: 'ISSUES:\n- Gibberish text on the lens barrel.\n- Inc')
+      [WDQ raw] attempt=1 'ISSUES:\n- Hero image displays incorrect product.\n- Main title text lacks contrast with background.\n-'
+      [IPQ] camera_top.png: 7 (raw: 'ISSUES:\n- Nonsensical and gibberish text/symbols o')
+  [11] WCA=3 WDQ=4.2 WIF=7.5 VCIF=8 IPQ=6.25
+      [VCIF raw] attempt=1 'ISSUES:\n- Hair length varies significantly (short bob in one image, long hair in'
+      [WCA raw] attempt=1 'ISSUES:\n- The hero section lacks a clear, primary "Add to Cart" button for the s'
+      [IPQ] model_angle.png: 6 (raw: 'ISSUES:\n- Minor pattern warping on fabric folds.\n-')
+      [WDQ raw] attempt=1 'ISSUES:\n- Hero image inset feels cluttered.\n- Exploded view graphic has truncated text on layers.\n- '
+      [IPQ] model_back.png: 9 (raw: 'ISSUES:\n- The fine checkered pattern exhibits a no')
+      [IPQ] model_front.png: 7 (raw: 'ISSUES:\n- Slightly unnatural hand anatomy.\n- Minor')
+      [IPQ] model_side.png: 6 (raw: 'ISSUES:\n- Background text is illegible AI gibberis')
+  [132] WCA=6 WDQ=5.6 WIF=7.65 VCIF=4 IPQ=7.0
+      [WCA raw] attempt=1 'ISSUES:\n- Missing product images in texture, process, and before/after sections '
+      [WDQ raw] attempt=1 'ISSUES:\n- Watermarks on gallery images distract from the product.\n- Before/after images in the dark '
+      [VCIF raw] attempt=1 'ISSUES:\n- The wireless charging pad is not identical across all images, showing '
+      [IPQ] showcase_120deg.png: 6 (raw: 'ISSUES:\n- Inline remote has two "+" buttons.\n- Tex')
+      [IPQ] showcase_180deg.png: 8 (raw: 'ISSUES:\n- Main audio jack (left) has a disproporti')
+      [VCIF raw] attempt=1 'ISSUES:\n- Image 1 completely ignores the background instruction, displaying an a'
+      [IPQ] showcase_240deg.png: 7 (raw: 'ISSUES:\n- Nonsensical cable configuration (a singl')
+      [IPQ] showcase_60deg.png: 8 (raw: 'ISSUES:\n- Nonsensical/gibberish text generated on ')
+  [17] Frozen images (IPQ>=8): ['showcase_180deg.png', 'showcase_60deg.png']
+  [17] WCA=3 WDQ=5.2 WIF=7.65 VCIF=6 IPQ=7.25
+      [IPQ] lookbook_video.png: 9 (raw: 'ISSUES:\n- Minor anatomical inconsistencies in the ')
+      [IPQ] showcase_detail.png: 10 (raw: 'ISSUES:\n(none)\nSCORE: 10')
+      [WCA raw] attempt=1 'ISSUES:\n- The main hero image shows a white cap with an "NY" logo, which contrad'
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [WDQ raw] attempt=1 'ISSUES:\n- Broken images in the Product Showcase section displaying raw alt text.\n- Black square arti'
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [VCIF raw] attempt=1 'ISSUES:\n- The watermark is missing in the first generated image (drop test infog'
+      [VCIF raw] attempt=1 'ISSUES:\n- The watermark is opaque rather than semi-transparent, completely obscu'
+      [IPQ] showcase_front.png: 5 (raw: 'ISSUES:\n- Unnatural, blended fingers on both hands')
+      [IPQ] drop_test_video.png: 6 (raw: 'ISSUES:\n- Small text on tablet back is warped.\n- I')
+      [IPQ] showcase_side.png: 7 (raw: 'ISSUES:\n- Anatomical distortion on the back foot (')
+      [IPQ] gallery_lifestyle.png: 6 (raw: 'ISSUES:\n- Large, flat grey oval artifact floating ')
+      [IPQ] showcase_styled.png: 8 (raw: 'ISSUES:\n- Unnaturally high gloss/specular highligh')
+  [101] Frozen images (IPQ>=8): ['lookbook_video.png']
+  [101] WCA=4 WDQ=4.2 WIF=7.33 VCIF=6 IPQ=7.8
+      [IPQ] gallery_macro.png: 4 (raw: 'ISSUES:\n- Large, unnatural white oval artifact in ')
+      [IPQ] gallery_side.png: 6 (raw: 'ISSUES:\n- Large, unnatural, flat grey/white oval a')
+      [IPQ] gallery_top.png: 6 (raw: 'ISSUES:\n- Large, unnatural grey oval artifact in t')
+      [WCA raw] attempt=1 'ISSUES:\n- The primary product image in the hero section is broken and only displ'
+  [117] WCA=5 WDQ=5.6 WIF=7.65 VCIF=6 IPQ=5.5
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [WCA raw] attempt=1 'ISSUES:\n- Contradictory information regarding the display stand: text states "Di'
+      [WDQ raw] attempt=1 'ISSUES:\n- The main product image in the hero section is broken/missing, displaying a long string of '
+      [IPQ] gallery_angle_view.png: 7 (raw: 'ISSUES:\n- Unexplained floating white circle artifa')
+      [WDQ raw] attempt=1 None
+      [WDQ] score parse failed, retrying (attempt=1/50)
+      [IPQ] gallery_back_view.png: 5 (raw: 'ISSUES:\n- Faint circular artifact in top right cor')
+      [WDQ raw] attempt=2 'ISSUES:\n- The "Gallery Collection" section features a broken or unbalanced grid layout, leaving a ma'
+      [IPQ] gallery_flat_view.png: 8 (raw: 'ISSUES:\n- Slight asymmetry and artificial appearan')
+      [IPQ] gallery_pencil_holder.png: 6 (raw: 'ISSUES:\n- Stylus insertion point lacks realistic g')
+  [21] WCA=6 WDQ=6.0 WIF=7.65 VCIF=8 IPQ=6.4
+      [VCIF raw] attempt=1 'ISSUES:\n- (none)\n\nSCORE: 4'
+      [WCA raw] attempt=1 'ISSUES:\n- Missing standard "Add to Cart" button for one-time purchases.\n- Flavor'
+      [WDQ raw] attempt=1 'ISSUES:\n- Radar chart overlaps its title text.\n- Cookbook section image is a blank placeholder.\n- He'
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [IPQ] showcase_detail.png: 7 (raw: 'ISSUES:\n- Large solid black square artifact in the')
+      [IPQ] showcase_lifestyle.png: 6 (raw: 'ISSUES:\n- Black square artifact in bottom left.\n- ')
+      [VCIF raw] attempt=1 'ISSUES:\n- Intricate carved details morph, disappear, or change design entirely a'
+      [IPQ] showcase_side.png: 6 (raw: 'ISSUES:\n- Black square artifact in bottom left cor')
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [IPQ] sphere_0deg.png: parse failed (attempt=1/50), retrying...
+      [IPQ] showcase_top.png: 6 (raw: 'ISSUES:\n- Black square artifact in bottom left cor')
+  [105] WCA=3 WDQ=5.0 WIF=6.47 VCIF=8 IPQ=6.25
+      [IPQ] sphere_0deg.png: 6 (raw: 'ISSUES:\n- Pattern morphs instead of rotating clean')
+      [IPQ] sphere_120deg.png: 7 (raw: 'ISSUES:\n- The carved floral patterns morph and cha')
+      [VCIF raw] attempt=1 'ISSUES:\n- The generated images depict a completely different object (a cricket b'
+      [IPQ] sphere_180deg.png: 5 (raw: 'ISSUES:\n- Object shape warps slightly across diffe')
+      [IPQ] bat_120_degree.png: 6 (raw: 'ISSUES:\n- Synthetic wood and grip textures.\n- Text')
+      [IPQ] bat_60_degree.png: 4 (raw: 'ISSUES:\n- Severe geometric inaccuracies in the sha')
+      [IPQ] sphere_60deg.png: 7 (raw: 'ISSUES:\n- Inconsistent 3D geometry: the carved flo')
+  [106] WCA=4 WDQ=6.2 WIF=8.24 VCIF=4 IPQ=6.25
+      [IPQ] bat_back_view.png: 6 (raw: 'ISSUES:\n- Unrealistic bat shape: The blade is perf')
+      [IPQ] bat_front_view.png: 6 (raw: 'ISSUES:\n- Logo text slightly warped.\n- Unnatural s')
+  [100] WCA=4 WDQ=5.0 WIF=7.22 VCIF=0 IPQ=5.5
+      [VCIF raw] attempt=1 'ISSUES:\n- The AI failed to generate a sequence across the provided images; inste'
+      [IPQ] showcase_angle_1.png: 5 (raw: 'ISSUES:\n- Harsh vertical white lines divide the im')
+      [IPQ] showcase_angle_2.png: 4 (raw: 'ISSUES:\n- Visible vertical seams dividing the imag')
+      [IPQ] showcase_angle_3.png: 6 (raw: 'ISSUES:\n- Unnatural balancing on corner.\n- Weak sh')
+      [IPQ] showcase_angle_4.png: 5 (raw: 'ISSUES:\n- Waxy, unnatural surface texture.\n- Seeds')
+  [25] WCA=4 WDQ=5.8 WIF=6.47 VCIF=2 IPQ=5.0
+  [10] Round 2 composite_score = 0.6172
+  [148] Round 2 composite_score = 0.4900
+  [132] Round 2 composite_score = 0.6049
+  [11] Round 2 composite_score = 0.5790
+  [17] Round 2 composite_score = 0.5819
+  [101] Round 2 composite_score = 0.5867
+  [21] Round 2 composite_score = 0.6809
+  [117] Round 2 composite_score = 0.5949
+  [105] Round 2 composite_score = 0.5744
+  [100] Round 2 composite_score = 0.4344
+  [106] Round 2 composite_score = 0.5737
+  [25] Round 2 composite_score = 0.4654
+
+============================================================
+Round 3: Evaluation-Driven Reflection (all samples, parallel)
+============================================================
+  [REFLECT] 12 samples, 1 workers (self-check driven)
+    [HTML CHECK] found 1 issues
+    [HTML FIX] response len=30726, has</html>=True
+  [10] HTML: fixed 1 issues (self-check)
+    [IMG CHECK] 0/4 PASS
+  [10] IMG: regenerated 0/4, frozen 4 (self-check)
+  [10] Screenshot: regenerated
+    [HTML CHECK] ALL_PASS
+  [148] HTML: self-check ALL_PASS
+    [IMG CHECK] 1/4 PASS
+  [148] IMG: frozen 1 new images (self-check PASS)
+  [148] IMG: regenerated 2/4, frozen 2 (self-check)
+  [148] Screenshot: regenerated
+    [HTML CHECK] found 4 issues
+    [HTML FIX] response len=43480, has</html>=True
+  [132] HTML: fixed 4 issues (self-check)
+    [IMG CHECK] 4/4 PASS
+  [132] IMG: self-check no issues
+  [132] Screenshot: regenerated
+    [HTML CHECK] ALL_PASS
+  [11] HTML: self-check ALL_PASS
+    [IMG CHECK] 4/4 PASS
+  [11] IMG: self-check no issues
+    [HTML CHECK] found 1 issues
+      [MODEL ERROR] attempt 1/5: RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+      [MODEL RETRY] waiting 10s...
+      [MODEL ERROR] attempt 2/5: RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+      [MODEL RETRY] waiting 20s...
+      [MODEL ERROR] attempt 3/5: ReadTimeout: The read operation timed out
+      [MODEL RETRY] waiting 40s...
+    [HTML FIX] response len=61179, has</html>=True
+  [17] HTML: fixed 1 issues (self-check)
+    [IMG CHECK] 1/4 PASS
+  [17] IMG: regenerated 0/4, frozen 4 (self-check)
+  [17] Screenshot: regenerated
+      [MODEL ERROR] attempt 1/5: RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+      [MODEL RETRY] waiting 10s...
+      [MODEL ERROR] attempt 2/5: RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+      [MODEL RETRY] waiting 20s...
+    [HTML CHECK] ALL_PASS
+  [101] HTML: self-check ALL_PASS
+    [IMG CHECK] 4/4 PASS
+  [101] IMG: self-check no issues
+    [HTML CHECK] found 1 issues
+    [HTML FIX] response len=40881, has</html>=True
+  [21] HTML: fixed 1 issues (self-check)
+    [IMG CHECK] 4/4 PASS
+  [21] IMG: frozen 3 new images (self-check PASS)
+  [21] IMG: self-check no issues
+  [21] Screenshot: regenerated
+    [HTML CHECK] found 1 issues
+    [HTML FIX] response len=39767, has</html>=True
+  [117] HTML: fixed 1 issues (self-check)
+    [IMG CHECK] 4/4 PASS
+  [117] IMG: self-check no issues
+  [117] Screenshot: regenerated
+    [HTML CHECK] found 5 issues
+    [HTML FIX] response len=40865, has</html>=True
+  [105] HTML: fixed 5 issues (self-check)
+    [IMG CHECK] 4/4 PASS
+  [105] IMG: self-check no issues
+  [105] Screenshot: regenerated
+    [HTML CHECK] ALL_PASS
+  [100] HTML: self-check ALL_PASS
+      [MULTIMODAL] image not found: outputs/pwg_15_v6/100/source_images/100.jpg
+    [IMG CHECK] 1/3 PASS
+  [100] IMG: frozen 1 new images (self-check PASS)
+  [ERROR] Image regeneration failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+  [100] IMG: regenerated 2/4, frozen 1 (self-check)
+  [100] Screenshot: regenerated
+    [HTML CHECK] ALL_PASS
+  [106] HTML: self-check ALL_PASS
+    [IMG CHECK] 0/4 PASS
+  [106] IMG: regenerated 1/4, frozen 3 (self-check)
+  [106] Screenshot: regenerated
+    [HTML CHECK] found 2 issues
+    [HTML FIX] response len=33460, has</html>=True
+  [25] HTML: fixed 2 issues (self-check)
+    [IMG CHECK] 3/4 PASS
+  [25] IMG: frozen 3 new images (self-check PASS)
+  [25] IMG: regenerated 1/4, frozen 3 (self-check)
+  [25] Screenshot: regenerated
+  [EVAL] 12 samples, 4 workers
+      [WCA raw] attempt=1 'ISSUES:\n- Amateur product photography reduces premium appeal.\n- "Product Showcas'
+      [WCA raw] attempt=1 'ISSUES:\n- Price is separated from the main purchase area and CTA.\n- Color select'
+      [WDQ raw] attempt=1 'ISSUES:\n- Disjointed layout caused by splitting the page into a light gray left column and a pale ye'
+      [WDQ raw] attempt=1 'ISSUES:\n- Product photos are amateurish (shot on a couch) and severely undermine the premium dark-mo'
+      [WCA raw] attempt=1 'ISSUES:\n- Lacks model or lifestyle photography; only a single flat-lay image is '
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [WDQ raw] attempt=1 None
+      [WDQ] score parse failed, retrying (attempt=1/50)
+      [WDQ raw] attempt=2 'ISSUES:\n- Radar chart label ("Durability") overlaps the chart graphic.\n- Drop caps in the narrative '
+      [WCA raw] attempt=1 'ISSUES:\n- Main product image is severely distorted and stretched vertically.\n- "'
+      [WDQ raw] attempt=1 'ISSUES:\n- Main product image is severely stretched vertically, distorting the appearance of the jean'
+      [VCIF raw] attempt=1 'ISSUES:\n- (none)\n\nSCORE: 4'
+      [IPQ] camera_accessories.png: 9 (raw: 'ISSUES:\n- Strange white artifact/hook protruding f')
+      [IPQ] camera_rear.png: 6 (raw: 'ISSUES:\n- Malformed button icons and text labels.\n')
+      [IPQ] camera_side.png: 8 (raw: 'ISSUES:\n- Gibberish/unreadable text and numbers on')
+      [IPQ] camera_top.png: 5 (raw: 'ISSUES:\n- Lens text is backwards and gibberish.\n- ')
+  [11] WCA=4 WDQ=5.0 WIF=7.5 VCIF=8 IPQ=7.0
+      [VCIF raw] attempt=1 'ISSUES:\n- Hair length changes drastically (short bob in image 4, long in others)'
+      [WCA raw] attempt=1 'ISSUES:\n- Main product images display a cable, but the text, specs, and reviews '
+      [IPQ] model_angle.png: 6 (raw: 'ISSUES:\n- Minor distortion in suit pattern near fo')
+      [WDQ raw] attempt=1 'ISSUES:\n- Main product image has a distracting filmstrip border.\n- Fourth image thumbnail text is tr'
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [IPQ] model_back.png: 6 (raw: 'ISSUES:\n- Moiré effect on the checkered pattern.\n-')
+      [VCIF raw] attempt=1 'ISSUES:\n- Source model is headless, making real-life identity verification impos'
+      [IPQ] model_front.png: 7 (raw: 'ISSUES:\n- Slightly unnatural hand anatomy.\n- Minor')
+      [IPQ] model_side.png: 7 (raw: 'ISSUES:\n- Unnatural hand pose.\n- Illegible backgro')
+  [132] WCA=6 WDQ=5.8 WIF=7.06 VCIF=4 IPQ=6.5
+      [IPQ] tee_golden_mustard.png: 6 (raw: 'ISSUES:\n- Warped text on shirt.\n- Unnatural hand p')
+      [IPQ] tee_heather_gray.png: 7 (raw: 'ISSUES:\n- Hands in pockets look slightly unnatural')
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [WCA raw] attempt=1 "ISSUES:\n- Hero image displays a child's outfit instead of the women's floral dre"
+      [IPQ] tee_midnight_black.png: 6 (raw: 'ISSUES:\n- Shirt logo text is slightly indistinct.\n')
+      [IPQ] tee_sky_blue.png: 6 (raw: 'ISSUES:\n- Text on shirt is slightly warped.\n- Hand')
+  [10] WCA=4 WDQ=4.0 WIF=10.0 VCIF=8 IPQ=6.25
+      [WCA raw] attempt=1 'ISSUES:\n- Hero section lacks a direct "Add to Cart" button, adding friction.\n- P'
+      [VCIF raw] attempt=1 'ISSUES:\n- The facial identity of the model is not consistent; almost every gener'
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [WDQ raw] attempt=1 'ISSUES:\n- Subtitles next to main headers lack contrast and are too small.\n- Exploded view graphic fe'
+      [IPQ] model_back.png: 5 (raw: 'ISSUES:\n- Distorted and asymmetrical back pockets.')
+      [IPQ] model_casual.png: 6 (raw: 'ISSUES:\n- Unnatural finger proportions on resting ')
+      [IPQ] model_front.png: 7 (raw: 'ISSUES:\n- Drawstring knot slightly fused with fabr')
+      [WDQ raw] attempt=1 None
+      [WDQ] score parse failed, retrying (attempt=1/50)
+      [IPQ] model_side.png: 5 (raw: 'ISSUES:\n- Unnatural arm bend near the pocket.\n- Aw')
+  [148] WCA=3 WDQ=3.2 WIF=8.12 VCIF=2 IPQ=5.75
+      [WDQ raw] attempt=2 'ISSUES:\n- The main hero image displays a child\'s outfit instead of the advertised women\'s "Floral Su'
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [WCA raw] attempt=1 'ISSUES:\n- Main product image is too dark.\n- Before/after images appear broken or'
+      [WDQ raw] attempt=1 'ISSUES:\n- The images in "The Crackle Glaze Process" timeline are generic gradients/textures rather t'
+      [VCIF raw] attempt=1 'ISSUES:\n- Image 1 (drop test infographic) is missing the watermark entirely.\n- I'
+      [IPQ] drop_test_video.png: 6 (raw: 'ISSUES:\n- Debris looks artificial.\n- Text on produ')
+      [VCIF raw] attempt=1 'ISSUES:\n- (none)\n\nSCORE: 5'
+      [IPQ] gallery_lifestyle.png: 5 (raw: 'ISSUES:\n- Floating gray oval artifact in top right')
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [IPQ] gallery_macro.png: 4 (raw: 'ISSUES:\n- Large, solid white oval artifact in the ')

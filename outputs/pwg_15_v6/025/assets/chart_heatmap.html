@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nutritional Comparison</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 420px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    const chart = echarts.init(document.getElementById('chart'), null, { renderer: 'canvas' });
+
+    const xData = ['Calories', 'Protein', 'Fat', 'Carbs', 'Fiber'];
+    const yData = ['Original', 'Honey', 'Matcha', 'Chocolate'];
+
+    const data = [
+      [0,0,72],[1,0,45],[2,0,58],[3,0,80],[4,0,35],
+      [0,1,78],[1,1,42],[2,1,55],[3,1,85],[4,1,30],
+      [0,2,65],[1,2,50],[2,2,52],[3,2,75],[4,2,42],
+      [0,3,82],[1,3,48],[2,3,62],[3,3,88],[4,3,38]
+    ];
+
+    const option = {
+      backgroundColor: 'transparent',
+      title: {
+        text: 'Nutritional Comparison',
+        left: 'center',
+        top: 12,
+        textStyle: {
+          fontFamily: 'Playfair Display, serif',
+          fontWeight: 700,
+          fontSize: 22,
+          color: '#4A2C1A'
+        }
+      },
+      tooltip: {
+        formatter: function(p) {
+          return `${yData[p.value[1]]} — ${xData[p.value[0]]}<br/>Intensity: <b>${p.value[2]}</b>`;
+        }
+      },
+      grid: {
+        left: 110,
+        right: 110,
+        top: 70,
+        bottom: 50
+      },
+      xAxis: {
+        type: 'category',
+        data: xData,
+        splitArea: { show: true },
+        axisLabel: {
+          fontFamily: 'Lato, sans-serif',
+          fontSize: 13,
+          color: '#3A2418',
+          fontWeight: 700
+        },
+        axisLine: { lineStyle: { color: '#C9A96A' } },
+        axisTick: { show: false }
+      },
+      yAxis: {
+        type: 'category',
+        data: yData,
+        splitArea: { show: true },
+        axisLabel: {
+          fontFamily: 'Lato, sans-serif',
+          fontSize: 13,
+          color: '#3A2418',
+          fontWeight: 700
+        },
+        axisLine: { lineStyle: { color: '#C9A96A' } },
+        axisTick: { show: false }
+      },
+      visualMap: {
+        min: 0,
+        max: 100,
+        calculable: false,
+        orient: 'vertical',
+        right: 10,
+        top: 'center',
+        itemHeight: 220,
+        itemWidth: 14,
+        text: ['100', '0'],
+        textStyle: {
+          fontFamily: 'Lato, sans-serif',
+          color: '#3A2418',
+          fontSize: 12
+        },
+        inRange: {
+          color: ['#FFFFFF', '#F5C518', '#1A1A1A']
+        },
+        pieces: [
+          { min: 0, max: 0, color: '#FFFFFF' },
+          { min: 50, max: 50, color: '#F5C518' },
+          { min: 100, max: 100, color: '#1A1A1A' }
+        ]
+      },
+      series: [{
+        name: 'Intensity',
+        type: 'heatmap',
+        data: data,
+        label: {
+          show: true,
+          fontFamily: 'Lato, sans-serif',
+          fontSize: 14,
+          fontWeight: 700,
+          color: '#fff',
+          formatter: function(p) {
+            return p.value[2] < 55 ? '#3A2418' : '#fff';
+          }
+        },
+        itemStyle: {
+          borderColor: '#F4E7CE',
+          borderWidth: 2,
+          borderRadius: 4
+        },
+        emphasis: {
+          itemStyle: {
+            shadowBlur: 10,
+            shadowColor: 'rgba(74, 44, 26, 0.4)'
+          }
+        }
+      }]
+    };
+
+    // Fix label color based on value
+    option.series[0].label.formatter = function(p) {
+      return p.value[2];
+    };
+    option.series[0].label.color = function(p) {
+      return p.value[2] < 55 ? '#3A2418' : '#FFFFFF';
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', () => chart.resize());
+  </script>
+</body>
+</html>

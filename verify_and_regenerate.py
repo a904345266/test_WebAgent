@@ -190,7 +190,7 @@ def regenerate_image(original_prompt, feedback, save_path, size="1024x1024"):
 
     model = os.getenv("OPENAI_IMAGE_MODEL", "gpt-image-2")
     image_base = os.getenv("OPENAI_IMAGE_BASE_URL", "https://routify.alibaba-inc.com/protocol/openai/v1")
-    api_key = os.getenv("OPENAI_IMAGE_API_KEY", os.getenv("OPENAI_API_KEY"))
+    api_key = os.getenv("OPENAI_IMAGE_API_KEY", "sk-9eba1adb38fa4cb1af5dca05f58f8472")
     url = f"{image_base.rstrip('/')}/images/generations"
 
     headers = {

@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade-A Willow Cricket Bat | CRICKET HAVEN Pro Series - Endorsed by Ranji Players</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --sienna:#A0522D;
+    --beige:#F5F5DC;
+    --dark:#5C2E0E;
+    --text-dark:#2C1810;
+    --text-light:#FAF0E6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Open Sans',sans-serif;
+    color:var(--text-dark);
+    background:var(--beige);
+    line-height:1.6;
+  }
+  h1,h2,h3,h4,h5{font-family:'Playfair Display',serif;color:var(--dark);letter-spacing:.3px}
+
+  /* HEADER */
+  header{
+    background:var(--dark);
+    color:var(--text-light);
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:16px;
+    border-bottom:4px solid var(--sienna);
+    position:relative;
+  }
+  .logo{
+    font-family:'Playfair Display',serif;
+    font-weight:900;
+    font-size:28px;
+    color:var(--sienna);
+    letter-spacing:2px;
+    position:absolute;
+    left:32px;
+  }
+  .logo span{color:var(--text-light)}
+  nav ul{list-style:none;display:flex;gap:28px;justify-content:center}
+  nav a{
+    color:var(--text-light);
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    padding:6px 2px;
+    border-bottom:2px solid transparent;
+    transition:all .3s;
+  }
+  nav a:hover{color:var(--sienna);border-bottom-color:var(--sienna)}
+
+  /* TICKER */
+  .ticker{
+    background:var(--beige);
+    color:var(--sienna);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:10px 0;
+    border-bottom:2px solid var(--sienna);
+    font-weight:600;
+    font-size:14px;
+  }
+  .ticker-track{display:inline-block;padding-left:100%;animation:tick 45s linear infinite}
+  .ticker-track span{margin:0 36px}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+  /* BREADCRUMB */
+  .breadcrumb{
+    background:var(--sienna);
+    color:var(--beige);
+    padding:10px 32px;
+    font-size:13px;
+  }
+  .breadcrumb a{color:var(--beige);text-decoration:none;margin:0 6px}
+  .breadcrumb a:hover{text-decoration:underline}
+  .breadcrumb .sep{margin:0 6px;opacity:.7}
+
+  /* PROMO */
+  .promo{
+    background:var(--beige);
+    color:var(--sienna);
+    text-align:center;
+    padding:14px;
+    font-weight:700;
+    font-size:15px;
+    border-bottom:2px dashed var(--sienna);
+    letter-spacing:.5px;
+  }
+
+  /* HERO - BAT SILHOUETTE GRID */
+  .hero{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:0;
+    background:linear-gradient(135deg,#faf0e6 0%,#f5e6d3 100%);
+    padding:40px 32px;
+    position:relative;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(ellipse at 50% 65%,rgba(160,82,45,.08),transparent 60%);
+    pointer-events:none;
+  }
+  .handle-col{
+    background:var(--dark);
+    color:var(--text-light);
+    padding:32px 24px;
+    border-radius:18px 18px 0 0;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    position:relative;
+    z-index:2;
+    max-width:340px;
+    margin:0 auto;
+    width:100%;
+  }
+  .handle-col h1{color:var(--beige);font-size:30px;line-height:1.1}
+  .handle-col .price{font-family:'Playfair Display',serif;font-size:42px;color:var(--sienna);font-weight:900}
+  .grade-badge{
+    display:inline-block;
+    background:var(--sienna);
+    color:var(--beige);
+    padding:6px 14px;
+    border-radius:30px;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:1px;
+    align-self:flex-start;
+  }
+  .btn{
+    display:block;
+    text-align:center;
+    padding:12px 16px;
+    border-radius:8px;
+    font-weight:700;
+    text-decoration:none;
+    cursor:pointer;
+    border:none;
+    font-family:'Open Sans',sans-serif;
+    font-size:14px;
+    letter-spacing:.5px;
+    transition:transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn-primary{background:var(--sienna);color:var(--beige)}
+  .btn-primary:hover{background:#8a4424;transform:translateY(-2px);box-shadow:0 6px 14px rgba(92,46,14,.4)}
+  .btn-secondary{background:transparent;color:var(--beige);border:2px solid var(--beige)}
+  .btn-secondary:hover{background:var(--beige);color:var(--dark)}
+  .btn-ghost{background:transparent;color:var(--sienna);border:2px solid var(--sienna)}
+  .btn-ghost:hover{background:var(--sienna);color:var(--beige)}
+
+  .blade-col{
+    position:relative;
+    padding:24px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+  }
+  .bat-image-wrap{
+    position:relative;
+    width:100%;
+    max-width:600px;
+    overflow:hidden;
+    border-radius:12px;
+    background:linear-gradient(180deg,#e8d5b7,#c9a87a);
+    box-shadow:0 20px 40px rgba(92,46,14,.25);
+  }
+  .bat-image-wrap img{
+    width:100%;
+    height:auto;
+    display:block;
+    transition:transform .8s ease;
+  }
+  .bat-image-wrap:hover img{transform:scale(1.03)}
+  .swing-arc{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity .4s;
+  }
+  .bat-image-wrap:hover .swing-arc{opacity:1}
+  .swing-arc svg{width:100%;height:100%}
+  .swing-arc path{
+    stroke:var(--dark);
+    stroke-width:3;
+    fill:none;
+    stroke-dasharray:800;
+    stroke-dashoffset:800;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.3));
+  }
+  .bat-image-wrap:hover .swing-arc path{
+    animation:drawArc 1.6s ease forwards;
+  }
+  @keyframes drawArc{to{stroke-dashoffset:0}}
+
+  .grain-overlay{
+    position:absolute;
+    top:14px;
+    right:14px;
+    background:rgba(92,46,14,.9);
+    color:var(--beige);
+    padding:8px 14px;
+    border-radius:6px;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.5px;
+    backdrop-filter:blur(4px);
+  }
+  .grain-overlay::before{
+    content:"🔍 ";
+  }
+  .grain-reveal{
+    position:absolute;
+    left:14px;
+    bottom:14px;
+    background:rgba(245,245,220,.95);
+    color:var(--dark);
+    padding:10px 14px;
+    border-radius:6px;
+    font-weight:700;
+    font-size:13px;
+    border-left:4px solid var(--sienna);
+    opacity:0;
+    transform:translateY(10px);
+    transition:all .6s;
+  }
+  .grain-reveal.visible{opacity:1;transform:translateY(0)}
+
+  .bat-desc{
+    margin-top:20px;
+    text-align:center;
+    max-width:560px;
+    color:var(--text-dark);
+    font-size:15px;
+  }
+  .bat-desc strong{color:var(--sienna)}
+
+  /* WILLOW GRADE CARD */
+  .section{padding:60px 32px}
+  .section h2{
+    text-align:center;
+    font-size:36px;
+    margin-bottom:12px;
+  }
+  .section .sub{
+    text-align:center;
+    color:var(--sienna);
+    font-weight:600;
+    margin-bottom:36px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    font-size:13px;
+  }
+
+  .grade-card{
+    max-width:1100px;
+    margin:0 auto;
+    background:var(--beige);
+    border:3px solid var(--sienna);
+    border-radius:16px;
+    padding:36px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:36px;
+    box-shadow:0 10px 30px rgba(92,46,14,.15);
+  }
+  .grade-card h3{font-size:24px;margin-bottom:18px;color:var(--sienna)}
+  .features{list-style:none}
+  .features li{
+    padding:10px 0 10px 32px;
+    position:relative;
+    border-bottom:1px dashed rgba(160,82,45,.3);
+    font-size:15px;
+  }
+  .features li::before{
+    content:"✦";
+    position:absolute;
+    left:0;
+    color:var(--sienna);
+    font-size:18px;
+  }
+  .grain-info{
+    background:var(--dark);
+    color:var(--beige);
+    padding:20px;
+    border-radius:10px;
+    margin-top:18px;
+    text-align:center;
+  }
+  .grain-info .num{
+    font-family:'Playfair Display',serif;
+    font-size:54px;
+    color:var(--sienna);
+    font-weight:900;
+    line-height:1;
+  }
+  .grain-info .label{font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-top:6px}
+
+  .spec-toggle{
+    margin-top:20px;
+    background:var(--sienna);
+    color:var(--beige);
+    padding:10px 18px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:700;
+    font-family:'Open Sans',sans-serif;
+    letter-spacing:.5px;
+    transition:background .2s;
+  }
+  .spec-toggle:hover{background:var(--dark)}
+  .spec-table{
+    margin-top:14px;
+    width:100%;
+    border-collapse:collapse;
+    display:none;
+  }
+  .spec-table.open{display:table}
+  .spec-table td{
+    padding:10px 12px;
+    border-bottom:1px solid rgba(160,82,45,.2);
+    font-size:14px;
+  }
+  .spec-table td:first-child{font-weight:700;color:var(--dark);width:40%}
+
+  /* GALLERY */
+  .gallery{
+    max-width:1100px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  .gallery-item{
+    background:var(--beige);
+    border:2px solid var(--sienna);
+    border-radius:12px;
+    overflow:hidden;
+    transition:transform .3s, box-shadow .3s;
+  }
+  .gallery-item:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(92,46,14,.25)}
+  .gallery-item img{width:100%;height:400px;object-fit:cover;display:block}
+  .gallery-item .cap{padding:14px 18px;font-weight:600;color:var(--dark);font-size:14px}
+  .gallery-item .cap small{display:block;color:var(--sienna);font-weight:400;margin-top:4px;font-size:12px}
+
+  /* PERFORMANCE */
+  .perf{background:linear-gradient(180deg,var(--beige),#efe0c6)}
+  .perf-inner{max-width:1100px;margin:0 auto}
+  .slider-wrap{
+    max-width:600px;
+    margin:0 auto 28px;
+    background:var(--beige);
+    padding:20px 24px;
+    border-radius:12px;
+    border:2px solid var(--sienna);
+  }
+  .slider-wrap label{display:block;font-weight:700;color:var(--dark);margin-bottom:10px}
+  .slider-wrap input[type=range]{width:100%;accent-color:var(--sienna)}
+  .slider-val{text-align:center;font-family:'Playfair Display',serif;font-size:28px;color:var(--sienna);font-weight:900;margin-top:8px}
+  .chart-frame{
+    width:100%;
+    height:380px;
+    border:3px solid var(--sienna);
+    border-radius:12px;
+    background:var(--beige);
+    overflow:hidden;
+  }
+
+  /* ENDORSEMENTS */
+  .endorse-grid{
+    max-width:1100px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .endorse-card{
+    background:var(--beige);
+    border:2px solid var(--sienna);
+    border-radius:12px;
+    padding:24px;
+    position:relative;
+    transition:transform .3s;
+  }
+  .endorse-card:hover{transform:translateY(-4px)}
+  .endorse-card .rank{
+    position:absolute;
+    top:-14px;
+    left:20px;
+    background:var(--dark);
+    color:var(--beige);
+    padding:4px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+  }
+  .endorse-card .player{font-family:'Playfair Display',serif;font-size:20px;color:var(--dark);margin-bottom:4px}
+  .endorse-card .stats{font-size:13px;color:var(--sienna);font-weight:600;margin-bottom:12px}
+  .endorse-card blockquote{font-style:italic;font-size:14px;color:var(--text-dark);line-height:1.6}
+
+  .rating-bar{
+    max-width:1100px;
+    margin:0 auto 30px;
+    text-align:center;
+    background:var(--dark);
+    color:var(--beige);
+    padding:18px;
+    border-radius:10px;
+  }
+  .rating-bar .big{font-family:'Playfair Display',serif;font-size:42px;color:var(--sienna);font-weight:900}
+  .stars{color:#f5c518;font-size:22px;letter-spacing:2px}
+
+  /* TESTIMONIALS */
+  .testi-grid{
+    max-width:1100px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .testi{
+    background:var(--beige);
+    border-left:5px solid var(--sienna);
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 4px 12px rgba(92,46,14,.1);
+  }
+  .testi .who{font-weight:700;color:var(--dark);margin-top:10px}
+  .testi .stars{font-size:16px}
+
+  /* FOOTER */
+  footer{
+    background:var(--dark);
+    color:var(--beige);
+    padding:50px 32px 20px;
+    margin-top:40px;
+  }
+  .foot-grid{
+    max-width:1100px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+  }
+  .foot-grid h4{color:var(--sienna);font-size:18px;margin-bottom:14px}
+  .foot-grid a{color:var(--beige);text-decoration:none;display:block;padding:4px 0;font-size:14px;transition:color .2s}
+  .foot-grid a:hover{color:var(--sienna)}
+  .foot-grid p{font-size:13px;line-height:1.7;color:#d8c9b0}
+  .newsletter{display:flex;gap:8px;margin-top:10px}
+  .newsletter input{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:6px;
+    font-family:'Open Sans',sans-serif;
+    background:var(--beige);
+    color:var(--dark);
+  }
+  .newsletter button{
+    padding:10px 14px;
+    background:var(--sienna);
+    color:var(--beige);
+    border:none;
+    border-radius:6px;
+    font-weight:700;
+    cursor:pointer;
+    transition:background .2s;
+    font-size:13px;
+  }
+  .newsletter button:hover{background:#8a4424}
+  .copy{
+    text-align:center;
+    margin-top:30px;
+    padding-top:20px;
+    border-top:1px solid rgba(245,245,220,.15);
+    font-size:13px;
+    color:#d8c9b0;
+  }
+
+  /* SCROLL TOP */
+  #scrollTop{
+    position:fixed;
+    bottom:28px;
+    right:28px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#d94a3d,#8b1e14);
+    color:#fff;
+    border:none;
+    cursor:pointer;
+    font-size:22px;
+    font-weight:900;
+    box-shadow:0 8px 20px rgba(139,30,20,.5);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .4s;
+    z-index:100;
+  }
+  #scrollTop.show{opacity:1;pointer-events:auto;animation:bounceIn .8s ease}
+  #scrollTop::before{
+    content:"";
+    position:absolute;
+    top:8px;left:8px;right:8px;bottom:8px;
+    border-radius:50%;
+    border:2px dashed rgba(255,255,255,.5);
+  }
+  @keyframes bounceIn{
+    0%{transform:translateY(100px) scale(.5);opacity:0}
+    60%{transform:translateY(-15px) scale(1.1);opacity:1}
+    80%{transform:translateY(6px) scale(.95)}
+    100%{transform:translateY(0) scale(1)}
+  }
+  #scrollTop:hover{transform:rotate(20deg) scale(1.08)}
+
+  /* RESPONSIVE */
+  @media (max-width:900px){
+    .grade-card{grid-template-columns:1fr}
+    .endorse-grid,.testi-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .gallery{grid-template-columns:1fr}
+    nav ul{gap:14px;flex-wrap:wrap;justify-content:center}
+  }
+  @media (max-width:560px){
+    .foot-grid{grid-template-columns:1fr}
+    .section{padding:40px 18px}
+    .hero{padding:24px 14px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CRICKET <span>HAVEN</span></div>
+  <nav>
+    <ul>
+      <li><a href="#beginner">Beginner</a></li>
+      <li><a href="#club">Club</a></li>
+      <li><a href="#professional">Professional</a></li>
+      <li><a href="#gear">Gear Accessories</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="ticker" aria-label="Live match scores">
+  <div class="ticker-track">
+    <span>🏏 LIVE: Mumbai 248/4 (38.2 ov) vs Pune 245 all out — Mumbai need 3 runs</span>
+    <span>🏏 LIVE: Delhi 182/3 (22 ov) vs Chennai — Kohli 78* (52)</span>
+    <span>🏏 RESULT: Kolkata beat Hyderabad by 24 runs — Russell 4/18</span>
+    <span>🏏 UPCOMING: Ranji Final starts tomorrow — Bengal vs Saurashtra</span>
+    <span>🏏 LIVE: Mumbai 248/4 (38.2 ov) vs Pune 245 all out — Mumbai need 3 runs</span>
+  </div>
+</div>
+
+<div class="breadcrumb" aria-label="Breadcrumb">
+  <a href="#">Home</a><span class="sep">›</span>
+  <a href="#">Bats</a><span class="sep">›</span>
+  <a href="#">Grade-A Willow</a><span class="sep">›</span>
+  <a href="#">Pro Series</a><span class="sep">›</span>
+  <span>Grade-A Willow Cricket Bat</span>
+</div>
+
+<div class="promo">Season Opener - Free Bat Oil with Every Willow Bat Purchase!</div>
+
+<section class="hero">
+  <div class="handle-col">
+    <span class="grade-badge">★ GRADE-A CERTIFIED</span>
+    <h1>Cricket Equipment</h1>
+    <p style="color:#d8c9b0;font-size:14px">Pro Series · Hand-selected English Willow</p>
+    <div class="price">$119.99</div>
+    <p style="font-size:13px;color:#d8c9b0">Pre-knocked · Ready to play · 8 straight grains</p>
+    <a href="#" class="btn btn-primary">Add to Cart</a>
+    <a href="#" class="btn btn-secondary">Buy Now</a>
+    <a href="#" class="btn btn-ghost">Book Pre-Knock Service</a>
+  </div>
+
+  <div class="blade-col">
+    <div class="bat-image-wrap" id="batWrap">
+      <img src="source_images/100.jpg" alt="Grade-A willow cricket bat full-length view showing 8 grain pattern and anti-scuff toe guard, profile silhouette, sienna brown wood with dark leather wrap handle, CRICKET HAVEN brand stamped on shoulder, willow crafted for champions tagline on grip, copyright 2023 CRICKET HAVEN stamped on toe guard" width="100%" style="max-width:600px;height:auto">
+      <div class="swing-arc" aria-hidden="true">
+        <svg viewBox="0 0 600 600" preserveAspectRatio="none">
+          <path d="M 80 520 Q 200 120 540 180"/>
+          <circle cx="540" cy="180" r="10" fill="#5C2E0E"/>
+        </svg>
+      </div>
+      <div class="grain-overlay">8 straight grains</div>
+      <div class="grain-reveal" id="grainReveal">✦ Grade-A · Knock Mark Verified</div>
+    </div>
+    <p class="bat-desc">
+      <strong>Pre-knocked and ready to play.</strong> Hand-crafted from premium Grade-A English willow with an 8-grain face, anti-scuff toe guard, and ergonomic cane handle wrapped in dark leather — built for champions who demand heritage performance.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Willow Grade Card</h2>
+  <p class="sub">The Anatomy of a Champion's Bat</p>
+
+  <div class="grade-card">
+    <div>
+      <h3>Key Features</h3>
+      <ul class="features">
+        <li>Grade-A English willow construction — hand-selected for density and ping</li>
+        <li>Ergonomic oval cane grip with dark leather wrap for confident top-hand control</li>
+        <li>Anti-scuff toe guard for extended lifespan on dusty pitches</li>
+        <li>Pre-knocked face — match-ready out of the box</li>
+        <li>Concave spine profile for balanced pickup and powerful drives</li>
+      </ul>
+      <button class="spec-toggle" id="specToggle">View Full Specifications ▾</button>
+      <table class="spec-table" id="specTable">
+        <tr><td>Material</td><td>Grade-A English Willow</td></tr>
+        <tr><td>Weight</td><td>1180 – 1220 g</td></tr>
+        <tr><td>Handle</td><td>Short Cane, Oval Profile</td></tr>
+        <tr><td>Grade</td><td>A+</td></tr>
+        <tr><td>Grains</td><td>8 straight, even-spaced</td></tr>
+        <tr><td>Toe Guard</td><td>Anti-scuff fiber</td></tr>
+        <tr><td>Size</td><td>SH / Short Handle</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Grain Count</h3>
+      <div class="grain-info">
+        <div class="num">8</div>
+        <div class="label">Straight Grains · Premium Grade</div>
+      </div>
+      <p style="margin-top:18px;font-size:14px;color:var(--text-dark)">
+        Straight, evenly-spaced grains indicate slow-grown willow of superior density — delivering a crisp ping, larger sweet spot, and exceptional durability through long innings.
+      </p>
+      <div style="display:flex;gap:6px;margin-top:16px;justify-content:center">
+        <span style="width:14px;height:60px;background:var(--sienna);border-radius:2px"></span>
+        <span style="width:14px;height:60px;background:var(--sienna);border-radius:2px"></span>
+        <span style="width:14px;height:60px;background:var(--sienna);border-radius:2px"></span>
+        <span style="width:14px;height:60px;background:var(--sienna);border-radius:2px"></span>
+        <span style="width:14px;height:60px;background:var(--sienna);border-radius:2px"></span>
+        <span style="width:14px;height:60px;background:var(--sienna);border-radius:2px"></span>
+        <span style="width:14px;height:60px;background:var(--sienna);border-radius:2px"></span>
+        <span style="width:14px;height:60px;background:var(--sienna);border-radius:2px"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#efe0c6">
+  <h2>Product Gallery</h2>
+  <p class="sub">Every Angle of Craftsmanship</p>
+  <div class="gallery">
+    <div class="gallery-item">
+      <img src="assets/bat_front_view.png" alt="Front view of Grade-A willow cricket bat showing full 8 straight grain pattern on the face, sienna brown wood tones with visible grain lines running vertically, dark leather wrap handle at top, CRICKET HAVEN brand stamp on the shoulder, heritage beige and sienna color palette with anti-scuff toe guard at base" width="100%" height="400">
+      <div class="cap">Front View<small>Face · 8 straight grains · sweet spot centered</small></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/bat_60_degree.png" alt="60-degree rotated view of Grade-A willow cricket bat revealing the side profile and spine curvature, sienna brown willow texture with natural grain variations, dark leather handle wrap visible at angle, showing concave spine design and balanced weight distribution, heritage beige background with warm lighting" width="100%" height="400">
+      <div class="cap">60° Rotated View<small>Spine profile · pickup balance</small></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/bat_120_degree.png" alt="120-degree rotated view of Grade-A willow cricket bat displaying the back of the blade with sticker graphics and grade certification markings, sienna brown wood grain texture visible, dark leather handle wrap accent, toe guard anti-scuff layer visible at base, heritage beige tones with professional studio lighting" width="100%" height="400">
+      <div class="cap">120° Rotated View<small>Back · grade markings · stickers</small></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/bat_back_view.png" alt="Back view of Grade-A willow cricket bat showing full reverse blade with brand engraving and copyright 2023 CRICKET HAVEN stamping on toe guard, sienna brown willow with subtle grain texture, dark leather wrapped handle at top, anti-scuff toe guard clearly visible, heritage beige and sienna color palette throughout" width="100%" height="400">
+      <div class="cap">Back View<small>Reverse blade · toe stamp · engraving</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section perf">
+  <h2>Bat Performance Metrics</h2>
+  <p class="sub">Power vs Control · Five Pro Models</p>
+  <div class="perf-inner">
+    <div class="slider-wrap">
+      <label for="weightSlider">Select Bat Weight</label>
+      <input type="range" id="weightSlider" min="1150" max="1250" value="1200" step="10">
+      <div class="slider-val"><span id="weightVal">1200</span> g</div>
+    </div>
+    <div class="chart-frame">
+      <div id="perfChart" style="width:100%;height:100%;"></div>
+    </div>
+    <p style="text-align:center;margin-top:14px;font-size:13px;color:var(--sienna);font-weight:600">
+      Models A–E · Sienna data points · Beige trend line
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Pro-Player Endorsements</h2>
+  <p class="sub">Trusted by Ranji Trophy Champions</p>
+
+  <div class="rating-bar">
+    <div class="big">4.8</div>
+    <div class="stars">★ ★ ★ ★ ★</div>
+    <div style="margin-top:6px;font-size:14px">Based on 143 verified buyer reviews</div>
+  </div>
+
+  <div class="endorse-grid">
+    <div class="endorse-card">
+      <span class="rank">#1 RANKED</span>
+      <div class="player">Arjun Raghav</div>
+      <div class="stats">Ranji · Avg 58.4 · 12 centuries</div>
+      <blockquote>"The 8-grain face gives me a ping I've never felt on any other bat. Straight drives carry to the boundary with half the effort."</blockquote>
+    </div>
+    <div class="endorse-card">
+      <span class="rank">#2 RANKED</span>
+      <div class="player">Vikram Shetty</div>
+      <div class="stats">Ranji · Avg 51.7 · 8 centuries</div>
+      <blockquote>"Pre-knocked and genuinely ready to play. Two seasons in and the grains haven't compressed. This is heirloom-grade willow."</blockquote>
+    </div>
+    <div class="endorse-card">
+      <span class="rank">#3 RANKED</span>
+      <div class="player">Rohan Desai</div>
+      <div class="stats">Ranji · Avg 47.2 · 5 centuries</div>
+      <blockquote>"The pickup at 1200g feels deceptive. The ergonomic grip locks my top hand in — my cover drives have never been cleaner."</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#efe0c6">
+  <h2>Customer Testimonials</h2>
+  <p class="sub">From the Pavilion to the Pitch</p>
+  <div class="testi-grid">
+    <div class="testi">
+      <div class="stars">★ ★ ★ ★ ★</div>
+      <p>"Bought this for my son's club season. The grain quality is outstanding and the pre-knock saved us weeks of prep. Absolute value."</p>
+      <div class="who">— Suresh K., Club Coach</div>
+    </div>
+    <div class="testi">
+      <div class="stars">★ ★ ★ ★ ★</div>
+      <p>"I've owned Willows three times this price. The sweet spot is massive and the toe guard has saved me on concrete-pitch practice."</p>
+      <div class="who">— Michael T., Weekend Cricketer</div>
+    </div>
+    <div class="testi">
+      <div class="stars">★ ★ ★ ★ ☆</div>
+      <p>"Beautifully balanced and the leather grip feels premium. Knocked it in further myself and it's only gotten better. Highly recommend."</p>
+      <div class="who">— Priya N., District Player</div>
+    </div>
+    <div class="testi">
+      <div class="stars">★ ★ ★ ★ ★</div>
+      <p>"The free bat oil was a lovely touch. Customer service helped me pick the right weight. My batting average jumped 8 runs this season!"</p>
+      <div class="who">— Daniel R., Academy Student</div>
+    </div>
+    <div class="testi">
+      <div class="stars">★ ★ ★ ★ ★</div>
+      <p>"Heritage quality you can feel in the hands. The CRICKET HAVEN stamp on the toe is a nice classic touch. A bat to be proud of."</p>
+      <div class="who">— Anil M., League Captain</div>
+    </div>
+    <div class="testi">
+      <div class="stars">★ ★ ★ ★ ★</div>
+      <p>"Arrived pre-knocked and I played a match the next day. No cracks, no issues. The 8 grains are dead straight. Phenomenal."</p>
+      <div class="who">— James P., Club Professional</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>Coaching</h4>
+      <a href="#">Batting Tips</a>
+      <a href="#">Training Drill Videos</a>
+      <a href="#">Local Academy Finder</a>
+      <a href="#">Youth Programs</a>
+    </div>
+    <div>
+      <h4>Bat Care</h4>
+      <a href="#">Warranty Information</a>
+      <a href="#">Bat Care Guides</a>
+      <a href="#">Knocking-In Service</a>
+      <a href="#">Grip Replacement</a>
+    </div>
+    <div>
+      <h4>CRICKET HAVEN</h4>
+      <a href="#">About Us</a>
+      <a href="#">Pro Partnerships</a>
+      <a href="#">Store Locator</a>
+      <a href="#">Contact</a>
+    </div>
+    <div>
+      <h4>Match Alerts</h4>
+      <p>Subscribe for live scores, season launches and pro-player drops.</p>
+      <form class="newsletter" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓'">
+        <input type="email" placeholder="your@email.com" required>
+        <button type="submit">Subscribe for Match Alerts</button>
+      </form>
+    </div>
+  </div>
+  <div class="copy">© 2023 CRICKET HAVEN. All rights reserved</div>
+</footer>
+
+<button id="scrollTop" aria-label="Scroll to top">▲</button>
+
+<script>
+  // Spec table toggle
+  const specToggle = document.getElementById('specToggle');
+  const specTable = document.getElementById('specTable');
+  specToggle.addEventListener('click', () => {
+    specTable.classList.toggle('open');
+    specToggle.textContent = specTable.classList.contains('open')
+      ? 'Hide Specifications ▴' : 'View Full Specifications ▾';
+  });
+
+  // Weight slider
+  const slider = document.getElementById('weightSlider');
+  const val = document.getElementById('weightVal');
+  slider.addEventListener('input', e => val.textContent = e.target.value);
+
+  // Scroll top button
+  const topBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) topBtn.classList.add('show');
+    else topBtn.classList.remove('show');
+  });
+  topBtn.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+  // Grain reveal on scroll
+  const reveal = document.getElementById('grainReveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) reveal.classList.add('visible'); });
+  }, {threshold:0.4});
+  obs.observe(document.getElementById('batWrap'));
+
+  // ECharts Performance Metrics
+  (function() {
+    var chartDom = document.getElementById('perfChart');
+    var chart = echarts.init(chartDom);
+
+    var dataPoints = [
+      [8.5, 7.2, 'Model A'],
+      [7.8, 8.6, 'Model B'],
+      [9.2, 6.8, 'Model C'],
+      [8.0, 9.0, 'Model D'],
+      [9.5, 8.2, 'Model E']
+    ];
+
+    // Linear regression for trend line
+    var n = dataPoints.length;
+    var sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;
+    dataPoints.forEach(function(p) {
+      sumX += p[0]; sumY += p[1]; sumXY += p[0]*p[1]; sumX2 += p[0]*p[0];
+    });
+    var slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+    var intercept = (sumY - slope * sumX) / n;
+    var trendData = [[7, slope * 7 + intercept], [10, slope * 10 + intercept]];
+
+    var option = {
+      backgroundColor: '#F5F5DC',
+      title: {
+        text: 'Performance Metrics',
+        left: 'center',
+        top: 10,
+        textStyle: {
+          fontFamily: 'Playfair Display, serif',
+          color: '#5C2E0E',
+          fontSize: 20,
+          fontWeight: 700
+        }
+      },
+      tooltip: {
+        trigger: 'item',
+        formatter: function(params) {
+          if (params.seriesIndex === 0) {
+            return params.data[2] + '<br/>Power: ' + params.data[0] + '<br/>Control: ' + params.data[1];
+          }
+          return '';
+        }
+      },
+      grid: {
+        left: 65,
+        right: 40,
+        top: 60,
+        bottom: 55
+      },
+      xAxis: {
+        name: 'Power',
+        nameLocation: 'center',
+        nameGap: 35,
+        nameTextStyle: {
+          fontFamily: 'Open Sans, sans-serif',
+          fontWeight: 'bold',
+          color: '#5C2E0E',
+          fontSize: 14
+        },
+        min: 7,
+        max: 10,
+        axisLine: { lineStyle: { color: '#A0522D' } },
+        axisLabel: { color: '#5C2E0E', fontFamily: 'Open Sans, sans-serif' },
+        splitLine: { lineStyle: { color: 'rgba(160,82,45,0.12)' } }
+      },
+      yAxis: {
+        name: 'Control',
+        nameLocation: 'center',
+        nameGap: 45,
+        nameTextStyle: {
+          fontFamily: 'Open Sans, sans-serif',
+          fontWeight: 'bold',
+          color: '#5C2E0E',
+          fontSize: 14
+        },
+        min: 6,
+        max: 10,
+        axisLine: { lineStyle: { color: '#A0522D' } },
+        axisLabel: { color: '#5C2E0E', fontFamily: 'Open Sans, sans-serif' },
+        splitLine: { lineStyle: { color: 'rgba(160,82,45,0.12)' } }
+      },
+      series: [
+        {
+          name: 'Bat Models',
+          type: 'scatter',
+          symbolSize: 18,
+          itemStyle: { color: '#A0522D', borderColor: '#5C2E0E', borderWidth: 2 },
+          data: dataPoints,
+          label: {
+            show: true,
+            formatter: function(param) { return param.data[2]; },
+            position: 'top',
+            color: '#5C2E0E',
+            fontFamily: 'Open Sans, sans-serif',
+            fontSize: 12,
+            fontWeight: 'bold'
+          }
+        },
+        {
+          name: 'Trend Line',
+          type: 'line',
+          smooth: false,
+          symbol: 'none',
+          lineStyle: { color: '#F5F5DC', width: 3, type: 'dashed' },
+          data: trendData,
+          tooltip: { show: false }
+        }
+      ]
+    };
+    chart.setOption(option);
+    window.addEventListener('resize', function() { chart.resize(); });
+  })();
+</script>
+
+</body>
+</html>

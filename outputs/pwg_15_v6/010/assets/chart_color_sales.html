@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Color Variant Sales</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Roboto+Slab:wght@700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    var chartDom = document.getElementById('chart');
+    var myChart = echarts.init(chartDom);
+
+    var option = {
+      backgroundColor: 'transparent',
+      title: {
+        text: 'Color Variant Sales This Month',
+        left: 'center',
+        top: 12,
+        textStyle: {
+          fontFamily: 'Roboto Slab, serif',
+          fontSize: 18,
+          fontWeight: 'bold',
+          color: '#1a1a1a'
+        }
+      },
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: {
+          type: 'shadow'
+        },
+        backgroundColor: 'rgba(255,255,255,0.96)',
+        borderColor: '#ddd',
+        borderWidth: 1,
+        textStyle: {
+          fontFamily: 'Noto Sans, sans-serif',
+          color: '#1a1a1a',
+          fontSize: 13
+        },
+        formatter: function (params) {
+          var d = params[0];
+          return '<strong>' + d.name + '</strong><br/>Units Sold: <strong>' + d.value + '</strong>';
+        }
+      },
+      grid: {
+        top: 60,
+        right: 30,
+        bottom: 40,
+        left: 60,
+        containLabel: false
+      },
+      xAxis: {
+        type: 'category',
+        data: ['Midnight Black', 'Sky Blue', 'Golden Mustard', 'White'],
+        axisLabel: {
+          fontFamily: 'Noto Sans, sans-serif',
+          fontSize: 11,
+          color: '#444',
+          interval: 0,
+          rotate: 0
+        },
+        axisTick: {
+          alignWithLabel: true,
+          lineStyle: {
+            color: '#ccc'
+          }
+        },
+        axisLine: {
+          lineStyle: {
+            color: '#ccc'
+          }
+        }
+      },
+      yAxis: {
+        type: 'value',
+        name: 'Units Sold',
+        nameTextStyle: {
+          fontFamily: 'Noto Sans, sans-serif',
+          fontSize: 12,
+          color: '#666',
+          padding: [0, 0, 8, 0]
+        },
+        min: 0,
+        max: 400,
+        interval: 100,
+        axisLabel: {
+          fontFamily: 'Noto Sans, sans-serif',
+          fontSize: 11,
+          color: '#666'
+        },
+        axisLine: {
+          show: false
+        },
+        splitLine: {
+          lineStyle: {
+            color: '#eee',
+            type: 'dashed'
+          }
+        }
+      },
+      series: [
+        {
+          type: 'bar',
+          barWidth: '45%',
+          data: [
+            {
+              value: 320,
+              itemStyle: {
+                color: '#1a1a1a',
+                borderRadius: [4, 4, 0, 0]
+              }
+            },
+            {
+              value: 275,
+              itemStyle: {
+                color: '#87CEEB',
+                borderRadius: [4, 4, 0, 0]
+              }
+            },
+            {
+              value: 180,
+              itemStyle: {
+                color: '#F0C040',
+                borderRadius: [4, 4, 0, 0]
+              }
+            },
+            {
+              value: 245,
+              itemStyle: {
+                color: '#F5F5F0',
+                borderColor: '#333',
+                borderWidth: 1.5,
+                borderRadius: [4, 4, 0, 0]
+              }
+            }
+          ],
+          label: {
+            show: true,
+            position: 'top',
+            fontFamily: 'Noto Sans, sans-serif',
+            fontSize: 13,
+            fontWeight: 600,
+            color: '#1a1a1a',
+            formatter: '{c}'
+          },
+          animationDuration: 1200,
+          animationEasing: 'cubicOut',
+          animationDelay: function (idx) {
+            return idx * 150;
+          }
+        }
+      ],
+      animationDuration: 1200,
+      animationEasing: 'cubicOut'
+    };
+
+    myChart.setOption(option);
+
+    window.addEventListener('resize', function () {
+      myChart.resize();
+    });
+  </script>
+</body>
+</html>

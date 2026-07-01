@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Device Compatibility Scores</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  #chart {
+    width: 100%;
+    height: 360px;
+    background: #1A1A1A;
+  }
+</style>
+</head>
+<body>
+<div id="chart"></div>
+<script>
+  const chart = echarts.init(document.getElementById('chart'));
+
+  const devices = ['Speakers', 'Gaming Consoles', 'Smart TVs', 'Laptops', 'Tablets', 'Smartphones'];
+  const scores  = [9.2, 7.5, 8.2, 8.8, 9.0, 9.5];
+
+  const option = {
+    backgroundColor: '#1A1A1A',
+    title: {
+      text: 'Device Compatibility Scores',
+      left: 'center',
+      top: 12,
+      textStyle: {
+        color: '#FFFFFF',
+        fontWeight: 'bold',
+        fontFamily: 'Arial, Helvetica, sans-serif',
+        fontSize: 18
+      }
+    },
+    grid: {
+      left: '22%',
+      right: '10%',
+      top: 60,
+      bottom: 30
+    },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      backgroundColor: 'rgba(0,0,0,0.75)',
+      borderColor: '#E63946',
+      textStyle: { color: '#fff' }
+    },
+    xAxis: {
+      type: 'value',
+      min: 0,
+      max: 10,
+      splitLine: {
+        show: true,
+        lineStyle: { color: 'rgba(255,255,255,0.12)', type: 'dashed' }
+      },
+      axisLine: { lineStyle: { color: 'rgba(255,255,255,0.3)' } },
+      axisLabel: { color: '#FFFFFF', fontFamily: 'Arial, Helvetica, sans-serif' }
+    },
+    yAxis: {
+      type: 'category',
+      data: devices,
+      inverse: false,
+      axisLine: { lineStyle: { color: 'rgba(255,255,255,0.3)' } },
+      axisTick: { show: false },
+      axisLabel: {
+        color: '#FFFFFF',
+        fontFamily: 'Arial, Helvetica, sans-serif',
+        fontSize: 13
+      }
+    },
+    series: [{
+      type: 'bar',
+      data: scores,
+      barWidth: '55%',
+      itemStyle: {
+        borderRadius: [0, 8, 8, 0],
+        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+          { offset: 0, color: '#E63946' },
+          { offset: 1, color: '#FFFFFF' }
+        ])
+      },
+      label: {
+        show: true,
+        position: 'right',
+        color: '#FFFFFF',
+        fontWeight: 'bold',
+        fontFamily: 'Arial, Helvetica, sans-serif',
+        fontSize: 13,
+        formatter: '{c}'
+      },
+      animationDuration: 1200,
+      animationEasing: 'cubicOut'
+    }]
+  };
+
+  chart.setOption(option);
+  window.addEventListener('resize', () => chart.resize());
+</script>
+</body>
+</html>

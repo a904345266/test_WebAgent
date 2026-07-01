@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CAMERA PRO - 4K Ultra HD Camera with Studio Microphone</title>
+    <title>LUMIÈRE ProVision - 4K Ultra HD Camera with Studio Microphone</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
     <style>
         *, *::before, *::after {
             box-sizing: border-box;
@@ -125,6 +126,8 @@
             height: auto;
             border-radius: 12px;
             box-shadow: 0 8px 30px rgba(27, 42, 74, 0.15);
+            object-fit: cover;
+            aspect-ratio: 4 / 3;
         }
 
         .hero-details-col {
@@ -270,14 +273,14 @@
         }
 
         .btn-add-cart {
-            background-color: transparent;
+            background-color: #B8C6D4;
             color: #1B2A4A;
             border: 2px solid #1B2A4A;
             padding: 14px;
             font-family: 'Montserrat', sans-serif;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 600;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
             border-radius: 8px;
             cursor: pointer;
             width: 100%;
@@ -362,9 +365,15 @@
         }
 
         .feature-icon {
-            font-size: 2.8rem;
             margin-bottom: 16px;
-            display: block;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .feature-icon svg {
+            width: 48px;
+            height: 48px;
         }
 
         .feature-card h3 {
@@ -390,28 +399,14 @@
 
         .chart-section h2 {
             font-size: 1.8rem;
-            margin-bottom: 10px;
+            margin-bottom: 36px;
             color: #1B2A4A;
-        }
-
-        .chart-section h3 {
-            font-size: 1.2rem;
-            color: #1B2A4A;
-            margin-bottom: 24px;
-            font-weight: 400;
         }
 
         .chart-container {
-            display: flex;
-            justify-content: center;
-        }
-
-        .chart-container iframe {
             width: 350px;
             height: 300px;
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(27, 42, 74, 0.1);
+            margin: 0 auto;
         }
 
         /* TESTIMONIALS SECTION */
@@ -479,7 +474,6 @@
             font-size: 0.9rem;
             color: #444;
             line-height: 1.7;
-            font-style: italic;
         }
 
         /* FOOTER */
@@ -586,7 +580,7 @@
 
     <!-- HEADER -->
     <header class="header">
-        <div class="header-logo">CAMERA PRO</div>
+        <div class="header-logo">LUMIÈRE</div>
         <nav>
             <ul class="header-nav">
                 <li><a href="#">Home</a></li>
@@ -604,17 +598,17 @@
     <!-- HERO / MAIN PRODUCT SECTION -->
     <section class="hero-section">
         <div class="hero-image-col">
-            <img src="source_images/11.jpg" alt="A sleek matte black 4K Ultra HD camera body with a mounted directional shotgun microphone featuring a cylindrical foam windscreen, positioned upright on a textured woven natural sisal rug with a soft olive green upholstered sofa visible in the blurred background, shot from a slightly elevated three-quarter front angle showcasing the camera's lens barrel, top-mounted hot shoe with microphone attachment, and textured grip surface under warm ambient lighting">
+            <img src="source_images/11.jpg" alt="A sleek matte black LUMIÈRE ProVision 4K Ultra HD camera body with a mounted professional directional shotgun microphone featuring a cylindrical grey foam windscreen, elegantly staged on a woven coarse sisal rug in a natural beige tone with visible coarse fiber texture, while a portion of a tufted vibrant olive green sofa is softly visible and out of focus in the background, creating a warm lifestyle setting with soft natural ambient lighting casting gentle shadows on the textured rug surface, photographed from a slightly elevated three-quarter front angle showcasing the camera lens barrel, top-mounted hot shoe with microphone attachment, and textured ergonomic grip">
         </div>
         <div class="hero-details-col">
-            <h1 class="product-title">4K Ultra HD Camera with Studio Microphone</h1>
+            <h1 class="product-title">LUMIÈRE ProVision 4K Ultra HD Camera with Studio Microphone</h1>
             <div class="product-price">$199.99</div>
             <div class="star-rating">
                 <span class="stars">★★★★★</span>
                 <span class="rating-text">4.8 / 5 (247 reviews)</span>
             </div>
             <p class="product-description">
-                Capture breathtaking 4K Ultra HD footage with crystal-clear clarity and pair it with studio-grade audio from the included professional shotgun microphone. Whether you're a content creator, filmmaker, or vlogger, this all-in-one camera system delivers exceptional image quality with precise directional sound capture. The intuitive interface and ergonomic design make it perfect for both beginners and seasoned professionals.
+                Capture breathtaking 4K Ultra HD footage with crystal-clear clarity and pair it with studio-grade audio from the included professional shotgun microphone. Whether you're a content creator, filmmaker, or vlogger, the LUMIÈRE ProVision delivers exceptional image quality with precise directional sound capture. The intuitive interface and ergonomic design make it perfect for both beginners and seasoned professionals.
             </p>
             <ul class="feature-list">
                 <li>4K Ultra HD resolution at 60fps with HDR support</li>
@@ -664,42 +658,59 @@
     <section class="showcase-section">
         <h2>Product Gallery</h2>
         <div class="showcase-gallery">
-            <img src="assets/showcase_side_angle.png" alt="Side angle profile view of the matte black 4K camera body revealing the textured rubber grip, side-mounted input ports, and the full length of the cylindrical shotgun microphone with its grey foam windscreen extending forward, resting on a coarse woven natural sisal rug with the curved olive green sofa cushion softly blurred in the mid-ground background">
-            <img src="assets/showcase_top_view.png" alt="Top-down overhead bird's-eye view of the black 4K camera showing the hot shoe mount where the shotgun microphone is securely attached via a shock-absorbing bracket, the circular multi-element lens barrel with its coated glass surface reflecting ambient light, and the textured top plate with mode dial and record button, all situated on the crosshatch pattern of a natural sisal rug with olive green sofa edge visible at the top of frame">
-            <img src="assets/showcase_microphone_detail.png" alt="Extreme close-up macro detail shot of the professional shotgun microphone's cylindrical grey foam windscreen showing its porous textured surface designed to reduce wind noise, the metallic mesh grille partially visible beneath the foam, and the matte black mounting bracket with adjustment screws, with the olive green sofa fabric and sisal rug texture softly out of focus in the background">
-            <img src="assets/showcase_lifestyle.png" alt="Wide lifestyle environmental shot showing the complete matte black 4K camera with mounted shotgun microphone sitting naturally on a woven sisal rug in a cozy living room setting, with a large olive green upholstered sofa prominently displayed in the background alongside warm-toned wooden flooring and soft natural window light creating gentle shadows across the scene">
+            <img src="assets/showcase_side_angle.png" alt="Side angle profile view of the matte black LUMIÈRE ProVision 4K camera body revealing the textured rubber grip, side-mounted input ports, and the full length of the cylindrical shotgun microphone with its grey foam windscreen extending forward, the camera resting on a woven coarse sisal rug in a natural beige tone with visible coarse fiber weave texture, while a portion of a tufted vibrant olive green sofa is softly blurred and out of focus in the background, photographed with consistent soft diffused natural lighting">
+            <img src="assets/showcase_top_view.png" alt="Top-down overhead bird's-eye view of the black LUMIÈRE ProVision 4K camera showing the hot shoe mount where the shotgun microphone is securely attached via a shock-absorbing bracket, the circular multi-element lens barrel with its coated glass surface reflecting ambient light, and the textured top plate with mode dial and record button, the camera positioned on a woven coarse sisal rug in a natural beige tone with visible coarse fiber texture, with a portion of a tufted vibrant olive green sofa softly visible and out of focus in the background">
+            <img src="assets/showcase_microphone_detail.png" alt="Extreme close-up macro detail shot of the professional shotgun microphone's cylindrical grey foam windscreen showing its porous textured surface designed to reduce wind noise, the metallic mesh grille partially visible beneath the foam, and the matte black mounting bracket with adjustment screws, the microphone attached to the LUMIÈRE ProVision camera resting on a woven coarse sisal rug in a natural beige tone, with a portion of a tufted vibrant olive green sofa softly blurred in the background, photographed with controlled directional lighting highlighting surface textures">
+            <img src="assets/showcase_lifestyle.png" alt="Wide lifestyle environmental shot showing the complete matte black LUMIÈRE ProVision 4K camera with mounted shotgun microphone sitting on a woven coarse sisal rug in a natural beige tone with visible coarse fiber weave texture, while a portion of a tufted vibrant olive green sofa is softly visible and out of focus in the background, the scene set in a bright contemporary creative living space with large windows providing soft natural light, clean walls, and curated professional accessories creating a warm aspirational filmmaker atmosphere">
         </div>
     </section>
 
     <!-- FEATURES SECTION -->
     <section class="features-section">
-        <h2>Why Choose CAMERA PRO</h2>
+        <h2>Why Choose LUMIÈRE</h2>
         <div class="features-grid">
             <div class="feature-card">
-                <span class="feature-icon">🎬</span>
+                <div class="feature-icon">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="6" y="12" width="36" height="26" rx="3" stroke="#1B2A4A" stroke-width="2.5" fill="none"/>
+                        <circle cx="24" cy="25" r="8" stroke="#1B2A4A" stroke-width="2.5" fill="none"/>
+                        <circle cx="24" cy="25" r="3" fill="#1B2A4A"/>
+                        <rect x="16" y="8" width="16" height="4" rx="1" fill="#1B2A4A"/>
+                    </svg>
+                </div>
                 <h3>4K Ultra HD Recording</h3>
                 <p>Record stunning 4K Ultra HD video at 60fps with HDR support, delivering four times the resolution of standard Full HD for incredibly sharp and detailed footage in any lighting condition.</p>
             </div>
             <div class="feature-card">
-                <span class="feature-icon">🎙️</span>
+                <div class="feature-icon">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="18" y="6" width="12" height="24" rx="6" stroke="#1B2A4A" stroke-width="2.5" fill="none"/>
+                        <path d="M12 22 C12 30 17 36 24 36 C31 36 36 30 36 22" stroke="#1B2A4A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <line x1="24" y1="36" x2="24" y2="44" stroke="#1B2A4A" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="18" y1="44" x2="30" y2="44" stroke="#1B2A4A" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
                 <h3>Studio-Grade Audio</h3>
                 <p>The included professional shotgun microphone captures crisp, directional audio with exceptional clarity, featuring a foam windscreen for outdoor use and a 3.5mm input for additional microphones.</p>
             </div>
             <div class="feature-card">
-                <span class="feature-icon">🔋</span>
+                <div class="feature-icon">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="14" width="24" height="20" rx="3" stroke="#1B2A4A" stroke-width="2.5" fill="none"/>
+                        <rect x="34" y="20" width="4" height="8" rx="1" fill="#1B2A4A"/>
+                        <path d="M22 20 L18 26 L22 26 L20 32 L28 24 L24 24 L26 20 Z" fill="#1B2A4A"/>
+                    </svg>
+                </div>
                 <h3>Long Battery Life</h3>
                 <p>Enjoy up to 180 minutes of continuous 4K recording on a single charge, with fast USB-C charging that gets you back to filming in just 90 minutes. Never miss a moment.</p>
             </div>
         </div>
     </section>
 
-    <!-- CHART SECTION -->
+    <!-- FEATURE IMPORTANCE CHART SECTION -->
     <section class="chart-section">
-        <h2>Feature Breakdown</h2>
-        <h3>Feature Importance</h3>
-        <div class="chart-container">
-            <iframe src="assets/chart_feature_importance.html" title="Feature Importance Pie Chart showing the relative importance of camera features including video quality, audio performance, battery life, connectivity, and stabilization"></iframe>
-        </div>
+        <h2>Feature Importance</h2>
+        <div id="featureChart" class="chart-container"></div>
     </section>
 
     <!-- TESTIMONIALS SECTION -->
@@ -762,9 +773,61 @@
             </div>
         </div>
         <div class="footer-bottom">
-            &copy; 2024 CAMERA PRO. All rights reserved.
+            &copy; 2024 LUMIÈRE. All rights reserved.
         </div>
     </footer>
+
+    <script>
+        var chartDom = document.getElementById('featureChart');
+        var myChart = echarts.init(chartDom);
+        var option = {
+            tooltip: {
+                trigger: 'item',
+                formatter: '{b}: {d}%'
+            },
+            legend: {
+                orient: 'horizontal',
+                bottom: 0,
+                textStyle: {
+                    fontFamily: 'Montserrat',
+                    fontSize: 11,
+                    color: '#1B2A4A'
+                }
+            },
+            series: [
+                {
+                    name: 'Feature Importance',
+                    type: 'pie',
+                    radius: ['30%', '60%'],
+                    center: ['50%', '45%'],
+                    avoidLabelOverlap: true,
+                    itemStyle: {
+                        borderRadius: 4,
+                        borderColor: '#f8f9fb',
+                        borderWidth: 2
+                    },
+                    label: {
+                        show: true,
+                        formatter: '{b}\n{d}%',
+                        fontFamily: 'Montserrat',
+                        fontSize: 10,
+                        color: '#1B2A4A'
+                    },
+                    data: [
+                        { value: 35, name: '4K Video Recording', itemStyle: { color: '#1B2A4A' } },
+                        { value: 25, name: 'Studio-Grade Audio', itemStyle: { color: '#2a3f6a' } },
+                        { value: 20, name: 'Battery Life', itemStyle: { color: '#4a6491' } },
+                        { value: 12, name: 'Display Quality', itemStyle: { color: '#7a9bb5' } },
+                        { value: 8, name: 'Connectivity', itemStyle: { color: '#B8C6D4' } }
+                    ]
+                }
+            ]
+        };
+        myChart.setOption(option);
+        window.addEventListener('resize', function() {
+            myChart.resize();
+        });
+    </script>
 
 </body>
 </html>

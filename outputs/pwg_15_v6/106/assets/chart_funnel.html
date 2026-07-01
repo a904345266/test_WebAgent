@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Purchase Journey</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: 'Roboto', Arial, Helvetica, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #chart {
+      width: 360px;
+      height: 300px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    var chart = echarts.init(document.getElementById('chart'));
+
+    var option = {
+      backgroundColor: 'transparent',
+      title: {
+        text: 'Customer Purchase Journey',
+        left: 'center',
+        top: 10,
+        textStyle: {
+          fontFamily: 'Roboto, Arial, Helvetica, sans-serif',
+          fontSize: 14,
+          fontWeight: 500,
+          color: '#4a4a4a'
+        }
+      },
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: 'rgba(74, 74, 74, 0.92)',
+        borderColor: 'transparent',
+        borderWidth: 0,
+        padding: [8, 14],
+        textStyle: {
+          fontFamily: 'Roboto, Arial, Helvetica, sans-serif',
+          fontSize: 12,
+          color: '#ffffff'
+        },
+        formatter: function (params) {
+          return '<strong>' + params.name + '</strong><br/>Conversion: ' + params.value + '%';
+        }
+      },
+      series: [
+        {
+          name: 'Customer Purchase Journey',
+          type: 'funnel',
+          left: 'center',
+          top: 45,
+          bottom: 15,
+          width: '75%',
+          min: 0,
+          max: 100,
+          minSize: '10%',
+          maxSize: '100%',
+          sort: 'descending',
+          gap: 3,
+          label: {
+            show: true,
+            position: 'inside',
+            fontFamily: 'Roboto, Arial, Helvetica, sans-serif',
+            fontSize: 11,
+            fontWeight: 500,
+            color: '#ffffff',
+            formatter: function (params) {
+              return params.name + '\n' + params.value + '%';
+            },
+            lineHeight: 16
+          },
+          labelLine: {
+            show: false
+          },
+          itemStyle: {
+            borderColor: 'transparent',
+            borderWidth: 0
+          },
+          emphasis: {
+            label: {
+              fontSize: 13,
+              fontWeight: 700
+            },
+            itemStyle: {
+              shadowBlur: 12,
+              shadowColor: 'rgba(0, 0, 0, 0.25)',
+              shadowOffsetX: 0,
+              shadowOffsetY: 2,
+              borderColor: 'rgba(255,255,255,0.6)',
+              borderWidth: 2
+            }
+          },
+          data: [
+            {
+              value: 100,
+              name: 'Page Views',
+              itemStyle: { color: '#4a4a4a' }
+            },
+            {
+              value: 68,
+              name: 'Product Interest',
+              itemStyle: { color: '#d4a017' }
+            },
+            {
+              value: 42,
+              name: 'Added to Cart',
+              itemStyle: { color: '#8a8a8a' }
+            },
+            {
+              value: 25,
+              name: 'Checkout',
+              itemStyle: { color: '#f5c842' }
+            },
+            {
+              value: 15,
+              name: 'Purchased',
+              itemStyle: { color: '#4a4a4a' }
+            }
+          ]
+        }
+      ]
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', function () {
+      chart.resize();
+    });
+  </script>
+</body>
+</html>

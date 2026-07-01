@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML page for MODERN STYLES Premium Denim Jeans product page. The page must contain EXACTLY five <img> tags total — no more, no less. Use the following structure and design decisions:\n\n**DESIGN DECISIONS:**\n- I choose coral gray (#E07A6E) and white (#FFFFFF) as the primary palette because it conveys an upscale, modern denim boutique atmosphere with warmth and sophistication.\n- I use a magazine-style CSS grid layout because the product leans toward editorial/premium positioning, allowing the offset spec column to create visual hierarchy.\n- I prioritize the product imagery by giving it dominant grid space (65%), while addressing detailed specs through the floating 35% offset column that responsively stacks on mobile.\n- I use Source Sans Pro for body text (readability at small sizes) and Didot Decor for headings (upscale, fashion-editorial feel).\n\n**PAGE STRUCTURE:**\n\n1. **Browser Tab Title**: 'Premium Denim Jeans [MS-DN-048] | MODERN STYLES Denim Collection'\n\n2. **Announcement Bar**: Full-width dark coral bar (#C4615A) with white text 'Free Shipping on Orders Over $50' centered.\n\n3. **Header**: Full-width white header beneath announcement bar. 'MODERN STYLES' brand name in coral letters (#E07A6E), 28px, Didot Decor font. Horizontal nav bar with links: Shop, Fit Guide (with dropdown tabs: Slim, Straight, Relaxed), About, Contact. Minimalist cart counter badge (circle with number '2') on the right. Border-bottom: 1px solid #f0f0f0.\n\n4. **Breadcrumb**: 'Home > Men > Jeans > Slim Fit > MS-DN-048' in 13px Source Sans Pro, coral gray color, padding 16px 40px.\n\n5. **Magazine-Style Hero Section**: CSS grid layout, 2 columns. Left column (65% width) contains the source product image (path: source_images/148.jpg, width: 100%, height: auto, max-height: 700px). Right column is an offset spec column floating at 35% width, containing: product name 'Premium Denim Jeans' at 48px weight callout in Didot Decor, price '$79.99' in 32px coral, 'In Stock' green indicator (#4CAF50), color selector (Indigo, Washed Blue, Black), size selector (28-38), 'Add to Cart' button (coral background, white text), 'Buy Now' button (white background, coral border). On tablet/mobile, this flows into a single-column stack.\n\n6. **Body-Positive Banner**: Full-width coral gradient banner (#E07A6E to #F4A39A) with white text 'Denim for Every Body - Buy 2 Get 1 Free Denim Event', centered, 20px, padding 20px.\n\n7. **Green Shipping Bar**: Green bar (#4CAF50) above checkout area with 'Free Shipping Over $50' in white, 14px.\n\n8. **Fit-Comparison Viewer**: Section titled 'Find Your Fit' with three model body types side by side (Slim, Athletic, Relaxed). Each shows a model wearing Premium Denim Jeans with stretch-denim comfort description and $79.99 price with In Stock indicator. Use CSS flexbox, 3 equal columns.\n\n9. **Rating Distribution Section**: 'Customer Reviews' heading. Show 4.6 average rating from 198 buyers. Horizontal rating bars: 5-star: 82% (coral fill), 4-star: 12%, 3-star: 4%, 2-star: 1%, 1-star: 1%. Star icons (★) next to each bar. Expandable testimonials including 'Perfect stretch' from David K. with accordion-style toggle.\n\n10. **12oz Stretch Denim Breakdown Section**: Section heading '12oz Stretch Denim Breakdown' in Didot Decor, 36px. Contains fabric weight and composition details.\n\n11. **Stretch-Test Infographic**: Tensile graph showing comfort vs. rigidity as a line chart. Paired with a pocket diagram table listing: Material: 98% Cotton 2% Elastane, Rise: Mid-rise, Inseam: 32in. Include alt text describing 'Side view of MODERN STYLES jeans showing antique copper rivet and pocket stitching detail'.\n\n12. **ECharts Revenue Chart**: Container with exactly 100% width and 280px height. Title '6-Month Revenue Trend'. Line chart with smooth curve in coral color (#E07A6E), data point markers. Data: Jan $4,200, Feb $5,100, Mar $4,800, Apr $6,300, May $7,200, Jun $8,100. Reference path: assets/chart_revenue.html.\n\n13. **Interactive Features**: \n- Stretch simulator: on hover over model image, show fabric tension zones overlay (CSS-based, no extra img tags)\n- Parallax scroll: denim texture background at 0.5x speed\n- Scroll-to-top tab: denim-woven styled button sliding up from bottom-right corner\n- 'Find Your Perfect Fit' quiz button opening interactive waist-to-inseam guide (modal)\n- 'Get Style Updates' subscribe button in footer\n\n14. **Footer**: Three columns - Brand Information (MODERN STYLES description), Quick Links (Shop, Fit Guide, About, Contact, Returns), Subscription Form (email input + 'Get Style Updates' button). Bottom bar with '&copy; 2023 MODERN STYLES. All rights reserved.' centered. Background: #2C2C2C, text: white/coral.\n\n**IMG TAGS (EXACTLY 5):**\n1. `<img src='source_images/148.jpg' alt='Flat-lay front view of MODERN STYLES Premium Denim Jeans in raw indigo blue denim with elastic drawstring waistband, tapered leg silhouette, and subtle fabric texture showing 12oz stretch denim construction on white background' width='100%' height='auto'>`\n2. `<img src='assets/model_front.png' alt='Front-facing male model wearing MODERN STYLES Premium Denim Jeans in indigo blue with drawstring waist, hands in pockets, standing against white studio background showing full-length tapered fit and mid-rise silhouette' width='100%' height='auto'>`\n3. `<img src='assets/model_side.png' alt='Side profile view of male model wearing MODERN STYLES Premium Denim Jeans showing the tapered leg contour, mid-rise fit at the waist, and natural drape of the 98% cotton 2% elastane stretch denim fabric against neutral background' width='100%' height='auto'>`\n4. `<img src='assets/model_back.png' alt='Three-quarter back view of male model wearing MODERN STYLES Premium Denim Jeans displaying the back pocket stitching detail, antique copper rivets, and relaxed taper through the seat and thigh in raw indigo denim' width='100%' height='auto'>`\n5. `<img src='assets/model_casual.png' alt='Casual seated pose of male model wearing MODERN STYLES Premium Denim Jeans with legs crossed, showing fabric stretch and recovery at the knee, drawstring waist detail, and tapered ankle cuff in washed indigo blue denim' width='100%' height='auto'>`\n\nAll CSS should be inline in a <style> tag. Include Google Fonts import for Source Sans Pro and Didot Decor (or fallback to Georgia/serif). The page should be fully responsive with breakpoints at 768px and 480px."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/model_front.png",
+            "context": {
+                "section": "product showcase / fit comparison",
+                "role": "model showcase image showing front-facing pose",
+                "page_style": "upscale denim boutique, editorial magazine-style"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "muted indigo denim with coral accents, clean white background",
+                "composition": "full-length centered model, negative space around figure",
+                "lighting": "soft studio lighting with even illumination"
+            },
+            "prompt": "Professional fashion photography of a male model standing front-facing, wearing premium indigo blue denim jeans with elastic drawstring waistband and tapered leg fit. The jeans are raw indigo denim with visible texture, mid-rise fit. Model has hands casually in front pockets, relaxed confident posture. Clean white studio background. Full body shot from head to toe. The denim shows subtle fading and natural fabric texture. Modern minimalist aesthetic matching an upscale denim boutique brand.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_side.png",
+            "context": {
+                "section": "product showcase / fit comparison",
+                "role": "model showcase image showing side profile pose",
+                "page_style": "upscale denim boutique, editorial magazine-style"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "muted indigo denim, neutral tones, white background",
+                "composition": "full-length side profile, centered figure with negative space",
+                "lighting": "soft studio lighting, subtle shadow for depth"
+            },
+            "prompt": "Professional fashion photography of a male model in side profile view, wearing premium indigo blue denim jeans with drawstring waist and tapered silhouette. The side view clearly shows the mid-rise fit at the waist, the natural drape of stretch denim fabric through the leg, and the tapered ankle. Model standing relaxed against clean white studio background. Full body shot. The denim fabric shows realistic texture and subtle color variation. Editorial fashion photography style.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_back.png",
+            "context": {
+                "section": "product showcase / fit comparison",
+                "role": "model showcase image showing back/three-quarter pose",
+                "page_style": "upscale denim boutique, editorial magazine-style"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "raw indigo denim blue, warm neutral background",
+                "composition": "three-quarter back view, full-length, centered",
+                "lighting": "soft studio lighting highlighting fabric texture and stitching"
+            },
+            "prompt": "Professional fashion photography of a male model in three-quarter back view, wearing premium raw indigo denim jeans. The angle clearly displays the back pocket stitching detail with antique copper rivets, the fit through the seat and thigh showing relaxed taper, and the drawstring waistband from behind. Clean white studio background. Full body shot from head to toe. The denim shows authentic raw indigo color with natural fabric weave texture. Upscale fashion editorial style.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_casual.png",
+            "context": {
+                "section": "product showcase / fit comparison",
+                "role": "model showcase image showing casual seated pose",
+                "page_style": "upscale denim boutique, editorial magazine-style"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "washed indigo blue denim, soft neutral tones",
+                "composition": "seated pose, three-quarter view, lifestyle context",
+                "lighting": "soft natural lighting, warm and inviting"
+            },
+            "prompt": "Professional fashion photography of a male model in a casual seated pose with legs crossed, wearing premium washed indigo blue denim jeans with drawstring waist. The seated position shows the fabric stretch and recovery at the knee area, the tapered ankle cuff, and the comfortable fit of the stretch denim. Model sitting on a simple white cube or stool against clean white background. Three-quarter view showing face and full jeans. The denim shows realistic wear texture and natural color variation. Modern lifestyle fashion photography style.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_revenue.html",
+            "context": {
+                "section": "stretch-test infographic / analytics area",
+                "role": "analytical chart showing revenue trend",
+                "page_style": "upscale denim boutique, coral and white palette"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean, presentation-oriented with smooth curves",
+                "chart_type": "line chart",
+                "color_palette": "coral (#E07A6E) line on white background with gray grid",
+                "visual_emphasis": "upward revenue trend with prominent data point markers"
+            },
+            "prompt": "Create an ECharts line chart titled '6-Month Revenue Trend' with the following specifications: Container set to exactly 100% width and 280px height. X-axis shows months: Jan, Feb, Mar, Apr, May, Jun. Y-axis shows revenue in dollars. Data points: Jan $4,200, Feb $5,100, Mar $4,800, Apr $6,300, May $7,200, Jun $8,100. Use a smooth curve line (smooth: true) in coral color (#E07A6E) with 3px line width. Include circular data point markers in coral with white fill, 8px radius. Background is white (#FFFFFF). Grid lines are light gray (#EEEEEE). Axis labels use Source Sans Pro font, 12px, dark gray (#333333). Title is centered at top, 16px, Didot Decor or serif font, dark gray. Add subtle area fill under the line with coral color at 10% opacity. Include tooltip on hover showing exact value. The chart should have padding of 40px on all sides within the container.",
+            "source_data": "| Month | Revenue |\n|-------|---------|\n| Jan   | $4,200  |\n| Feb   | $5,100  |\n| Mar   | $4,800  |\n| Apr   | $6,300  |\n| May   | $7,200  |\n| Jun   | $8,100  |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/148.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Each image features a real-life model, showing his face and wearing these jeans, posing in different positions to showcase it. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. The primary color palette consists of coral gray and white with Source Sans Pro used for body text and Didot Decor for headings The footer contains sections for brand information quick links and a subscription form for updates The quoted text 'MODERN STYLES' appears in the header as the brand name The footer includes the quoted text '&copy; 2023 MODERN STYLES. All rights reserved.' A fit-comparison viewer in the showcase area places three model body types side by side wearing the Premium Denim Jeans, each with a stretch-denim comfort description and the $79.99 price matched with an In Stock availability indicator. Raw indigo denim textures bleed into coral accent highlights across a white canvas background, with Source Sans Pro for body readability and Didot Decor heading typeface creating an upscale denim boutique atmosphere. A full-width header sits beneath an announcement bar promoting free shipping, displaying the MODERN STYLES brand in coral letters with a horizontal nav bar and a minimalist cart counter badge. Rating distribution bars visualize the 4.6 average from 198 buyers as horizontal segments (5-star: 82%, 4-star: 12%, 3-star: 4%, 2-star: 1%, 1-star: 1%), with star icons next to each bar and expandable testimonials like \"Perfect stretch\" from David K. A magazine-style full-width hero image spans the top of the product page in a CSS grid, with an offset spec column floating at 35% width on the right, responsively flowing into a single-column stack on tablet and mobile breakpoints. A stretch-test infographic renders key features as a tensile graph showing comfort vs. rigidity, paired with a pocket diagram table listing Material: 98% Cotton 2% Elastane, Rise: Mid-rise, Inseam: 32in, and alt text describing \"Side view of MODERN STYLES jeans showing antique copper rivet and pocket stitching detail\". A body-positive inclusive message banner reads \"Denim for Every Body - Buy 2 Get 1 Free Denim Event\" across the top, and the product name Premium Denim Jeans is set as a 48px weight callout above the price block. The catalog-style page title in the browser tab reads \"Premium Denim Jeans [MS-DN-048] | MODERN STYLES Denim Collection\", and the section heading \"12oz Stretch Denim Breakdown\" leads into the fabric weight and composition area. A \"Find Your Perfect Fit\" quiz button opens an interactive waist-to-inseam guide, a green \"Free Shipping Over $50\" bar sits above the checkout area, and a \"Get Style Updates\" subscribe button in the footer invites community membership. The primary nav uses a fit-guide tab system with links to Slim, Straight, and Relaxed fits, and the breadcrumb trail encodes fit codes: Home > Men > Jeans > Slim Fit > MS-DN-048. Moving the cursor across the model image activates a stretch simulator showing fabric tension zones in real time, and a smooth parallax scroll effect layers the denim texture background at 0.5x speed, with a denim-woven scroll-to-top tab sliding up from the bottom-right corner. The page includes an ECharts line chart titled \"6-Month Revenue Trend\" displaying revenue data for Jan through Jun at $4,200, $5,100, $4,800, $6,300, $7,200, and $8,100, with a smooth curve line in coral color, data point markers, and the chart container set to exactly 100% width and 280px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

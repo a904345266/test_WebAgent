@@ -18,6 +18,7 @@
             font-family: 'Roboto', sans-serif;
             color: #4a4a4a;
             line-height: 1.6;
+            background: #fafafa;
         }
         
         h1, h2, h3, h4 {
@@ -29,12 +30,13 @@
             position: fixed;
             top: 0;
             width: 100%;
-            background: #3a3a3a;
+            background: #5a5a5a;
             padding: 1rem 2rem;
             z-index: 1000;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
         
         .logo {
@@ -51,9 +53,10 @@
         }
         
         nav a {
-            color: #d4d4d4;
+            color: #e8e8e8;
             text-decoration: none;
             transition: color 0.3s;
+            font-weight: 400;
         }
         
         nav a:hover {
@@ -62,9 +65,9 @@
         
         /* Hero Section */
         .hero {
-            margin-top: 70px;
-            background: #3a3a3a;
-            padding: 4rem 2rem;
+            margin-top: 60px;
+            background: linear-gradient(135deg, #4a4a4a 0%, #5a5a5a 100%);
+            padding: 3.5rem 2rem;
             text-align: center;
         }
         
@@ -98,8 +101,9 @@
         .main-image {
             width: 100%;
             height: 500px;
-            object-fit: cover;
+            object-fit: contain;
             border-radius: 8px;
+            background: #e8e8e8;
         }
         
         .thumbnail-row {
@@ -109,7 +113,7 @@
         }
         
         .thumbnail {
-            width: 200px;
+            width: 100%;
             height: 200px;
             object-fit: cover;
             border-radius: 4px;
@@ -127,15 +131,43 @@
             gap: 1.5rem;
         }
         
-        .product-title {
-            font-size: 2.5rem;
-            color: #4a4a4a;
-        }
-        
         .price {
             font-size: 2.5rem;
             color: #d4a017;
             font-weight: 700;
+        }
+        
+        .urgency-badge {
+            background: #fff3cd;
+            border: 1px solid #d4a017;
+            color: #856404;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+        
+        .guarantee-badges {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .guarantee-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #fff;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #5a5a5a;
+            border: 1px solid #d4a017;
+        }
+        
+        .guarantee-badge .badge-icon {
+            font-size: 1.1rem;
         }
         
         .rating {
@@ -158,6 +190,14 @@
         .color-swatches {
             display: flex;
             gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .swatch-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
         }
         
         .swatch {
@@ -166,11 +206,21 @@
             border-radius: 50%;
             cursor: pointer;
             border: 2px solid #d4d4d4;
+            transition: border-color 0.3s;
+        }
+        
+        .swatch:hover {
+            border-color: #d4a017;
         }
         
         .swatch.amber { background: #d4a017; }
         .swatch.light-amber { background: #e8b84b; }
         .swatch.gray { background: #8a8a8a; }
+        
+        .swatch-label {
+            font-size: 0.75rem;
+            color: #6b6b6b;
+        }
         
         select, input[type="number"] {
             padding: 0.75rem;
@@ -204,13 +254,14 @@
         }
         
         .btn-secondary {
-            background: transparent;
-            color: #4a4a4a;
-            border: 2px solid #6b6b6b;
+            background: #4a4a4a;
+            color: #ffffff;
+            border: 2px solid #4a4a4a;
         }
         
         .btn-secondary:hover {
-            background: #6b6b6b;
+            background: #333333;
+            border-color: #333333;
             color: white;
         }
         
@@ -218,6 +269,13 @@
         .extended-description {
             background: #f5f5f5;
             padding: 4rem 2rem;
+        }
+        
+        .extended-description h2 {
+            text-align: center;
+            color: #4a4a4a;
+            margin-bottom: 2.5rem;
+            font-size: 2.2rem;
         }
         
         .description-grid {
@@ -232,7 +290,8 @@
             background: white;
             padding: 2rem;
             border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e8e8e8;
         }
         
         .description-card h3 {
@@ -261,6 +320,13 @@
             background: white;
         }
         
+        .features h2 {
+            text-align: center;
+            color: #4a4a4a;
+            margin-bottom: 2.5rem;
+            font-size: 2.2rem;
+        }
+        
         .features-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -272,17 +338,28 @@
         .feature-item {
             text-align: center;
             padding: 2rem;
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #e8e8e8;
         }
         
         .feature-icon {
-            font-size: 3rem;
-            color: #d4a017;
+            font-size: 1.5rem;
+            color: #8b6914;
             margin-bottom: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         
         .feature-item h4 {
             color: #4a4a4a;
             margin-bottom: 0.5rem;
+        }
+        
+        .feature-item p {
+            color: #6b6b6b;
+            font-size: 0.9rem;
         }
         
         /* Reviews Section */
@@ -301,7 +378,8 @@
             padding: 2rem;
             margin-bottom: 1.5rem;
             border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e8e8e8;
         }
         
         .review-header {
@@ -319,28 +397,9 @@
             color: #e8b84b;
         }
         
-        /* Funnel Chart Section */
-        .funnel-section {
-            padding: 4rem 2rem;
-            text-align: center;
-            background: white;
-        }
-        
-        .funnel-section h2 {
-            color: #4a4a4a;
-            margin-bottom: 2rem;
-            font-size: 2.5rem;
-        }
-        
-        .chart-container {
-            display: inline-block;
-            width: 360px;
-            height: 300px;
-        }
-        
         /* Footer */
         footer {
-            background: #3a3a3a;
+            background: #4a4a4a;
             color: #d4d4d4;
             padding: 3rem 2rem;
         }
@@ -375,8 +434,14 @@
         
         .social-icons {
             display: flex;
-            gap: 1rem;
-            font-size: 1.5rem;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
         
         .copyright {
@@ -466,34 +531,49 @@
         </div>
         
         <div class="product-details">
-            <h2 class="product-title">Redwood Console Table</h2>
             <div class="rating">
                 <span class="stars">★★★★★</span>
                 <span>4.8/5 (127 reviews)</span>
             </div>
             <div class="price">$59.99</div>
+            <div class="urgency-badge">Only 5 left in stock — Order soon!</div>
             
             <div class="color-selector">
                 <label><strong>Color:</strong></label>
                 <div class="color-swatches">
-                    <div class="swatch amber"></div>
-                    <div class="swatch light-amber"></div>
-                    <div class="swatch gray"></div>
+                    <div class="swatch-group">
+                        <div class="swatch amber"></div>
+                        <span class="swatch-label">Amber</span>
+                    </div>
+                    <div class="swatch-group">
+                        <div class="swatch light-amber"></div>
+                        <span class="swatch-label">Light Amber</span>
+                    </div>
+                    <div class="swatch-group">
+                        <div class="swatch gray"></div>
+                        <span class="swatch-label">Gray</span>
+                    </div>
                 </div>
             </div>
             
             <div class="size-selector">
                 <label for="size"><strong>Size:</strong></label>
                 <select id="size">
-                    <option>Small - 36" W</option>
-                    <option>Medium - 48" W</option>
-                    <option>Large - 60" W</option>
+                    <option>Small - 4" diameter</option>
+                    <option>Medium - 6" diameter</option>
+                    <option>Large - 8" diameter</option>
                 </select>
             </div>
             
             <div class="quantity-selector">
                 <label for="quantity"><strong>Quantity:</strong></label>
                 <input type="number" id="quantity" value="1" min="1">
+            </div>
+            
+            <div class="guarantee-badges">
+                <div class="guarantee-badge"><span class="badge-icon">&#x21BA;</span> 30-Day Returns</div>
+                <div class="guarantee-badge"><span class="badge-icon">&#x2713;</span> Quality Guaranteed</div>
+                <div class="guarantee-badge"><span class="badge-icon">&#x1F69A;</span> Free Shipping</div>
             </div>
             
             <div class="buttons">
@@ -504,42 +584,44 @@
     </section>
     
     <section class="extended-description">
+        <h2>Discover the Details</h2>
         <div class="description-grid">
             <div class="description-card">
                 <h3>Craftsmanship Details</h3>
-                <p>Each piece is meticulously hand-carved by master artisans using traditional techniques passed down through generations. The intricate floral motifs feature deep relief carving that creates stunning shadows and dimension, while the rich mahogany finish enhances the natural beauty of the premium hardwood. Every curve and petal is carefully shaped to achieve perfect symmetry and organic flow.</p>
+                <p>Each piece is meticulously hand-carved by master artisans using traditional techniques passed down through generations. The intricate floral lotus motifs feature deep relief carving that creates stunning shadows and dimension, while the rich mahogany finish enhances the natural beauty of the premium hardwood. Every curve and petal is carefully shaped to achieve perfect symmetry and organic flow, resulting in a truly unique decorative piece.</p>
                 <div class="detail-image" style="background-image: url('assets/rotation_60deg.png');"></div>
             </div>
             
             <div class="description-card">
                 <h3>Ample Storage Solutions</h3>
-                <p>Beyond its artistic beauty, this console table offers practical functionality with thoughtful storage design. The spacious surface provides ample room for decorative items, while the lower shelf offers additional storage space for books, baskets, or display pieces. The sturdy construction ensures stability and durability for everyday use, making it both a statement piece and a practical addition to your home.</p>
+                <p>Beyond its stunning visual appeal, this console table offers ample storage solutions to keep your living space organized and clutter-free. The spacious tabletop provides a generous surface for displaying decor, while the thoughtfully designed lower shelf offers dedicated storage for books, baskets, and everyday essentials. The open-concept shelving makes it easy to access items while maintaining an airy, elegant aesthetic that complements any room in your home.</p>
                 <div class="detail-image" style="background-image: url('assets/rotation_120deg.png');"></div>
             </div>
         </div>
     </section>
     
     <section class="features">
+        <h2>Why Choose ArtistryCrafts</h2>
         <div class="features-grid">
             <div class="feature-item">
-                <div class="feature-icon">🎨</div>
-                <h4>Handcrafted</h4>
-                <p>Made by skilled artisans</p>
+                <div class="feature-icon">Handcrafted</div>
+                <h4>Artisan Made</h4>
+                <p>Created by skilled craftspeople</p>
             </div>
             <div class="feature-item">
-                <div class="feature-icon">🌳</div>
-                <h4>Premium Wood</h4>
-                <p>High-quality mahogany</p>
+                <div class="feature-icon">Premium Wood</div>
+                <h4>Quality Mahogany</h4>
+                <p>Sustainably sourced hardwood</p>
             </div>
             <div class="feature-item">
-                <div class="feature-icon">✨</div>
-                <h4>Unique Design</h4>
-                <p>One-of-a-kind pieces</p>
+                <div class="feature-icon">Unique Design</div>
+                <h4>One-of-a-Kind</h4>
+                <p>No two pieces are identical</p>
             </div>
             <div class="feature-item">
-                <div class="feature-icon">🚚</div>
-                <h4>Free Shipping</h4>
-                <p>Fast delivery included</p>
+                <div class="feature-icon">Free Shipping</div>
+                <h4>Fast Delivery</h4>
+                <p>Carefully packaged & shipped</p>
             </div>
         </div>
     </section>
@@ -569,15 +651,8 @@
                     <span class="reviewer-name">Jennifer L.</span>
                     <span class="review-stars">★★★★☆</span>
                 </div>
-                <p>Beautiful table with excellent craftsmanship. Took off one star because delivery took longer than expected, but the product itself is perfect.</p>
+                <p>Beautiful sphere with excellent craftsmanship. Took off one star because delivery took longer than expected, but the product itself is perfect.</p>
             </div>
-        </div>
-    </section>
-    
-    <section class="funnel-section">
-        <h2>Customer Purchase Journey</h2>
-        <div class="chart-container">
-            <iframe src="assets/chart_funnel.html" width="360" height="300" frameborder="0"></iframe>
         </div>
     </section>
     
@@ -596,10 +671,10 @@
             <div class="footer-section">
                 <h4>Connect</h4>
                 <div class="social-icons">
-                    <a href="#facebook">📘</a>
-                    <a href="#instagram">📷</a>
-                    <a href="#twitter">🐦</a>
-                    <a href="#pinterest">📌</a>
+                    <a href="#facebook">Facebook</a>
+                    <a href="#instagram">Instagram</a>
+                    <a href="#twitter">Twitter</a>
+                    <a href="#pinterest">Pinterest</a>
                 </div>
             </div>
             

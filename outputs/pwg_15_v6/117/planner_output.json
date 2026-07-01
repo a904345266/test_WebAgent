@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML page for 'Crackle Glaze Pen Holder | Hand-Thrown Ceramic Desk Art by Studio Mira' with the following structure and design decisions:\n\n**Design Decisions:**\n- I choose a green (#4A7C59), white (#FAFAF7), and black (#1A1A1A) palette because it directly mirrors the crackle glaze ceramic tones and conveys an artisan-craft authenticity.\n- I use Playfair Display for headings to evoke elegant serif craftsmanship, and Raleway for body text to provide clean modern readability — balancing artisan warmth with contemporary e-commerce clarity.\n- I use a vertical narrative story-scroll layout because the product is handcrafted and benefits from a storytelling approach that guides the reader through the making process.\n- I prioritize the product display and macro viewer at the top for immediate visual impact, while addressing detailed specs through a collapsible material origin card and process timeline.\n\n**Page Structure:**\n\n1. **Header**: Handcrafted header with subtle ceramic glaze texture background (CSS gradient pattern mimicking crackle). Hand-drawn style logo 'Studio Mira' in Playfair Display. Simple nav bar: Home, Collections (dropdown: Wheel-Thrown, Hand-Built, Glazed, Raku), About the Artisan, Cart. Breadcrumb below: Home > Ceramics > Studio Mira Collection > Crackle Glaze Pen Holder.\n\n2. **Kiln-Firing Story Banner**: Full-width banner reading 'Artisan Market Days - Buy 2 Get 1 Free on All Ceramics This Weekend' in white text on dark green (#2D5A3D) background.\n\n3. **Product Display Area**: Two-column layout. Left: main product image (source_images/117.jpg, width: 500px, height: 500px) with slow 360-degree rotation effect on scroll (CSS transform rotateY). Right: Product name 'Crackle Glaze Pen Holder' as elegant Playfair Display serif heading with decorative green underline. Tagline 'Handcrafted Art for Your Desk' on a kiln-fired tag styled element. Price $34.99 labeled as 'Unique Piece' with 'maker marks visible' note. Color selector (green/white/black glaze options). Size selector. CTAs: 'Add to Cart' (green button), 'Buy Now' (black button). 'Add Custom Engraving' button opens personalization modal for initials. 'Gift Wrap This Item' toggle button.\n\n4. **Macro-Texture Viewer**: Interactive zoom area (width: 100%, height: 300px) letting users zoom 10x into the crackle glaze surface. Shows crackled ceramic pattern with handcrafted artisan description. Uses CSS background-image with transform scale on hover/click.\n\n5. **Image Gallery Grid**: 4 additional images in a centered, evenly-spaced grid layout. Each image card has description below. Hovering reveals artisan signature with gentle fade-in transition. Each image has an identical semi-transparent white oval shape in the top-right corner (CSS ::after pseudo-element with border-radius: 50%, background: rgba(255,255,255,0.3)).\n   - Image 1: assets/gallery_side.png (width: 300px, height: 300px) - side angle view\n   - Image 2: assets/gallery_top.png (width: 300px, height: 300px) - top-down compartments\n   - Image 3: assets/gallery_macro.png (width: 300px, height: 300px) - macro crackle texture\n   - Image 4: assets/gallery_lifestyle.png (width: 300px, height: 300px) - desk context\n\n6. **Process Timeline Section**: Heading 'The Crackle Glaze Process' naming the five-step firing technique. Numbered steps 1-5 as making steps. Key features highlighted: 'Handcrafted crackle glaze finish' and 'Stable weighted base with Multi-compartment design'. Vertical narrative flow with inset images floating in single reading column.\n\n7. **Material Origin Card**: Lists Material: Ceramic, Dimensions: 10x10x12cm, Weight: 600g, Compartments: 3. Styled as a craft paper card with green border.\n\n8. **Artisan Process Review Section**: Before-and-after studio photos (using gallery images with CSS filters) paired with buyer testimonials. 5-star ratings from 67 reviewers. Quoted review: 'Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person.' from collector Robert H.\n\n9. **ECharts Area Chart**: Container exactly 100% width and 260px height. Title 'Artisan Community Growth'. Monthly member count Jan-Jun: 120, 185, 240, 310, 420, 580. Area filled green at 40% opacity, smooth curve. Reference: assets/chart_community.html (width: 100%, height: 260px).\n\n10. **Footer**: 'Join the Artisan Community' section with exclusive craft preview invites. Email subscription input + 'Join the Artisan Community' subscribe button. Navigation links. Copyright '&copy; 2023 All rights reserved' styled as etched text. Product name 'Crackle Glaze Pen Holder' set as signature quoted text.\n\n11. **Scroll-to-top button**: Pottery-wheel-shaped button at bottom-right that spins into view on scroll.\n\n**Typography**: Playfair Display for all headings (h1-h4), Raleway for body text, buttons, and labels.\n**Colors**: Primary green #4A7C59, dark green #2D5A3D, white #FAFAF7, off-white #F0EDE6, black #1A1A1A, accent gold #C9A96E for artisan touches.\n**Interactions**: Gallery card hover fade-in signature, scroll-triggered 360 rotation on main image, pottery wheel scroll-to-top spin animation, smooth scroll behavior.\n\nExactly 5 img tags total: source_images/117.jpg and 4 additional. All img tags must have exceptionally detailed alt attributes describing product appearance, texture, color, angle, and context."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/gallery_side.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "artisan-craft aesthetic with green, white, black ceramic glaze palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "muted green and white with black accents",
+                "composition": "centered object, three-quarter side angle view",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A crackle glaze ceramic pen holder photographed from a three-quarter side angle, showing the distinctive green and white crackled surface texture with three visible compartments. The cylindrical holder sits on a dark wooden base. The crackle pattern shows fine dark lines creating an intricate network across the pale celadon green glaze. Dark background with soft studio lighting. A semi-transparent white oval shape is placed in the top-right corner of the image. Photorealistic product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_top.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "artisan-craft aesthetic with green, white, black ceramic glaze palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "muted green and white with black accents",
+                "composition": "top-down bird's eye view, centered",
+                "lighting": "even soft lighting from above"
+            },
+            "prompt": "Top-down bird's eye view of a crackle glaze ceramic pen holder showing three distinct compartments arranged inside the circular opening. The pale celadon green interior shows the same crackle glaze pattern with fine dark lines. The rim of the holder is visible as a perfect circle. Dark background. A semi-transparent white oval shape is placed in the top-right corner of the image. Photorealistic overhead product photography.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_macro.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - macro texture detail",
+                "page_style": "artisan-craft aesthetic with green, white, black ceramic glaze palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro photography",
+                "color_tone": "muted green and white with high contrast crackle lines",
+                "composition": "extreme close-up cropped detail filling frame",
+                "lighting": "directional studio lighting highlighting texture"
+            },
+            "prompt": "Extreme macro close-up of crackle glaze ceramic surface texture, filling the entire frame. The pale celadon green glaze shows an intricate network of fine dark crackle lines creating irregular polygon shapes. The texture is highly detailed showing the depth and variation in the glaze. Directional lighting creates subtle shadows within the crackle lines emphasizing the three-dimensional quality. A semi-transparent white oval shape is placed in the top-right corner of the image. Photorealistic macro photography.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_lifestyle.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - lifestyle context",
+                "page_style": "artisan-craft aesthetic with green, white, black ceramic glaze palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle photography",
+                "color_tone": "warm muted tones with green ceramic accent",
+                "composition": "centered object in natural desk setting",
+                "lighting": "soft natural window light"
+            },
+            "prompt": "A crackle glaze ceramic pen holder placed on an artisan's wooden desk in a natural lifestyle setting. The holder contains several calligraphy brushes and pens. Surrounding elements include a small ceramic mountain figurine, an open notebook, and scattered art tools. Soft natural window light from the left creates gentle shadows. The pale green crackle glaze holder is the focal point. Dark moody background. A semi-transparent white oval shape is placed in the top-right corner of the image. Photorealistic lifestyle product photography.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_community.html",
+            "context": {
+                "section": "artisan community growth chart",
+                "role": "analytical - showing community membership growth",
+                "page_style": "artisan-craft aesthetic with green, white, black ceramic glaze palette"
+            },
+            "compiled_attributes": {
+                "chart_type": "area chart",
+                "chart_style": "clean, presentation-oriented with artisan aesthetic",
+                "color_palette": "green (#4A7C59) area fill at 40% opacity, dark text on white background",
+                "visual_emphasis": "upward growth trend from January to June"
+            },
+            "prompt": "ECharts area chart titled 'Artisan Community Growth' showing monthly member count. X-axis: January, February, March, April, May, June. Y-axis: member count from 0 to 600. Data points: Jan=120, Feb=185, Mar=240, Apr=310, May=420, Jun=580. The area under the smooth curve is filled with green color (#4A7C59) at 40% opacity. The line is solid green (#4A7C59) with data point markers. Clean white background. Font family Raleway for labels. Chart container is exactly 100% width and 260px height. Smooth curve interpolation. Grid lines in light gray. Title in Playfair Display font.",
+            "source_data": "| Month | Members |\n|-------|---------|\n| January | 120 |\n| February | 185 |\n| March | 240 |\n| April | 310 |\n| May | 420 |\n| June | 580 |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/117.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images in the series, an identical semi-transparent white oval shape is consistently placed in the top-right corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. The webpage uses a primary color palette of green, white, and black, with 'Playfair Display' for headings and 'Raleway' for body text. The footer region invites users to join an artisan community, offering exclusive offers and featuring subscription and navigation links. The image gallery is organized in a grid layout with each image and description card centered and evenly spaced. The testimonials section includes the quoted text \"Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person.\". A macro-texture viewer in the display area lets users zoom 10x into the Crackle Glaze Pen Holder surface to see the crackled ceramic pattern, with a handcrafted artisan description and the $34.99 price labeled as a Unique Piece with maker marks visible. Ceramic glaze tones of green, white, and black with a distinctive crackle pattern texture define the palette, using Playfair Display for artisan headings and Raleway for clean modern body text, evoking an artisan-craft aesthetic. A handcrafted header with a subtle ceramic glaze texture background features a hand-drawn style logo and a simple navigation bar with links to Home, Collections, About the Artisan, and Cart. An artisan process review section pairs before-and-after studio photos with buyer testimonials, showing 5-star ratings from 67 reviewers and including the quoted review \"Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person.\" from collector Robert H. The Crackle Glaze Pen Holder product name is glazed as a signature quoted text on the base, the tagline 'Handcrafted Art for Your Desk' is written on a kiln-fired tag, and the copyright '&copy; 2023 All rights reserved' is etched on the underside. A vertical narrative story-scroll layout takes the reader through the making process with inset images floating in a single reading column, responsively maintaining the narrative flow on all screen sizes. A process timeline highlights key features like Handcrafted crackle glaze finish and Stable weighted base with Multi-compartment design as numbered making steps, a material origin card lists Material: Ceramic, Dimensions: 10x10x12cm, Weight: 600g, Compartments: 3, and alt text reads \"Crackle glaze pen holder showing green and white crackled surface texture with three compartments, macro view\". A kiln-firing story banner reads \"Artisan Market Days - Buy 2 Get 1 Free on All Ceramics This Weekend\" and the product name Crackle Glaze Pen Holder is set as an elegant serif heading with a decorative underline in the display area. The browser tab carries the artisan-technique page title \"Crackle Glaze Pen Holder | Hand-Thrown Ceramic Desk Art by Studio Mira\", and the section heading \"The Crackle Glaze Process\" names the five-step firing technique. A \"Add Custom Engraving\" button opens a personalization tool for initials on the base, a \"Gift Wrap This Item\" toggle button adds artisan wrapping paper, and a \"Join the Artisan Community\" subscribe button in the footer offers exclusive craft preview invites. The menu links to craft-technique categories: Wheel-Thrown, Hand-Built, Glazed, and Raku, and the breadcrumb trail follows the artisan collection: Home > Ceramics > Studio Mira Collection > Crackle Glaze Pen Holder. Hovering over gallery cards reveals the artisan signature with a gentle fade-in transition, and a slow 360-degree rotation effect spins the product image as the user scrolls down the page, while a pottery-wheel-shaped scroll-to-top button spins into view at the bottom-right. The page includes an ECharts area chart titled \"Artisan Community Growth\" showing monthly member count from January to June at 120, 185, 240, 310, 420, and 580, with the area filled in green at 40% opacity, a smooth curve, and the chart container set to exactly 100% width and 260px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

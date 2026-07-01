@@ -111,34 +111,45 @@ Fix all the above issues while keeping everything else unchanged. Output the com
 # 图片检查 Prompt（多模态：文字 + 5 张图片）
 # ============================================================
 
-V1_IMAGE_CHECK_SYSTEM = """You are an expert visual content reviewer for product showcase images. Your task is to compare AI-generated product images against a visual content instruction and the source product photo.
+V1_IMAGE_CHECK_SYSTEM = """You are an expert visual content reviewer for product showcase images. Your task is to compare AI-generated product images against a visual content instruction and the source product photo, and to assess their perceptual quality.
 
 Rules:
 - The FIRST image is the source product photo (reference).
 - The remaining images are AI-generated showcase images that need to be checked.
 - Check if the generated images follow the visual content instruction.
-- Identify specific, actionable issues.
-- Do NOT mention any scores, metrics, or evaluation criteria. Focus solely on the visual content instruction."""
+- Also assess the perceptual quality of each generated image (sharpness, lighting, composition, visual appeal, professionalism).
+- Identify specific, actionable issues for both instruction compliance and quality.
+- Do NOT mention any scores, metrics, or evaluation criteria."""
 
 V1_IMAGE_CHECK_PROMPT = """Visual Content Instruction:
 {vci_instruction}
 
-The first image is the source product photo. The remaining 4 images are AI-generated showcase images.
+The first image is the source product photo. The remaining {num_images} images are AI-generated showcase images.
 
-Task: Check if the 4 generated images follow the visual content instruction above. Compare them with the source product photo and with each other.
+Task: Check if the {num_images} generated images follow the visual content instruction above. Compare them with the source product photo and with each other.
 
-Check:
-1. Consistency across the 4 generated images (model/background/viewpoint/watermark/lighting - whichever applies)
+For EACH generated image, evaluate:
+1. Consistency with other generated images (model/background/viewpoint/watermark/lighting - whichever applies)
 2. Match with the source product photo
 3. Whether the specific requirements in the instruction are followed
+4. Image perceptual quality: Is the image sharp, well-lit, well-composed, and visually professional? Flag issues like blur, poor lighting, artifacts, unnatural distortion, or low visual appeal.
 
-Output your findings as a JSON object:
+A generated image should be marked FAIL if it fails ANY of the above 4 checks, including poor perceptual quality.
+
+Output your findings as a JSON object with per-image status:
 {{
-  "issues": ["Specific issue 1", "Specific issue 2", ...],
-  "fix_suggestions": ["Actionable suggestion 1", "Actionable suggestion 2", ...]
+  "images": [
+    {{"index": 1, "status": "PASS", "issues": [], "suggestions": []}},
+    {{"index": 2, "status": "FAIL", "issues": ["Specific issue 1"], "suggestions": ["Actionable suggestion 1"]}},
+    ...
+  ]
 }}
 
-If all images perfectly follow the instruction, output:
-{{"issues": [], "fix_suggestions": []}}
+Rules:
+- index starts from 1 for the first generated image (not the source photo)
+- status must be "PASS" or "FAIL"
+- An image is PASS only if it follows the instruction AND has acceptable perceptual quality
+- If an image has quality issues (blur, bad lighting, artifacts, distortion), set status to "FAIL" with specific issues and regeneration suggestions
+- If all images pass on both instruction compliance and quality, all entries should have status "PASS"
 
 Output ONLY the JSON object, nothing else."""

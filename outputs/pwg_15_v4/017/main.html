@@ -55,17 +55,24 @@
     padding: 60px 40px;
     max-width: 1200px;
     margin: 0 auto;
-    align-items: flex-start;
+    align-items: center;
   }
   .product-image {
     flex: 1;
   }
-  .product-image img {
-    width: 100%;
-    max-width: 600px;
-    height: auto;
+  .product-image-wrapper {
+    overflow: hidden;
     border-radius: 8px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    max-width: 600px;
+    aspect-ratio: 4/3;
+  }
+  .product-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
   }
   .product-info {
     flex: 1;
@@ -81,7 +88,7 @@
     margin-bottom: 18px;
   }
   .description {
-    margin-bottom: 20px;
+    margin-bottom: 14px;
     color: #444;
   }
   .features-list {
@@ -123,20 +130,55 @@
     font-size: 14px;
     background: #fff;
   }
+  .cta-group {
+    display: flex;
+    gap: 14px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
   .buy-button {
     background: #d62828;
     color: #fff;
     border: none;
-    padding: 14px 36px;
-    font-size: 16px;
-    font-weight: 600;
-    border-radius: 6px;
+    padding: 18px 48px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 8px;
     cursor: pointer;
-    margin-top: 16px;
-    transition: background 0.2s;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
     font-family: sans, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    box-shadow: 0 4px 16px rgba(214, 40, 40, 0.35);
+    flex: 1;
+    min-width: 200px;
   }
-  .buy-button:hover { background: #b21f1f; }
+  .buy-button:hover {
+    background: #b21f1f;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(214, 40, 40, 0.45);
+  }
+  .add-cart-button {
+    background: #fff;
+    color: #d62828;
+    border: 2px solid #d62828;
+    padding: 16px 36px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+    font-family: sans, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    flex: 1;
+    min-width: 200px;
+  }
+  .add-cart-button:hover {
+    background: #d62828;
+    color: #fff;
+    transform: translateY(-2px);
+  }
 
   /* Gallery */
   .gallery {
@@ -146,8 +188,14 @@
   }
   .gallery h2 {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 10px;
     font-size: 28px;
+  }
+  .gallery-subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 30px;
   }
   .gallery-grid {
     display: grid;
@@ -235,18 +283,48 @@
     background: #fafafa;
     padding: 60px 40px;
   }
+  .review-section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+  }
+  .review-summary {
+    max-width: 800px;
+    margin: 0 auto 30px;
+    text-align: center;
+    padding: 24px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  }
+  .aggregate-rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .rating-number {
+    font-size: 42px;
+    font-weight: 800;
+    color: #d62828;
+  }
+  .rating-stars {
+    color: #d62828;
+    font-size: 22px;
+  }
+  .rating-count {
+    font-size: 15px;
+    color: #666;
+  }
   .review-card {
     max-width: 800px;
-    margin: 0 auto;
+    margin: 0 auto 20px;
     background: #fff;
     padding: 40px;
     border-radius: 10px;
     border-left: 5px solid #d62828;
     box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-  }
-  .review-card h2 {
-    margin-bottom: 20px;
-    font-size: 24px;
   }
   .stars { color: #d62828; font-size: 22px; margin-bottom: 14px; }
   .review-text {
@@ -280,6 +358,7 @@
     .gallery-grid { grid-template-columns: 1fr; }
     nav ul { gap: 14px; }
     header { padding: 14px 20px; flex-wrap: wrap; gap: 10px; }
+    .cta-group { flex-direction: column; }
   }
 </style>
 </head>
@@ -299,13 +378,21 @@
 
 <section class="product">
   <div class="product-image">
-    <img src="source_images/17.jpg" alt="Audio Ascent premium braided audio cable resting on a dark gray brushed metal desktop surface with a black wireless charging pad positioned to the left of the cable. The cable features a tightly woven black and red braided nylon sleeve with a gold-plated 3.5mm audio connector on one end and a USB-C connector on the other, shown at a slight diagonal angle under soft studio lighting that highlights the metallic sheen of the connectors and the textured weave of the braid.">
+    <div class="product-image-wrapper">
+      <img src="source_images/17.jpg" alt="Audio Ascent premium braided audio cable resting on a dark gray brushed metal desktop surface with a black wireless charging pad positioned to the left of the cable. The cable features a tightly woven black and red braided nylon sleeve with a gold-plated 3.5mm audio connector on one end and a USB-C connector on the other, shown at a slight diagonal angle under soft studio lighting that highlights the metallic sheen of the connectors and the textured weave of the braid.">
+    </div>
   </div>
   <div class="product-info">
     <h1>Audio Ascent Premium Braided Audio Cable</h1>
     <div class="price">$49.99</div>
     <p class="description">
-      Experience studio-grade audio transmission with the Audio Ascent Premium Braided Audio Cable. Engineered with high-purity oxygen-free copper conductors and shielded by a durable, tangle-resistant nylon braid, this cable delivers crystal-clear sound with zero interference. Whether you're connecting headphones, speakers, or professional audio equipment, the gold-plated connectors ensure a reliable, corrosion-resistant link that preserves every nuance of your music.
+      Experience studio-grade audio transmission with the Audio Ascent Premium Braided Audio Cable.
+    </p>
+    <p class="description">
+      Engineered with high-purity oxygen-free copper conductors and shielded by a durable, tangle-resistant nylon braid, this cable delivers crystal-clear sound with zero interference.
+    </p>
+    <p class="description">
+      Whether you're connecting headphones, speakers, or professional audio equipment, the gold-plated connectors ensure a reliable, corrosion-resistant link that preserves every nuance of your music.
     </p>
     <ul class="features-list">
       <li>Universal Compatibility: Seamlessly connects with a wide range of devices</li>
@@ -332,12 +419,16 @@
       </select>
     </div>
 
-    <button class="buy-button">Buy Now</button>
+    <div class="cta-group">
+      <button class="buy-button">Buy Now</button>
+      <button class="add-cart-button">Add to Cart</button>
+    </div>
   </div>
 </section>
 
 <section class="gallery">
-  <h2>Product Gallery</h2>
+  <h2>Official Product Showcase</h2>
+  <p class="gallery-subtitle">Authentic Audio Ascent product photography — every detail crafted for audiophiles.</p>
   <div class="gallery-grid">
     <img src="assets/cable_connector_closeup.png" alt="Extreme close-up of the gold-plated 3.5mm audio connector of the Audio Ascent braided cable, showing the polished gold tip, the black insulating ring, and the transition into the red-and-black braided nylon sleeve. The cable lies on a dark gray brushed metal desktop with visible fine linear grain, and a black wireless charging pad is visible blurred in the background to the left, under warm directional lighting emphasizing the metallic reflections on the connector.">
     <img src="assets/cable_topdown.png" alt="Top-down overhead view of the Audio Ascent premium braided audio cable coiled in a neat circular loop on a dark gray brushed metal desktop. The tightly woven black and red braided texture is clearly visible along the entire length, with the gold-plated 3.5mm connector and USB-C connector meeting near the center of the coil. A black wireless charging pad sits to the left of the coil, its matte surface contrasting with the brushed metal grain of the desktop.">
@@ -368,18 +459,35 @@
 </section>
 
 <section class="chart-section">
-  <h2>Device Compatibility Scores</h2>
+  <h2>Audio Performance by Device</h2>
   <div class="chart-container">
-    <iframe src="assets/chart_compatibility.html" title="Device Compatibility Scores horizontal bar chart"></iframe>
+    <iframe src="assets/chart_compatibility.html" title="Horizontal bar chart displaying audio signal quality ratings across six device categories including Smartphones, Tablets, Laptops, Smart TVs, Gaming Consoles, and Speakers"></iframe>
   </div>
 </section>
 
 <section class="review-section">
+  <h2>Customer Reviews</h2>
+  <div class="review-summary">
+    <div class="aggregate-rating">
+      <span class="rating-number">4.8</span>
+      <div class="rating-stars">★ ★ ★ ★ ★</div>
+      <span class="rating-count">Based on 2,847 verified reviews</span>
+    </div>
+  </div>
   <div class="review-card">
-    <h2>Customer Review</h2>
     <div class="stars">★ ★ ★ ★ ★</div>
     <p class="review-text">"This is truly an exceptional product that perfectly complements any setup."</p>
     <p class="reviewer">— Marcus T., Verified Buyer</p>
+  </div>
+  <div class="review-card">
+    <div class="stars">★ ★ ★ ★ ★</div>
+    <p class="review-text">"The build quality is outstanding and the audio clarity is remarkable. Best cable I've ever used in my home studio."</p>
+    <p class="reviewer">— Sarah L., Verified Buyer</p>
+  </div>
+  <div class="review-card">
+    <div class="stars">★ ★ ★ ★ ☆</div>
+    <p class="review-text">"Great cable for the price. The braided design feels premium and it hasn't tangled once in months of daily use."</p>
+    <p class="reviewer">— James R., Verified Buyer</p>
   </div>
 </section>
 

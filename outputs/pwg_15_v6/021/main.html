@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GuardianGrip Elite Tablet Case | MIL-STD-810G Certified Protection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --navy:#1a2744;
+    --navy-2:#24345a;
+    --gold:#c9a84c;
+    --gold-2:#e0c068;
+    --bg:#f5f6f8;
+    --ink:#1b1f2a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lato','Helvetica Neue',sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    background-image:
+      repeating-linear-gradient(45deg, rgba(26,39,68,.035) 0 2px, transparent 2px 6px),
+      repeating-linear-gradient(-45deg, rgba(26,39,68,.035) 0 2px, transparent 2px 6px);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.futura{
+    font-family:'Futura','Trebuchet MS',sans-serif;
+    letter-spacing:.02em;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* ===== HEADER ===== */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(201,168,76,.08), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(201,168,76,.06), transparent 45%),
+      var(--navy);
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(201,168,76,.08), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(201,168,76,.06), transparent 45%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='46' viewBox='0 0 40 46'><path d='M20 0 L40 11.5 L40 34.5 L20 46 L0 34.5 L0 11.5 Z' fill='none' stroke='%23c9a84c' stroke-opacity='0.08' stroke-width='1'/></svg>"),
+      linear-gradient(180deg,#1a2744,#16203a);
+    color:#fff;
+    border-bottom:1px solid rgba(201,168,76,.25);
+  }
+  .top-row{
+    max-width:1280px;margin:0 auto;
+    display:flex;align-items:center;gap:24px;
+    padding:18px 28px;
+  }
+  .logo{
+    font-family:'Futura','Trebuchet MS',sans-serif;
+    font-weight:900;font-size:22px;letter-spacing:.18em;
+    color:var(--gold);
+    text-shadow:
+      0 0 1px rgba(255,230,160,.6),
+      0 1px 0 #8a6f25,
+      0 2px 6px rgba(0,0,0,.45);
+    text-transform:uppercase;
+    position:relative;
+    padding-left:34px;
+  }
+  .logo::before{
+    content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+    width:26px;height:28px;
+    background:linear-gradient(180deg,var(--gold),#8a6f25);
+    clip-path:polygon(50% 0,100% 18%,100% 70%,50% 100%,0 70%,0 18%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);
+  }
+  .logo small{display:block;font-size:9px;letter-spacing:.45em;color:#d9d9d9;margin-top:2px;text-shadow:none;font-weight:400}
+
+  nav.primary{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+  .model-btn{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(201,168,76,.35);
+    color:#e8e8e8;
+    padding:8px 14px;border-radius:4px;
+    font-family:'Lato',sans-serif;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    cursor:pointer;transition:all .2s;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .model-btn:hover,.model-btn.active{
+    background:var(--gold);color:var(--navy);border-color:var(--gold);
+    box-shadow:0 4px 14px rgba(201,168,76,.35);
+  }
+  .model-btn::after{content:"▾";font-size:10px;opacity:.7}
+  .stock-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 14px;border-radius:999px;
+    background:rgba(201,168,76,.12);
+    border:1px solid rgba(201,168,76,.4);
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:#f1e3b8;
+  }
+  .stock-badge .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .cart{
+    position:relative;padding:8px 12px;border-radius:4px;
+    border:1px solid rgba(255,255,255,.15);
+    color:#fff;font-size:14px;cursor:pointer;transition:all .2s;
+  }
+  .cart:hover{border-color:var(--gold);color:var(--gold)}
+  .cart .count{
+    position:absolute;top:-6px;right:-6px;
+    background:var(--gold);color:var(--navy);
+    font-size:10px;font-weight:900;
+    min-width:18px;height:18px;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;padding:0 5px;
+  }
+
+  .breadcrumb{
+    max-width:1280px;margin:0 auto;
+    padding:8px 28px 14px;
+    font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:#b8b8b8;
+  }
+  .breadcrumb span{color:#b8b8b8}
+  .breadcrumb .sep{color:var(--gold);margin:0 8px}
+  .breadcrumb .current{color:var(--gold)}
+
+  /* ===== HERO ===== */
+  .hero{
+    max-width:1280px;margin:0 auto;
+    padding:56px 28px 40px;
+    display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;
+  }
+  .hero-text .tag{
+    display:inline-block;padding:6px 12px;border-radius:3px;
+    background:var(--navy);color:var(--gold);
+    font-size:11px;letter-spacing:.25em;text-transform:uppercase;font-weight:700;
+    border:1px solid rgba(201,168,76,.4);
+  }
+  .hero h1{
+    font-size:54px;line-height:1.05;color:var(--navy);
+    margin:18px 0 14px;font-weight:900;
+    text-transform:uppercase;
+  }
+  .hero h1 span{color:var(--gold)}
+  .hero .tagline{
+    font-family:'Lato',sans-serif;
+    font-style:italic;font-size:20px;color:var(--gold);
+    margin-bottom:22px;
+  }
+  .price-row{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+  .price{font-family:'Futura',sans-serif;font-size:44px;font-weight:900;color:var(--navy)}
+  .price-old{font-size:18px;color:#888;text-decoration:line-through}
+  .stock-line{display:flex;align-items:center;gap:8px;font-size:13px;color:#2d7a4f;margin-bottom:22px;font-weight:700}
+  .stock-line .dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.6)}
+
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+  .btn{
+    padding:14px 22px;border-radius:4px;
+    font-family:'Lato',sans-serif;font-weight:900;font-size:13px;
+    letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
+    border:2px solid transparent;transition:all .25s;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .btn-outline{background:transparent;color:var(--navy);border-color:var(--navy)}
+  .btn-outline:hover{background:var(--navy);color:#fff;box-shadow:0 8px 20px rgba(26,39,68,.25)}
+  .btn-gold{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+  .btn-gold:hover{background:var(--gold-2);box-shadow:0 8px 22px rgba(201,168,76,.45);transform:translateY(-2px)}
+
+  .bundle-banner{
+    border:2px solid var(--gold);
+    background:
+      linear-gradient(90deg,rgba(201,168,76,.08),rgba(201,168,76,.02));
+    padding:14px 18px;border-radius:6px;
+    display:flex;align-items:center;gap:14px;
+    position:relative;overflow:hidden;
+  }
+  .bundle-banner::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold);
+  }
+  .bundle-banner .label{
+    background:var(--gold);color:var(--navy);
+    font-size:10px;font-weight:900;letter-spacing:.2em;
+    padding:4px 8px;border-radius:3px;text-transform:uppercase;
+  }
+  .bundle-banner p{font-size:14px;color:var(--navy);font-weight:700}
+
+  /* Hero image container */
+  .hero-img-wrap{
+    position:relative;
+    border-radius:10px;overflow:hidden;
+    background:linear-gradient(135deg,#eef0f5,#dfe3ec);
+    box-shadow:0 30px 60px -20px rgba(26,39,68,.35), 0 0 0 1px rgba(26,39,68,.08);
+    aspect-ratio:1/1;
+  }
+  .hero-img-wrap img{width:100%;height:100%;object-fit:cover}
+  .hero-img-wrap::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,.4), transparent 50%),
+      linear-gradient(180deg,transparent 60%,rgba(26,39,68,.25));
+    pointer-events:none;
+  }
+  .hero-img-wrap .molded-brand{
+    position:absolute;left:24px;bottom:24px;
+    font-family:'Futura',sans-serif;font-weight:900;
+    color:rgba(255,255,255,.85);
+    font-size:14px;letter-spacing:.35em;text-transform:uppercase;
+    text-shadow:
+      0 1px 0 rgba(0,0,0,.35),
+      0 -1px 0 rgba(255,255,255,.15),
+      inset 0 0 0 1px rgba(255,255,255,.1);
+    padding:6px 12px;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:3px;
+    background:rgba(26,39,68,.25);
+    backdrop-filter:blur(4px);
+  }
+  .hero-img-wrap .retail-tag{
+    position:absolute;right:24px;bottom:24px;
+    font-family:'Lato',sans-serif;font-style:italic;
+    color:var(--gold);font-size:12px;letter-spacing:.05em;
+    background:rgba(26,39,68,.7);padding:6px 10px;border-radius:3px;
+    border:1px solid rgba(201,168,76,.5);
+  }
+
+  /* White circular icon on every image container */
+  .circle-icon{
+    position:absolute;top:16px;right:16px;z-index:3;
+    width:34px;height:34px;border-radius:50%;
+    background:#ffffff;
+    box-shadow:0 4px 12px rgba(0,0,0,.18);
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  /* ===== SECTION HEADINGS ===== */
+  section{padding:70px 28px;max-width:1280px;margin:0 auto}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px;gap:20px;flex-wrap:wrap}
+  .section-head h2{font-size:38px;color:var(--navy);text-transform:uppercase;font-weight:900;position:relative;padding-left:22px}
+  .section-head h2::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:6px;background:var(--gold);border-radius:2px}
+  .section-head .sub{color:#666;font-size:14px;letter-spacing:.05em;max-width:420px}
+
+  /* ===== 360 GALLERY ===== */
+  .gallery{
+    display:grid;grid-template-columns:1fr 1fr;gap:22px;
+  }
+  .gallery .tile{
+    position:relative;border-radius:10px;overflow:hidden;
+    aspect-ratio:4/3;
+    background:linear-gradient(135deg,#eef0f5,#dfe3ec);
+    box-shadow:0 18px 40px -18px rgba(26,39,68,.3);
+    transition:transform .35s, box-shadow .35s;
+  }
+  .gallery .tile:hover{transform:translateY(-4px);box-shadow:0 28px 50px -20px rgba(26,39,68,.45)}
+  .gallery .tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .gallery .tile:hover img{transform:scale(1.04)}
+  .gallery .tile .label{
+    position:absolute;left:16px;bottom:16px;z-index:3;
+    background:rgba(26,39,68,.85);color:#fff;
+    padding:6px 12px;border-radius:3px;font-size:11px;
+    letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+    border-left:3px solid var(--gold);
+  }
+
+  /* ===== EXPLODED VIEW ===== */
+  .exploded{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;
+    background:linear-gradient(135deg,#fff,#eef1f7);
+    border-radius:14px;padding:44px;
+    border:1px solid rgba(26,39,68,.08);
+    box-shadow:0 20px 50px -25px rgba(26,39,68,.25);
+  }
+  .exploded-visual{
+    position:relative;height:420px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .layer{
+    position:absolute;
+    width:260px;height:180px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Futura',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+    color:#fff;font-weight:700;
+    box-shadow:0 10px 30px -10px rgba(26,39,68,.4);
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+    cursor:pointer;
+    border:1px solid rgba(255,255,255,.2);
+  }
+  .layer:nth-child(1){background:linear-gradient(135deg,#0f1a30,#1a2744);transform:translate(-140px,-120px) rotate(-8deg);z-index:1}
+  .layer:nth-child(2){background:linear-gradient(135deg,#2a3a5c,#3a4d78);transform:translate(-70px,-60px) rotate(-4deg);z-index:2}
+  .layer:nth-child(3){background:linear-gradient(135deg,#8a6f25,#c9a84c);color:var(--navy);transform:translate(0,0) rotate(0deg);z-index:3}
+  .layer:nth-child(4){background:linear-gradient(135deg,#475569,#64748b);transform:translate(70px,60px) rotate(4deg);z-index:4}
+  .layer:nth-child(5){background:linear-gradient(135deg,#1a2744,#24345a);transform:translate(140px,120px) rotate(8deg);z-index:5}
+  .exploded-visual:hover .layer:nth-child(1){transform:translate(-180px,-160px) rotate(-15deg)}
+  .exploded-visual:hover .layer:nth-child(2){transform:translate(-90px,-80px) rotate(-8deg)}
+  .exploded-visual:hover .layer:nth-child(3){transform:translate(0,0) rotate(0deg)}
+  .exploded-visual:hover .layer:nth-child(4){transform:translate(90px,80px) rotate(8deg)}
+  .exploded-visual:hover .layer:nth-child(5){transform:translate(180px,160px) rotate(15deg)}
+
+  .exploded-info h3{font-size:28px;color:var(--navy);margin-bottom:14px;text-transform:uppercase}
+  .exploded-info p{color:#444;margin-bottom:18px}
+  .layer-list{list-style:none;margin-bottom:22px}
+  .layer-list li{
+    padding:10px 0;border-bottom:1px dashed rgba(26,39,68,.15);
+    display:flex;align-items:center;gap:12px;font-size:14px;
+  }
+  .layer-list li::before{
+    content:"";width:10px;height:10px;border-radius:2px;background:var(--gold);
+    box-shadow:0 0 0 3px rgba(201,168,76,.2);
+  }
+  .exploded-price{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 20px;background:var(--navy);color:#fff;border-radius:8px;
+  }
+  .exploded-price .p{font-family:'Futura',sans-serif;font-size:28px;font-weight:900;color:var(--gold)}
+  .exploded-price .s{font-size:12px;color:#cfd6e4;letter-spacing:.1em;text-transform:uppercase}
+  .exploded-price .s b{color:#4ade80}
+
+  /* ===== DROP TEST VIDEO ===== */
+  .drop-test{
+    background:linear-gradient(135deg,#0f1a30,#1a2744);
+    color:#fff;border-radius:14px;padding:44px;
+    display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .drop-test::before{
+    content:"";position:absolute;inset:0;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><path d='M30 0 L60 15 L60 45 L30 60 L0 45 L0 15 Z' fill='none' stroke='%23c9a84c' stroke-opacity='0.05'/></svg>");
+    pointer-events:none;
+  }
+  .video-box{
+    position:relative;border-radius:10px;overflow:hidden;
+    aspect-ratio:16/10;
+    background:#000;
+    box-shadow:0 20px 50px -20px rgba(0,0,0,.6);
+  }
+  .video-box .play{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:72px;height:72px;border-radius:50%;
+    background:var(--gold);display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:transform .25s;
+    box-shadow:0 10px 30px rgba(201,168,76,.5);
+  }
+  .video-box .play:hover{transform:translate(-50%,-50%) scale(1.1)}
+  .video-box .play::after{
+    content:"";width:0;height:0;
+    border-left:20px solid var(--navy);
+    border-top:12px solid transparent;
+    border-bottom:12px solid transparent;
+    margin-left:5px;
+  }
+  .timestamp-markers{
+    position:absolute;bottom:14px;left:14px;right:14px;
+    display:flex;gap:8px;z-index:3;
+  }
+  .ts{
+    background:rgba(0,0,0,.6);backdrop-filter:blur(6px);
+    padding:6px 10px;border-radius:4px;font-size:11px;
+    color:#fff;letter-spacing:.05em;
+    border:1px solid rgba(201,168,76,.4);
+    cursor:pointer;transition:all .2s;
+  }
+  .ts:hover{background:var(--gold);color:var(--navy)}
+  .ts b{color:var(--gold);margin-right:6px}
+  .ts:hover b{color:var(--navy)}
+
+  .drop-info h3{font-size:28px;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+  .stars{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .stars .star-row{display:flex;gap:2px}
+  .star{color:var(--gold);font-size:20px}
+  .stars .count{font-size:13px;color:#cfd6e4}
+  .testimonial{
+    background:rgba(255,255,255,.04);border-left:3px solid var(--gold);
+    padding:18px 20px;border-radius:6px;margin-top:14px;
+  }
+  .testimonial p{font-style:italic;font-size:15px;color:#e8e8e8;margin-bottom:10px}
+  .testimonial .who{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:700}
+
+  /* ===== DROP LEVEL DIAGRAM ===== */
+  .drop-levels{
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  }
+  .bars{display:flex;flex-direction:column;gap:22px}
+  .bar-item .bar-label{
+    display:flex;justify-content:space-between;margin-bottom:8px;
+    font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--navy);
+  }
+  .bar-item .bar-label span:last-child{color:var(--gold)}
+  .bar-track{
+    height:14px;background:#e4e8f0;border-radius:7px;overflow:hidden;position:relative;
+  }
+  .bar-fill{
+    height:100%;border-radius:7px;
+    background:linear-gradient(90deg,var(--navy),var(--gold));
+    position:relative;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);
+  }
+  .bar-fill::after{
+    content:"";position:absolute;right:0;top:-4px;bottom:-4px;width:4px;background:var(--gold);border-radius:2px;
+    box-shadow:0 0 10px rgba(201,168,76,.6);
+  }
+  .mil-badge{
+    padding:30px;border-radius:12px;
+    background:linear-gradient(135deg,var(--navy),#0f1a30);
+    color:#fff;text-align:center;
+    border:1px solid rgba(201,168,76,.3);
+  }
+  .mil-badge .mil{
+    font-family:'Futura',sans-serif;font-size:44px;font-weight:900;color:var(--gold);
+    letter-spacing:.05em;
+  }
+  .mil-badge p{margin-top:10px;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:#cfd6e4}
+
+  /* ===== COMPAT TABLE ===== */
+  .compat-table{
+    width:100%;border-collapse:collapse;border-radius:10px;overflow:hidden;
+    box-shadow:0 10px 30px -15px rgba(26,39,68,.25);
+  }
+  .compat-table th{
+    background:var(--navy);color:var(--gold);
+    padding:16px 20px;text-align:left;
+    font-family:'Futura',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+    border-right:1px solid rgba(201,168,76,.2);
+  }
+  .compat-table th:last-child{border-right:none}
+  .compat-table td{
+    padding:16px 20px;background:#fff;
+    border-bottom:1px solid #eef0f5;
+    font-size:14.5px;color:#333;
+  }
+  .compat-table tr:last-child td{border-bottom:none}
+  .compat-table td b{color:var(--navy);font-family:'Futura',sans-serif;letter-spacing:.05em}
+  .compat-table tr:hover td{background:#fbf9f2}
+
+  /* ===== ECHARTS ===== */
+  .chart-wrap{
+    background:#fff;border-radius:12px;padding:24px;
+    box-shadow:0 10px 30px -15px rgba(26,39,68,.2);
+    border:1px solid #eef0f5;
+  }
+  .chart-wrap .chart-head{
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;
+  }
+  .chart-wrap .chart-head h3{font-size:20px;color:var(--navy);text-transform:uppercase}
+  .chart-wrap .ref{font-size:11px;color:#888;letter-spacing:.1em;text-transform:uppercase}
+  #regional-chart{width:100%;height:340px}
+
+  /* ===== REVIEWS ===== */
+  .reviews-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:center}
+  .review-score{
+    text-align:center;padding:40px;border-radius:12px;
+    background:linear-gradient(135deg,var(--navy),#0f1a30);color:#fff;
+  }
+  .review-score .big{font-family:'Futura',sans-serif;font-size:72px;font-weight:900;color:var(--gold);line-height:1}
+  .review-score .of{font-size:18px;color:#cfd6e4;margin-top:4px}
+  .review-score .buyers{margin-top:14px;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:#cfd6e4}
+  .review-card{
+    background:#fff;border-radius:12px;padding:30px;
+    box-shadow:0 10px 30px -15px rgba(26,39,68,.2);
+    border:1px solid #eef0f5;
+    position:relative;
+  }
+  .review-card::before{
+    content:"\201C";position:absolute;top:-10px;left:20px;
+    font-family:Georgia,serif;font-size:100px;color:var(--gold);line-height:1;
+  }
+  .review-card .who{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .avatar{
+    width:48px;height:48px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),#8a6f25);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--navy);font-weight:900;font-family:'Futura',sans-serif;
+  }
+  .review-card .who .name{font-weight:900;color:var(--navy);font-family:'Futura',sans-serif;letter-spacing:.05em}
+  .review-card .who .meta{font-size:12px;color:#888;letter-spacing:.05em}
+  .review-card p{font-size:16px;color:#333;line-height:1.7;margin-bottom:14px}
+  .review-card .verified{
+    display:inline-block;padding:4px 10px;border-radius:3px;
+    background:rgba(34,197,94,.12);color:#16a34a;
+    font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:linear-gradient(180deg,#0f1a30,#0a1224);
+    color:#cfd6e4;padding:60px 28px 30px;margin-top:40px;
+    border-top:3px solid var(--gold);
+  }
+  .foot-grid{
+    max-width:1280px;margin:0 auto;
+    display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:40px;
+  }
+  .foot-col h4{
+    color:var(--gold);font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+    margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid rgba(201,168,76,.2);
+  }
+  .foot-col a, .foot-col p{display:block;font-size:13.5px;color:#b8bfd0;margin-bottom:10px;transition:color .2s}
+  .foot-col a:hover{color:var(--gold)}
+  .compat-select{
+    width:100%;padding:12px 14px;border-radius:4px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.3);
+    color:#fff;font-family:'Lato',sans-serif;font-size:13px;
+    margin-bottom:10px;cursor:pointer;
+  }
+  .compat-select:focus{outline:none;border-color:var(--gold)}
+  .newsletter{display:flex;gap:0;margin-top:10px}
+  .newsletter input{
+    flex:1;padding:12px 14px;border-radius:4px 0 0 4px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.3);
+    color:#fff;font-size:13px;
+  }
+  .newsletter input::placeholder{color:#8890a3}
+  .newsletter input:focus{outline:none;border-color:var(--gold)}
+  .newsletter button{
+    padding:0 18px;border:none;border-radius:0 4px 4px 0;
+    background:var(--gold);color:var(--navy);font-weight:900;font-size:11px;
+    letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:background .2s;
+  }
+  .newsletter button:hover{background:var(--gold-2)}
+  .foot-bottom{
+    max-width:1280px;margin:40px auto 0;padding-top:24px;
+    border-top:1px solid rgba(201,168,76,.15);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    font-size:12px;color:#8890a3;letter-spacing:.05em;
+  }
+  .warranty-card{
+    background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);
+    padding:18px;border-radius:8px;margin-top:14px;
+  }
+  .warranty-card .brand-molded{
+    font-family:'Futura',sans-serif;font-weight:900;
+    color:var(--gold);font-size:18px;letter-spacing:.3em;
+    text-shadow:
+      0 1px 0 rgba(0,0,0,.5),
+      0 -1px 0 rgba(255,255,255,.08);
+    text-transform:uppercase;
+    padding:8px 12px;border:1px dashed rgba(201,168,76,.4);border-radius:4px;
+    display:inline-block;margin-bottom:10px;
+  }
+
+  /* ===== SCROLL TO TOP (SHIELD) ===== */
+  .scroll-top{
+    position:fixed;bottom:28px;right:28px;z-index:100;
+    width:54px;height:62px;cursor:pointer;
+    background:linear-gradient(180deg,var(--gold),#8a6f25);
+    clip-path:polygon(50% 0,100% 18%,100% 70%,50% 100%,0 70%,0 18%);
+    box-shadow:0 10px 30px rgba(201,168,76,.4);
+    opacity:0;transform:translateY(20px);pointer-events:none;
+    transition:all .35s;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .scroll-top.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+  .scroll-top:hover{background:linear-gradient(180deg,var(--gold-2),#a88633);transform:translateY(-4px)}
+  .scroll-top::after{
+    content:"";width:0;height:0;
+    border-left:10px solid transparent;border-right:10px solid transparent;
+    border-bottom:12px solid var(--navy);
+    margin-top:-6px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 960px){
+    .hero{grid-template-columns:1fr;gap:30px;padding:30px 20px}
+    .hero h1{font-size:38px}
+    .gallery{grid-template-columns:1fr}
+    .exploded{grid-template-columns:1fr;padding:28px}
+    .exploded-visual{height:340px}
+    .drop-test{grid-template-columns:1fr;padding:28px}
+    .drop-levels{grid-template-columns:1fr}
+    .reviews-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:28px}
+    section{padding:50px 20px}
+    nav.primary{margin-left:0;width:100%;justify-content:flex-start}
+  }
+  @media (max-width: 560px){
+    .foot-grid{grid-template-columns:1fr}
+    .hero h1{font-size:32px}
+    .section-head h2{font-size:28px}
+    .price{font-size:36px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site">
+  <div class="top-row">
+    <div class="logo">GuardianGrip<small>Elite Series</small></div>
+    <nav class="primary">
+      <button class="model-btn active" data-model="ipad-pro">iPad Pro</button>
+      <button class="model-btn" data-model="ipad-air">iPad Air</button>
+      <button class="model-btn" data-model="galaxy-tab">Galaxy Tab</button>
+      <button class="model-btn" data-model="surface">Surface</button>
+      <span class="stock-badge"><span class="dot"></span>In Stock</span>
+      <div class="cart" title="Cart">🛒<span class="count">2</span></div>
+    </nav>
+  </div>
+  <div class="breadcrumb">
+    <span>Home</span><span class="sep">›</span>
+    <span>Tablet Cases</span><span class="sep">›</span>
+    <span>MIL-STD Certified</span><span class="sep">›</span>
+    <span class="current">GuardianGrip Elite</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="tag">MIL-STD-810G Certified</span>
+    <h1>GuardianGrip <span>Elite</span><br>Tablet Case</h1>
+    <p class="tagline">Military-Grade Protection, Civilian Elegance</p>
+    <div class="price-row">
+      <span class="price">$49.99</span>
+      <span class="price-old">$62.49</span>
+    </div>
+    <div class="stock-line"><span class="dot"></span> In Stock — Ships within 24h</div>
+    <div class="cta-row">
+      <button class="btn btn-outline" id="compatBtn">⚙ Check My Tablet Compatibility</button>
+      <button class="btn btn-gold">Buy Case + Protector Bundle – Save 20%</button>
+    </div>
+    <div class="bundle-banner">
+      <span class="label">Back-to-School Deal</span>
+      <p>- Save 20% When You Bundle Case + Screen Protector</p>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <div class="circle-icon"></div>
+    <img src="source_images/21.jpg" alt="GuardianGrip Elite tablet case shown at a three-quarter front angle on a clean light-grey studio backdrop, featuring a matte navy-blue polycarbonate outer shell with subtle carbon-fiber weave texture, reinforced gold-trimmed corner bumpers, a raised bezel lip around the screen edge, and a partially deployed magnetic kickstand hinge visible on the back, conveying rugged military-grade protection with refined civilian elegance.">
+    <div class="molded-brand">"GuardianGrip"</div>
+    <div class="retail-tag">Military-Grade Protection, Civilian Elegance</div>
+  </div>
+</section>
+
+<!-- 360 GALLERY -->
+<section>
+  <div class="section-head">
+    <h2>360-Degree Showcase</h2>
+    <p class="sub">Inspect every angle of the Elite case — engineered surfaces, precision cutouts, and integrated accessories.</p>
+  </div>
+  <div class="gallery">
+    <div class="tile">
+      <div class="circle-icon"></div>
+      <img src="assets/gallery_angle_view.png" alt="GuardianGrip tablet case with rotating stand shown at 90 degrees on white background with layer callouts">
+      <div class="label">01 · Angle View</div>
+    </div>
+    <div class="tile">
+      <div class="circle-icon"></div>
+      <img src="assets/gallery_back_view.png" alt="Rear view of the GuardianGrip Elite case displaying the full carbon-fiber weave texture in deep navy blue, with embossed GuardianGrip branding at the center, precision-cut camera and sensor openings framed in gold trim, and four reinforced corner shock absorbers visible at each vertex of the rectangular shell.">
+      <div class="label">02 · Back View</div>
+    </div>
+    <div class="tile">
+      <div class="circle-icon"></div>
+      <img src="assets/gallery_pencil_holder.png" alt="Macro close-up of the integrated Apple Pencil holder slot on the side of the GuardianGrip Elite case, showing a matte-matched navy-blue TPU cradle with a gold-ringed magnetic closure securely gripping a white Apple Pencil, with shallow depth-of-field blurring the carbon-fiber textured case surface in the background.">
+      <div class="label">03 · Pencil Holder</div>
+    </div>
+    <div class="tile">
+      <div class="circle-icon"></div>
+      <img src="assets/gallery_flat_view.png" alt="Top-down flat-lay photograph of the GuardianGrip Elite tablet case lying completely closed on a minimalist off-white surface, revealing the full rectangular profile with rounded corners, the smooth navy-blue polycarbonate exterior, subtle gold piping along the perimeter, and the flush-mounted magnetic kickstand panel centered on the back.">
+      <div class="label">04 · Flat Profile</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLODED VIEW -->
+<section>
+  <div class="section-head">
+    <h2>Exploded-View Engineering</h2>
+    <p class="sub">Five protective layers engineered for MIL-STD-810G compliance.</p>
+  </div>
+  <div class="exploded">
+    <div class="exploded-visual" id="explodedVisual">
+      <div class="layer">Outer Shell</div>
+      <div class="layer">Shock Absorber</div>
+      <div class="layer">Stand Hinge</div>
+      <div class="layer">Pencil Holder</div>
+      <div class="layer">Inner Lining</div>
+    </div>
+    <div class="exploded-info">
+      <h3>Five-Layer Defense System</h3>
+      <p>Every GuardianGrip Elite is built from five precision-engineered layers that work in concert to absorb, disperse, and deflect impact energy — exceeding MIL-STD-810G drop specifications from 6 feet onto concrete.</p>
+      <ul class="layer-list">
+        <li>Reinforced polycarbonate outer shell</li>
+        <li>TPU shock-absorbing mid-layer</li>
+        <li>360° magnetic rotating stand hinge</li>
+        <li>Integrated Apple Pencil holder</li>
+        <li>Microfiber inner lining</li>
+      </ul>
+      <div class="exploded-price">
+        <div>
+          <div class="p">$49.99</div>
+          <div class="s">MIL-STD-810G · <b>In Stock</b></div>
+        </div>
+        <button class="btn btn-gold" style="padding:10px 18px;font-size:11px">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DROP TEST VIDEO -->
+<section>
+  <div class="section-head">
+    <h2>Drop-Test Video Review</h2>
+    <p class="sub">Real-world validation from 4ft, 6ft, and staircase drop scenarios.</p>
+  </div>
+  <div class="drop-test" id="dropTestSection">
+    <div class="video-box" id="videoBox">
+      <div class="circle-icon"></div>
+      <div class="play" title="Play drop test"></div>
+      <div class="timestamp-markers">
+        <div class="ts"><b>0:15</b>4ft Drop</div>
+        <div class="ts"><b>0:32</b>6ft Drop</div>
+        <div class="ts"><b>0:48</b>Staircase</div>
+      </div>
+    </div>
+    <div class="drop-info">
+      <h3>Battle-Tested Protection</h3>
+      <div class="stars">
+        <div class="star-row">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <span class="count">4.8 · 521 Verified Buyers</span>
+      </div>
+      <p style="color:#cfd6e4;font-size:14.5px">Every Elite case undergoes rigorous drop testing across multiple heights and surfaces. Watch real customers put the GuardianGrip to the test.</p>
+      <div class="testimonial">
+        <p>"This case is an absolute lifesaver! My iPad tumbled down a full flight of stairs and came out without a single scratch. The MIL-STD certification isn't just marketing — it's real."</p>
+        <div class="who">— Jessica L. · Verified Buyer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DROP LEVEL DIAGRAM -->
+<section>
+  <div class="section-head">
+    <h2>MIL-STD-810G Performance</h2>
+    <p class="sub">Key features rated against military-grade standards.</p>
+  </div>
+  <div class="drop-levels">
+    <div class="bars">
+      <div class="bar-item">
+        <div class="bar-label"><span>Military-Grade Drop Protection</span><span>98/100</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:98%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>360° Rotating Stand</span><span>95/100</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:95%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>Apple Pencil Holder</span><span>92/100</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>Shock Absorption</span><span>97/100</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:97%"></div></div>
+      </div>
+    </div>
+    <div class="mil-badge">
+      <div class="mil">MIL-STD-810G</div>
+      <p>Certified · 6ft Concrete Drop · -20°C to 60°C</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPATIBILITY TABLE -->
+<section>
+  <div class="section-head">
+    <h2>Technical Specifications</h2>
+    <p class="sub">Complete compatibility and material matrix.</p>
+  </div>
+  <table class="compat-table">
+    <thead>
+      <tr>
+        <th>Specification</th>
+        <th>Detail</th>
+        <th>Standard</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Material</b></td><td>TPU + PC</td><td>Industrial Grade</td><td style="color:#16a34a;font-weight:700">✓ Certified</td></tr>
+      <tr><td><b>Fit</b></td><td>iPad Pro 11" (2022 / 2024)</td><td>Precision Mold</td><td style="color:#16a34a;font-weight:700">✓ Exact</td></tr>
+      <tr><td><b>Weight</b></td><td>280g</td><td>Ultra-Light</td><td style="color:#16a34a;font-weight:700">✓ Optimal</td></tr>
+      <tr><td><b>Drop Rating</b></td><td>MIL-STD-810G</td><td>6ft onto concrete</td><td style="color:#16a34a;font-weight:700">✓ Passed</td></tr>
+      <tr><td><b>Stand</b></td><td>360° Magnetic Rotation</td><td>Multi-Angle</td><td style="color:#16a34a;font-weight:700">✓ Integrated</td></tr>
+      <tr><td><b>Pencil Slot</b></td><td>Apple Pencil 1 & 2</td><td>Magnetic Lock</td><td style="color:#16a34a;font-weight:700">✓ Compatible</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ECHARTS -->
+<section>
+  <div class="section-head">
+    <h2>Regional Stock Distribution</h2>
+    <p class="sub">Live availability across all fulfillment regions.</p>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-head">
+      <h3>Stock by Region</h3>
+      <span class="ref">Ref: assets/chart_regional_stock.html</span>
+    </div>
+    <div id="regional-chart"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section>
+  <div class="section-head">
+    <h2>Customer Reviews</h2>
+    <p class="sub">What verified buyers are saying.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-score">
+      <div class="big">4.8</div>
+      <div class="of">out of 5</div>
+      <div class="star-row" style="justify-content:center;margin-top:14px">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div class="buyers">521 Verified Buyers</div>
+    </div>
+    <div class="review-card">
+      <div class="who">
+        <div class="avatar">JL</div>
+        <div>
+          <div class="name">Jessica L.</div>
+          <div class="meta">Verified Buyer · 2 weeks ago</div>
+        </div>
+      </div>
+      <div class="star-row" style="margin-bottom:14px">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p>"This case is an absolute lifesaver! My iPad slipped off the kitchen counter and landed face-down on tile. Not a mark on it. The rotating stand is buttery smooth, and the pencil holder actually holds the Apple Pencil securely without any wobble. Worth every penny."</p>
+      <span class="verified">✓ Verified Purchase · Drop Protection</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>Check Compatibility</h4>
+      <p>Find the perfect fit for your device.</p>
+      <select class="compat-select">
+        <option>Select your tablet model…</option>
+        <option>iPad Pro 11" (2024)</option>
+        <option>iPad Pro 11" (2022)</option>
+        <option>iPad Air 11"</option>
+        <option>Galaxy Tab S9</option>
+        <option>Surface Pro 9</option>
+      </select>
+      <div class="warranty-card">
+        <div class="brand-molded">"GuardianGrip"</div>
+        <p style="font-size:12px;margin:0">© 2023 GuardianGrip. All rights reserved.</p>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Support</h4>
+      <a href="#">Warranty Registration</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Shipping Info</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="foot-col">
+      <h4>Product</h4>
+      <a href="#">Elite Series</a>
+      <a href="#">Screen Protectors</a>
+      <a href="#">Bundles</a>
+      <a href="#">Accessories</a>
+    </div>
+    <div class="foot-col">
+      <h4>Subscribe for Launch Alerts</h4>
+      <p>Get exclusive early access to new case models.</p>
+      <form class="newsletter" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓'">
+        <input type="email" placeholder="your@email.com" required>
+        <button type="submit">Subscribe for Launch Alerts</button>
+      </form>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>GuardianGrip Elite · MIL-STD-810G Certified Protection</span>
+    <span>Privacy · Terms · Accessibility</span>
+  </div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<div class="scroll-top" id="scrollTop" title="Back to top"></div>
+
+<script>
+  // Device model selector
+  document.querySelectorAll('.model-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.model-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Compatibility button scrolls to footer
+  document.getElementById('compatBtn').addEventListener('click',()=>{
+    document.querySelector('.compat-select').scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(()=>document.querySelector('.compat-select').focus(),600);
+  });
+
+  // Scroll to top button
+  const st=document.getElementById('scrollTop');
+  window.addEventListener('scroll',()=>{
+    if(window.scrollY>500) st.classList.add('visible'); else st.classList.remove('visible');
+  });
+  st.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  // Drop simulation replay on scroll past drop-test section
+  const dropSection=document.getElementById('dropTestSection');
+  const videoBox=document.getElementById('videoBox');
+  let replayed=false;
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting && replayed===false && window.scrollY>dropSection.offsetTop){
+        videoBox.style.transition='transform .8s';
+        videoBox.style.transform='translateY(-8px) scale(1.02)';
+        setTimeout(()=>{videoBox.style.transform='translateY(0) scale(1)'},800);
+        replayed=true;
+      }
+      if(e.isIntersecting) replayed=false;
+    });
+  },{threshold:0.3});
+  obs.observe(dropSection);
+
+  // ECharts - Regional Stock
+  const chartDom=document.getElementById('regional-chart');
+  const myChart=echarts.init(chartDom);
+  const option={
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},backgroundColor:'#1a2744',borderColor:'#c9a84c',textStyle:{color:'#fff'}},
+    legend:{data:['In Stock','Pre-Order'],top:0,textStyle:{fontFamily:'Lato',color:'#1a2744',fontSize:12}},
+    grid:{left:'6%',right:'4%',bottom:'8%',top:'18%',containLabel:true},
+    xAxis:{type:'category',data:['North','South','East','West'],axisLine:{lineStyle:{color:'#1a2744'}},axisLabel:{color:'#1a2744',fontFamily:'Futura',fontWeight:700,letterSpacing:1}},
+    yAxis:{type:'value',axisLine:{lineStyle:{color:'#1a2744'}},splitLine:{lineStyle:{color:'#eef0f5'}},axisLabel:{color:'#666'}},
+    series:[
+      {name:'In Stock',type:'bar',stack:'total',data:[45,38,52,41],itemStyle:{color:'#1a2744',borderRadius:[0,0,0,0]},barWidth:'46%'},
+      {name:'Pre-Order',type:'bar',stack:'total',data:[12,8,15,6],itemStyle:{color:'#c9a84c',borderRadius:[4,4,0,0]}}
+    ]
+  };
+  myChart.setOption(option);
+  window.addEventListener('resize',()=>myChart.resize());
+</script>
+
+</body>
+</html>

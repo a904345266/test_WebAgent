@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LHHOMME Classic Comfort Tee | Premium Cotton T-Shirt in 5 Colors</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700;900&family=Noto+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans',sans-serif;background:#F5F5F0;color:#222;line-height:1.6;}
+h1,h2,h3,h4{font-family:'Roboto Slab',serif;}
+a{color:inherit;text-decoration:none;}
+a:hover{color:#C0392B;}
+
+/* HEADER */
+.header{position:sticky;top:0;z-index:1000;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.08);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Roboto Slab',serif;font-weight:900;font-size:26px;letter-spacing:3px;color:#222;}
+.logo span{color:#C0392B;}
+.nav{display:flex;gap:28px;align-items:center;}
+.nav-item{position:relative;font-weight:500;cursor:pointer;padding:8px 4px;transition:color .2s;}
+.nav-item:hover{color:#C0392B;}
+.nav-item::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:#F0C040;transition:width .3s;}
+.nav-item:hover::after{width:100%;}
+.mega-menu{position:absolute;top:100%;left:-20px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,0.15);padding:24px 28px;display:none;min-width:280px;border-top:3px solid #F0C040;}
+.nav-item:hover .mega-menu{display:block;}
+.mega-menu h4{font-size:14px;color:#C0392B;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;}
+.mega-menu ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.mega-menu li{padding:6px 10px;border-radius:4px;cursor:pointer;font-size:14px;transition:all .2s;}
+.mega-menu li:hover{background:#F5F5F0;color:#C0392B;}
+.header-right{display:flex;align-items:center;gap:18px;}
+.search-bar{border:1px solid #ddd;border-radius:20px;padding:8px 16px;width:220px;font-size:14px;outline:none;transition:border-color .2s;}
+.search-bar:focus{border-color:#F0C040;}
+.cart-icon{position:relative;cursor:pointer;font-size:22px;}
+.cart-badge{position:absolute;top:-8px;right:-10px;background:#C0392B;color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;}
+
+/* BREADCRUMB */
+.breadcrumb{padding:14px 40px;font-size:13px;color:#666;background:#fff;border-bottom:1px solid #eee;}
+.breadcrumb a{color:#666;text-decoration:none;transition:color .2s;}
+.breadcrumb a:hover{color:#C0392B;}
+.breadcrumb span{margin:0 8px;color:#bbb;}
+
+/* MARQUEE BANNER */
+.marquee-banner{background:#222;color:#F0C040;padding:12px 0;font-family:'Roboto Slab',serif;font-size:22px;font-weight:700;letter-spacing:2px;border-bottom:3px solid #C0392B;overflow:hidden;white-space:nowrap;}
+
+/* HERO - Color Blocking */
+.hero{display:grid;grid-template-columns:60% 40%;position:relative;min-height:85vh;}
+.hero::after{content:'';position:absolute;top:0;left:60%;width:5px;height:100%;background:#C0392B;z-index:5;}
+.gallery{background:#E8E4DF;padding:30px 36px;position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow-y:auto;display:flex;flex-direction:column;}
+.details{background:#FDEFB3;padding:36px 32px;overflow-y:auto;}
+
+/* 360 VIEWER */
+.main-image-wrap{position:relative;aspect-ratio:4/5;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,0.10);perspective:1200px;flex-shrink:0;}
+.main-image-wrap img{width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;opacity:0;transition:opacity .6s ease;}
+.main-image-wrap img.active{opacity:1;}
+.brand-logo-overlay{position:absolute;top:36%;left:50%;transform:translateX(-50%);font-family:'Roboto Slab',serif;font-size:15px;font-weight:700;color:rgba(255,255,255,0.88);text-shadow:0 1px 5px rgba(0,0,0,0.45);letter-spacing:3px;pointer-events:none;z-index:10;white-space:nowrap;}
+.neck-tag{position:absolute;top:2.5%;left:50%;transform:translateX(-50%);background:rgba(245,245,240,0.92);border:1px dashed #aaa;padding:3px 12px;font-size:9px;font-family:'Noto Sans',sans-serif;color:#555;pointer-events:none;z-index:10;white-space:nowrap;letter-spacing:0.5px;border-radius:2px;}
+
+.viewer-controls{display:flex;justify-content:center;gap:14px;margin:14px 0 10px;}
+.spin-btn{width:42px;height:42px;border-radius:50%;border:none;background:#222;color:#fff;font-size:17px;cursor:pointer;transition:background .2s;}
+.spin-btn:hover{background:#C0392B;}
+
+.spin-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.spin-tab{padding:7px 14px;border:2px solid #ccc;background:#fff;border-radius:30px;cursor:pointer;font-weight:600;font-size:12px;transition:all .25s;}
+.spin-tab:hover{border-color:#F0C040;}
+.spin-tab.active{background:#222;color:#fff;border-color:#222;}
+
+/* THUMBNAILS */
+.thumbnails{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px;}
+.thumb{aspect-ratio:1;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:opacity .6s ease,transform .6s ease,border-color .3s;background-size:cover;background-position:center;opacity:0;transform:translateY(20px);}
+.thumb.fade-in{opacity:1;transform:translateY(0);}
+.thumb.fade-in:hover,.thumb.fade-in.active{border-color:#F0C040;transform:translateY(-3px);}
+
+.desc-panel{background:#fff;padding:16px;border-left:4px solid #F0C040;border-radius:4px;font-size:14px;color:#555;line-height:1.7;margin-top:14px;}
+.price-bottom{font-size:26px;font-weight:700;color:#C0392B;text-align:center;margin-top:14px;padding:12px;background:#fff;border-radius:6px;font-family:'Roboto Slab',serif;}
+
+/* DETAILS */
+.product-title{font-size:34px;font-weight:900;margin-bottom:8px;color:#222;}
+.tagline{font-size:16px;color:#555;margin-bottom:16px;font-style:italic;}
+.rating{display:flex;align-items:center;gap:8px;margin-bottom:20px;font-size:14px;color:#555;}
+.stars{color:#F0C040;font-size:18px;}
+.section-heading{font-size:17px;font-weight:700;margin:20px 0 12px;color:#222;}
+.swatches{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.swatch{width:42px;height:42px;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 2px #ddd;transition:all .25s;}
+.swatch:hover{transform:scale(1.1);}
+.swatch.active{box-shadow:0 0 0 3px #F0C040;}
+.swatch[data-color="white"]{background:#fff;}
+.swatch[data-color="midnight"]{background:#1a1a1a;}
+.swatch[data-color="sky"]{background:#87CEEB;}
+.swatch[data-color="mustard"]{background:#F0C040;}
+.swatch[data-color="gray"]{background:#b0b0b0;}
+.color-label{font-size:14px;color:#555;margin-bottom:16px;font-weight:500;}
+.sizes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+.size-btn{padding:10px 18px;border:2px solid #ccc;background:#fff;border-radius:4px;cursor:pointer;font-weight:600;transition:all .2s;min-width:50px;font-size:14px;}
+.size-btn:hover{border-color:#F0C040;}
+.size-btn.active{background:#222;color:#fff;border-color:#222;}
+.add-row{display:flex;gap:12px;align-items:center;margin-bottom:18px;}
+.add-cart{flex:1;padding:15px;border:none;border-radius:6px;background:#222;color:#fff;font-weight:700;font-size:15px;cursor:pointer;transition:all .3s;letter-spacing:1px;}
+.add-cart:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.2);}
+.wishlist{width:52px;height:52px;border:2px solid #ccc;background:#fff;border-radius:6px;cursor:pointer;font-size:22px;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.wishlist:hover{border-color:#C0392B;color:#C0392B;}
+.countdown{background:#F0C040;padding:13px 16px;border-radius:6px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px;font-size:14px;}
+.countdown .timer{font-family:'Roboto Slab',serif;font-size:17px;color:#C0392B;}
+
+/* CRIMSON ACCENT STRIPS */
+.accent-strip{height:5px;background:#C0392B;}
+
+/* FEATURES */
+.features{padding:56px 40px;background:#F5F5F0;}
+.features h2{text-align:center;font-size:30px;margin-bottom:36px;}
+.features-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;max-width:1300px;margin:0 auto;}
+.feature-tile{background:#fff;padding:28px 16px;border-radius:10px;text-align:center;transition:all .3s;border-top:4px solid transparent;}
+.feature-tile:hover{transform:translateY(-6px);border-top-color:#F0C040;box-shadow:0 10px 24px rgba(0,0,0,0.08);}
+.feature-icon{font-size:36px;margin-bottom:12px;}
+.feature-tile h4{font-size:15px;margin-bottom:8px;color:#222;}
+.feature-tile p{font-size:13px;color:#666;line-height:1.5;}
+
+/* CARE TABLE */
+.care-section{padding:56px 40px;background:#fff;}
+.care-section h2{text-align:center;font-size:30px;margin-bottom:28px;}
+.care-table{max-width:800px;margin:0 auto;width:100%;border-collapse:collapse;font-size:15px;}
+.care-table th,.care-table td{padding:16px;text-align:left;border-bottom:1px solid #eee;text-decoration:none;color:#222;}
+.care-table th{background:#F5F5F0;font-family:'Roboto Slab',serif;color:#222;font-weight:600;}
+.care-table tr:hover td{background:#FFFBEB;}
+
+/* CHART SECTION */
+.chart-section{padding:56px 40px;background:#F5F5F0;}
+.chart-section h2{text-align:center;font-size:30px;margin-bottom:28px;}
+
+/* REVIEWS */
+.reviews{padding:56px 40px;background:#F5F5F0;}
+.reviews h2{text-align:center;font-size:30px;margin-bottom:10px;}
+.rating-badge{text-align:center;margin-bottom:28px;}
+.rating-badge .big{font-size:52px;font-family:'Roboto Slab',serif;font-weight:900;color:#C0392B;}
+.rating-badge .stars{font-size:22px;}
+.carousel{max-width:860px;margin:0 auto;position:relative;overflow:hidden;min-height:220px;}
+.slides{display:flex;transition:transform .6s ease;}
+.slide{min-width:100%;padding:30px 40px;text-align:center;box-sizing:border-box;}
+.slide .quote{font-size:19px;font-style:italic;color:#333;margin-bottom:14px;font-family:'Roboto Slab',serif;line-height:1.6;}
+.slide .author{font-weight:700;color:#C0392B;font-size:15px;}
+.slide .stars{color:#F0C040;font-size:20px;margin-bottom:10px;}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:18px;}
+.dot{width:10px;height:10px;border-radius:50%;background:#ddd;cursor:pointer;transition:background .2s;}
+.dot.active{background:#C0392B;}
+
+/* FOOTER */
+.footer{background:#1a1a1a;color:#ccc;padding:40px 40px 20px;}
+.newsletter{background:#C0392B;padding:28px;border-radius:10px;text-align:center;max-width:700px;margin:0 auto 28px;}
+.newsletter h3{color:#fff;margin-bottom:10px;font-size:20px;}
+.newsletter-form{display:flex;gap:10px;max-width:560px;margin:0 auto;}
+.newsletter-form input{flex:1;padding:12px 16px;border:none;border-radius:4px;font-size:14px;outline:none;}
+.newsletter-form button{padding:12px 20px;border:none;background:#F0C040;color:#222;font-weight:700;border-radius:4px;cursor:pointer;transition:background .2s;font-size:13px;white-space:nowrap;}
+.newsletter-form button:hover{background:#fff;}
+
+/* UGC in footer */
+.ugc-footer{margin-bottom:28px;}
+.ugc-footer h3{color:#F0C040;text-align:center;font-size:20px;margin-bottom:6px;}
+.ugc-footer p{text-align:center;color:#888;font-size:13px;margin-bottom:16px;}
+.ugc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:600px;margin:0 auto;}
+.ugc-tile{aspect-ratio:1;border-radius:8px;background-size:cover;background-position:center;cursor:pointer;transition:transform .3s;position:relative;overflow:hidden;}
+.ugc-tile:hover{transform:scale(1.04);}
+.ugc-tile::after{content:'#LHHOMME';position:absolute;bottom:8px;right:8px;font-size:11px;color:#fff;font-weight:700;font-family:'Roboto Slab',serif;text-shadow:0 1px 6px rgba(0,0,0,0.6);letter-spacing:1px;opacity:0;transition:opacity .3s;}
+.ugc-tile:hover::after{opacity:1;}
+
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;max-width:1300px;margin:0 auto 24px;}
+.footer h4{color:#F0C040;margin-bottom:14px;font-size:15px;}
+.footer ul{list-style:none;}
+.footer li{padding:4px 0;font-size:14px;cursor:pointer;transition:color .2s;}
+.footer li:hover{color:#F0C040;}
+
+/* CARE LABEL COPYRIGHT */
+.copyright-label{text-align:center;padding-top:18px;border-top:1px solid #333;}
+.care-label-inner{display:inline-block;background:#2a2a2a;border:1px dashed #555;padding:10px 22px;font-size:11px;color:#888;font-family:'Noto Sans',sans-serif;border-radius:3px;position:relative;}
+.care-label-inner::before{content:'CARE LABEL';display:block;font-size:8px;text-transform:uppercase;letter-spacing:2px;color:#666;margin-bottom:4px;text-align:center;}
+
+/* SCROLL TOP */
+.scroll-top{position:fixed;bottom:30px;right:30px;width:50px;height:50px;border-radius:50%;background:#C0392B;color:#fff;border:none;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:all .3s;box-shadow:0 4px 14px rgba(0,0,0,0.2);z-index:999;}
+.scroll-top.visible{opacity:1;pointer-events:auto;}
+.scroll-top:hover{background:#222;transform:translateY(-4px);}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.header{padding:12px 16px;flex-wrap:wrap;gap:10px;}
+.nav{order:3;width:100%;justify-content:center;gap:14px;font-size:14px;}
+.search-bar{width:140px;}
+.hero{grid-template-columns:1fr;min-height:auto;}
+.hero::after{display:none;}
+.gallery{position:static;height:auto;padding:20px;}
+.details{padding:20px;}
+.product-title{font-size:26px;}
+.features-grid{grid-template-columns:repeat(2,1fr);}
+.footer-grid{grid-template-columns:repeat(2,1fr);}
+.ugc-grid{grid-template-columns:repeat(3,1fr);}
+.newsletter-form{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="logo">LH<span>HOMME</span></div>
+<nav class="nav">
+<div class="nav-item">Men
+<div class="mega-menu">
+<h4>T-Shirts by Color</h4>
+<ul>
+<li>All Tees</li><li>Black Tees</li><li>Blue Tees</li>
+<li>Yellow Tees</li><li>Gray Tees</li><li>Red Tees</li>
+</ul>
+</div>
+</div>
+<div class="nav-item">Women</div>
+<div class="nav-item">Collections</div>
+<div class="nav-item">Sale</div>
+</nav>
+<div class="header-right">
+<input type="text" class="search-bar" placeholder="Search products...">
+<div class="cart-icon">🛒<span class="cart-badge">2</span></div>
+</div>
+</header>
+
+<nav class="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
+<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="#"><span itemprop="name">Home</span></a></span><span>›</span>
+<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="#"><span itemprop="name">Men</span></a></span><span>›</span>
+<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="#"><span itemprop="name">T-Shirts</span></a></span><span>›</span>
+<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">LHHOMME Classic Comfort Tee</span></span>
+</nav>
+
+<div class="marquee-banner">
+  <marquee behavior="scroll" direction="left" scrollamount="6">LHHOMME Classic Comfort Tee &nbsp;&bull;&nbsp; LHHOMME Classic Comfort Tee &nbsp;&bull;&nbsp; LHHOMME Classic Comfort Tee</marquee>
+</div>
+
+<section class="hero">
+<div class="gallery">
+<div class="main-image-wrap" id="mainImageWrap">
+<img src="source_images/10.jpg" alt="Front view of LHHOMME Classic Comfort Tee in white on model standing pose, wearing relaxed-fit short-sleeve crew neck t-shirt with subtle LHHOMME embroidered logo on chest, paired with light-wash denim jeans and silver chain necklace with black pendant, photographed against dark wooden room divider background with antique-style wooden table holding a brass-base lamp with pleated shade and a brown upholstered tufted chair visible on left side" class="active" data-color="white">
+<img src="assets/tee_midnight_black.png" alt="Front view of LHHOMME Classic Comfort Tee in Midnight Black on model standing pose, wearing relaxed-fit short-sleeve crew neck t-shirt in deep black cotton with subtle tonal LHHOMME embroidered logo on chest, paired with dark denim jeans, photographed against dark wooden room divider background with antique-style wooden table holding a brass-base lamp with pleated shade and a brown upholstered tufted chair visible on left side" data-color="midnight">
+<img src="assets/tee_sky_blue.png" alt="Front view of LHHOMME Classic Comfort Tee in Sky Blue on model standing pose, wearing relaxed-fit short-sleeve crew neck t-shirt in soft sky blue cotton with subtle white LHHOMME embroidered logo on chest, paired with light-wash denim jeans, photographed against dark wooden room divider background with antique-style wooden table holding a brass-base lamp with pleated shade and a brown upholstered tufted chair visible on left side" data-color="sky">
+<img src="assets/tee_golden_mustard.png" alt="Front view of LHHOMME Classic Comfort Tee in Golden Mustard on model standing pose, wearing relaxed-fit short-sleeve crew neck t-shirt in rich golden mustard yellow cotton with subtle dark LHHOMME embroidered logo on chest, paired with dark denim jeans, photographed against dark wooden room divider background with antique-style wooden table holding a brass-base lamp with pleated shade and a brown upholstered tufted chair visible on left side" data-color="mustard">
+<img src="assets/tee_heather_gray.png" alt="Front view of LHHOMME Classic Comfort Tee in Heather Gray on model standing pose, wearing relaxed-fit short-sleeve crew neck t-shirt in soft heather gray cotton blend with subtle dark LHHOMME embroidered logo on chest, paired with medium-wash denim jeans, photographed against dark wooden room divider background with antique-style wooden table holding a brass-base lamp with pleated shade and a brown upholstered tufted chair visible on left side" data-color="gray">
+<div class="brand-logo-overlay">"LHHOMME"</div>
+<div class="neck-tag">Classic Comfort, Modern Style</div>
+</div>
+
+<div class="viewer-controls">
+<button class="spin-btn" id="spinLeft">◀</button>
+<button class="spin-btn" id="spinRight">▶</button>
+</div>
+
+<div class="spin-tabs" id="spinTabs">
+<div class="spin-tab active" data-color="midnight">Midnight Black</div>
+<div class="spin-tab" data-color="sky">Sky Blue</div>
+<div class="spin-tab" data-color="mustard">Golden Mustard</div>
+<div class="spin-tab" data-color="gray">Heather Gray</div>
+<div class="spin-tab" data-color="crimson">Crimson Red</div>
+</div>
+
+<div class="thumbnails">
+<div class="thumb active fade-in" data-color="white" style="background-image:url('source_images/10.jpg');"></div>
+<div class="thumb fade-in" data-color="midnight" style="background-image:url('assets/tee_midnight_black.png');"></div>
+<div class="thumb fade-in" data-color="sky" style="background-image:url('assets/tee_sky_blue.png');"></div>
+<div class="thumb fade-in" data-color="mustard" style="background-image:url('assets/tee_golden_mustard.png');"></div>
+<div class="thumb fade-in" data-color="gray" style="background-image:url('assets/tee_heather_gray.png');"></div>
+</div>
+
+<div class="desc-panel">
+<strong>Premium Breathable Cotton</strong><br>
+Crafted from 100% premium combed cotton, our Classic Comfort Tee delivers all-day breathability with a relaxed fit that moves with you. Pre-shrunk, tagless, and built to last — the perfect everyday essential for the modern man.
+</div>
+
+<div class="price-bottom">$29.99</div>
+</div>
+
+<div class="details">
+<h1 class="product-title">LHHOMME Classic Comfort Tee</h1>
+<p class="tagline">Classic Comfort, Modern Style</p>
+<div class="rating"><span class="stars">★★★★★</span><span>4.8 · 1,247 reviews</span></div>
+
+<h3 class="section-heading">Which Color Matches Your Vibe?</h3>
+<div class="swatches" id="swatches">
+<div class="swatch active" data-color="white" title="White"></div>
+<div class="swatch" data-color="midnight" title="Midnight Black"></div>
+<div class="swatch" data-color="sky" title="Sky Blue"></div>
+<div class="swatch" data-color="mustard" title="Golden Mustard"></div>
+<div class="swatch" data-color="gray" title="Heather Gray"></div>
+</div>
+<div class="color-label" id="colorLabel">Selected: White</div>
+
+<h3 class="section-heading">Choose Your Size</h3>
+<div class="sizes" id="sizes">
+<button class="size-btn">S</button>
+<button class="size-btn active">M</button>
+<button class="size-btn">L</button>
+<button class="size-btn">XL</button>
+<button class="size-btn">XXL</button>
+</div>
+
+<div class="add-row">
+<button class="add-cart" id="addCart">ADD TO CART</button>
+<button class="wishlist">♡</button>
+</div>
+
+<div class="countdown">🔥 <span>48 Hours Left - Summer Collection Sale 20% Off</span> <span class="timer" id="timer">48:00:00</span></div>
+</div>
+</section>
+
+<div class="accent-strip"></div>
+
+<section class="features">
+<h2>Why You'll Love It</h2>
+<div class="features-grid">
+<div class="feature-tile"><div class="feature-icon">🌿</div><h4>Premium Cotton</h4><p>100% combed cotton blend</p></div>
+<div class="feature-tile"><div class="feature-icon">🏷️</div><h4>Tagless Comfort</h4><p>Printed label, no irritation</p></div>
+<div class="feature-tile"><div class="feature-icon">💨</div><h4>Breathable</h4><p>All-day airflow design</p></div>
+<div class="feature-tile"><div class="feature-icon">📏</div><h4>Pre-Shrunk</h4><p>Consistent fit wash after wash</p></div>
+<div class="feature-tile"><div class="feature-icon">🧵</div><h4>Reinforced Stitching</h4><p>Built to last longer</p></div>
+<div class="feature-tile"><div class="feature-icon">♻️</div><h4>Eco-Friendly Dyes</h4><p>Sustainable color process</p></div>
+</div>
+</section>
+
+<div class="accent-strip"></div>
+
+<section class="care-section">
+<h2>Fabric Care Matrix</h2>
+<table class="care-table">
+<tr><th>Specification</th><th>Details</th></tr>
+<tr><td>Material</td><td>100% Cotton</td></tr>
+<tr><td>Weight</td><td>180gsm</td></tr>
+<tr><td>Available Sizes</td><td>S, M, L, XL, XXL</td></tr>
+<tr><td>Wash</td><td>Machine wash cold, inside out</td></tr>
+<tr><td>Dry</td><td>Tumble dry low or hang dry</td></tr>
+<tr><td>Iron</td><td>Low heat, avoid direct print</td></tr>
+<tr><td>Bleach</td><td>Do not bleach</td></tr>
+</table>
+</section>
+
+<div class="accent-strip"></div>
+
+<section class="chart-section">
+  <h2>Color Variant Sales This Month</h2>
+  <div id="salesChart" style="width: 100%; height: 320px;"></div>
+</section>
+
+<div class="accent-strip"></div>
+
+<section class="reviews">
+<h2>What Customers Say</h2>
+<div class="rating-badge">
+<div class="big">4.8</div>
+<div class="stars">★★★★★</div>
+<div style="color:#666;font-size:14px;margin-top:6px;">Based on 1,247 reviews</div>
+</div>
+<div class="carousel">
+<div class="slides" id="slides">
+<div class="slide"><div class="stars">★★★★★</div><p class="quote">"Softest tee I own. The fit is perfect and the color hasn't faded after dozens of washes."</p><div class="author">— Marcus T.</div></div>
+<div class="slide"><div class="stars">★★★★★</div><p class="quote">"Finally a basic tee that feels premium. The cotton is thick but breathable — exactly what I wanted."</p><div class="author">— David R.</div></div>
+<div class="slide"><div class="stars">★★★★★</div><p class="quote">"Bought three colors. The mustard is my favorite — gets compliments every time I wear it."</p><div class="author">— James K.</div></div>
+<div class="slide"><div class="stars">★★★★★</div><p class="quote">"Great quality for the price. Tagless design is a game changer for sensitive skin."</p><div class="author">— Alex M.</div></div>
+</div>
+<div class="dots" id="dots"></div>
+</div>
+</section>
+
+<div class="accent-strip"></div>
+
+<footer class="footer">
+<div class="newsletter">
+<h3>Exclusive Membership</h3>
+<form class="newsletter-form" onsubmit="event.preventDefault();alert('Welcome to LHHOMME Club!');">
+<input type="email" placeholder="Enter your email" required>
+<button type="submit">Join LHHOMME Club for 10% Off</button>
+</form>
+</div>
+
+<div class="ugc-footer">
+<h3>Tag Us #LHHOMME</h3>
+<p>Real customers, real style</p>
+<div class="ugc-grid">
+<div class="ugc-tile" style="background-image:url('source_images/10.jpg');"></div>
+<div class="ugc-tile" style="background-image:url('assets/tee_midnight_black.png');"></div>
+<div class="ugc-tile" style="background-image:url('assets/tee_sky_blue.png');"></div>
+<div class="ugc-tile" style="background-image:url('assets/tee_golden_mustard.png');"></div>
+<div class="ugc-tile" style="background-image:url('assets/tee_heather_gray.png');"></div>
+<div class="ugc-tile" style="background-image:url('source_images/10.jpg');background-position:top right;filter:hue-rotate(15deg) brightness(0.9);"></div>
+<div class="ugc-tile" style="background-image:url('assets/tee_midnight_black.png');background-position:top left;filter:brightness(1.15) contrast(1.1);"></div>
+<div class="ugc-tile" style="background-image:url('assets/tee_sky_blue.png');background-position:bottom center;filter:saturate(1.3);"></div>
+<div class="ugc-tile" style="background-image:url('assets/tee_golden_mustard.png');background-position:center left;filter:contrast(1.2) brightness(0.95);"></div>
+</div>
+</div>
+
+<div class="footer-grid">
+<div><h4>Shop</h4><ul><li>Men</li><li>Women</li><li>Collections</li><li>Sale</li></ul></div>
+<div><h4>Help</h4><ul><li>Shipping</li><li>Returns</li><li>Size Guide</li><li>Contact</li></ul></div>
+<div><h4>About</h4><ul><li>Our Story</li><li>Sustainability</li><li>Careers</li><li>Press</li></ul></div>
+<div><h4>Follow</h4><ul><li>Instagram</li><li>TikTok</li><li>Twitter</li><li>YouTube</li></ul></div>
+</div>
+
+<div class="copyright-label">
+<div class="care-label-inner">&copy; 2023 LHHOMME Apparel</div>
+</div>
+</footer>
+
+<button class="scroll-top" id="scrollTop">↑</button>
+
+<script>
+// Color switching with cross-fade
+const colorNames={white:'White',midnight:'Midnight Black',sky:'Sky Blue',mustard:'Golden Mustard',gray:'Heather Gray',crimson:'Crimson Red'};
+const colorHex={white:'#fff',midnight:'#1a1a1a',sky:'#87CEEB',mustard:'#F0C040',gray:'#b0b0b0',crimson:'#C0392B'};
+const mainImgs=document.querySelectorAll('#mainImageWrap img');
+const swatches=document.querySelectorAll('#swatches .swatch');
+const thumbs=document.querySelectorAll('.thumb');
+const colorLabel=document.getElementById('colorLabel');
+const addCart=document.getElementById('addCart');
+const mainWrap=document.getElementById('mainImageWrap');
+
+function setColor(color){
+mainImgs.forEach(img=>{img.classList.toggle('active',img.dataset.color===color);});
+swatches.forEach(s=>s.classList.toggle('active',s.dataset.color===color));
+thumbs.forEach(t=>t.classList.toggle('active',t.dataset.color===color));
+colorLabel.textContent='Selected: '+colorNames[color];
+addCart.style.background=colorHex[color];
+addCart.style.color=(color==='mustard'||color==='white')?'#222':'#fff';
+}
+swatches.forEach(s=>{
+s.addEventListener('mouseenter',()=>setColor(s.dataset.color));
+s.addEventListener('click',()=>setColor(s.dataset.color));
+});
+thumbs.forEach(t=>t.addEventListener('click',()=>setColor(t.dataset.color)));
+
+// Sizes
+document.querySelectorAll('.size-btn').forEach(b=>{
+b.addEventListener('click',()=>{
+document.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+});
+});
+
+// Countdown
+let total=48*3600;
+const timerEl=document.getElementById('timer');
+setInterval(()=>{
+if(total<=0)return;
+total--;
+const h=Math.floor(total/3600);
+const m=Math.floor((total%3600)/60);
+const s=total%60;
+timerEl.textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+},1000);
+
+// 360 spin rotation
+let spinAngle=0;
+document.getElementById('spinLeft').onclick=()=>{spinAngle-=30;mainWrap.style.transform=`perspective(1200px) rotateY(${spinAngle}deg)`;};
+document.getElementById('spinRight').onclick=()=>{spinAngle+=30;mainWrap.style.transform=`perspective(1200px) rotateY(${spinAngle}deg)`;};
+
+// Spin tabs
+document.querySelectorAll('#spinTabs .spin-tab').forEach(t=>{
+t.addEventListener('click',()=>{
+document.querySelectorAll('#spinTabs .spin-tab').forEach(x=>x.classList.remove('active'));
+t.classList.add('active');
+setColor(t.dataset.color);
+});
+});
+
+// Review carousel
+const slides=document.getElementById('slides');
+const slideCount=slides.children.length;
+const dotsEl=document.getElementById('dots');
+let current=0;
+for(let i=0;i<slideCount;i++){
+const d=document.createElement('div');
+d.className='dot'+(i===0?' active':'');
+d.onclick=()=>{current=i;updateSlide();};
+dotsEl.appendChild(d);
+}
+function updateSlide(){
+slides.style.transform=`translateX(-${current*100}%)`;
+document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===current));
+}
+setInterval(()=>{current=(current+1)%slideCount;updateSlide();},5000);
+
+// Scroll top
+const scrollTopBtn=document.getElementById('scrollTop');
+window.addEventListener('scroll',()=>{
+scrollTopBtn.classList.toggle('visible',window.scrollY>300);
+});
+scrollTopBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+// Wishlist
+document.querySelector('.wishlist').onclick=function(){
+this.textContent=this.textContent==='♡'?'♥':'♡';
+this.style.color=this.textContent==='♥'?'#C0392B':'';
+};
+
+// Lazy-loading fade-in for thumbnails
+const thumbObserver=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('fade-in');
+thumbObserver.unobserve(entry.target);
+}
+});
+},{threshold:0.1});
+document.querySelectorAll('.thumb').forEach(thumb=>{
+thumb.classList.remove('fade-in');
+thumbObserver.observe(thumb);
+});
+
+// ECharts bar chart
+const salesChartDom = document.getElementById('salesChart');
+if (salesChartDom && typeof echarts !== 'undefined') {
+  const salesChart = echarts.init(salesChartDom);
+  const salesOption = {
+    title: {
+      text: 'Color Variant Sales This Month',
+      left: 'center',
+      textStyle: {
+        fontFamily: 'Roboto Slab',
+        fontSize: 18
+      }
+    },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' }
+    },
+    grid: {
+      left: '3%',
+      right: '4%',
+      bottom: '3%',
+      containLabel: true
+    },
+    xAxis: {
+      type: 'category',
+      data: ['Midnight Black', 'Sky Blue', 'Golden Mustard', 'White'],
+      axisTick: { alignWithLabel: true }
+    },
+    yAxis: {
+      type: 'value',
+      name: 'Units Sold'
+    },
+    series: [{
+      name: 'Units Sold',
+      type: 'bar',
+      barWidth: '50%',
+      data: [
+        { value: 320, itemStyle: { color: '#1a1a1a' } },
+        { value: 275, itemStyle: { color: '#87CEEB' } },
+        { value: 180, itemStyle: { color: '#F0C040' } },
+        { value: 245, itemStyle: { color: '#ffffff', borderColor: '#cccccc', borderWidth: 1 } }
+      ]
+    }]
+  };
+  salesChart.setOption(salesOption);
+  window.addEventListener('resize', function() {
+    salesChart.resize();
+  });
+}
+</script>
+</body>
+</html>

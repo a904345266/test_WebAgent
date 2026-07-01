@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LHHOMME Classic Comfort Tee</title>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -74,12 +75,23 @@
     gap: 48px;
     align-items: start;
   }
+  .product-image {
+    background: #f9f9f9;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
   .product-image img {
     width: 100%;
     max-width: 500px;
     height: auto;
     border-radius: 8px;
     display: block;
+    object-fit: cover;
+    aspect-ratio: 3 / 4;
   }
   .product-details h1 {
     font-size: 34px;
@@ -106,10 +118,10 @@
     transition: transform 0.2s;
   }
   .color-circle:hover { transform: scale(1.1); border-color: #DC143C; }
+  .color-navy { background: #1B2A4A; }
+  .color-red { background: #DC143C; }
   .color-black { background: #111; }
-  .color-blue { background: #87CEEB; }
-  .color-mustard { background: #DAA520; }
-  .color-white { background: #fff; border-color: #bbb; }
+  .color-aqua { background: #00CED1; }
 
   .sizes { display: flex; gap: 10px; }
   .size-btn {
@@ -160,7 +172,7 @@
   }
   .btn:hover { opacity: 0.9; }
   .btn-cart { background: #DC143C; color: #fff; }
-  .btn-buy { background: #FFD700; color: #000; }
+  .btn-buy { background: #FFD700; color: #333; }
 
   .description {
     margin-top: 24px;
@@ -189,9 +201,14 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 24px;
   }
+  .gallery-item {
+    display: flex;
+    flex-direction: column;
+  }
   .gallery-item img {
     width: 100%;
-    height: auto;
+    height: 320px;
+    object-fit: cover;
     border-radius: 8px;
     margin-bottom: 10px;
   }
@@ -228,8 +245,16 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.05);
   }
   .feature-icon {
-    font-size: 42px;
-    margin-bottom: 14px;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    background: #f0f0f0;
+    border: 2px solid #e0e0e0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
   }
   .feature-card h3 {
     font-size: 20px;
@@ -237,25 +262,6 @@
     color: #DC143C;
   }
   .feature-card p { color: #666; font-size: 15px; }
-
-  /* Chart */
-  .chart-section {
-    max-width: 1200px;
-    margin: 60px auto;
-    padding: 0 24px;
-  }
-  .chart-section h2 {
-    text-align: center;
-    font-size: 30px;
-    margin-bottom: 24px;
-  }
-  .chart-frame {
-    width: 100%;
-    height: 320px;
-    border: none;
-    border-radius: 8px;
-    background: #f5f5f5;
-  }
 
   /* Reviews */
   .reviews {
@@ -280,8 +286,43 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.05);
   }
   .stars { color: #FFD700; font-size: 18px; margin-bottom: 10px; }
-  .review-card h4 { margin-bottom: 8px; }
+  .review-card h4 { margin-bottom: 4px; }
+  .review-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #888;
+  }
+  .verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
   .review-card p { color: #666; font-size: 14px; }
+
+  /* Chart Section */
+  .chart-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 24px;
+  }
+  .chart-section h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 32px;
+  }
+  #salesChart {
+    width: 100%;
+    height: 320px;
+  }
 
   /* Footer */
   footer {
@@ -350,7 +391,7 @@
 
 <section class="hero">
   <div class="product-image">
-    <img src="source_images/10.jpg" alt="Front three-quarter angle view of a male model wearing the LHHOMME Classic Comfort Tee in crisp white, showcasing the soft matte cotton texture and relaxed crew-neck fit; the model stands confidently against a warm interior backdrop featuring a tall dark wooden room divider with carved panels on the left, an antique-style wooden side table with a brass-based fabric-shade lamp casting a gentle glow, and a rich brown upholstered armchair with tufted cushioning visible to the right, emphasizing the tee's clean silhouette and premium craftsmanship.">
+    <img src="source_images/10.jpg" alt="Professional studio photograph of a male model wearing the LHHOMME Classic Comfort Tee in crisp white, captured from a flattering mid-three-quarter angle that fully displays the relaxed crew-neck collar and shoulder seams without cropping; the premium combed cotton fabric exhibits a smooth, matte finish with precise tailoring and clean stitching throughout; the model stands in a confidently relaxed pose against a richly detailed interior setting featuring a tall dark wooden room divider with intricately carved panels on the left, an antique-style wooden side table with a brass-based fabric-shade lamp casting a warm ambient glow, and a luxurious brown upholstered armchair with deep tufted cushioning positioned to the right, collectively creating an elevated editorial-quality presentation that highlights the tee's superior craftsmanship and versatile style.">
   </div>
   <div class="product-details">
     <h1>LHHOMME Classic Comfort Tee</h1>
@@ -359,10 +400,10 @@
     <div class="option-group">
       <label>Color</label>
       <div class="colors">
-        <div class="color-circle color-black" title="Midnight Black"></div>
-        <div class="color-circle color-blue" title="Sky Blue"></div>
-        <div class="color-circle color-mustard" title="Golden Mustard"></div>
-        <div class="color-circle color-white" title="White"></div>
+        <div class="color-circle color-navy" title="Classic Navy"></div>
+        <div class="color-circle color-red" title="Vibrant Red"></div>
+        <div class="color-circle color-black" title="Elegant Black"></div>
+        <div class="color-circle color-aqua" title="Refreshing Aqua Blue"></div>
       </div>
     </div>
 
@@ -401,22 +442,27 @@
   <h2>Explore the Collection</h2>
   <div class="gallery-grid">
     <div class="gallery-item">
-      <img src="assets/gallery_navy.png" alt="Studio photograph of the LHHOMME Classic Comfort Tee in deep Classic Navy blue, displayed flat-lay on a warm oak surface; the fabric reveals a smooth, tightly-woven cotton texture with rich saturated indigo tones, photographed from a slightly elevated diagonal angle; in the softly blurred background a dark wooden room divider with vertical slats stands to the left, an antique-style table with a glowing brass lamp adds warm ambient light, and a brown upholstered chair with a plush seat cushion rests to the right, highlighting the tee's timeless sophistication.">
-      <p>Classic Navy - Timeless sophistication</p>
+      <img src="assets/gallery_navy.png" alt="Professional studio photograph of the LHHOMME Classic Comfort Tee in Classic Navy, displayed in a refined flat-lay arrangement on a warm oak surface; the deep navy blue cotton fabric reveals a smooth, tightly-woven texture with rich tonal depth and precise crew-neck stitching; photographed from a slightly elevated diagonal angle to showcase the relaxed fit and clean silhouette; in the softly blurred background a dark wooden room divider with vertical slats stands to the left, an antique-style table with a glowing brass lamp adds warm ambient light, and a brown upholstered chair with a plush seat cushion rests to the right, highlighting the tee's versatile and sophisticated character.">
+      <p>Classic Navy - Deep and versatile</p>
     </div>
     <div class="gallery-item">
-      <img src="assets/gallery_red.png" alt="Close-up angled shot of the LHHOMME Classic Comfort Tee in Vibrant Red, showcasing the bold crimson hue and soft brushed cotton texture with visible weave detail; the shirt is captured from a three-quarter perspective emphasizing the crew-neck stitching; the scene is set against a moody interior where a dark wooden room divider frames the left side, an antique-style table with a warm-toned lamp illuminates the composition, and a brown upholstered chair with tufted backrest appears in the background, conveying a bold and confident aesthetic.">
-      <p>Vibrant Red - Bold and confident</p>
+      <img src="assets/gallery_red.png" alt="Close-up angled shot of the LHHOMME Classic Comfort Tee in Vibrant Red, showcasing the bold energetic crimson hue and soft brushed cotton texture with visible weave detail; the shirt is captured from a three-quarter perspective emphasizing the crew-neck stitching and relaxed shoulder fit; the scene is set against a moody interior where a dark wooden room divider frames the left side, an antique-style table with a warm-toned lamp illuminates the composition, and a brown upholstered chair with tufted backrest appears in the background, conveying a fresh and effortless aesthetic.">
+      <p>Vibrant Red - Bold and energetic</p>
     </div>
     <div class="gallery-item">
-      <img src="assets/gallery_black.png" alt="Elegant side-angle photograph of the LHHOMME Classic Comfort Tee in deep Elegant Black, highlighting the matte cotton finish and subtle tonal depth of the fabric; the tee is presented on a minimalist wooden hanger from a slightly low perspective; behind it, a dark wooden room divider with carved geometric details adds depth on the left, an antique-style table with a classic lamp casts a soft glow, and a brown upholstered chair with velvet-like texture is visible on the right, evoking understated luxury.">
-      <p>Elegant Black - Understated luxury</p>
+      <img src="assets/gallery_black.png" alt="Elegant side-angle photograph of the LHHOMME Classic Comfort Tee in Elegant Black, highlighting the deep saturated black cotton finish and subtle tonal richness of the fabric; the tee is presented on a minimalist wooden hanger from a slightly low perspective to emphasize the drape and fit; behind it, a dark wooden room divider with carved geometric details adds depth on the left, an antique-style table with a classic lamp casts a soft glow, and a brown upholstered chair with velvet-like texture is visible on the right, evoking warmth and confident style.">
+      <p>Elegant Black - Warm and bold</p>
     </div>
     <div class="gallery-item">
-      <img src="assets/gallery_aqua.png" alt="Bright lifestyle image of the LHHOMME Classic Comfort Tee in Refreshing Aqua Blue, capturing the light, airy cotton texture and cool pastel tone; the shirt is photographed from a relaxed frontal angle with a slight tilt, suggesting casual ease; the background features a dark wooden room divider with natural grain on the left, an antique-style wooden table with a vintage lamp providing soft illumination, and a brown upholstered chair adding warmth to the scene, creating a cool and casual vibe.">
-      <p>Refreshing Aqua Blue - Cool and casual</p>
+      <img src="assets/gallery_aqua.png" alt="Bright lifestyle image of the LHHOMME Classic Comfort Tee in Refreshing Aqua Blue, capturing the vibrant teal-blue cotton texture and crisp refreshing tone; the shirt is photographed from a relaxed frontal angle with a slight tilt, suggesting casual ease and timeless simplicity; the background features a dark wooden room divider with natural grain on the left, an antique-style wooden table with a vintage lamp providing soft illumination, and a brown upholstered chair adding warmth to the scene, creating a clean and classic vibe.">
+      <p>Refreshing Aqua Blue - Clean and classic</p>
     </div>
   </div>
+</section>
+
+<section class="chart-section">
+  <h2>Color Variant Sales This Month</h2>
+  <div id="salesChart"></div>
 </section>
 
 <section class="features">
@@ -442,11 +488,6 @@
   </div>
 </section>
 
-<section class="chart-section">
-  <h2>Color Variant Sales This Month</h2>
-  <iframe class="chart-frame" src="assets/chart_sales.html" title="Color Variant Sales This Month chart"></iframe>
-</section>
-
 <section class="reviews">
   <div class="reviews-inner">
     <h2>What Our Customers Say</h2>
@@ -454,16 +495,28 @@
       <div class="review-card">
         <div class="stars">★★★★★</div>
         <h4>James R.</h4>
+        <div class="review-meta">
+          <span>January 15, 2025</span>
+          <span class="verified-badge">✓ Verified Purchase</span>
+        </div>
         <p>"Absolutely love the fit and feel. The cotton is incredibly soft, and it looks just as good after multiple washes. My new everyday tee!"</p>
       </div>
       <div class="review-card">
         <div class="stars">★★★★★</div>
         <h4>Emily S.</h4>
+        <div class="review-meta">
+          <span>February 3, 2025</span>
+          <span class="verified-badge">✓ Verified Purchase</span>
+        </div>
         <p>"Bought the Sky Blue and it's even better in person. The color is vibrant and the quality is top-notch. Highly recommend!"</p>
       </div>
       <div class="review-card">
         <div class="stars">★★★★☆</div>
         <h4>Michael T.</h4>
+        <div class="review-meta">
+          <span>March 12, 2025</span>
+          <span class="verified-badge">✓ Verified Purchase</span>
+        </div>
         <p>"Great tee for the price. Comfortable, well-made, and fits true to size. Shipping was fast too. Will definitely order more colors."</p>
       </div>
     </div>
@@ -497,6 +550,61 @@
   </div>
   <div class="copyright">© 2025 LHHOMME. All rights reserved.</div>
 </footer>
+
+<script>
+  var chart = echarts.init(document.getElementById('salesChart'));
+  var option = {
+    title: {
+      text: 'Color Variant Sales This Month',
+      left: 'center',
+      textStyle: {
+        fontFamily: 'Roboto Slab',
+        fontSize: 18
+      }
+    },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: {
+        type: 'shadow'
+      }
+    },
+    xAxis: {
+      type: 'category',
+      data: ['Midnight Black', 'Sky Blue', 'Golden Mustard', 'White'],
+      axisLabel: {
+        fontFamily: 'Noto Sans',
+        fontSize: 12
+      }
+    },
+    yAxis: {
+      type: 'value',
+      name: 'Units Sold',
+      axisLabel: {
+        fontFamily: 'Noto Sans'
+      }
+    },
+    series: [{
+      type: 'bar',
+      data: [
+        { value: 320, itemStyle: { color: '#111111' } },
+        { value: 275, itemStyle: { color: '#87CEEB' } },
+        { value: 180, itemStyle: { color: '#DAA520' } },
+        { value: 245, itemStyle: { color: '#FFFFFF', borderColor: '#ccc', borderWidth: 1 } }
+      ],
+      barWidth: '50%',
+      label: {
+        show: true,
+        position: 'top',
+        fontFamily: 'Noto Sans',
+        fontWeight: 'bold'
+      }
+    }]
+  };
+  chart.setOption(option);
+  window.addEventListener('resize', function() {
+    chart.resize();
+  });
+</script>
 
 </body>
 </html>
