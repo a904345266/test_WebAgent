@@ -169,10 +169,12 @@ def generate_feedback(text_client, instruction, instruction_type, score, thresho
         return {"overall_issue": "Verification failed", "specific_feedback": [], "key_requirements": []}
 
 
-def regenerate_image(original_prompt, feedback, save_path, size="1024x1024"):
+def regenerate_image(original_prompt, feedback, save_path, size="1024x1024", reference_image_path=None):
     """
-    使用 gpt-image-2 重新生成图片（通过 raw HTTP 请求）。
+    使用 gpt-image-2 重新生成图片。
     将原始 prompt + 反馈合并为新 prompt。
+    如果提供 reference_image_path 且文件存在，使用 /images/edits API（编辑模式，保持 VCI 一致性）。
+    否则使用 /images/generations API（生成模式）。
     """
     import requests as req_lib
     # 构建增强 prompt
@@ -191,22 +193,46 @@ def regenerate_image(original_prompt, feedback, save_path, size="1024x1024"):
     model = os.getenv("OPENAI_IMAGE_MODEL", "gpt-image-2")
     image_base = os.getenv("OPENAI_IMAGE_BASE_URL", "https://routify.alibaba-inc.com/protocol/openai/v1")
     api_key = os.getenv("OPENAI_IMAGE_API_KEY", "sk-9eba1adb38fa4cb1af5dca05f58f8472")
-    url = f"{image_base.rstrip('/')}/images/generations"
 
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json",
-    }
-    payload = {
-        "model": model,
-        "prompt": enhanced_prompt,
-        "size": size,
-        "n": 1,
-        "response_format": "b64_json",
-    }
+    # 编辑模式一致性指令
+    edit_suffix = (
+        "\n\nIMPORTANT: Use the provided reference image as a base. "
+        "Keep the same model, pose, background, and lighting identical to the reference. "
+        "Only change what's necessary to match the description above."
+    )
 
     try:
-        resp = req_lib.post(url, headers=headers, json=payload, timeout=120)
+        if reference_image_path and os.path.exists(reference_image_path):
+            # 编辑模式：/images/edits API，以参考图为基础做编辑
+            url = f"{image_base.rstrip('/')}/images/edits"
+            headers = {"Authorization": f"Bearer {api_key}"}  # multipart，不设 Content-Type
+            edit_prompt = enhanced_prompt + edit_suffix
+            with open(reference_image_path, "rb") as img_file:
+                files = {"image": (os.path.basename(reference_image_path), img_file, "image/png")}
+                data = {
+                    "model": model,
+                    "prompt": edit_prompt,
+                    "size": size,
+                    "n": "1",
+                    "response_format": "b64_json",
+                }
+                resp = req_lib.post(url, headers=headers, files=files, data=data, timeout=180)
+        else:
+            # 生成模式：/images/generations API（原有逻辑）
+            url = f"{image_base.rstrip('/')}/images/generations"
+            headers = {
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            }
+            payload = {
+                "model": model,
+                "prompt": enhanced_prompt,
+                "size": size,
+                "n": 1,
+                "response_format": "b64_json",
+            }
+            resp = req_lib.post(url, headers=headers, json=payload, timeout=120)
+
         resp.raise_for_status()
         data = resp.json()
         img_data = base64.b64decode(data["data"][0]["b64_json"])

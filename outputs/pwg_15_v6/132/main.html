@@ -303,8 +303,8 @@
     text-transform:uppercase;margin-bottom:6px;
     color:var(--gold);
   }
-  .annotation.left{left:-200px;top:60px}
-  .annotation.right{right:-200px;top:280px}
+  .annotation.left{left:-240px;top:60px}
+  .annotation.right{right:-240px;top:280px}
 
   /* FIT SECTION */
   .fit-section{
@@ -354,48 +354,14 @@
   .fit-desc{
     font-size:.82rem;color:var(--muted);margin-top:6px;
   }
-  .fit-features{
-    margin-top:24px;
-    padding:16px 20px;
-    background:var(--paper-2);
-    border-left:2px solid var(--gold);
-    border-radius:2px;
-  }
-  .fit-features h4{
-    font-size:.78rem;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    color:var(--gold);
-    margin-bottom:10px;
-  }
-  .fit-features ul{
-    list-style:none;
-  }
-  .fit-features li{
-    font-size:.85rem;
-    color:var(--ink-2);
-    padding:4px 0;
-    position:relative;
-    padding-left:16px;
-  }
-  .fit-features li::before{
-    content:"";
-    position:absolute;
-    left:0;
-    top:12px;
-    width:6px;
-    height:1px;
-    background:var(--gold);
-  }
 
   .chart-wrap{
     display:flex;flex-direction:column;align-items:center;
     gap:20px;
   }
-  #fabric-chart{
-    width:360px;
-    height:360px;
-    display:block;
+  .chart-wrap iframe{
+    border:none;border-radius:4px;
+    background:#fff;
   }
 
   .spec-table{
@@ -768,7 +734,7 @@
       <img src="assets/model_front.png" alt="Female model facing the camera head-on in a softly lit studio, wearing the charcoal checkered blazer buttoned at the top button, notch lapel framing a crisp white dress shirt, gold thread detailing visible in the check pattern, slim tailored cut emphasizing a clean shoulder line, hands resting naturally at sides, neutral gray seamless backdrop.">
       <img src="assets/model_side.png" alt="Side profile view of the model showcasing the blazer's tailored silhouette: structured shoulder, slim waist suppression, single back vent, charcoal pinstripe pattern running vertically against the dark blue-gray base, gold button detail at the cuff, model's head turned slightly toward camera, soft directional lighting from the left.">
       <img src="assets/model_angle.png" alt="Three-quarter angle photograph of the model mid-stride with her face clearly visible, blazer opening slightly to reveal the satin interior lining, charcoal checkered pattern with gold thread accents visible across the chest and sleeve, notch lapel rolled elegantly, slim cut trousers paired below, studio backdrop with gentle gradient from white to light gray.">
-      <img src="assets/flat_lay.png" alt="Female model viewed from above at a slight angle, wearing the charcoal checkered blazer with her face clearly visible and looking up toward the camera, the blazer's notch lapel and gold button detail prominently displayed, charcoal pinstripe pattern with gold thread accents spread out on a clean white surface, showcasing the tailored slim cut and structured shoulders of the premium wool blend fabric.">
+      <img src="assets/flat_lay.png" alt="Checkered blazer flat lay showing notch lapel and gold button detail">
     </div>
   </div>
 
@@ -846,36 +812,25 @@
   <p class="fit-sub">Find the silhouette that speaks to you</p>
 
   <div class="fit-grid">
-    <div>
-      <div class="fit-compare">
-        <div class="fit-card active" data-fit="slim">
-          <svg width="140" height="220" viewBox="0 0 140 220">
-            <path class="silhouette" d="M70 10 C60 10 55 18 55 28 C55 34 58 38 62 40 L50 50 C40 55 32 65 30 80 L28 140 C28 150 30 160 32 170 L38 210 L52 210 L54 170 L60 140 L60 210 L80 210 L80 140 L86 170 L88 210 L102 210 L108 170 C110 160 112 150 112 140 L110 80 C108 65 100 55 90 50 L78 40 C82 38 85 34 85 28 C85 18 80 10 70 10 Z"/>
-          </svg>
-          <div class="fit-label">Tailored Slim</div>
-          <div class="fit-desc">Modern, structured silhouette</div>
-        </div>
-        <div class="fit-card" data-fit="regular">
-          <svg width="140" height="220" viewBox="0 0 140 220">
-            <path class="silhouette" d="M70 10 C60 10 55 18 55 28 C55 34 58 38 62 40 L50 50 C40 55 32 65 30 80 L28 140 C28 150 30 160 32 170 L38 210 L52 210 L54 170 L60 140 L60 210 L80 210 L80 140 L86 170 L88 210 L102 210 L108 170 C110 160 112 150 112 140 L110 80 C108 65 100 55 90 50 L78 40 C82 38 85 34 85 28 C85 18 80 10 70 10 Z"/>
-          </svg>
-          <div class="fit-label">Regular Fit</div>
-          <div class="fit-desc">Classic, relaxed cut</div>
-        </div>
+    <div class="fit-compare">
+      <div class="fit-card active" data-fit="slim">
+        <svg width="140" height="220" viewBox="0 0 140 220">
+          <path class="silhouette" d="M70 10 C60 10 55 18 55 28 C55 34 58 38 62 40 L50 50 C40 55 32 65 30 80 L28 140 C28 150 30 160 32 170 L38 210 L52 210 L54 170 L60 140 L60 210 L80 210 L80 140 L86 170 L88 210 L102 210 L108 170 C110 160 112 150 112 140 L110 80 C108 65 100 55 90 50 L78 40 C82 38 85 34 85 28 C85 18 80 10 70 10 Z"/>
+        </svg>
+        <div class="fit-label">Tailored Slim</div>
+        <div class="fit-desc">Modern, structured silhouette</div>
       </div>
-      <div class="fit-features">
-        <h4>Key Features</h4>
-        <ul>
-          <li>Tailored slim cut</li>
-          <li>Premium wool blend</li>
-          <li>Gold button detail</li>
-          <li>Notch lapel</li>
-        </ul>
+      <div class="fit-card" data-fit="regular">
+        <svg width="140" height="220" viewBox="0 0 140 220">
+          <path class="silhouette" d="M70 10 C60 10 55 18 55 28 C55 34 58 38 62 40 L50 50 C40 55 32 65 30 80 L28 140 C28 150 30 160 32 170 L38 210 L52 210 L54 170 L60 140 L60 210 L80 210 L80 140 L86 170 L88 210 L102 210 L108 170 C110 160 112 150 112 140 L110 80 C108 65 100 55 90 50 L78 40 C82 38 85 34 85 28 C85 18 80 10 70 10 Z"/>
+        </svg>
+        <div class="fit-label">Regular Fit</div>
+        <div class="fit-desc">Classic, relaxed cut</div>
       </div>
     </div>
 
     <div class="chart-wrap">
-      <div id="fabric-chart"></div>
+      <iframe src="assets/chart_fabric.html" width="360" height="360" title="Fabric composition chart showing 70% Wool and 30% Polyester"></iframe>
     </div>
   </div>
 
@@ -1131,59 +1086,6 @@
       d.classList.add('selected');
     });
   });
-
-  // ECharts Fabric Composition Pie Chart
-  const fabricChart = echarts.init(document.getElementById('fabric-chart'));
-  const fabricOption = {
-    title: {
-      text: 'Fabric Composition',
-      left: 'center',
-      top: 10,
-      textStyle: {
-        fontFamily: 'Roboto Slab',
-        fontSize: 14,
-        color: '#2C3E50'
-      }
-    },
-    tooltip: {
-      trigger: 'item',
-      formatter: '{b}: {d}%'
-    },
-    legend: {
-      orient: 'vertical',
-      left: 'left',
-      top: 'middle',
-      textStyle: {
-        fontFamily: 'Noto Sans',
-        fontSize: 12,
-        color: '#34495E'
-      }
-    },
-    series: [{
-      name: 'Fabric Composition',
-      type: 'pie',
-      radius: ['40%', '70%'],
-      center: ['55%', '55%'],
-      avoidLabelOverlap: false,
-      itemStyle: {
-        borderRadius: 4,
-        borderColor: '#fff',
-        borderWidth: 2
-      },
-      label: {
-        show: true,
-        formatter: '{b}\n{d}%',
-        fontFamily: 'Noto Sans',
-        fontSize: 12,
-        color: '#2C3E50'
-      },
-      data: [
-        { value: 70, name: 'Wool', itemStyle: { color: '#2C3E50' } },
-        { value: 30, name: 'Polyester', itemStyle: { color: '#D4AF37' } }
-      ]
-    }]
-  };
-  fabricChart.setOption(fabricOption);
 
   // ECharts Radar Chart
   const radarChart = echarts.init(document.getElementById('radar-chart'));

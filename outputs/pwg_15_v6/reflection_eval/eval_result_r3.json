@@ -1,0 +1,2152 @@
+{
+  "11": {
+    "index": 11,
+    "wca": 4,
+    "wca_raw": "ISSUES:\n- Amateur product photography reduces premium appeal.\n- \"Product Showcase\" section has empty image placeholders.\n- Feature highlight icons are broken.\n- Primary CTAs are buried halfway down the page.\n- \"Feature Importance\" chart is confusing and unnecessary.\n\nSCORE: 4",
+    "wdq": {
+      "average_score": 5.0,
+      "sub_scores": [
+        6,
+        6,
+        2,
+        7,
+        4
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Product photos are amateurish (shot on a couch) and severely undermine the premium dark-mode aesthetic.\n- An unexplained blue circle is drawn over the main product image.\n- The \"Product Showcase\" section contains empty placeholder boxes instead of actual images.\n- Icons in the feature cards (4K Ultra HD, etc.) appear as broken placeholders or basic geometric shapes.\n- Text labels on the \"Feature Importance\" donut chart are overlapping and poorly formatted.\n- Primary Call-to-Action buttons (\"Add to Cart\", \"Buy Now\") are buried halfway down the page instead of being near the top product details and price.\n\nSCORES: [6, 6, 2, 7, 4]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette includes light grey blue and dark navy with Montserrat used for body text and Playfair Display for headings.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The customer testimonials section contains reviews from users like Jessica L., Samuel T., and Emily R. with star ratings and review dates.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header layout has a flexbox structure that arranges content in a column on smaller screens and a row on larger screens.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The product details section quotes the text \"$199.99\" as the product price.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A multi-angle product viewer in the showcase area presents the LUMIÈRE ProVision 4K Camera from front, side, top, and rear angles on a woven sisal rug, with a professional 4K ultra HD recording description and the $199.99 price alongside USB-C and HDMI port icons.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Cinematography-inspired dark navy panels with light grey blue accents and a subtle film-grain texture create a professional broadcast aesthetic, using Montserrat for clean body text and Playfair Display for cinematic product headings.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A support hub footer organizes warranty registration, firmware download links, and a driver update subscription form in three columns, with a floating live-chat bubble at the bottom-right corner.",
+          "passed": false,
+          "reason": "The instruction specifically requested a \"driver update subscription form\" in the third column, but the HTML implemented a \"Firmware Update Subscription\" form instead.",
+          "raw": "REASON: The instruction specifically requested a \"driver update subscription form\" in the third colu"
+        },
+        {
+          "instruction": "The LUMIÈRE brand name is laser-etched as quoted text on the camera body top plate, the tagline 'Capture Every Detail in 4K' is printed on the packaging sleeve, and the copyright '&copy; 2023 LUMIÈRE Optics. All rights reserved' appears in the user manual.",
+          "passed": false,
+          "reason": "The HTML does not include the tagline on a \"packaging sleeve,\" the copyright in a \"user manual,\" or the brand name as \"quoted text\" on the camera body top plate, completely missing the specific contextual requirements of the instruction.",
+          "raw": "REASON: The HTML does not include the tagline on a \"packaging sleeve,\" the copyright in a \"user manu"
+        },
+        {
+          "instruction": "A dashboard-style multi-panel CSS grid divides the page into a large product viewer panel, a compact spec sidebar column, and a bottom sample-gallery strip, responsively reflowing into a single-column stack on phone screens.",
+          "passed": true,
+          "reason": "The HTML code implements a CSS grid (`.dashboard`) that defines a multi-panel layout with a large product viewer (`.hero`), a compact spec sidebar (`.specs`), and a bottom sample-gallery strip (`.gallery-strip`). It uses a mobile-first approach, defaulting to a single-column stack (`grid-template-columns: 1fr`) and applying the multi-panel grid layout via a media query for larger screens.",
+          "raw": "REASON: The HTML code implements a CSS grid (`.dashboard`) that defines a multi-panel layout with a "
+        },
+        {
+          "instruction": "Tech callout boxes highlight key features like 4K Ultra HD recording and Studio-grade microphone with Optical image stabilization, a spec table lists Sensor: 1/2.3\" CMOS, Resolution: 3840x2160, Storage: SDXC 128GB, Battery: 1500mAh, and alt text reads \"LUMIÈRE ProVision 4K camera with mounted shotgun microphone on woven sisal rug with olive green sofa in background, front three-quarter view\".",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A launch event countdown timer ticks down with the promotional text \"Launch Special - Free Carrying Case with Every ProVision Order This Week\", and the product name LUMIÈRE ProVision 4K Camera is rendered as a bold tech-style headline with a glowing blue underline in the display area.",
+          "passed": false,
+          "reason": "The promotional text uses an em dash (\"—\") instead of the requested hyphen (\"-\"), and the product name is styled with a classic serif font (Playfair Display) rather than a \"tech-style\" font.",
+          "raw": "REASON: The promotional text uses an em dash (\"—\") instead of the requested hyphen (\"-\"), and the pr"
+        },
+        {
+          "instruction": "The browser tab carries the model-number tech title \"LUMIÈRE ProVision 4K | Ultra HD Camera with Studio Microphone\", and the section heading \"Technical Specifications\" introduces the spec table and sensor diagram area.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A \"Compare with Other Models\" button opens a side-by-side spec comparison sheet, a \"Watch 4K Sample Footage\" button triggers a video player, and a \"Subscribe for Firmware Updates\" button in the footer offers a free color calibration guide download.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The nav bar links to product line pages: Home, Cameras, Lenses, Accessories, and Support, and the breadcrumb trail encodes the series: Home > Cameras > ProVision Series > LUMIÈRE ProVision 4K.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Hovering over spec icons triggers a recording indicator blink animation that pulses a red dot, and a lens aperture effect expands and contracts on the product image border on scroll, with a camera-shaped scroll-to-top button emerging at the bottom-right corner.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The page includes an ECharts pie chart titled \"Feature Importance\" showing five segments: 4K Video Recording (35%), Studio-Grade Audio (25%), Battery Life (20%), Display Quality (12%), and Connectivity (8%), with segment colors using shades of light grey blue and dark navy, and the chart container set to exactly 350px width and 300px height.",
+          "passed": false,
+          "reason": "The instruction specifies an ECharts pie chart titled \"Feature Importance\", but the ECharts configuration in the JavaScript is missing the `title` property (the title was instead added as an HTML `<h2>` element outside the chart).",
+          "raw": "REASON: The instruction specifies an ECharts pie chart titled \"Feature Importance\", but the ECharts "
+        }
+      ],
+      "score": 7.5,
+      "passed": 12,
+      "total": 16
+    },
+    "vcif": {
+      "score": 8,
+      "type": "background"
+    },
+    "vcif_raw": "ISSUES:\n- (none)\n\nSCORE: 4",
+    "ipq": {
+      "average_score": 7.0,
+      "per_image_scores": [
+        9,
+        6,
+        8,
+        5
+      ],
+      "per_image": [
+        {
+          "image": "camera_accessories.png",
+          "score": 9
+        },
+        {
+          "image": "camera_rear.png",
+          "score": 6
+        },
+        {
+          "image": "camera_side.png",
+          "score": 8
+        },
+        {
+          "image": "camera_top.png",
+          "score": 5
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "camera_accessories.png",
+        "raw": "ISSUES:\n- Strange white artifact/hook protruding from the right edge of the camera body (next to the logo).\n- Small text on the bottom right of the camera face is smudged and illegible.\n- The left strap lug on the camera body is slightly malformed/melted into the body.\n- The metal tip of the rightmost USB-C connector lacks precise geometric detail/looks slightly misshapen.\n\nSCORE: 9",
+        "score": 9
+      },
+      {
+        "image": "camera_rear.png",
+        "raw": "ISSUES:\n- Malformed button icons and text labels.\n- Top dials lack standard markings.\n- Asymmetrical hot shoe and strap loops.\n- Screen hinge appears fused to body.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "camera_side.png",
+        "raw": "ISSUES:\n- Gibberish/unreadable text and numbers on the lens barrel markings.\n- The audio cable from the microphone merges directly into the solid plastic side of the camera body instead of plugging into a visible port.\n- The hot shoe mount connecting the microphone to the camera is fused and lacks distinct mechanical details (like rails).\nSCORE: 8",
+        "score": 8
+      },
+      {
+        "image": "camera_top.png",
+        "raw": "ISSUES:\n- Lens text is backwards and gibberish.\n- Top dials feature nonsensical symbols.\n- Mic mount and loops are structurally fused.\n- Cable connector lacks a realistic port.\n\nSCORE: 5",
+        "score": 5
+      }
+    ]
+  },
+  "132": {
+    "index": 132,
+    "wca": 6,
+    "wca_raw": "ISSUES:\n- Lacks model or lifestyle photography; only a single flat-lay image is provided, making it difficult to visualize fit and styling.\n- No size guide link is positioned immediately next to the size selection buttons for quick reference during the purchasing decision.\n- The storytelling section is heavily text-based and lacks close-up detail shots or lifestyle imagery to support the aspirational messaging.\n- The fit guide utilizes overly simplistic line drawings instead of actual photographs to demonstrate the difference between silhouettes.\n\nSCORE: 6",
+    "wdq": {
+      "average_score": 5.8,
+      "sub_scores": [
+        6,
+        5,
+        6,
+        6,
+        6
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Radar chart label (\"Durability\") overlaps the chart graphic.\n- Drop caps in the narrative section have awkward spacing.\n- \"Key Features\" box placement feels slightly unanchored.\n\nSCORES: [6,5,6,6,6]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage is dark blue-gray and white with Noto Sans used for body text and Roboto Slab for headings.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The product overview section features a large image of the checkered blazer along with a detailed description of its style and price.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The product overview section is organized in a two-column layout with images on one side and text on the other.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "\"What Our Customers Say\" is a heading in the customer reviews section.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Charcoal pinstripe patterns overlay a dark blue-gray and white base, accented with gold thread details, using Noto Sans for body readability and Roboto Slab for authoritative formalwear headings, conveying a sophisticated business aesthetic.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A minimalist serif header anchors the brand name in a thin gold rule line, with center-aligned navigation links and a discreet user account icon positioned on the far right edge.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "An appointment-booking footer embeds a mini calendar widget for free tailoring consultations, flanked by customer service hours, social media icons, and a style tips subscription form.",
+          "passed": false,
+          "reason": "The mini calendar widget and customer service hours are placed in a separate `<section>` above the footer, rather than being embedded directly within the footer alongside the social media icons and subscription form as instructed.",
+          "raw": "REASON: The mini calendar widget and customer service hours are placed in a separate `<section>` abo"
+        },
+        {
+          "instruction": "A dual-panel review layout splits expert stylist assessments from customer feedback: the left panel shows stylist Maria Chen rating the blazer 4.7 with 5-star marks for cut and drape, while the right panel aggregates 87 buyer testimonials including \"Sharp checkered pattern, perfect slim fit for the office\" from Sarah M.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The Checkered Blazer brand product name is printed inside the satin lining as quoted text, the tagline 'Tailored for the Modern Professional' appears on an inside breast-pocket tag, and the copyright '&copy; 2023 All rights reserved' is stitched as a woven hem label.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A centered narrow column at 600px max-width holds the main product narrative, with side annotation callouts popping out at 200px grid offsets on desktop, responsively collapsing to a single reading column with inline annotations on mobile.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A fit silhouette comparison chart shows slim vs. regular fit outlines highlighting key features like Tailored slim cut and Premium wool blend, next to a fabric composition pie chart (70% Wool, 30% Polyester) with spec details (Buttons: 2-button front), and alt text reading \"Checkered blazer flat lay showing notch lapel and gold button detail\".",
+          "passed": false,
+          "reason": "The alt text for the flat lay image does not match the exact requested text (\"Checkered blazer flat lay showing notch lapel and gold button detail\"); instead, it uses a much longer, different description.",
+          "raw": "REASON: The alt text for the flat lay image does not match the exact requested text (\"Checkered blaz"
+        },
+        {
+          "instruction": "A free tailoring promotional banner reads \"New Arrivals - Complimentary Tailoring on All Blazers This Week\" and the product name Checkered Blazer is typeset as an elegant serif heading in the spotlight region.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The browser tab displays the occasion-collection page title \"Checkered Blazer | Office-to-Evening Formal Jacket Collection\", and the section heading \"Your Tailoring Guide\" opens the measurement and fit customization area.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A \"Book Free Fitting Appointment\" call-to-action opens a scheduling interface, a \"Free Alterations Included\" badge button sits below the size chart, and a \"Subscribe for Style Tips\" button in the footer offers a complimentary formalwear lookbook PDF.",
+          "passed": false,
+          "reason": "The \"Book Free Fitting Appointment\" text is used as a section heading rather than an interactive call-to-action button that opens a scheduling interface (the scheduling interface is statically displayed on the page instead of being opened by a CTA).",
+          "raw": "REASON: The \"Book Free Fitting Appointment\" text is used as a section heading rather than an interac"
+        },
+        {
+          "instruction": "The menu bar organizes links by occasion: Work, Wedding, Cocktail, and Accessories, and the breadcrumb path follows the collection hierarchy: Home > Formal Wear > Blazers > Office Collection > Checkered Blazer.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Hovering over fit options morphs the silhouette outline from slim to regular with a smooth CSS transition, and an elegant curtain-reveal effect wipes the gallery images into view from center outward on scroll, while a minimalist arrow scroll-to-top button fades in at the bottom-right past the fold.",
+          "passed": false,
+          "reason": "The silhouette outline morphing is implemented using a JavaScript animation function (`requestAnimationFrame`) rather than a smooth CSS transition as explicitly requested in the instructions.",
+          "raw": "REASON: The silhouette outline morphing is implemented using a JavaScript animation function (`reque"
+        },
+        {
+          "instruction": "The page includes an ECharts radar chart titled \"Product Quality Assessment\" comparing ratings across five dimensions: Comfort (8.5), Durability (9.0), Fit (8.8), Style (9.5), and Value (8.2), with the radar area filled in dark blue-gray at 30% opacity and the chart container set to exactly 400px width and 400px height.",
+          "passed": false,
+          "reason": "The title \"Product Quality Assessment\" is implemented as an HTML `<h2>` heading above the chart rather than being included within the ECharts configuration itself using the `title` property.",
+          "raw": "REASON: The title \"Product Quality Assessment\" is implemented as an HTML `<h2>` heading above the ch"
+        }
+      ],
+      "score": 7.06,
+      "passed": 12,
+      "total": 17
+    },
+    "vcif": {
+      "score": 4,
+      "type": "model"
+    },
+    "vcif_raw": "ISSUES:\n- Hair length changes drastically (short bob in image 4, long in others).\n- Facial structure (jawline, nose, eyes) varies across all generated images.\n- Hair texture and styling are inconsistent between shots.\n\nSCORE: 2",
+    "ipq": {
+      "average_score": 6.5,
+      "per_image_scores": [
+        6,
+        6,
+        7,
+        7
+      ],
+      "per_image": [
+        {
+          "image": "model_angle.png",
+          "score": 6
+        },
+        {
+          "image": "model_back.png",
+          "score": 6
+        },
+        {
+          "image": "model_front.png",
+          "score": 7
+        },
+        {
+          "image": "model_side.png",
+          "score": 7
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "model_angle.png",
+        "raw": "ISSUES:\n- Minor distortion in suit pattern near folds.\n- Visible fingers look slightly unnatural.\n- Necklace pendant lacks definition.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "model_back.png",
+        "raw": "ISSUES:\n- Moiré effect on the checkered pattern.\n- Slight pattern warping near seams.\n- Minor blurring on hair edges and ear.\n- Flat lighting lacks depth.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "model_front.png",
+        "raw": "ISSUES:\n- Slightly unnatural hand anatomy.\n- Minor pattern warping near seams.\n- Stiff pose.\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "model_side.png",
+        "raw": "ISSUES:\n- Unnatural hand pose.\n- Illegible background text.\n- Minor pattern distortion on jacket seams.\nSCORE: 7",
+        "score": 7
+      }
+    ]
+  },
+  "10": {
+    "index": 10,
+    "wca": 4,
+    "wca_raw": "ISSUES:\n- Price is separated from the main purchase area and CTA.\n- Color selection is duplicated and conflicting between left text buttons and right swatches.\n- Selected color text (\"White\") does not match the displayed grey shirt.\n- Large amount of wasted empty space on the right side.\n- Product description is placed awkwardly below image thumbnails.\n\nSCORE: 4",
+    "wdq": {
+      "average_score": 4.0,
+      "sub_scores": [
+        4,
+        3,
+        7,
+        3,
+        3
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Disjointed layout caused by splitting the page into a light gray left column and a pale yellow right column, separated by a harsh red vertical line.\n- Poor visual hierarchy as the price ($29.99) is isolated at the bottom of the left column, far from the product title, options, and \"Add to Cart\" button.\n- An awkward white text box (\"Classic Comfort, Modern Style\") overlaps the top-left corner of the main product image.\n- Cluttered and confusing arrangement of elements (navigation arrows, color name pills, and thumbnails) directly below the main product image.\n- Lack of color harmony due to the clashing combination of the yellow background, gray background, and prominent red accents (divider line, price text).\n\nSCORES: [4,3,7,3,3]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of gray white yellow and red with 'Roboto Slab' for headings and 'Noto Sans' for body text.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The product image gallery highlights various color options of the T-shirt, including Midnight Black, Sky Blue, and Golden Mustard, displayed with descriptive text.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header has a shadow effect and uses a flex layout to arrange the logo, navigation, and search bar.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "\"LHHOMME Classic Comfort Tee\" is prominently displayed in the main product showcase.",
+          "passed": true,
+          "reason": "The HTML code prominently displays \"LHHOMME Classic Comfort Tee\" as the main `h1` product title in the product details section, with a large font size and bold weight.",
+          "raw": "REASON: The HTML code prominently displays \"LHHOMME Classic Comfort Tee\" as the main `h1` product ti"
+        },
+        {
+          "instruction": "A 360-degree spin viewer occupies the hero showcase, letting users rotate the LHHOMME Classic Comfort Tee through five color tabs (Midnight Black, Sky Blue, Golden Mustard, Heather Gray, Crimson Red), with a breathable cotton description panel and a $29.99 price tag anchored at the bottom.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Streetwear color blocking splits the page into warm gray and golden yellow zones with crimson accent strips, using Roboto Slab for display headings and Noto Sans for body copy to create an urban fashion aesthetic.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "An Instagram-style UGC grid fills the footer area, pulling customer photos tagged #LHHOMME into a 3x3 thumbnail mosaic alongside brand links and a newsletter capture bar.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "An auto-rotating review carousel cycles through buyer testimonials every 5 seconds with pagination dots, displaying a 4.8 aggregate rating badge and 5-star clusters alongside quotes like \"Softest tee I own\" from Marcus T.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The LHHOMME brand name is embroidered as a quoted logo on the chest area, the tagline 'Classic Comfort, Modern Style' appears on a woven neck tag, and the copyright '&copy; 2023 LHHOMME Apparel' is printed on the care label inside.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "An asymmetric 60/40 grid split gives the sticky image gallery the larger left column while the right column holds scrolling details, collapsing to a single stacked column below 768px for responsive mobile viewing.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Six icon tiles highlight key features like Premium cotton blend and Tagless comfort, below which a fabric care matrix table specifies Material: 100% Cotton, Weight: 180gsm, Sizes: S-XXL, and each gallery image carries alt text such as \"Front view of LHHOMME tee in Midnight Black on model standing pose\".",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A live countdown timer ticks down to the limited-edition drop deadline with the promotional text \"48 Hours Left - Summer Collection Sale 20% Off\", while the product name LHHOMME Classic Comfort Tee scrolls as a marquee headline across the showcase banner.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The browser tab carries the SEO-optimized page title \"LHHOMME Classic Comfort Tee | Premium Cotton T-Shirt in 5 Colors\", and the section heading \"Which Color Matches Your Vibe?\" introduces the interactive color selector.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Below the size picker, a color-matched \"Add to Cart\" button shifts hue to match the selected swatch on click, while a heart-shaped wishlist icon sits beside it, and a \"Join LHHOMME Club for 10% Off\" subscribe button appears in the footer banner.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A mega-menu drops down from the \"Men\" tab revealing color-filtered T-shirt categories, and structured breadcrumb schema marks the trail as Home > Men > T-Shirts > LHHOMME Classic Comfort Tee for search engines.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Hovering over color swatches triggers a smooth cross-fade transition on the main product image, and a lazy-loading fade-in effect brings gallery thumbnails into view as the user scrolls, with a floating scroll-to-top button appearing after 300px.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The page includes an ECharts bar chart titled \"Color Variant Sales This Month\" showing units sold for four T-shirt colors: Midnight Black (320), Sky Blue (275), Golden Mustard (180), and White (245), with bar colors matching each variant name and the chart container set to exactly 100% width and 320px height.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 10.0,
+      "passed": 17,
+      "total": 17
+    },
+    "vcif": {
+      "score": 8,
+      "type": "model"
+    },
+    "vcif_raw": "ISSUES:\n- Source model is headless, making real-life identity verification impossible, though the generated face is consistent across outputs.\n- Source model's necklace is missing in all generated images.\n- Minor background inconsistencies across generations (shifting wood carving patterns and lamp base details).\n- Table items (coffee cup, can) from the source image are missing in all generated images.\n\nSCORE: 4",
+    "ipq": {
+      "average_score": 6.25,
+      "per_image_scores": [
+        6,
+        7,
+        6,
+        6
+      ],
+      "per_image": [
+        {
+          "image": "tee_golden_mustard.png",
+          "score": 6
+        },
+        {
+          "image": "tee_heather_gray.png",
+          "score": 7
+        },
+        {
+          "image": "tee_midnight_black.png",
+          "score": 6
+        },
+        {
+          "image": "tee_sky_blue.png",
+          "score": 6
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "tee_golden_mustard.png",
+        "raw": "ISSUES:\n- Warped text on shirt.\n- Unnatural hand placement in pockets.\n- Minor structural flaws in lamp.\n- Irregular background wood patterns.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "tee_heather_gray.png",
+        "raw": "ISSUES:\n- Hands in pockets look slightly unnatural.\n- Minor inconsistencies in background wood carvings.\n- Lamp base is slightly asymmetrical.\n- Subject lighting slightly mismatches visible lamp.\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "tee_midnight_black.png",
+        "raw": "ISSUES:\n- Shirt logo text is slightly indistinct.\n- Hand posture in pockets looks stiff.\n- Minor lighting inconsistencies between subject and background.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "tee_sky_blue.png",
+        "raw": "ISSUES:\n- Text on shirt is slightly warped.\n- Hands in pockets lack definition.\n- Background furniture lines are slightly wobbly.\n- Skin texture appears slightly artificial.\n\nSCORE: 6",
+        "score": 6
+      }
+    ]
+  },
+  "148": {
+    "index": 148,
+    "wca": 3,
+    "wca_raw": "ISSUES:\n- Main product image is severely distorted and stretched vertically.\n- \"Stretch Simulator Active\" badge creates confusion and reduces credibility.\n- Missing customer reviews or ratings to establish trust.\n- Redundant free shipping banners clutter the header.\n\nSCORE: 3",
+    "wdq": {
+      "average_score": 3.2,
+      "sub_scores": [
+        5,
+        3,
+        1,
+        5,
+        2
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Main product image is severely stretched vertically, distorting the appearance of the jeans.\n- Multiple brightly colored promotional banners (red, pink, green) at the top create visual clutter and clash.\n- The extreme height of the distorted main image leads to an unbalanced layout and excessive scrolling.\n\nSCORES: [5,3,1,5,2]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette consists of coral gray and white with Source Sans Pro used for body text and Didot Decor for headings",
+          "passed": false,
+          "reason": "The HTML uses \"Didot\" for the headings instead of the specifically requested \"Didot Decor\" font.",
+          "raw": "REASON: The HTML uses \"Didot\" for the headings instead of the specifically requested \"Didot Decor\" f"
+        },
+        {
+          "instruction": "The footer contains sections for brand information quick links and a subscription form for updates",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The quoted text 'MODERN STYLES' appears in the header as the brand name",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The footer includes the quoted text '&copy; 2023 MODERN STYLES. All rights reserved.'",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A fit-comparison viewer in the showcase area places three model body types side by side wearing the Premium Denim Jeans, each with a stretch-denim comfort description and the $79.99 price matched with an In Stock availability indicator.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Raw indigo denim textures bleed into coral accent highlights across a white canvas background, with Source Sans Pro for body readability and Didot Decor heading typeface creating an upscale denim boutique atmosphere.",
+          "passed": false,
+          "reason": "The instruction specifically requested the \"Didot Decor\" typeface for headings, but the HTML code imported and used the standard \"Didot\" font instead.",
+          "raw": "REASON: The instruction specifically requested the \"Didot Decor\" typeface for headings, but the HTML"
+        },
+        {
+          "instruction": "A full-width header sits beneath an announcement bar promoting free shipping, displaying the MODERN STYLES brand in coral letters with a horizontal nav bar and a minimalist cart counter badge.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Rating distribution bars visualize the 4.6 average from 198 buyers as horizontal segments (5-star: 82%, 4-star: 12%, 3-star: 4%, 2-star: 1%, 1-star: 1%), with star icons next to each bar and expandable testimonials like \"Perfect stretch\" from David K.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A magazine-style full-width hero image spans the top of the product page in a CSS grid, with an offset spec column floating at 35% width on the right, responsively flowing into a single-column stack on tablet and mobile breakpoints.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A stretch-test infographic renders key features as a tensile graph showing comfort vs. rigidity, paired with a pocket diagram table listing Material: 98% Cotton 2% Elastane, Rise: Mid-rise, Inseam: 32in, and alt text describing \"Side view of MODERN STYLES jeans showing antique copper rivet and pocket stitching detail\".",
+          "passed": false,
+          "reason": "The infographic graph labels the axes as \"Comfort\" and \"Structure\" instead of \"Comfort\" and \"Rigidity\" as specified in the instruction.",
+          "raw": "REASON: The infographic graph labels the axes as \"Comfort\" and \"Structure\" instead of \"Comfort\" and "
+        },
+        {
+          "instruction": "A body-positive inclusive message banner reads \"Denim for Every Body - Buy 2 Get 1 Free Denim Event\" across the top, and the product name Premium Denim Jeans is set as a 48px weight callout above the price block.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The catalog-style page title in the browser tab reads \"Premium Denim Jeans [MS-DN-048] | MODERN STYLES Denim Collection\", and the section heading \"12oz Stretch Denim Breakdown\" leads into the fabric weight and composition area.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A \"Find Your Perfect Fit\" quiz button opens an interactive waist-to-inseam guide, a green \"Free Shipping Over $50\" bar sits above the checkout area, and a \"Get Style Updates\" subscribe button in the footer invites community membership.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The primary nav uses a fit-guide tab system with links to Slim, Straight, and Relaxed fits, and the breadcrumb trail encodes fit codes: Home > Men > Jeans > Slim Fit > MS-DN-048.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Moving the cursor across the model image activates a stretch simulator showing fabric tension zones in real time, and a smooth parallax scroll effect layers the denim texture background at 0.5x speed, with a denim-woven scroll-to-top tab sliding up from the bottom-right corner.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The page includes an ECharts line chart titled \"6-Month Revenue Trend\" displaying revenue data for Jan through Jun at $4,200, $5,100, $4,800, $6,300, $7,200, and $8,100, with a smooth curve line in coral color, data point markers, and the chart container set to exactly 100% width and 280px height.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 8.12,
+      "passed": 13,
+      "total": 16
+    },
+    "vcif": {
+      "score": 2,
+      "type": "model"
+    },
+    "vcif_raw": "ISSUES:\n- The facial identity of the model is not consistent; almost every generated image appears to feature a completely different person with distinct facial structures (jawline, nose, face shape).\n- Hair color, style, and texture change drastically across the images (e.g., short swept-back brown hair in image 2, voluminous black hair in image 3, and messy wavy brown hair in images 4 and 5).\n- The model's skin tone varies noticeably between the different images.\n\nSCORE: 1",
+    "ipq": {
+      "average_score": 5.75,
+      "per_image_scores": [
+        5,
+        6,
+        7,
+        5
+      ],
+      "per_image": [
+        {
+          "image": "model_back.png",
+          "score": 5
+        },
+        {
+          "image": "model_casual.png",
+          "score": 6
+        },
+        {
+          "image": "model_front.png",
+          "score": 7
+        },
+        {
+          "image": "model_side.png",
+          "score": 5
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "model_back.png",
+        "raw": "ISSUES:\n- Distorted and asymmetrical back pockets.\n- Unnatural neck angle and stiff posture.\n- Odd label placement on the side of the leg.\n- Flat lighting blends shirt into background.\nSCORE: 5",
+        "score": 5
+      },
+      {
+        "image": "model_casual.png",
+        "raw": "ISSUES:\n- Unnatural finger proportions on resting hand\n- Minor perspective distortion on sneakers\n- Face appears slightly artificial and smooth\n- T-shirt lighting is slightly overexposed, losing texture\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "model_front.png",
+        "raw": "ISSUES:\n- Drawstring knot slightly fused with fabric.\n- Left shoe toe box appears slightly warped.\n- Minor unnatural blending where wrists enter pockets.\n\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "model_side.png",
+        "raw": "ISSUES:\n- Unnatural arm bend near the pocket.\n- Awkward back ankle and foot positioning.\n- Washed-out textures on the t-shirt and shoes.\n- Drawstring hangs unnaturally stiff.\nSCORE: 5",
+        "score": 5
+      }
+    ]
+  },
+  "117": {
+    "index": 117,
+    "wca": 6,
+    "wca_raw": "ISSUES:\n- Main product image is too dark.\n- Before/after images appear broken or missing.\n- Community growth chart is irrelevant and distracting.\n- Specifications hidden behind a click adds friction.\n- Process images are abstract gradients, not real photos.\n\nSCORE: 6",
+    "wdq": {
+      "average_score": 7.2,
+      "sub_scores": [
+        8,
+        8,
+        4,
+        9,
+        7
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- The images in \"The Crackle Glaze Process\" timeline are generic gradients/textures rather than actual photos depicting the steps.\n- The \"Before - Raw Clay\" image in the \"From Studio to Desk\" section is a solid grey placeholder block.\n- The \"After - Kiln-Fired\" image is a generic green gradient instead of a clear photo of the finished product.\n\nSCORES: [8,8,4,9,7]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of green, white, and black, with 'Playfair Display' for headings and 'Raleway' for body text.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The footer region invites users to join an artisan community, offering exclusive offers and featuring subscription and navigation links.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The image gallery is organized in a grid layout with each image and description card centered and evenly spaced.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The testimonials section includes the quoted text \"Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person.\".",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A macro-texture viewer in the display area lets users zoom 10x into the Crackle Glaze Pen Holder surface to see the crackled ceramic pattern, with a handcrafted artisan description and the $34.99 price labeled as a Unique Piece with maker marks visible.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Ceramic glaze tones of green, white, and black with a distinctive crackle pattern texture define the palette, using Playfair Display for artisan headings and Raleway for clean modern body text, evoking an artisan-craft aesthetic.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A handcrafted header with a subtle ceramic glaze texture background features a hand-drawn style logo and a simple navigation bar with links to Home, Collections, About the Artisan, and Cart.",
+          "passed": false,
+          "reason": "The logo uses the 'Playfair Display' serif font, which is a standard serif typeface, rather than a hand-drawn or script-style font as requested.",
+          "raw": "REASON: The logo uses the 'Playfair Display' serif font, which is a standard serif typeface, rather "
+        },
+        {
+          "instruction": "An artisan process review section pairs before-and-after studio photos with buyer testimonials, showing 5-star ratings from 67 reviewers and including the quoted review \"Absolutely thrilled with this pen holder! The crackle glaze is even more stunning and intricate in person.\" from collector Robert H.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The Crackle Glaze Pen Holder product name is glazed as a signature quoted text on the base, the tagline 'Handcrafted Art for Your Desk' is written on a kiln-fired tag, and the copyright '&copy; 2023 All rights reserved' is etched on the underside.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A vertical narrative story-scroll layout takes the reader through the making process with inset images floating in a single reading column, responsively maintaining the narrative flow on all screen sizes.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A process timeline highlights key features like Handcrafted crackle glaze finish and Stable weighted base with Multi-compartment design as numbered making steps, a material origin card lists Material: Ceramic, Dimensions: 10x10x12cm, Weight: 600g, Compartments: 3, and alt text reads \"Crackle glaze pen holder showing green and white crackled surface texture with three compartments, macro view\".",
+          "passed": false,
+          "reason": "The key features \"Handcrafted crackle glaze finish\" and \"Stable weighted base with Multi-compartment design\" are presented as bullet points in an unordered list rather than as numbered making steps in the process timeline as requested.",
+          "raw": "REASON: The key features \"Handcrafted crackle glaze finish\" and \"Stable weighted base with Multi-com"
+        },
+        {
+          "instruction": "A kiln-firing story banner reads \"Artisan Market Days - Buy 2 Get 1 Free on All Ceramics This Weekend\" and the product name Crackle Glaze Pen Holder is set as an elegant serif heading with a decorative underline in the display area.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The browser tab carries the artisan-technique page title \"Crackle Glaze Pen Holder | Hand-Thrown Ceramic Desk Art by Studio Mira\", and the section heading \"The Crackle Glaze Process\" names the five-step firing technique.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A \"Add Custom Engraving\" button opens a personalization tool for initials on the base, a \"Gift Wrap This Item\" toggle button adds artisan wrapping paper, and a \"Join the Artisan Community\" subscribe button in the footer offers exclusive craft preview invites.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The menu links to craft-technique categories: Wheel-Thrown, Hand-Built, Glazed, and Raku, and the breadcrumb trail follows the artisan collection: Home > Ceramics > Studio Mira Collection > Crackle Glaze Pen Holder.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Hovering over gallery cards reveals the artisan signature with a gentle fade-in transition, and a slow 360-degree rotation effect spins the product image as the user scrolls down the page, while a pottery-wheel-shaped scroll-to-top button spins into view at the bottom-right.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The page includes an ECharts area chart titled \"Artisan Community Growth\" showing monthly member count from January to June at 120, 185, 240, 310, 420, and 580, with the area filled in green at 40% opacity, a smooth curve, and the chart container set to exactly 100% width and 260px height.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 8.82,
+      "passed": 15,
+      "total": 17
+    },
+    "vcif": {
+      "score": 10,
+      "type": "watermark"
+    },
+    "vcif_raw": "ISSUES:\n- (none)\n\nSCORE: 5",
+    "ipq": {
+      "average_score": 5.25,
+      "per_image_scores": [
+        5,
+        4,
+        6,
+        6
+      ],
+      "per_image": [
+        {
+          "image": "gallery_lifestyle.png",
+          "score": 5
+        },
+        {
+          "image": "gallery_macro.png",
+          "score": 4
+        },
+        {
+          "image": "gallery_side.png",
+          "score": 6
+        },
+        {
+          "image": "gallery_top.png",
+          "score": 6
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "gallery_lifestyle.png",
+        "raw": "ISSUES:\n- Floating gray oval artifact in top right.\n- Gibberish text on the open book.\n- Minor structural flaws in pen hardware.\nSCORE: 5",
+        "score": 5
+      },
+      {
+        "image": "gallery_macro.png",
+        "raw": "ISSUES:\n- Large, solid white oval artifact in the top right corner, appearing like a poorly removed watermark or rendering error.\n\nSCORE: 4",
+        "score": 4
+      },
+      {
+        "image": "gallery_side.png",
+        "raw": "ISSUES:\n- Large, unnatural, flat grey/white oval artifact floating in the top right background.\n- The engraving and geometry on the fountain pen nib in the foreground are slightly warped and nonsensical upon close inspection.\n- Slight spatial ambiguity where the base of the middle pen cap meets the ceramic divider inside the holder.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "gallery_top.png",
+        "raw": "ISSUES:\n- Large, solid gray oval artifact in the top right corner.\n- The internal dividers appear slightly uneven and merge unnaturally with the outer rim.\n- Unnatural, straight-edged reflection in the bottom left compartment.\nSCORE: 6",
+        "score": 6
+      }
+    ]
+  },
+  "101": {
+    "index": 101,
+    "wca": 4,
+    "wca_raw": "ISSUES:\n- Hero image displays a child's outfit instead of the women's floral dress.\n- Product title text has poor contrast against the background.\n- \"Lookbook\" section is missing its primary image.\n- One gallery thumbnail is broken and displays raw alt text.\n- Price breakdown pie chart contains confusing, illogical metrics.\n- User review photos are generic gradient placeholders, hurting trust.\n- \"How to Style It\" section lacks supporting visuals.\n\nSCORE: 4",
+    "wdq": {
+      "average_score": 4.8,
+      "sub_scores": [
+        4,
+        7,
+        3,
+        6,
+        4
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- The main hero image displays a child's outfit instead of the advertised women's \"Floral Summer Dress\", causing significant confusion.\n- The main product title (\"Floral Summer Dress\") uses a pale yellow/orange color that lacks sufficient contrast against the light pink background, impairing readability.\n- The \"Lookbook\" section is missing actual photography, displaying only a solid color block and gradient thumbnails.\n- The fourth image in the product gallery (above \"Key Features\") is broken and displays a long alt-text string instead of the image.\n- Text labels within the \"Price Breakdown\" donut chart are cut off and poorly formatted.\n- The \"Loved by Our Community\" section uses gradient placeholders instead of actual user-generated photos.\n\nSCORES: [4, 7, 3, 6, 4]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage includes pink, purple, and gray, with the font family 'Source Sans Pro' for body text and 'Playfair Display' for headings.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header region includes a logo, navigation links for sections like New Arrivals and Dresses, and a search bar with icons for account, wishlist, and cart.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The footer is organized in a grid layout with responsive columns for different informational sections.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The promotional text highlights \"Save 33% today!\".",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A video lookbook player in the showcase section auto-plays a runway clip of the Floral Summer Dress with a frame-capture gallery below, showing the model on a beige sofa with a breathable rayon description and the $89.99 price marked with a 33% Off badge.",
+          "passed": false,
+          "reason": "The frame-capture gallery below the video player consists of empty divs with background gradients and does not show the model on a beige sofa as instructed.",
+          "raw": "REASON: The frame-capture gallery below the video player consists of empty divs with background grad"
+        },
+        {
+          "instruction": "Pastel watercolor washes of pink and purple blend over a soft gray background with metallic foil shimmer accents, using Source Sans Pro for body text and Playfair Display for romantic feminine fashion headings, evoking a dreamy aesthetic theme.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A social media style review feed mimics an Instagram layout with user photos, hashtag handles, and like counts, showing a rating of 4.7 from 234 buyers with star displays, and featuring testimonials like \"The floral pattern is even prettier in person - perfect for summer brunches!\" from Olivia P.",
+          "passed": false,
+          "reason": "The HTML does not fully follow the instruction because it uses CSS gradients instead of actual user photos (e.g., `<img>` tags or image URLs) for the Instagram layout, and it uses `@` handles instead of the explicitly requested \"hashtag handles\".",
+          "raw": "REASON: The HTML does not fully follow the instruction because it uses CSS gradients instead of actu"
+        },
+        {
+          "instruction": "The Floral Summer Dress product name is rendered as metallic foil quoted text on the hero banner, the tagline 'Bloom Wherever You Go' hangs from a branded hangtag, and the copyright '&copy; 2023 All rights reserved' is woven into the inner seam label.",
+          "passed": false,
+          "reason": "The product name on the hero banner is rendered with a metallic foil effect, but it is not enclosed in quotes as specified by the instruction (\"quoted text\").",
+          "raw": "REASON: The product name on the hero banner is rendered with a metallic foil effect, but it is not e"
+        },
+        {
+          "instruction": "A lookbook-style layout alternates image-text pairs left and right in a two-column grid rhythm, with each pair responsively collapsing into a centered single-column reading flow on screens below 768px width.",
+          "passed": false,
+          "reason": "The CSS intended to alternate the image-text pairs on desktop uses `order: 1` for the text and `order: 0` for the image. Because the default DOM order is already image followed by text, these order values fail to reverse the layout, resulting in all pairs displaying the image on the left and text on the right. Thus, the alternating rhythm is not achieved.",
+          "raw": "REASON: The CSS intended to alternate the image-text pairs on desktop uses `order: 1` for the text a"
+        },
+        {
+          "instruction": "Style feature icons mark key features like Breathable fabric and Adjustable waist tie with Hidden side pockets, a care guide table lists Material: 100% Rayon, Length: Midi, Sizes: XS-XL, Care: Machine wash gentle, and alt text reads \"Floral summer dress on model seated on light beige sofa with tropical plant beside, front view\".",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The browser tab reads the season-collection page title \"Floral Summer Dress | SS24 Romantic Midi Dress Collection\", and the section heading \"How to Style It\" opens the outfit pairing and styling tips area.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A \"Virtual Try-On\" button opens an AR mirror overlay, a \"Find My Size\" quiz button launches a body measurement guide, and a \"Subscribe for Styling Tips\" button in the footer offers weekly outfit inspiration emails.",
+          "passed": false,
+          "reason": "The button in the footer is labeled \"Subscribe\" instead of the requested \"Subscribe for Styling Tips\" (which is used as a heading instead).",
+          "raw": "REASON: The button in the footer is labeled \"Subscribe\" instead of the requested \"Subscribe for Styl"
+        },
+        {
+          "instruction": "The menu bar filters by style: Casual, Party, Office, and Resort, and the breadcrumb path follows the dress type: Home > Dresses > Midi > Floral > Floral Summer Dress.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Hovering over gallery cards gently rotates them 2 degrees with a pink glow halo, and a fabric twirl effect spirals the hero image on scroll using a CSS 3D transform, while a flower-shaped scroll-to-top button blooms into view at the bottom-right corner.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The page includes an ECharts doughnut chart titled \"Price Breakdown\" showing three segments: Original Price $89.99 (55%), Discount Amount $29.70 (18%), and Final Price $59.99 (27%), with segment colors in pink, purple, and gray respectively, a center text showing \"33% OFF\", and the chart container set to exactly 380px width and 320px height.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 6.67,
+      "passed": 10,
+      "total": 15
+    },
+    "vcif": {
+      "score": 6,
+      "type": "background"
+    },
+    "vcif_raw": "ISSUES:\n- Image 2 completely ignores the background instruction, featuring a runway and abstract backdrop instead of the specified sofa and plant.\nSCORE: 3",
+    "ipq": {
+      "average_score": 6.0,
+      "per_image_scores": [
+        6,
+        6,
+        5,
+        7,
+        6
+      ],
+      "per_image": [
+        {
+          "image": "lookbook_video.png",
+          "score": 6
+        },
+        {
+          "image": "showcase_detail.png",
+          "score": 6
+        },
+        {
+          "image": "showcase_front.png",
+          "score": 5
+        },
+        {
+          "image": "showcase_side.png",
+          "score": 7
+        },
+        {
+          "image": "showcase_styled.png",
+          "score": 6
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "lookbook_video.png",
+        "raw": "ISSUES:\n- Hands appear distorted and blend into the dress fabric.\n- Shoe straps merge unnaturally with the toes.\n- Back foot is completely missing in the walking pose.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "showcase_detail.png",
+        "raw": "ISSUES:\n- Background planter box has slightly irregular edges.\n- Minor inconsistencies in fabric gathering at the seam.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "showcase_front.png",
+        "raw": "ISSUES:\n- Unnatural, blended fingers on both hands.\n- Distorted toes in footwear.\n- Minor perspective flaws on wooden planter.\n\nSCORE: 5",
+        "score": 5
+      },
+      {
+        "image": "showcase_side.png",
+        "raw": "ISSUES:\n- Anatomical distortion on the back foot (toes are blended into an indistinct, blob-like shape).\n- Minor rendering artifacts on the front foot, with toes appearing slightly mashed and the shoe strap blending into the skin.\n- Structural inconsistencies in the wooden planter box (misaligned wood grain/slats and smudged corner joints).\n- Slight geometry/perspective issues on the wooden armrest of the sofa.\n\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "showcase_styled.png",
+        "raw": "ISSUES:\n- Mangled toes on both feet.\n- Fingers on lap blend together.\n- Unnatural glossy skin texture.\n- Dress strap blends into shoulder.\nSCORE: 6",
+        "score": 6
+      }
+    ]
+  },
+  "21": {
+    "index": 21,
+    "wca": 6,
+    "wca_raw": "ISSUES:\n- Hero section lacks a direct \"Add to Cart\" button, adding friction.\n- Primary purchase button is buried halfway down the page.\n- Regional stock chart is irrelevant to consumers and adds clutter.\n- Review section only displays a single written review, limiting social proof.\n\nSCORE: 6",
+    "wdq": {
+      "average_score": 5.8,
+      "sub_scores": [
+        6,
+        6,
+        5,
+        6,
+        6
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Subtitles next to main headers lack contrast and are too small.\n- Exploded view graphic features awkwardly cut-off text on the layers.\n- Stock distribution chart feels out of place for a consumer product page.\n- Performance section text on the progress bars is too small.\n\nSCORES: [6,6,5,6,6]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage includes navy blue and gold, with fonts Futura for headings and Lato for body text.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The main product showcase section presents the GuardianGrip™ Elite Tablet Case, highlighting its price and stock availability.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The image gallery section utilizes a grid layout, arranging images in a two-column format for larger screens.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The review from Jessica L. states, \"This case is an absolute lifesaver!\\",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "An exploded-view diagram peels apart the GuardianGrip Elite Tablet Case into its five protective layers (outer shell, shock absorber, stand hinge, pencil holder, inner lining), with a military-grade protection description and the $49.99 price next to stock availability status.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Tactical matte navy blue surfaces with gold accents and a subtle carbon-fiber texture pattern create a premium tech-accessory brand identity, using Futura for headings and Lato for clean body text.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "An industrial header with hexagonal pattern accents features the GuardianGrip logo in gold foil on navy, a horizontal nav bar with a stock-availability indicator badge, and a cart icon with item count.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A compatibility-guide footer lets users search their tablet model in a dropdown to verify fit, with warranty registration, return policy links, and a product launch alert newsletter signup organized below.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Drop-test video review highlights play in an embedded player with timestamp markers (0:15 - 4ft drop, 0:32 - 6ft drop, 0:48 - staircase), with a 4.8 rating from 521 buyers, star badges, and testimonials including \"This case is an absolute lifesaver!\" from Jessica L. about drop protection performance.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The GuardianGrip brand name is molded as quoted text on the case spine, the tagline 'Military-Grade Protection, Civilian Elegance' is printed on the retail box, and the copyright '&copy; 2023 GuardianGrip. All rights reserved' appears on the warranty registration card.",
+          "passed": false,
+          "reason": "The HTML includes the required text strings, but it fails to place them in the context of a \"case spine\" or \"retail box\" as instructed (there are no elements, visible text, or alt text referencing a case spine or retail box).",
+          "raw": "REASON: The HTML includes the required text strings, but it fails to place them in the context of a "
+        },
+        {
+          "instruction": "A drop-test level diagram rates key features like Military-grade drop protection and 360-degree rotating stand with Apple Pencil holder against MIL-STD-810G standards, a compatibility matrix table shows Material: TPU + PC, Fit: iPad Pro 11in, Weight: 280g, Drop rating: MIL-STD-810G, and alt text reads \"GuardianGrip tablet case with rotating stand shown at 90 degrees on white background with layer callouts\".",
+          "passed": false,
+          "reason": "The HTML does not use the exact text \"Fit: iPad Pro 11in\" (it uses \"iPad Pro 11\" (2022 / 2024)\") and splits \"360-degree rotating stand with Apple Pencil holder\" into two separate labels (\"360° Rotating Stand\" and \"Apple Pencil Holder\").",
+          "raw": "REASON: The HTML does not use the exact text \"Fit: iPad Pro 11in\" (it uses \"iPad Pro 11\" (2022 / 202"
+        },
+        {
+          "instruction": "A bundle savings calculator promotional banner reads \"Back-to-School Deal - Save 20% When You Bundle Case + Screen Protector\" and the product name GuardianGrip Elite Tablet Case is set as bold tactical-style heading text in the hero area.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The browser tab shows the protection-rated page title \"GuardianGrip Elite Tablet Case | MIL-STD-810G Certified Protection\", and the section heading \"360-Degree Showcase\" introduces the rotating stand gallery.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A \"Check My Tablet Compatibility\" button opens a device model selector dropdown, a \"Buy Case + Protector Bundle - Save 20%\" deal button highlights the combo offer, and a \"Subscribe for Launch Alerts\" button in the footer offers exclusive early access to new case models.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The nav bar uses a device-model selector format: iPad Pro, iPad Air, Galaxy Tab, Surface, with a protection level breadcrumb trail: Home > Tablet Cases > MIL-STD Certified > GuardianGrip Elite.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Hovering over the exploded-view triggers a 15-degree rotation animation simulating the stand movement between angles, and a drop simulation replays on scroll past the drop-test section, while a shield-shaped scroll-to-top button materializes at the bottom-right corner.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The page includes an ECharts stacked bar chart titled \"Regional Stock Distribution\" showing inventory levels across four regions (North, South, East, West) with two stacked categories: In Stock (navy blue) and Pre-Order (gold), data values North(45,12), South(38,8), East(52,15), West(41,6), a legend at the top, and the chart container set to exactly 100% width and 340px height.",
+          "passed": false,
+          "reason": "The instruction specifies an ECharts chart titled \"Regional Stock Distribution\", but the ECharts configuration object is missing the `title` property (the title was only added as an HTML heading above the chart).",
+          "raw": "REASON: The instruction specifies an ECharts chart titled \"Regional Stock Distribution\", but the ECh"
+        }
+      ],
+      "score": 8.24,
+      "passed": 14,
+      "total": 17
+    },
+    "vcif": {
+      "score": 4,
+      "type": "watermark"
+    },
+    "vcif_raw": "ISSUES:\n- Image 1 (drop test infographic) is missing the watermark entirely.\n- Images 2, 3, 4, and 5 feature a circular outline rather than the requested solid white circle.\n\nSCORE: 2",
+    "ipq": {
+      "average_score": 6.2,
+      "per_image_scores": [
+        6,
+        6,
+        5,
+        8,
+        6
+      ],
+      "per_image": [
+        {
+          "image": "drop_test_video.png",
+          "score": 6
+        },
+        {
+          "image": "gallery_angle_view.png",
+          "score": 6
+        },
+        {
+          "image": "gallery_back_view.png",
+          "score": 5
+        },
+        {
+          "image": "gallery_flat_view.png",
+          "score": 8
+        },
+        {
+          "image": "gallery_pencil_holder.png",
+          "score": 6
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "drop_test_video.png",
+        "raw": "ISSUES:\n- Debris looks artificial.\n- Text on product plate is slightly warped.\n- Unnatural motion blur on stairs.\n- Garbled icons on tablet screen.\n- Minor artifacts in video player icons.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "gallery_angle_view.png",
+        "raw": "ISSUES:\n- Unexplained white circular artifact in the top right corner.\n- Overall appearance is slightly artificial, resembling a 3D render rather than a photograph.\n- The white stylus lacks realistic shading and depth, appearing somewhat flat.\n- Text/logo on the left edge is blurry and illegible.\n- Camera lens lacks realistic detail and reflections.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "gallery_back_view.png",
+        "raw": "ISSUES:\n- Faint circular artifact in top right corner.\n- Embossed text is slightly soft.\n- Flat lighting makes material look artificial.\n- Camera cutout appears simplistic.\nSCORE: 5",
+        "score": 5
+      },
+      {
+        "image": "gallery_flat_view.png",
+        "raw": "ISSUES:\n- Slight asymmetry and artificial appearance in the camera lens module.\n- Minor inconsistencies in the shape and alignment of edge cutouts (ports, speaker holes).\n- Text \"GUARDIANGRIP ELITE\" has slight rendering imperfections upon close inspection.\n- The white stylus appears somewhat flat, lacking realistic 3D shading.\n\nSCORE: 8",
+        "score": 8
+      },
+      {
+        "image": "gallery_pencil_holder.png",
+        "raw": "ISSUES:\n- Minor physical inaccuracy where plastic wraps around stylus.\n- Faint circular artifact in top right background.\nSCORE: 6",
+        "score": 6
+      }
+    ]
+  },
+  "17": {
+    "index": 17,
+    "wca": 4,
+    "wca_raw": "ISSUES:\n- Main product images display a cable, but the text, specs, and reviews describe over-ear headphones, causing severe buyer confusion.\n- Highly technical graphs (frequency response) may overwhelm non-audiophile customers.\n- Including a full user manual on the primary sales page adds unnecessary clutter.\n- Low contrast text within the dark grey feature boxes reduces overall readability.\n\nSCORE: 4",
+    "wdq": {
+      "average_score": 4.6,
+      "sub_scores": [
+        5,
+        4,
+        4,
+        5,
+        5
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Main product image has a distracting filmstrip border.\n- Fourth image thumbnail text is truncated.\n- Compare section buttons are cramped on the right.\n- Red text in the User Manual section lacks sufficient contrast.\n- Compatibility chart contains excessive empty space.\n- User Manual section is a dense wall of text.\n\nSCORES: [5,4,4,5,5]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of red and white, with headings in a sans-serif font and body text in the font family sans.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header region prominently features the brand name 'Audio Ascent' along with navigation links such as Home, Audio Devices, Accessories, and Cables.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header contains a flexbox layout with the brand logo on the left and navigation links on the right.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "One of the product features listed is 'Universal Compatibility: Seamlessly connects with a wide range of devices.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A multi-angle product viewer in the showcase area presents the Audio Ascent device from six rotation angles (0, 60, 120, 180, 240, 300 degrees) on brushed metal, with a high-fidelity sound description and the $129.99 price alongside USB-C and 3.5mm compatibility icons.",
+          "passed": false,
+          "reason": "The instruction requires presenting the device from six specific rotation angles (0, 60, 120, 180, 240, 300 degrees), but the HTML only includes thumbnails for four angles (60, 120, 180, and 300 degrees), omitting the 0 and 240-degree options from the viewer's thumbnail controls.",
+          "raw": "REASON: The instruction requires presenting the device from six specific rotation angles (0, 60, 120"
+        },
+        {
+          "instruction": "High-contrast black panels with white text and a vivid red accent line create a tech-industrial look, using bold sans-serif headings and clean sans body text for a precision audio-technology theme.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A live-chat support footer positions a floating chat bubble at the bottom-right corner, with warranty registration, driver download links, and a firmware update notification subscription form organized in three columns.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "An audiophile review section breaks down the 4.9 rating from 456 verified buyers into frequency analysis sub-scores (Bass: 4.9, Mids: 4.8, Highs: 5.0), with star indicators and detailed testimonials like \"The sound clarity is unreal - best audio device I have owned\" from Kevin R. who includes an EQ profile screenshot.",
+          "passed": false,
+          "reason": "The instruction specifies that Kevin R. includes an EQ profile screenshot, but the HTML only provides a text note (\"Includes EQ profile screenshot\") instead of an actual `<img>` tag for the screenshot.",
+          "raw": "REASON: The instruction specifies that Kevin R. includes an EQ profile screenshot, but the HTML only"
+        },
+        {
+          "instruction": "The Audio Ascent brand name is laser-etched as quoted text on the aluminum housing, the tagline 'Sound That Elevates' is printed on the packaging sleeve, and the copyright '&copy; 2023 Audio Ascent. All rights reserved' appears in the user manual.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A dashboard-style multi-panel grid divides the page into a large product viewer panel, a compact spec sidebar column, and a bottom comparison strip, responsively reflowing into a single-column stack on phone screens.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Tech callout boxes highlight key features like Universal Compatibility and High-fidelity sound with Noise isolation, a frequency response graph visualizes the spec table data (Driver: 40mm, Frequency: 20Hz-20kHz, Impedance: 32ohm, Cable: 1.2m), and alt text reads \"Audio Ascent device on dark gray brushed metal desktop with wireless charging pad at 60-degree angle\".",
+          "passed": false,
+          "reason": "The frequency response graph only visualizes the frequency data, but does not visualize the other requested spec table data (Driver, Impedance, and Cable).",
+          "raw": "REASON: The frequency response graph only visualizes the frequency data, but does not visualize the "
+        },
+        {
+          "instruction": "A launch event countdown timer ticks down with the promotional text \"Launch Special - Free Carrying Case with Every Order This Week\", and the product name Audio Ascent is rendered as a bold tech-style headline with a glowing red underline in the display area.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The browser tab carries the model-number tech title \"Audio Ascent AA-17 | Premium High-Fidelity Audio Device\", and the section heading \"Technical Specifications\" introduces the spec table and frequency graph area.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A \"Compare with Other Models\" button opens a side-by-side spec comparison sheet, a \"Play Sound Demo\" button triggers an audio sample player, and a \"Subscribe for Audio Tips\" button in the footer offers a free EQ preset guide download.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The nav bar links to product line pages: Home, Audio Devices, Accessories, Cables, and Support, and the breadcrumb trail encodes the series: Home > Audio Devices > Over-Ear Series > Audio Ascent AA-17.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Hovering over spec icons triggers an EQ bar animation that visualizes the frequency response curve in real time, and a waveform pulse effect ripples across the product image border on scroll, with a headphone-shaped scroll-to-top button emerging at the bottom-right corner.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The page includes an ECharts horizontal bar chart titled \"Device Compatibility Scores\" showing connection quality ratings for six device types: Smartphones (9.5), Tablets (9.0), Laptops (8.8), Smart TVs (8.2), Gaming Consoles (7.5), and Speakers (9.2), with bars colored in red and white gradient, value labels on each bar, and the chart container set to exactly 100% width and 360px height.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 8.24,
+      "passed": 14,
+      "total": 17
+    },
+    "vcif": {
+      "score": 6,
+      "type": "background"
+    },
+    "vcif_raw": "ISSUES:\n- The wireless charging pad is not identical across all images; the top symbol/logo and the presence of the LED indicator vary.\nSCORE: 3",
+    "ipq": {
+      "average_score": 6.0,
+      "per_image_scores": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "per_image": [
+        {
+          "image": "showcase_120deg.png",
+          "score": 6
+        },
+        {
+          "image": "showcase_180deg.png",
+          "score": 6
+        },
+        {
+          "image": "showcase_240deg.png",
+          "score": 6
+        },
+        {
+          "image": "showcase_60deg.png",
+          "score": 6
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "showcase_120deg.png",
+        "raw": "ISSUES:\n- Inline remote has two \"+\" buttons.\n- Text on connectors is slightly warped.\n- Cable merges unnaturally into the remote.\n- Background charger symbol is asymmetrical.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "showcase_180deg.png",
+        "raw": "ISSUES:\n- Nonsensical cable routing with a disconnected loop.\n- Garbled text on metal components.\n- Asymmetrical connector pins.\n- Blurry background object.\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "showcase_240deg.png",
+        "raw": "ISSUES:\n- Inline remote features two \"+\" buttons.\n- Text and symbols on connectors are distorted.\n- Cable routing and connections are physically illogical.\n- Background charger icon is asymmetrical.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "showcase_60deg.png",
+        "raw": "ISSUES:\n- Nonsensical text on connectors.\n- Impossible cable routing through the top-right clip.\n- Uneven gold rings on the main audio jack.\n\nSCORE: 6",
+        "score": 6
+      }
+    ]
+  },
+  "105": {
+    "index": 105,
+    "wca": 5,
+    "wca_raw": "ISSUES:\n- Broken placeholder text visible in the Product Showcase section.\n- Inconsistent logos on product images confuse brand identity.\n- Performance charts are overly complex for a basic apparel item.\n- Color swatches are obscured by large checkmarks.\n- UV demo graphic looks low-quality compared to overall site design.\n\nSCORE: 5",
+    "wdq": {
+      "average_score": 5.0,
+      "sub_scores": [
+        5,
+        5,
+        4,
+        6,
+        5
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Broken images showing alt text in the Product Showcase.\n- Unintended black square artifact on a showcase image.\n- Clunky checkmarks overlapping the color swatches.\n- Unbalanced whitespace beside the \"Why UPF 50+ Matters\" section.\n- Emojis in the adventure section feel out of place.\n\nSCORES: [5,5,4,6,5]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "Use a color palette of sage green and dark gray with 'Didot Display' for headings and 'Source Sans Pro' for body text.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header prominently features the brand name 'ELITEGUARD' and navigation links for Home, Shop All, About Us, Contact, and Cart.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header has a fixed position at the top with a shadow and spans the full width of the page.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The customer review section contains the quoted review \"Absolutely love this cap! It's become my go-to for sunny days and quick errands.\\",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A UV-protection demo viewer in the showcase area features a sun position slider that shows how the ELITEGUARD Sun Cap blocks rays at different angles, with a UPF 50+ protection description and the $24.99 price next to an adjustable strap visual.",
+          "passed": false,
+          "reason": "The instruction asks for the $24.99 price to be next to an \"adjustable strap visual,\" but the HTML only includes text (\"Adjustable Strap 54–60cm\") next to the price, lacking an actual image, icon, or graphic representing the strap.",
+          "raw": "REASON: The instruction asks for the $24.99 price to be next to an \"adjustable strap visual,\" but th"
+        },
+        {
+          "instruction": "Trail-earth tones of sage green and dark gray pair with a safety-visibility reflective stripe accent, using Didot Display for outdoor-premium headings and Source Sans Pro for clear body text in an activewear theme.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A trail-community footer embeds an interactive adventure map showing recommended hiking spots, with UV protection facts, size chart links, and an SMS signup form for weekly outdoor tips.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "An activity-filtered review section lets users filter testimonials by activity type (Hiking, Running, Beach, Golf), showing a 4.6 rating from 189 buyers with star displays and the quoted review \"Absolutely love this cap! It is become my go-to for sunny days and quick errands.\" from trail runner Megan S.",
+          "passed": false,
+          "reason": "The HTML uses \"It's\" instead of the exact requested text \"It is\" in the quoted review (\"It's become my go-to...\" vs \"It is become my go-to...\").",
+          "raw": "REASON: The HTML uses \"It's\" instead of the exact requested text \"It is\" in the quoted review (\"It's"
+        },
+        {
+          "instruction": "The ELITEGUARD brand name is embroidered as a quoted text patch on the front panel, the tagline 'Shield Your Adventure' is printed on a woven inner label, and the copyright '&copy; 2023 ELITEGUARD. All rights reserved' appears on the inner sweatband tag.",
+          "passed": false,
+          "reason": "The HTML includes an extra period at the end of the copyright text (\"All rights reserved.\") that was not in the instruction, and it adds double quotes around the tagline \"Shield Your Adventure\" which were not requested.",
+          "raw": "REASON: The HTML includes an extra period at the end of the copyright text (\"All rights reserved.\") "
+        },
+        {
+          "instruction": "An activity-card grid arranges four lifestyle scenario cards in a responsive two-column layout on desktop, with expandable detail rows that collapse into a single-column accordion on mobile screens.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A UPF protection level chart visualizes key features like UPF 50+ sun protection and Quick-dry moisture-wicking fabric with Adjustable strap as a bar graph, a head circumference sizing guide table lists Material: 100% Nylon, UPF: 50+, Sizes: Adjustable 54-60cm, Care: Hand wash, and alt text reads \"ELITEGUARD sun cap in sage green shown front view with reinforced brim and adjustable strap, UV blocking demo\".",
+          "passed": false,
+          "reason": "The alt text for the image does not match the requested text exactly, as it includes additional descriptions inserted in the middle and at the end.",
+          "raw": "REASON: The alt text for the image does not match the requested text exactly, as it includes additio"
+        },
+        {
+          "instruction": "A UV index alert banner pulses \"Trail Season Sale - 25% Off All Sun Protection - UV Index 8 Today!\" in sage green, and the product name ELITEGUARD Sun Cap is rendered as a bold performance heading with a reflective stripe underline in the spotlight area.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The browser tab displays the activity-UPF page title \"ELITEGUARD Sun Cap | UPF 50+ Trail & Outdoor Sun Protection Hat\", and the section heading \"Why UPF 50+ Matters\" explains the UV blocking benefit in plain language.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A \"Calculate Your UV Exposure\" button opens a sun-time calculator widget, a \"Build Your Adventure Kit - Bundle & Save 15%\" button promotes the gear combo, and a \"Subscribe for Trail Tips\" button in the footer offers a free hiking gear checklist PDF.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The nav bar filters by activity: Trail, Beach, Golf, and Running, and the breadcrumb trail follows the protection level: Home > Sun Protection > UPF 50+ > ELITEGUARD Sun Cap.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Hovering over color options triggers a UV ray animation showing rays deflecting off the cap brim in real time, and a wind effect sways the cap image slightly as the user scrolls, while a compass-shaped scroll-to-top button rotates into position at the bottom-right corner.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The page includes an ECharts gauge chart titled \"UV Protection Rating\" displaying a single gauge with value 92 out of 100, colored in sage green for the 0-60 range, dark gray for the 60-90 range, and dark green for the 90-100 range, with a needle pointing to 92, and the chart container set to exactly 300px width and 350px height.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 7.65,
+      "passed": 13,
+      "total": 17
+    },
+    "vcif": {
+      "score": 8,
+      "type": "watermark"
+    },
+    "vcif_raw": "ISSUES:\n- (none)\n\nSCORE: 4",
+    "ipq": {
+      "average_score": 7.0,
+      "per_image_scores": [
+        5,
+        7,
+        8,
+        8
+      ],
+      "per_image": [
+        {
+          "image": "showcase_detail.png",
+          "score": 5
+        },
+        {
+          "image": "showcase_lifestyle.png",
+          "score": 7
+        },
+        {
+          "image": "showcase_side.png",
+          "score": 8
+        },
+        {
+          "image": "showcase_top.png",
+          "score": 8
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "showcase_detail.png",
+        "raw": "ISSUES:\n- Solid black square artifact in the bottom left corner.\n- Minor unnatural blending of stitching on the top tag.\n\nSCORE: 5",
+        "score": 5
+      },
+      {
+        "image": "showcase_lifestyle.png",
+        "raw": "ISSUES:\n- Prominent black square artifact in the bottom left corner.\n- Minor structural inconsistencies in the backpack straps and buckle.\nSCORE: 7",
+        "score": 7
+      },
+      {
+        "image": "showcase_side.png",
+        "raw": "ISSUES:\n- Unexplained black square artifact in the bottom left corner.\n- Minor distortion and unevenness in the smaller text (\"ELEVATED GEAR\") on the patch.\nSCORE: 8",
+        "score": 8
+      },
+      {
+        "image": "showcase_top.png",
+        "raw": "ISSUES:\n- Unwanted solid black square artifact in the bottom left corner.\n\nSCORE: 8",
+        "score": 8
+      }
+    ]
+  },
+  "100": {
+    "index": 100,
+    "wca": 4,
+    "wca_raw": "ISSUES:\n- Main hero product image is broken and displays messy alt text.\n- Product title is overly generic (\"Cricket Equipment\") instead of a specific model.\n- Multiple primary CTAs in the hero section create decision fatigue.\n- Gallery images display multiple bats simultaneously, diluting single-product focus.\n\nSCORE: 4",
+    "wdq": {
+      "average_score": 4.4,
+      "sub_scores": [
+        4,
+        5,
+        3,
+        6,
+        4
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Main hero product image is broken, displaying overlapping alt text and UI badges.\n- Product gallery images are severely stretched and distorted horizontally.\n- Price text color in the hero buy box lacks sufficient contrast against the dark background.\n- Paragraph text below the hero section spans too wide for optimal readability.\n\nSCORES: [4,5,3,6,4]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage consists of sienna brown and beige, with 'Playfair Display' used for headings and 'Open Sans' for body text.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The customer testimonials section presents reviews from users, highlighting their satisfaction and experiences with the product.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The image gallery features a grid layout with images and descriptions arranged in a two-column format for easy viewing.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header includes the quoted text \"CRICKET HAVEN\" as the brand name.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A grain-pattern viewer displays the Grade-A Willow Cricket Bat with a magnifiable grain count overlay, a pre-knocked ready-to-play description, and the $119.99 price with a grade certification badge and knock mark visible.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Heritage willow tones of sienna brown and beige with a dark leather wrap accent create a traditional sports-gear palette, using Playfair Display for classic headings and Open Sans for readable body text, conveying a heritage cricket aesthetic.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A sports-bar header includes the brand name CRICKET HAVEN in a bold serif logo on the left, a navigation bar in the center, and a live match-score ticker scrolling below the header strip.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A coaching-academy footer links to batting tips, training drill videos, and a local academy finder, with warranty info, bat care guides, and a match schedule newsletter subscription form.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A pro-player endorsement section features quotes from three ranked cricketers with their batting averages and match statistics alongside the 4.8 rating from 143 buyers, star badges, and testimonials about bat performance and grain quality.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The CRICKET HAVEN brand name is burned as a stamped quoted text on the bat shoulder, the tagline 'Willow Crafted for Champions' is printed on the grip, and the copyright '&copy; 2023 CRICKET HAVEN. All rights reserved' is stamped on the toe guard.",
+          "passed": false,
+          "reason": "The requested texts (brand name on the shoulder, tagline on the grip, and copyright on the toe guard) are only mentioned in the image's `alt` attribute and are not actually implemented as visible HTML text overlays on the bat image.",
+          "raw": "REASON: The requested texts (brand name on the shoulder, tagline on the grip, and copyright on the t"
+        },
+        {
+          "instruction": "A bat-profile silhouette layout mirrors the shape of a cricket bat with a narrow handle column at top widening to a blade-shaped content area below, using a CSS grid that responsively collapses into a single column on smaller screens.",
+          "passed": false,
+          "reason": "The bat-profile layout is implemented as a single-column grid across all screen sizes, failing to use a multi-column CSS grid on larger screens that responsively collapses into a single column on smaller screens.",
+          "raw": "REASON: The bat-profile layout is implemented as a single-column grid across all screen sizes, faili"
+        },
+        {
+          "instruction": "A willow grade card certifies key features like Grade-A willow construction and Ergonomic grip with Anti-scuff toe guard, a grain count infographic shows 8 straight grains, and a spec table lists Material: Grade-A English Willow, Weight: 1180-1220g, Handle: Cane, Grade: A+, with alt text reading \"Grade-A willow cricket bat full-length view showing 8 grain pattern and anti-scuff toe guard, profile silhouette\".",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A season opener promotional banner reads \"Season Opener - Free Bat Oil with Every Willow Bat Purchase!\" in sienna brown, and the product name Cricket Equipment is set as bold serif heritage text in the showcase area.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The browser tab carries the player-endorsed page title \"Grade-A Willow Cricket Bat | CRICKET HAVEN Pro Series - Endorsed by Ranji Players\", and the section heading \"Bat Performance Metrics\" leads into the grain count and weight distribution data.",
+          "passed": false,
+          "reason": "The section heading \"Bat Performance Metrics\" leads into a weight slider and a Power vs Control chart, rather than the grain count and weight distribution data as requested (the grain count is located under the \"Willow Grade Card\" section).",
+          "raw": "REASON: The section heading \"Bat Performance Metrics\" leads into a weight slider and a Power vs Cont"
+        },
+        {
+          "instruction": "A bat weight selector slider lets users filter bats by gram range (1150g-1250g), a \"Book Pre-Knock Service\" button schedules professional knocking-in, and a \"Subscribe for Match Alerts\" button in the footer offers live score notification opt-in.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The nav bar organizes by player level: Beginner, Club, Professional, and Gear Accessories, and the breadcrumb trail includes the willow grade: Home > Bats > Grade-A Willow > Pro Series > Grade-A Willow Cricket Bat.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Hovering over the bat image triggers a swing trajectory arc animation showing the bat path through the hitting zone, and a grain pattern reveal effect exposes the wood grain close-up as the user scrolls, while a cricket-ball-shaped scroll-to-top button bounces in at the bottom-right corner.",
+          "passed": false,
+          "reason": "The grain pattern reveal effect only displays a text box (\"✦ Grade-A · Knock Mark Verified\") on scroll, rather than exposing a close-up image or visual of the wood grain as requested.",
+          "raw": "REASON: The grain pattern reveal effect only displays a text box (\"✦ Grade-A · Knock Mark Verified\")"
+        },
+        {
+          "instruction": "The page includes an ECharts scatter chart titled \"Performance Metrics\" plotting five data points representing different bat models with coordinates for Power vs. Control: Model A (8.5, 7.2), Model B (7.8, 8.6), Model C (9.2, 6.8), Model D (8.0, 9.0), and Model E (9.5, 8.2), with points colored in sienna brown, a trend line in beige, axis labels for Power (X) and Control (Y), and the chart container set to exactly 100% width and 380px height.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 7.78,
+      "passed": 14,
+      "total": 18
+    },
+    "vcif": {
+      "score": 0,
+      "type": "viewpoint"
+    },
+    "vcif_raw": "ISSUES:\n- The generated images depict a completely different product (cricket bats) than the source image (jeans).\n- Instead of showing a single object rotating across the series of images, multiple angles of the object are presented simultaneously within each individual generated image.\n- The rotational sequence within the generated images is inconsistent and does not follow a smooth, logical 180-degree progression (e.g., jumping from a side view back to a front view).\n\nSCORE: 0",
+    "ipq": {
+      "average_score": 6.5,
+      "per_image_scores": [
+        8,
+        6,
+        6,
+        6
+      ],
+      "per_image": [
+        {
+          "image": "bat_120_degree.png",
+          "score": 8
+        },
+        {
+          "image": "bat_60_degree.png",
+          "score": 6
+        },
+        {
+          "image": "bat_back_view.png",
+          "score": 6
+        },
+        {
+          "image": "bat_front_view.png",
+          "score": 6
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "bat_120_degree.png",
+        "raw": "ISSUES:\n- The text \"CRICKET HAVEN\" on the side edge lacks proper perspective and curvature, appearing as a flat overlay rather than engraved or printed on the curved surface.\n- The bottom edge (toe) of the bat appears unusually thick and blocky compared to a standard cricket bat.\n- The wood texture, while detailed, has a slightly synthetic and overly uniform appearance.\n- The shadow at the base is very minimal, making the bat look slightly disconnected from the ground plane.\n\nSCORE: 8",
+        "score": 8
+      },
+      {
+        "image": "bat_60_degree.png",
+        "raw": "ISSUES:\n- Structural inaccuracies: The bats lack a proper \"splice\" (the V-shaped joint where the cane handle inserts into the wooden blade); the handles just melt into the wood. \n- Incorrect anatomy: The side profiles (bats 3 and 6) have unnatural, symmetrical curves and lack the distinct flat face and rear spine/swell characteristic of real cricket bats.\n- Text distortion and AI gibberish: The text on the second bat is warped incorrectly for the perspective, and the bottom line of text is illegible/mangled.\n- Inconsistent product design: Bat 1 has three lines of text, while Bat 4 only has two; logo placement varies slightly.\n- Unnatural artifacts: The fifth bat has a strange, smudged artifact or \"ghost\" logo on the upper right side of the wood.\n- Texture issues: The wood grain appears somewhat synthetic and lacks the natural pores of real willow; the transitions between the different colored sections of the handle grips are slightly soft/blurry.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "bat_back_view.png",
+        "raw": "ISSUES:\n- Side profiles appear warped and unnaturally thin.\n- Text wrapping on angled bats is distorted.\n- Inconsistent shoulder shapes across views.\n\nSCORE: 6",
+        "score": 6
+      },
+      {
+        "image": "bat_front_view.png",
+        "raw": "ISSUES:\n- Severe geometric inconsistencies: The image attempts to show the same bat rotated, but the physical shape changes between models. The side profiles (bats 3 and 4) have different curvatures.\n- Anatomical errors: The back views (bats 5 and 6) completely lack the traditional \"spine\" (the thick, angled ridge down the back of a cricket bat), appearing instead as flat planks of wood. Bat 4 appears to have a concave front face, which is physically incorrect.\n- Perspective issues: The \"Cricket Haven\" logo on the second bat from the left is slightly warped and does not correctly follow the perspective of the angled wood surface.\n- Shadow inconsistencies: The contact shadows at the very bottom (toe) of the bats do not match a single, cohesive lighting setup; some fall straight down, while others are angled or missing.\n- Material rendering: The black toe guards at the bottom of the bats lack 3D volume and realistic rubber texture, appearing flat or \"painted on,\" especially in the side and angled views.\n\nSCORE: 6",
+        "score": 6
+      }
+    ]
+  },
+  "25": {
+    "index": 25,
+    "wca": 6,
+    "wca_raw": "ISSUES:\n- Missing a standard \"Add to Cart\" button for a simple one-time purchase.\n- Flavor and size selectors are placed below the main CTAs, disrupting standard user flow.\n- Radar charts and nutritional heatmaps are overly analytical and add cognitive load.\n- Redundant nutritional information is displayed across multiple different sections.\n\nSCORE: 6",
+    "wdq": {
+      "average_score": 6.4,
+      "sub_scores": [
+        7,
+        7,
+        4,
+        8,
+        6
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Low contrast for the main product title (\"Golden Delight Egg Pancake Biscuits\") against the light background in the hero section.\n- The main product image in the hero section appears horizontally stretched or distorted.\n- Inconsistent cropping, padding, and background colors across the four images in \"The Golden Rotation\" section.\n- Text overlap between the section title and the top label of the radar chart in the \"Blind Taste-Test Results\" section.\n- The product image in the \"From Our Cookbook\" section appears horizontally stretched.\n\nSCORES: [7,7,4,8,6]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The webpage primarily uses yellow black and white colors with 'Lato' font for body text and 'Playfair Display' for headings.",
+          "passed": false,
+          "reason": "The webpage extensively uses brown for headings, navigation backgrounds, and footer backgrounds, rather than primarily using yellow, black, and white colors as instructed.",
+          "raw": "REASON: The webpage extensively uses brown for headings, navigation backgrounds, and footer backgrou"
+        },
+        {
+          "instruction": "The main product showcase includes a large image of the egg pancake biscuits and a detailed product description.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The product image gallery is structured as a grid layout with four images per row on medium-sized screens.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The webpage includes the distinct text 'Golden Delight Egg Pancake Biscuits' in the header.",
+          "passed": false,
+          "reason": "The distinct text 'Golden Delight Egg Pancake Biscuits' is present in the `<h1>` heading and the breadcrumb, but it is not included in a `<header>` element or the site's header section (such as the navigation bar).",
+          "raw": "REASON: The distinct text 'Golden Delight Egg Pancake Biscuits' is present in the `<h1>` heading and"
+        },
+        {
+          "instruction": "An unboxing viewer displays the Golden Delight Egg Pancake Biscuits with a clickable cross-section reveal showing the crispy layers inside the packaging, an all-natural ingredients description, and the $12.99 price with a Fresh Batch label.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Warm bakery tones of golden yellow, dark brown, and cream white with appetizing food photography styling create a cheerful artisanal food brand mood, using Lato for friendly body text and Playfair Display for premium snack headings.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A recipe-blog footer features a flavor poll widget asking \"What is Your Favorite Flavor?\", links to snack recipes, nutritional FAQ, and a newsletter form for new flavor launch alerts and tasting event invitations.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A blind taste-test results section displays a flavor rating radar chart (Crispiness: 4.8, Sweetness: 4.6, Egg Flavor: 4.9, Texture: 4.7) from 412 snack lovers, with star badges and testimonials like \"These biscuits are dangerously addictive - the egg pancake flavor is spot on!\" from Amy L.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The Golden Delight brand name is printed as quoted text on the foil wrapper, the tagline 'Crispy Golden Goodness in Every Bite' is embossed on the packaging seal, and the copyright '&copy; 2023 Golden Delight. All rights reserved' is printed on the back packaging panel.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A recipe-card layout mimics a cookbook page with the product photo in a polaroid-style frame on the left and a nutrition sidebar column on the right, responsively stacking into a single column on mobile devices.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A nutrition comparison panel contrasts key features like All-natural ingredients and No artificial preservatives with Crispy golden texture against competitor brands, an ingredient list table shows Net weight: 200g, Servings: 10 pieces, Shelf life: 12 months, Storage: Cool dry place, and alt text reads \"Golden Delight egg pancake biscuits packaging showing golden crispy texture with individually wrapped pieces, cross-section view\".",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A fresh batch alert banner pulses \"Snack Box Special - 3 Packs for $30 - Fresh Batch Just Baked!\" in golden yellow, and the product name Golden Delight Egg Pancake Biscuits is rendered as bold golden text with a subtle shimmer effect in the showcase area.",
+          "passed": false,
+          "reason": "The alert banner text includes fire emojis and em dashes (\"🔥 Snack Box Special — 3 Packs for $30 — Fresh Batch Just Baked! 🔥\") instead of exactly matching the requested text (\"Snack Box Special - 3 Packs for $30 - Fresh Batch Just Baked!\").",
+          "raw": "REASON: The alert banner text includes fire emojis and em dashes (\"🔥 Snack Box Special — 3 Packs for"
+        },
+        {
+          "instruction": "The browser tab carries the flavor-profile page title \"Golden Delight Egg Pancake Biscuits | Artisanal Snacks - Sweet & Savory Profile\", and the section heading \"What Makes Them Golden\" opens the ingredient sourcing and flavor story.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A \"Start Subscription Box - Save 15%\" button sets up recurring snack deliveries, a \"Try All 6 Flavors - Sampler Pack $18\" button promotes the variety pack, and a \"Subscribe for New Flavor Alerts\" button in the footer offers tasting event invitations.",
+          "passed": false,
+          "reason": "The instruction asked for buttons with the exact text \"Start Subscription Box - Save 15%\" and \"Try All 6 Flavors - Sampler Pack $18\" (using hyphens), but the HTML uses em dashes (\"—\") instead of hyphens in both button texts.",
+          "raw": "REASON: The instruction asked for buttons with the exact text \"Start Subscription Box - Save 15%\" an"
+        },
+        {
+          "instruction": "The nav bar categorizes by flavor: Original, Matcha, Chocolate, Spicy, and Gift Boxes, and the breadcrumb trail includes dietary filters: Home > Snacks > All-Natural > Golden Delight Egg Pancake Biscuits.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Hovering over gallery cards triggers a crunch particle effect with golden crumbs flying outward, and a steam waft animation gently rises from the biscuit image as the user scrolls down the page, while a biscuit-shaped scroll-to-top button appears at the bottom-right corner.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The page includes an ECharts heatmap chart titled \"Nutritional Comparison\" displaying a 4x5 grid comparing four biscuit variants (Original, Honey, Matcha, Chocolate) across five nutrients: Calories, Protein, Fat, Carbs, and Fiber, with cell values on a 0-100 intensity scale, colors transitioning from white (low) through yellow (medium) to black (high), value labels in each cell, and the chart container set to exactly 100% width and 420px height.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 7.65,
+      "passed": 13,
+      "total": 17
+    },
+    "vcif": {
+      "score": 4,
+      "type": "viewpoint"
+    },
+    "vcif_raw": "ISSUES:\n- Product appearance (texture, color, and seed pattern) differs significantly from the source image.\n- Outputs display multiple crackers in a single composite frame rather than a sequence of individual images.\n- Unprompted text labels indicating rotation degrees are present in one image.\n- Minor inconsistencies in cracker thickness and 3D perspective during the rotation sequence.\n\nSCORE: 2",
+    "ipq": {
+      "average_score": 4.25,
+      "per_image_scores": [
+        4,
+        3,
+        3,
+        7
+      ],
+      "per_image": [
+        {
+          "image": "showcase_angle_1.png",
+          "score": 4
+        },
+        {
+          "image": "showcase_angle_2.png",
+          "score": 3
+        },
+        {
+          "image": "showcase_angle_3.png",
+          "score": 3
+        },
+        {
+          "image": "showcase_angle_4.png",
+          "score": 7
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "showcase_angle_1.png",
+        "raw": "ISSUES:\n- Prominent vertical white lines divide the image into separate panels, ruining the composition.\n- Inconsistent shadow directions across the different panels suggest conflicting light sources.\n- The crackers appear to be floating slightly, lacking a realistic connection to a ground plane.\n- The edges of the crackers look somewhat unnatural and lack realistic crumbly detail.\nSCORE: 4",
+        "score": 4
+      },
+      {
+        "image": "showcase_angle_2.png",
+        "raw": "ISSUES:\n- Prominent vertical seams divide the image into six distinct slices, breaking the continuity of the scene.\n- Background lighting and color shift abruptly across these vertical seams.\n- Shadows at the base of the crackers are unnaturally cut off by the slice boundaries.\n- Inconsistent perspective; each cracker appears to be viewed from a slightly different angle with its own vanishing point, rather than existing in a unified 3D space.\n\nSCORE: 3",
+        "score": 3
+      },
+      {
+        "image": "showcase_angle_3.png",
+        "raw": "ISSUES:\n- The seed pattern, texture, and physical shape of the cracker change significantly across frames, failing to depict a single consistent object rotating.\n- The degree labels are illogical and contradict the visual rotation (e.g., counting down after 180°, and the first and last 0° frames show completely different angles).\n- The crackers balance on their corners in an unnatural, physics-defying manner.\n- Contact shadows are weak or inconsistent, making the crackers appear to float rather than rest on a surface.\n\nSCORE: 3",
+        "score": 3
+      },
+      {
+        "image": "showcase_angle_4.png",
+        "raw": "ISSUES:\n- Crackers appear to be floating or balancing impossibly on their edges without realistic contact shadows.\n- Texture of the crackers looks slightly plastic or waxy, lacking the porous, baked appearance of real food.\n- The side profiles of the middle crackers appear unnaturally flat and thin.\n- Some seeds appear painted on rather than embedded in the dough.\n\nSCORE: 7",
+        "score": 7
+      }
+    ]
+  },
+  "106": {
+    "index": 106,
+    "wca": 5,
+    "wca_raw": "ISSUES:\n- Contradictory text: states display stand is included but charges $12 for it below.\n- Irrelevant internal analytics funnel shown to customers breaks immersion.\n- Gallery images displayed as awkward grids rather than standard carousels.\n- Main product image lacks optimal lighting and contrast.\n\nSCORE: 5",
+    "wdq": {
+      "average_score": 4.6,
+      "sub_scores": [
+        4,
+        5,
+        4,
+        5,
+        5
+      ]
+    },
+    "wdq_raw": "ISSUES:\n- Inclusion of a marketing conversion funnel is confusing for retail customers.\n- Price typography is disproportionately large compared to the product title.\n- Gallery images are dark and repetitive, making details hard to see.\n- Gold accent color feels harsh in large solid blocks like the top banner.\n- Vertical spacing between sections is slightly excessive.\n\nSCORES: [4,5,4,5,5]",
+    "wif": {
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage is gray and amber with fonts Roboto for body text and Playfair Display for headings.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header region contains the logo ArtistryCrafts and a navigation menu with links to Home Shop All Collections and About Us.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The product gallery section uses a grid layout to display images and descriptions in a structured manner.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The main product area prominently features the quoted text \"$59.99\" for the product price.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A 360-degree orbit viewer lets users drag-rotate the Intricately Carved Sphere by ArtistryCrafts to examine floral patterns from every angle, with a hand-carved premium stone description and the $59.99 price noting a display stand is included.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Gallery-white backgrounds with warm amber spotlight gradients create a museum exhibition atmosphere, using Roboto for clean body text and Playfair Display for elegant gallery-art headings.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A collector-club footer lists upcoming exhibition dates with city venues, a membership application form, care guide links, and a newsletter signup for new collection preview invitations.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "An art collector review section presents testimonials from gallery owners and private collectors with their acquisition dates and display locations, showing a 4.9 rating from 78 collectors with star ratings and quotes like \"The carving detail is breathtaking from every angle - a true conversation piece\" from Diana W.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The ArtistryCrafts brand name is incised as a quoted text mark on the sphere base, the tagline 'Sculpted Beauty in Every Dimension' is printed on the display card, and the copyright '&copy; 2023 ArtistryCrafts. All rights reserved' appears on the certificate of authenticity.",
+          "passed": false,
+          "reason": "The instruction specifies that the brand name should be a \"quoted text mark\" (which corresponds to the HTML `<q>` tag), but the `<q>` tag was not used for the brand name in the code.",
+          "raw": "REASON: The instruction specifies that the brand name should be a \"quoted text mark\" (which correspo"
+        },
+        {
+          "instruction": "A gallery-wall arrangement positions product photos as if hung on a museum wall, with spotlight cards illuminating on hover in a responsive three-column grid that reduces to a single-column viewing path on mobile.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Three-sixty-degree view markers indicate key features like Hand-carved premium material and 360-degree artistic design with Polished smooth finish at each rotation checkpoint, an artistic spec card lists Material: Natural stone, Diameter: 8cm, Weight: 750g, Finish: Hand-polished, and alt text reads \"Intricately carved spherical sculpture showing detailed floral patterns in gray and amber stone, 360-degree view from 0 degrees\".",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "An exhibition announcement banner reads \"Gallery Collection - Limited Edition Carved Pieces - Only 50 Made!\" and the product name Intricately Carved Sphere is typeset as an elegant gallery-label display heading in the centerpiece area.",
+          "passed": false,
+          "reason": "The banner text uses em-dashes (\"—\") instead of the requested hyphens (\"-\") as specified in the instruction.",
+          "raw": "REASON: The banner text uses em-dashes (\"—\") instead of the requested hyphens (\"-\") as specified in "
+        },
+        {
+          "instruction": "The browser tab shows the exhibition-edition page title \"Intricately Carved Sphere | ArtistryCrafts Gallery Collection - Edition 23/50\", and the section heading \"Viewing Guide: Rotate to Explore\" instructs visitors on using the 360-degree viewer.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A \"View in 360 Degrees\" button activates the full-screen rotation viewer, an \"Add Display Stand (+$12)\" toggle button offers the matching pedestal, and a \"Subscribe for Collection Previews\" button in the footer offers VIP gallery access to new releases.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The menu links to collection galleries: Sculptures, Relief Art, Carved Vessels, and Artist Series, and the breadcrumb trail follows the artist series: Home > Collections > Sculptures > ArtistryCrafts Series > Intricately Carved Sphere.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Hovering over the sphere image smoothly rotates it 45 degrees with a CSS 3D transform, and a light refraction effect shifts the spotlight gradient as the user scrolls through the gallery, while a gemstone-shaped scroll-to-top button glows into view at the bottom-right corner.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The page includes an ECharts funnel chart titled \"Customer Purchase Journey\" showing five stages with conversion rates: Page Views (100%), Product Interest (68%), Added to Cart (42%), Checkout (25%), and Purchased (15%), with each funnel segment colored in alternating shades of gray and amber, percentage labels on each segment, and the chart container set to exactly 360px width and 300px height.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ],
+      "score": 8.82,
+      "passed": 15,
+      "total": 17
+    },
+    "vcif": {
+      "score": 4,
+      "type": "viewpoint"
+    },
+    "vcif_raw": "ISSUES:\n- The intricate carving patterns are highly inconsistent, severely morphing into different designs, generic scales, or smooth uncarved patches as the object rotates.\n- Some sequences fail to follow the 180-degree rotation instruction, instead completing a full 360-degree rotation and returning to the front view.\n- The generated objects frequently lose fidelity to the source image, with some sequences starting with a completely different floral design than the original product.\n\nSCORE: 2",
+    "ipq": {
+      "average_score": 6.5,
+      "per_image_scores": [
+        3,
+        9,
+        8,
+        6
+      ],
+      "per_image": [
+        {
+          "image": "sphere_0deg.png",
+          "score": 3
+        },
+        {
+          "image": "sphere_120deg.png",
+          "score": 9
+        },
+        {
+          "image": "sphere_180deg.png",
+          "score": 8
+        },
+        {
+          "image": "sphere_60deg.png",
+          "score": 6
+        }
+      ]
+    },
+    "ipq_raw": [
+      {
+        "image": "sphere_0deg.png",
+        "raw": "ISSUES:\n- Visible grid lines and seams dividing the image into distinct panels.\n- Background surface textures do not align across the seams, breaking the illusion of a single scene.\n- Repetitive grid composition resembles a technical asset sheet rather than a styled, professional product photograph.\n- Lighting is somewhat flat and uniform, lacking dynamic highlights to emphasize the material's texture.\n\nSCORE: 3",
+        "score": 3
+      },
+      {
+        "image": "sphere_120deg.png",
+        "raw": "ISSUES:\n- Lack of 3D consistency; the carved floral patterns morph and change between frames rather than showing a true rotation of a single object.\n- Inconsistencies in the thickness and design of the top and bottom decorative border bands across the different spheres.\n- Minor AI artifacts where some deeper carved details blend into indistinct shapes upon close inspection (e.g., bottom right sphere).\n- Slight variations in the contact shadows, making some spheres look slightly less grounded than others.\n\nSCORE: 9",
+        "score": 9
+      },
+      {
+        "image": "sphere_180deg.png",
+        "raw": "ISSUES:\n- Slight morphing and inconsistency in the carved floral details across the different rotation angles (the pattern does not track perfectly like a true 3D object).\n- Inconsistent framing within the grid; the spheres are not perfectly centered in their individual panels (e.g., the sphere in the bottom left panel is too close to the left edge).\n- The transition between the highly detailed carved front and the smooth back (visible in the side profile views) appears slightly abrupt and unnatural.\n\nSCORE: 8",
+        "score": 8
+      },
+      {
+        "image": "sphere_60deg.png",
+        "raw": "ISSUES:\n- Grid layout format.\n- Pattern inconsistencies across angles.\n- Unnatural shadows.\n\nSCORE: 6",
+        "score": 6
+      }
+    ]
+  }
+}

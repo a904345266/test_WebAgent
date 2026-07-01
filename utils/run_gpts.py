@@ -167,7 +167,7 @@ def get_openai_request_config(model: str = "gpt-5.2") -> Dict[str, Any]:
         resolved_model = os.getenv("OPENAI_IMAGE_EDIT_MODEL", os.getenv("OPENAI_IMAGE_MODEL", "gpt-image-1"))
         print(f"Using OpenAI image edit model: model={resolved_model}")
         return {
-            "url": _join_openai_url(api_base, "/images/edits"),
+            "url": _join_openai_url(image_base, "/images/edits"),
             "headers": _openai_headers(openai_image_edit_api_key, multipart=True),
             "model": resolved_model,
         }

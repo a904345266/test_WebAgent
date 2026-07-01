@@ -9,7 +9,7 @@ api_config:
     - ""
     - 4
   imedit:
-    - "gpt_image"
+    - "gpt_image_edit"
     - 2
   vidgen:
     - ""

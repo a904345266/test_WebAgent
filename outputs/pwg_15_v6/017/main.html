@@ -911,212 +911,6 @@
   }
   .chat-bubble svg { width: 26px; height: 26px; fill: #fff; }
 
-  /* USER MANUAL SECTION */
-  .user-manual-section {
-    padding: 60px 40px;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-  .user-manual-section > h2 {
-    font-size: 32px;
-    margin-bottom: 30px;
-    text-align: center;
-  }
-  .manual-content {
-    background: var(--dark2);
-    border: 1px solid #333;
-    border-radius: 10px;
-    padding: 40px;
-  }
-  .manual-content h3 {
-    font-size: 20px;
-    color: var(--red);
-    margin-bottom: 16px;
-  }
-  .manual-content p {
-    color: #ccc;
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 16px;
-  }
-  .manual-copyright {
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid #333;
-    font-size: 12px;
-    color: #888;
-    text-align: center;
-  }
-
-  /* COMPARISON MODAL */
-  .comparison-modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.9);
-    z-index: 1000;
-    justify-content: center;
-    align-items: center;
-    padding: 40px;
-  }
-  .comparison-modal.active {
-    display: flex;
-  }
-  .comparison-modal-content {
-    background: var(--dark2);
-    border: 1px solid #333;
-    border-radius: 12px;
-    padding: 40px;
-    max-width: 1200px;
-    width: 100%;
-    max-height: 90vh;
-    overflow-y: auto;
-    position: relative;
-  }
-  .comparison-modal-close {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 40px;
-    height: 40px;
-    background: var(--red);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    color: #fff;
-    font-size: 24px;
-    font-weight: bold;
-  }
-  .comparison-modal-close:hover {
-    background: #c92c39;
-  }
-  .comparison-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-  }
-  .comparison-table th,
-  .comparison-table td {
-    padding: 16px;
-    text-align: left;
-    border-bottom: 1px solid #333;
-  }
-  .comparison-table th {
-    background: var(--dark);
-    color: var(--red);
-    font-weight: 700;
-    font-size: 14px;
-  }
-  .comparison-table td {
-    color: #ccc;
-    font-size: 14px;
-  }
-  .comparison-table tr:hover {
-    background: rgba(230,57,70,0.05);
-  }
-
-  /* AUDIO PLAYER MODAL */
-  .audio-modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.9);
-    z-index: 1000;
-    justify-content: center;
-    align-items: center;
-    padding: 40px;
-  }
-  .audio-modal.active {
-    display: flex;
-  }
-  .audio-modal-content {
-    background: var(--dark2);
-    border: 1px solid #333;
-    border-radius: 12px;
-    padding: 40px;
-    max-width: 600px;
-    width: 100%;
-    position: relative;
-  }
-  .audio-modal-close {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 40px;
-    height: 40px;
-    background: var(--red);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    color: #fff;
-    font-size: 24px;
-    font-weight: bold;
-  }
-  .audio-modal-close:hover {
-    background: #c92c39;
-  }
-  .audio-player {
-    margin-top: 20px;
-  }
-  .audio-player h3 {
-    color: var(--red);
-    font-size: 20px;
-    margin-bottom: 16px;
-  }
-  .audio-track {
-    background: var(--dark);
-    border: 1px solid #333;
-    border-radius: 8px;
-    padding: 16px;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .audio-track-info {
-    flex: 1;
-  }
-  .audio-track-name {
-    color: #fff;
-    font-weight: 600;
-    font-size: 14px;
-    margin-bottom: 4px;
-  }
-  .audio-track-desc {
-    color: #888;
-    font-size: 12px;
-  }
-  .audio-play-btn {
-    width: 40px;
-    height: 40px;
-    background: var(--red);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all .3s;
-  }
-  .audio-play-btn:hover {
-    background: #c92c39;
-    transform: scale(1.1);
-  }
-  .audio-play-btn svg {
-    width: 16px;
-    height: 16px;
-    fill: #fff;
-  }
-
   /* RESPONSIVE */
   @media (max-width: 768px) {
     header.site-header { padding: 14px 20px; flex-direction: column; gap: 14px; }
@@ -1132,7 +926,7 @@
     .countdown-section { padding: 40px 20px; }
     .timer-unit { min-width: 80px; padding: 16px 18px; }
     .timer-num { font-size: 32px; }
-    .features-section, .specs-section, .compat-section, .reviews-section, .user-manual-section { padding: 40px 20px; }
+    .features-section, .specs-section, .compat-section, .reviews-section { padding: 40px 20px; }
   }
 </style>
 </head>
@@ -1163,7 +957,7 @@
     <div class="viewer-label">◉ 360° Product Viewer</div>
     <div class="main-display" id="mainDisplay">
       <img id="mainImage" src="source_images/17.jpg" width="100%" height="auto"
-           alt="Audio Ascent AA-17 premium over-ear headphones viewed from the front 0-degree angle, featuring matte black ear cups with brushed aluminum accents, plush memory foam cushions, a padded headband with red stitching detail, and the Audio Ascent brand name laser-etched as quoted text on the aluminum housing, resting on a dark gray brushed metal desktop surface with an out-of-focus, minimalist black wireless charging pad visible to the left of the device.">
+           alt="Audio Ascent AA-17 premium over-ear headphones viewed from the front 0-degree angle, featuring matte black ear cups with brushed aluminum accents, plush memory foam cushions, a padded headband with red stitching detail, and the Audio Ascent logo subtly embossed on the outer shell, resting on a dark gray brushed metal desktop surface with a black wireless charging pad visible to the left of the device.">
     </div>
     <div class="thumbnails" id="thumbnails">
       <div class="thumb active" data-angle="60" data-src="assets/showcase_60deg.png">
@@ -1173,23 +967,23 @@
       </div>
       <div class="thumb" data-angle="120" data-src="assets/showcase_120deg.png">
         <img src="assets/showcase_120deg.png" width="200" height="200"
-             alt="Audio Ascent AA-17 headphones rotated to a 120-degree side-right angle, showcasing the sleek profile of the matte black ear cup, the red accent line along the headband, the USB-C port on the bottom edge, and the textured grip surface, positioned on a dark gray brushed metal desktop with an out-of-focus, minimalist black wireless charging pad to the left.">
+             alt="Audio Ascent AA-17 headphones rotated to a 120-degree side-right angle, showcasing the sleek profile of the matte black ear cup, the red accent line along the headband, the USB-C port on the bottom edge, and the textured grip surface, positioned on a dark gray brushed metal desktop with a black wireless charging pad to the left.">
         <span class="angle-label">120°</span>
       </div>
       <div class="thumb" data-angle="180" data-src="assets/showcase_180deg.png">
         <img src="assets/showcase_180deg.png" width="200" height="200"
-             alt="Audio Ascent AA-17 headphones viewed from the rear 180-degree angle, displaying the back of the matte black ear cups with the Audio Ascent logo centered, the adjustable headband slider mechanism in brushed aluminum, the red stitching detail on the padded headband, and the plush inner cushion structure, resting on a dark gray brushed metal desktop with an out-of-focus, minimalist black wireless charging pad to the left.">
+             alt="Audio Ascent AA-17 headphones viewed from the rear 180-degree angle, displaying the back of the matte black ear cups with the Audio Ascent logo centered, the adjustable headband slider mechanism in brushed aluminum, the red stitching detail on the padded headband, and the plush inner cushion structure, resting on a dark gray brushed metal desktop with a black wireless charging pad to the left.">
         <span class="angle-label">180°</span>
       </div>
       <div class="thumb" data-angle="300" data-src="assets/showcase_300deg.png">
         <img src="assets/showcase_300deg.png" width="200" height="200"
-             alt="Audio Ascent AA-17 headphones rotated to a 300-degree three-quarter front-left angle, showcasing the left ear cup profile, the red accent ring around the driver grille, the plush memory foam cushion, and the brushed aluminum hinge mechanism, resting on a dark gray brushed metal desktop with an out-of-focus, minimalist black wireless charging pad to the left.">
+             alt="Audio Ascent AA-17 headphones rotated to a 300-degree three-quarter front-left angle, showcasing the left ear cup profile, the red accent ring around the driver grille, the plush memory foam cushion, and the brushed aluminum hinge mechanism, resting on a dark gray brushed metal desktop with a black wireless charging pad to the left.">
         <span class="angle-label">300°</span>
       </div>
     </div>
 
     <div class="sound-description">
-      Experience pristine audio reproduction with our precision-engineered transducers delivering crystal-clear sound across the entire frequency spectrum. The Audio Ascent AA-17 comes in premium packaging with the tagline 'Sound That Elevates' printed on the packaging sleeve, reflecting our commitment to elevating your audio experience to new heights.
+      Experience pristine audio reproduction with our precision-engineered transducers delivering crystal-clear sound across the entire frequency spectrum.
     </div>
 
     <div class="price-row">
@@ -1209,8 +1003,8 @@
     <div class="cta-row">
       <button class="btn btn-primary">🛒 Add to Cart</button>
       <button class="btn btn-outline-red">⚡ Buy Now</button>
-      <button class="btn btn-dark" id="playDemoBtn">▶ Play Sound Demo</button>
-      <button class="btn btn-ghost" id="compareBtn">⇄ Compare with Other Models</button>
+      <button class="btn btn-dark">▶ Play Sound Demo</button>
+      <button class="btn btn-ghost">⇄ Compare with Other Models</button>
     </div>
   </div>
 
@@ -1276,7 +1070,7 @@
       <div class="competitor">SoundPro<br>Elite</div>
       <div class="competitor">AudioMax<br>Pro 5</div>
     </div>
-    <button class="btn btn-ghost" id="compareBtn2">View Full Comparison</button>
+    <button class="btn btn-ghost">View Full Comparison</button>
   </div>
 </section>
 
@@ -1478,27 +1272,6 @@
   </div>
 </section>
 
-<section class="user-manual-section">
-  <h2>User Manual</h2>
-  <div class="manual-content">
-    <h3>Getting Started with Audio Ascent AA-17</h3>
-    <p>Welcome to the Audio Ascent family. Your AA-17 premium headphones are designed to deliver exceptional audio quality with universal compatibility. Before use, please read this manual carefully to ensure optimal performance and longevity of your device.</p>
-    
-    <h3>Package Contents</h3>
-    <p>Your Audio Ascent AA-17 package includes: the AA-17 headphones, USB-C charging cable, 3.5mm audio cable, premium carrying case, and this user manual. The tagline 'Sound That Elevates' is printed on the packaging sleeve, reflecting our commitment to premium audio experiences.</p>
-    
-    <h3>Connection Instructions</h3>
-    <p>For USB-C connection: Simply plug the provided USB-C cable into the port on the left ear cup and connect to your device. For 3.5mm connection: Use the included audio cable and connect to the 3.5mm jack on the right ear cup. Both connections support high-fidelity audio transmission.</p>
-    
-    <h3>Care and Maintenance</h3>
-    <p>To maintain the premium quality of your Audio Ascent AA-17, store them in the provided carrying case when not in use. Clean the ear cushions regularly with a soft, dry cloth. Avoid exposure to extreme temperatures or moisture. The brushed aluminum housing with laser-etched branding requires gentle handling to preserve its finish.</p>
-    
-    <div class="manual-copyright">
-      &copy; 2023 Audio Ascent. All rights reserved
-    </div>
-  </div>
-</section>
-
 <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-col">
@@ -1543,134 +1316,6 @@
   </svg>
 </div>
 
-<!-- Comparison Modal -->
-<div class="comparison-modal" id="comparisonModal">
-  <div class="comparison-modal-content">
-    <div class="comparison-modal-close" id="comparisonModalClose">×</div>
-    <h2 style="color: var(--red); margin-bottom: 20px;">Side-by-Side Specification Comparison</h2>
-    <table class="comparison-table">
-      <thead>
-        <tr>
-          <th>Specification</th>
-          <th>Audio Ascent AA-17</th>
-          <th>Model X-200</th>
-          <th>SoundPro Elite</th>
-          <th>AudioMax Pro 5</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Driver Size</td>
-          <td style="color: var(--red); font-weight: 700;">40mm</td>
-          <td>35mm</td>
-          <td>40mm</td>
-          <td>45mm</td>
-        </tr>
-        <tr>
-          <td>Frequency Response</td>
-          <td style="color: var(--red); font-weight: 700;">20Hz - 20kHz</td>
-          <td>20Hz - 18kHz</td>
-          <td>15Hz - 22kHz</td>
-          <td>18Hz - 20kHz</td>
-        </tr>
-        <tr>
-          <td>Impedance</td>
-          <td style="color: var(--red); font-weight: 700;">32Ω</td>
-          <td>32Ω</td>
-          <td>38Ω</td>
-          <td>40Ω</td>
-        </tr>
-        <tr>
-          <td>Cable Length</td>
-          <td style="color: var(--red); font-weight: 700;">1.2m</td>
-          <td>1.0m</td>
-          <td>1.5m</td>
-          <td>1.2m</td>
-        </tr>
-        <tr>
-          <td>Weight</td>
-          <td style="color: var(--red); font-weight: 700;">285g</td>
-          <td>260g</td>
-          <td>310g</td>
-          <td>340g</td>
-        </tr>
-        <tr>
-          <td>Connectivity</td>
-          <td style="color: var(--red); font-weight: 700;">USB-C / 3.5mm</td>
-          <td>3.5mm only</td>
-          <td>USB-C / 3.5mm</td>
-          <td>USB-C only</td>
-        </tr>
-        <tr>
-          <td>Noise Isolation</td>
-          <td style="color: var(--red); font-weight: 700;">Advanced Passive</td>
-          <td>Basic</td>
-          <td>Active</td>
-          <td>Advanced Passive</td>
-        </tr>
-        <tr>
-          <td>Price</td>
-          <td style="color: var(--red); font-weight: 700;">$129.99</td>
-          <td>$99.99</td>
-          <td>$179.99</td>
-          <td>$199.99</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<!-- Audio Player Modal -->
-<div class="audio-modal" id="audioModal">
-  <div class="audio-modal-content">
-    <div class="audio-modal-close" id="audioModalClose">×</div>
-    <div class="audio-player">
-      <h3>Sound Demo Samples</h3>
-      <p style="color: #ccc; font-size: 14px; margin-bottom: 20px;">Experience the Audio Ascent AA-17's audio quality with these demo tracks optimized for our 40mm drivers.</p>
-      
-      <div class="audio-track">
-        <div class="audio-track-info">
-          <div class="audio-track-name">Bass Test - Deep Sub Frequencies</div>
-          <div class="audio-track-desc">20Hz - 100Hz frequency sweep</div>
-        </div>
-        <div class="audio-play-btn">
-          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-      </div>
-      
-      <div class="audio-track">
-        <div class="audio-track-info">
-          <div class="audio-track-name">Mid-Range Clarity - Vocal Test</div>
-          <div class="audio-track-desc">200Hz - 2kHz vocal range</div>
-        </div>
-        <div class="audio-play-btn">
-          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-      </div>
-      
-      <div class="audio-track">
-        <div class="audio-track-info">
-          <div class="audio-track-name">High-Frequency Detail - Cymbals</div>
-          <div class="audio-track-desc">5kHz - 20kHz detail test</div>
-        </div>
-        <div class="audio-play-btn">
-          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-      </div>
-      
-      <div class="audio-track">
-        <div class="audio-track-info">
-          <div class="audio-track-name">Full Spectrum - Orchestral Piece</div>
-          <div class="audio-track-desc">Complete frequency range demonstration</div>
-        </div>
-        <div class="audio-play-btn">
-          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script>
   // Countdown Timer - 7 days from now
   (function() {
@@ -1702,12 +1347,12 @@
     const mainDisplay = document.getElementById('mainDisplay');
 
     const angles = [
-      { angle: 0, src: 'source_images/17.jpg', alt: 'Audio Ascent AA-17 premium over-ear headphones viewed from the front 0-degree angle, featuring matte black ear cups with brushed aluminum accents, plush memory foam cushions, a padded headband with red stitching detail, and the Audio Ascent brand name laser-etched as quoted text on the aluminum housing, resting on a dark gray brushed metal desktop surface with an out-of-focus, minimalist black wireless charging pad visible to the left of the device.' },
+      { angle: 0, src: 'source_images/17.jpg', alt: 'Audio Ascent AA-17 premium over-ear headphones viewed from the front 0-degree angle, featuring matte black ear cups with brushed aluminum accents, plush memory foam cushions, a padded headband with red stitching detail, and the Audio Ascent logo subtly embossed on the outer shell, resting on a dark gray brushed metal desktop surface with a black wireless charging pad visible to the left of the device.' },
       { angle: 60, src: 'assets/showcase_60deg.png', alt: 'Audio Ascent device on dark gray brushed metal desktop with wireless charging pad at 60-degree angle' },
-      { angle: 120, src: 'assets/showcase_120deg.png', alt: 'Audio Ascent AA-17 headphones rotated to a 120-degree side-right angle, showcasing the sleek profile of the matte black ear cup, the red accent line along the headband, the USB-C port on the bottom edge, and the textured grip surface, positioned on a dark gray brushed metal desktop with an out-of-focus, minimalist black wireless charging pad to the left.' },
-      { angle: 180, src: 'assets/showcase_180deg.png', alt: 'Audio Ascent AA-17 headphones viewed from the rear 180-degree angle, displaying the back of the matte black ear cups with the Audio Ascent logo centered, the adjustable headband slider mechanism in brushed aluminum, the red stitching detail on the padded headband, and the plush inner cushion structure, resting on a dark gray brushed metal desktop with an out-of-focus, minimalist black wireless charging pad to the left.' },
-      { angle: 240, src: 'assets/showcase_240deg.png', alt: 'Audio Ascent AA-17 headphones rotated to a 240-degree three-quarter rear-left angle, revealing the 3.5mm audio jack, the coiled detachable cable connector, the red accent trim on the ear cup edge, the textured matte black finish, and the premium build quality of the headband yoke, positioned on a dark gray brushed metal desktop with an out-of-focus, minimalist black wireless charging pad to the left.' },
-      { angle: 300, src: 'assets/showcase_300deg.png', alt: 'Audio Ascent AA-17 headphones rotated to a 300-degree three-quarter front-left angle, showcasing the left ear cup profile, the red accent ring around the driver grille, the plush memory foam cushion, and the brushed aluminum hinge mechanism, resting on a dark gray brushed metal desktop with an out-of-focus, minimalist black wireless charging pad to the left.' }
+      { angle: 120, src: 'assets/showcase_120deg.png', alt: 'Audio Ascent AA-17 headphones rotated to a 120-degree side-right angle, showcasing the sleek profile of the matte black ear cup, the red accent line along the headband, the USB-C port on the bottom edge, and the textured grip surface, positioned on a dark gray brushed metal desktop with a black wireless charging pad to the left.' },
+      { angle: 180, src: 'assets/showcase_180deg.png', alt: 'Audio Ascent AA-17 headphones viewed from the rear 180-degree angle, displaying the back of the matte black ear cups with the Audio Ascent logo centered, the adjustable headband slider mechanism in brushed aluminum, the red stitching detail on the padded headband, and the plush inner cushion structure, resting on a dark gray brushed metal desktop with a black wireless charging pad to the left.' },
+      { angle: 240, src: 'assets/showcase_240deg.png', alt: 'Audio Ascent AA-17 headphones rotated to a 240-degree three-quarter rear-left angle, revealing the 3.5mm audio jack, the coiled detachable cable connector, the red accent trim on the ear cup edge, the textured matte black finish, and the premium build quality of the headband yoke, positioned on a dark gray brushed metal desktop with a black wireless charging pad to the left.' },
+      { angle: 300, src: 'assets/showcase_300deg.png', alt: 'Audio Ascent AA-17 headphones rotated to a 300-degree three-quarter front-left angle, showcasing the left ear cup profile, the red accent ring around the driver grille, the plush memory foam cushion, and the brushed aluminum hinge mechanism, resting on a dark gray brushed metal desktop with a black wireless charging pad to the left.' }
     ];
 
     let currentAngleIndex = 0;
@@ -1794,78 +1439,6 @@
         requestAnimationFrame(handleScroll);
         ticking = true;
       }
-    });
-  })();
-
-  // Comparison Modal
-  (function() {
-    const compareBtn = document.getElementById('compareBtn');
-    const compareBtn2 = document.getElementById('compareBtn2');
-    const modal = document.getElementById('comparisonModal');
-    const closeBtn = document.getElementById('comparisonModalClose');
-
-    function openModal() {
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      modal.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-
-    compareBtn.addEventListener('click', openModal);
-    compareBtn2.addEventListener('click', openModal);
-    closeBtn.addEventListener('click', closeModal);
-    
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        closeModal();
-      }
-    });
-  })();
-
-  // Audio Player Modal
-  (function() {
-    const playBtn = document.getElementById('playDemoBtn');
-    const modal = document.getElementById('audioModal');
-    const closeBtn = document.getElementById('audioModalClose');
-
-    function openModal() {
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      modal.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-
-    playBtn.addEventListener('click', openModal);
-    closeBtn.addEventListener('click', closeModal);
-    
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        closeModal();
-      }
-    });
-
-    // Audio play buttons
-    const playButtons = modal.querySelectorAll('.audio-play-btn');
-    playButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        // Toggle play/pause visual state
-        const svg = btn.querySelector('svg');
-        const isPlaying = btn.classList.contains('playing');
-        
-        if (isPlaying) {
-          svg.innerHTML = '<path d="M8 5v14l11-7z"/>';
-          btn.classList.remove('playing');
-        } else {
-          svg.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-          btn.classList.add('playing');
-        }
-      });
     });
   })();
 

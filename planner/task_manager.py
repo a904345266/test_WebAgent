@@ -23,6 +23,7 @@ from utils import (
     request_chatgpt_t2t_until_success,
     request_chatgpt_i2t,
     request_chatgpt_i2t_until_success,
+    request_chatgpt_i2i_until_success,
     get_openai_request_config
 )
 from prompt.planner_prompts import AGENTS_PROMPT_V5 as AGENTS_PROMPT
@@ -739,9 +740,15 @@ class GenerationManager:
         return True
 
     def _image_generation_task(self, meta_query: MetaQuery):
-        """execute image generation task."""
+        """execute image generation task.
+
+        First image (image_index=0) uses /images/generations (text-to-image).
+        Subsequent images use /images/edits (image editing) with the first image
+        as reference, ensuring VCI consistency (same model, pose, background).
+        """
         prompt = meta_query.extra_info["prompt"]
         save_path = meta_query.save_path
+        reference_save_path = meta_query.extra_info.get("reference_save_path")
 
         url = self.api_keys["imgen"]["url"]
         api_key = self.api_keys["imgen"]["api_key"]
@@ -749,17 +756,48 @@ class GenerationManager:
 
         if os.path.exists(save_path):
             return True
-        _, success = request_chatgpt_t2i_until_success(
-            user_prompt=prompt,
-            system_prompt=self.AGENTS_PROMPT["imagen"],
-            url=url,
-            api_key=api_key,
-            model=model,
-            save_path=save_path,
-            timeout=TIMEOUT,
-            max_retries=MAX_RETRIES,
-            debug=self.debug,
-        )
+
+        if reference_save_path:
+            # Wait for the reference (first) image to be ready
+            wait_start = time.time()
+            while not os.path.exists(reference_save_path):
+                if time.time() - wait_start > REFERENCE_WAIT_TIMEOUT:
+                    print(f"  [WARN] Reference image not ready after {REFERENCE_WAIT_TIMEOUT}s, falling back to generation")
+                    reference_save_path = None
+                    break
+                time.sleep(5)
+
+        if reference_save_path and os.path.exists(reference_save_path):
+            # Edit mode: use /images/edits API with the first image as reference
+            edit_prompt = prompt + EDIT_CONSISTENCY_SUFFIX
+            edit_url = url.replace("/images/generations", "/images/edits")
+            edit_api_key = dict(api_key)
+            edit_api_key.pop("Content-Type", None)  # multipart, no Content-Type
+            _, success = request_chatgpt_i2i_until_success(
+                img_path=reference_save_path,
+                user_prompt=edit_prompt,
+                system_prompt=self.AGENTS_PROMPT["imagen"],
+                url=edit_url,
+                api_key=edit_api_key,
+                model=model,
+                save_path=save_path,
+                timeout=TIMEOUT,
+                max_retries=MAX_RETRIES,
+                debug=self.debug,
+            )
+        else:
+            # Generation mode: use /images/generations API (text-to-image)
+            _, success = request_chatgpt_t2i_until_success(
+                user_prompt=prompt,
+                system_prompt=self.AGENTS_PROMPT["imagen"],
+                url=url,
+                api_key=api_key,
+                model=model,
+                save_path=save_path,
+                timeout=TIMEOUT,
+                max_retries=MAX_RETRIES,
+                debug=self.debug,
+            )
         return success
 
     def _video_generation_task(self, meta_query: MetaQuery):
@@ -930,7 +968,8 @@ class GenerationManager:
                 continue
 
         img_gen_list = planner_json.get("image_generation", [])
-        for img_item in img_gen_list:
+        first_img_save_path = None
+        for idx, img_item in enumerate(img_gen_list):
             try:
                 img_prompt = img_item["prompt"]
                 img_size = img_item.get("size", "1024x1024")
@@ -941,13 +980,20 @@ class GenerationManager:
                 compiled_attributes = img_item.get("compiled_attributes", None)
                 img_prompt = self._get_meta_prompt(img_prompt, context, compiled_attributes, meta_type="image")
 
+                extra_info = {"prompt": img_prompt, "size": img_size, "image_index": idx}
+                if idx > 0 and first_img_save_path:
+                    extra_info["reference_save_path"] = first_img_save_path
+
                 meta_query = MetaQuery(
                     type="image_generation",
                     file_id=file_id,
-                    extra_info={"prompt": img_prompt, "size": img_size},
+                    extra_info=extra_info,
                     save_path=img_save_path,
                 )
                 self.task_queue["imgen"].append(meta_query)
+
+                if idx == 0:
+                    first_img_save_path = img_save_path
             except Exception:
                 continue
 

@@ -403,6 +403,23 @@ def add_frozen_images(project_dir, image_names):
     return new_frozen
 
 
+def remove_frozen_images(project_dir, image_names):
+    """从冻结集合中移除图片（用于级联解冻）。"""
+    if not image_names:
+        return
+    state = load_frozen_state(project_dir)
+    frozen = set(state.get("frozen_images", []))
+    removed = []
+    for name in image_names:
+        if name in frozen:
+            frozen.discard(name)
+            removed.append(name)
+    if removed:
+        state["frozen_images"] = sorted(frozen)
+        save_frozen_state(project_dir, state)
+    return removed
+
+
 # ============================================================
 # HTML 自查（基模对照 design brief 自查，不接触评估器）
 # ============================================================
@@ -615,23 +632,37 @@ def reflect_one_sample(item, project_dir):
             add_frozen_images(project_dir, new_frozen)
             print(f"  [{index}] IMG: frozen {len(new_frozen)} new images (self-check PASS)")
 
-        # 重生成未冻结的图片
+        # 级联解冻：如果首图（参考图）未冻结（将被重生成），则解冻所有后续编辑图
         frozen_images = get_frozen_images(project_dir)
+        planner_path = os.path.join(project_dir, "planner_output.json")
+        planner_output = {}
+        if os.path.exists(planner_path):
+            with open(planner_path, "r", encoding="utf-8") as f:
+                planner_output = json.load(f)
+        img_tasks = planner_output.get("image_generation", [])
+        if img_tasks:
+            first_img_name = os.path.basename(img_tasks[0]["save_path"])
+            if first_img_name not in frozen_images:
+                # 首图将被重生成 → 后续编辑图需基于新首图重编辑
+                other_names = [os.path.basename(t["save_path"]) for t in img_tasks[1:]]
+                unfrozen = [n for n in other_names if n in frozen_images]
+                if unfrozen:
+                    remove_frozen_images(project_dir, unfrozen)
+                    print(f"  [{index}] IMG: cascade unfroze {len(unfrozen)} images (reference image will be regenerated)")
+                    frozen_images = get_frozen_images(project_dir)  # 刷新冻结集
+
+        # 重生成未冻结的图片
         if img_suggestions:
             feedback = {
                 "overall_issue": img_issues[0] if img_issues else "",
                 "specific_feedback": img_suggestions,
                 "key_requirements": [vci_instruction[:300]]
             }
-            planner_path = os.path.join(project_dir, "planner_output.json")
-            planner_output = {}
-            if os.path.exists(planner_path):
-                with open(planner_path, "r", encoding="utf-8") as f:
-                    planner_output = json.load(f)
+            first_img_save_path = os.path.join(project_dir, img_tasks[0]["save_path"]) if img_tasks else None
             regen_count = 0
             skip_count = 0
-            total_imgs = len(planner_output.get("image_generation", []))
-            for img_task in planner_output.get("image_generation", []):
+            total_imgs = len(img_tasks)
+            for idx, img_task in enumerate(img_tasks):
                 save_path = os.path.join(project_dir, img_task["save_path"])
                 img_name = os.path.basename(save_path)
                 if img_name in frozen_images:
@@ -639,7 +670,11 @@ def reflect_one_sample(item, project_dir):
                     continue
                 original_prompt = img_task.get("prompt", "")
                 size = img_task.get("size", "1024x1024")
-                if regenerate_image(original_prompt, feedback, save_path, size):
+                # 首图走生成，后续图走编辑（以首图为参考）
+                ref_path = None
+                if idx > 0 and first_img_save_path and os.path.exists(first_img_save_path):
+                    ref_path = first_img_save_path
+                if regenerate_image(original_prompt, feedback, save_path, size, reference_image_path=ref_path):
                     regen_count += 1
                 time.sleep(1)
             result["img_changed"] = regen_count > 0

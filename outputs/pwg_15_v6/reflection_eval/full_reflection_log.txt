@@ -603,3 +603,113 @@ Round 3: Evaluation-Driven Reflection (all samples, parallel)
       [IPQ] gallery_lifestyle.png: 5 (raw: 'ISSUES:\n- Floating gray oval artifact in top right')
       [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
       [IPQ] gallery_macro.png: 4 (raw: 'ISSUES:\n- Large, solid white oval artifact in the ')
+      [VCIF raw] attempt=1 'ISSUES:\n- Image 2 completely ignores the background instruction, featuring a run'
+      [IPQ] gallery_side.png: 6 (raw: 'ISSUES:\n- Large, unnatural, flat grey/white oval a')
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [IPQ] lookbook_video.png: 6 (raw: 'ISSUES:\n- Hands appear distorted and blend into th')
+      [IPQ] gallery_top.png: 6 (raw: 'ISSUES:\n- Large, solid gray oval artifact in the t')
+  [117] WCA=6 WDQ=7.2 WIF=8.82 VCIF=10 IPQ=5.25
+      [IPQ] showcase_detail.png: 6 (raw: 'ISSUES:\n- Background planter box has slightly irre')
+      [IPQ] gallery_angle_view.png: 6 (raw: 'ISSUES:\n- Unexplained white circular artifact in t')
+      [IPQ] showcase_front.png: 5 (raw: 'ISSUES:\n- Unnatural, blended fingers on both hands')
+      [WCA raw] attempt=1 None
+      [WCA] score parse failed, retrying (attempt=1/50)
+      [API ERROR] attempt 2/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [WCA raw] attempt=2 'ISSUES:\n- Broken placeholder text visible in the Product Showcase section.\n- Inc'
+      [VCIF raw] attempt=1 'ISSUES:\n- The wireless charging pad is not identical across all images; the top '
+      [WDQ raw] attempt=1 'ISSUES:\n- Broken images showing alt text in the Product Showcase.\n- Unintended black square artifact'
+      [IPQ] showcase_side.png: 7 (raw: 'ISSUES:\n- Anatomical distortion on the back foot (')
+      [IPQ] showcase_styled.png: 6 (raw: 'ISSUES:\n- Mangled toes on both feet.\n- Fingers on ')
+  [101] WCA=4 WDQ=4.8 WIF=6.67 VCIF=6 IPQ=6.0
+      [IPQ] showcase_120deg.png: parse failed (attempt=1/50), retrying...
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [IPQ] showcase_120deg.png: 6 (raw: 'ISSUES:\n- Inline remote has two "+" buttons.\n- Tex')
+      [WCA raw] attempt=1 'ISSUES:\n- Main hero product image is broken and displays messy alt text.\n- Produ'
+      [IPQ] gallery_back_view.png: 5 (raw: 'ISSUES:\n- Faint circular artifact in top right cor')
+      [IPQ] showcase_180deg.png: 6 (raw: 'ISSUES:\n- Nonsensical cable routing with a disconn')
+      [WDQ raw] attempt=1 'ISSUES:\n- Main hero product image is broken, displaying overlapping alt text and UI badges.\n- Produc'
+      [IPQ] gallery_flat_view.png: 8 (raw: 'ISSUES:\n- Slight asymmetry and artificial appearan')
+      [IPQ] gallery_pencil_holder.png: 6 (raw: 'ISSUES:\n- Minor physical inaccuracy where plastic ')
+  [21] WCA=6 WDQ=5.8 WIF=8.24 VCIF=4 IPQ=6.2
+      [WCA raw] attempt=1 'ISSUES:\n- Contradictory text: states display stand is included but charges $12 f'
+      [WDQ raw] attempt=1 None
+      [WDQ] score parse failed, retrying (attempt=1/50)
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [WDQ raw] attempt=2 'ISSUES:\n- Inclusion of a marketing conversion funnel is confusing for retail customers.\n- Price typo'
+      [IPQ] showcase_240deg.png: 6 (raw: 'ISSUES:\n- Inline remote features two "+" buttons.\n')
+      [IPQ] showcase_60deg.png: 6 (raw: 'ISSUES:\n- Nonsensical text on connectors.\n- Imposs')
+  [17] WCA=4 WDQ=4.6 WIF=8.24 VCIF=6 IPQ=6.0
+      [VCIF raw] attempt=1 'ISSUES:\n- (none)\n\nSCORE: 4'
+      [IPQ] showcase_detail.png: 5 (raw: 'ISSUES:\n- Solid black square artifact in the botto')
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [WCA raw] attempt=1 'ISSUES:\n- Missing a standard "Add to Cart" button for a simple one-time purchase'
+      [WDQ raw] attempt=1 'ISSUES:\n- Low contrast for the main product title ("Golden Delight Egg Pancake Biscuits") against th'
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [IPQ] showcase_lifestyle.png: 7 (raw: 'ISSUES:\n- Prominent black square artifact in the b')
+      [IPQ] showcase_side.png: 8 (raw: 'ISSUES:\n- Unexplained black square artifact in the')
+      [IPQ] showcase_top.png: 8 (raw: 'ISSUES:\n- Unwanted solid black square artifact in ')
+  [105] WCA=5 WDQ=5.0 WIF=7.65 VCIF=8 IPQ=7.0
+      [VCIF raw] attempt=1 'ISSUES:\n- The generated images depict a completely different product (cricket ba'
+      [API ERROR] attempt 1/10: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      [IPQ] bat_120_degree.png: 8 (raw: 'ISSUES:\n- The text "CRICKET HAVEN" on the side edg')
+      [IPQ] bat_60_degree.png: 6 (raw: 'ISSUES:\n- Structural inaccuracies: The bats lack a')
+      [IPQ] bat_back_view.png: 6 (raw: 'ISSUES:\n- Side profiles appear warped and unnatura')
+      [IPQ] bat_front_view.png: 6 (raw: 'ISSUES:\n- Severe geometric inconsistencies: The im')
+  [100] Frozen images (IPQ>=8): ['bat_120_degree.png']
+  [100] WCA=4 WDQ=4.4 WIF=7.78 VCIF=0 IPQ=6.5
+      [VCIF raw] attempt=1 'ISSUES:\n- Product appearance (texture, color, and seed pattern) differs signific'
+      [IPQ] showcase_angle_1.png: 4 (raw: 'ISSUES:\n- Prominent vertical white lines divide th')
+      [IPQ] showcase_angle_2.png: 3 (raw: 'ISSUES:\n- Prominent vertical seams divide the imag')
+      [VCIF raw] attempt=1 'ISSUES:\n- The intricate carving patterns are highly inconsistent, severely morph'
+      [IPQ] showcase_angle_3.png: 3 (raw: 'ISSUES:\n- The seed pattern, texture, and physical ')
+      [IPQ] sphere_0deg.png: 3 (raw: 'ISSUES:\n- Visible grid lines and seams dividing th')
+      [IPQ] showcase_angle_4.png: 7 (raw: 'ISSUES:\n- Crackers appear to be floating or balanc')
+  [25] WCA=6 WDQ=6.4 WIF=7.65 VCIF=4 IPQ=4.25
+      [IPQ] sphere_120deg.png: 9 (raw: 'ISSUES:\n- Lack of 3D consistency; the carved flora')
+      [IPQ] sphere_180deg.png: 8 (raw: 'ISSUES:\n- Slight morphing and inconsistency in the')
+      [IPQ] sphere_60deg.png: 6 (raw: 'ISSUES:\n- Grid layout format.\n- Pattern inconsiste')
+  [106] WCA=5 WDQ=4.6 WIF=8.82 VCIF=4 IPQ=6.5
+  [10] Round 3 composite_score = 0.6450
+  [148] Round 3 composite_score = 0.4415
+  [132] Round 3 composite_score = 0.5872
+  [11] Round 3 composite_score = 0.6300
+  [17] Round 3 composite_score = 0.5767
+  [101] Round 3 composite_score = 0.5493
+  [21] Round 3 composite_score = 0.6047
+  [117] Round 3 composite_score = 0.7455
+  [105] Round 3 composite_score = 0.6529
+  [100] Round 3 composite_score = 0.4536
+  [106] Round 3 composite_score = 0.5785
+  [25] Round 3 composite_score = 0.5659
+
+============================================================
+Best Round Selection
+============================================================
+  [10] Best round: r3 (score=0.6450)
+  [148] Best round: r0 (score=0.5575)
+  [132] Best round: r2 (score=0.6049)
+  [11] Best round: r3 (score=0.6300)
+  [17] Best round: r1 (score=0.6129)
+  [101] Best round: r2 (score=0.5867)
+  [21] Best round: r2 (score=0.6809)
+  [117] Best round: r3 (score=0.7455)
+  [105] Best round: r3 (score=0.6529)
+  [100] Best round: r1 (score=0.5084)
+  [106] Best round: r1 (score=0.5902)
+  [25] Best round: r3 (score=0.5659)
+
+============================================================
+=== SUMMARY ===
+============================================================
+  Round 0: composite_score avg = 0.5469 (n=12)
+  Round 1: composite_score avg = 0.5723 (n=12)
+  Round 2: composite_score avg = 0.5653 (n=12)
+  Round 3: composite_score avg = 0.5859 (n=12)
+
+  Best round distribution: {3: 5, 0: 1, 2: 3, 1: 3}
+
+  Checkpoints: .reflection_checkpoints/r0/ ~ r3/
+  Eval results: eval_result_r0.json ~ eval_result_r3.json
+  Final result: reflection_result.json
+  Log: reflection_log.json

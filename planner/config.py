@@ -84,6 +84,16 @@ MAX_RETRIES = 5
 TIMEOUT = 500
 SLEEP_TIME = 30
 
+# 编辑模式一致性指令：后续图片以首图为基础编辑时追加此指令
+EDIT_CONSISTENCY_SUFFIX = (
+    "\n\nIMPORTANT: Use the provided reference image as a base. "
+    "Keep the same model, pose, background, and lighting identical to the reference. "
+    "Only change what's necessary to match the description above."
+)
+
+# 等待首图生成的最大秒数（后续编辑图需等待首图就绪）
+REFERENCE_WAIT_TIMEOUT = 300
+
 
 @dataclass
 class MetaQuery:
