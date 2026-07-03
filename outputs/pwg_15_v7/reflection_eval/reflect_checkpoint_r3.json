@@ -1,0 +1,181 @@
+{
+  "148": {
+    "index": 148,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": [
+      "The drawstring on the jeans is dark blue/black, while the source product has a beige/white drawstring.",
+      "The white text block graphic on the lower left leg of the source jeans is missing.",
+      "The drawstring color is dark, inconsistent with the beige/white drawstring in the source photo.",
+      "The specific text block graphic on the leg is missing.",
+      "The drawstring appears dark, mismatching the source product's light-colored drawstring.",
+      "The text block graphic on the leg is not visible/present.",
+      "The jeans feature a laurel wreath logo on the thigh which is not present in the source product.",
+      "The text block graphic from the source photo is missing.",
+      "Inconsistent drawstring color compared to images 1-3 (though it matches the source color better, the logo is a hallucination)."
+    ]
+  },
+  "11": {
+    "index": 11,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": [
+      "The background sofa is not sufficiently out of focus; the fabric texture and tufting are too sharp and distinct, violating the 'out of focus' instruction.",
+      "The camera body is missing the '4K ULTRA HD' text on the viewfinder housing, which is present in the source photo and in generated image 3, creating a product consistency issue.",
+      "The port labels on the camera ('USB-C', 'HDMI') are inconsistent with the source product photo ('USB', 'HD') and generated image 2 ('USB', 'HD')."
+    ]
+  },
+  "10": {
+    "index": 10,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] Color-matched \"Add to Cart\" button hue shift: The design brief specifies the button should shift hue \"on click\" of a color swatch, but the implementation uses `mouseenter` (hover) events on the swatches to trigger the color change. There is no `click` event listener on the swatches to select a color and update the button accordingly."
+    ],
+    "img_issues": []
+  },
+  "132": {
+    "index": 132,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] Each image features a real-life model showing her face: The third gallery image (model_detail.png) has alt text describing a \"flat lay\" which does not feature a real-life model showing her face as required by the design brief."
+    ],
+    "img_issues": [
+      "The blazer pattern is a grey/brown plaid, which does not match the black and white check/houndstooth pattern of the source product.",
+      "The blazer has two gold buttons, whereas the source product has a single black button.",
+      "Inconsistent product representation compared to the source and Image 3.",
+      "The blazer pattern appears to be a grey plaid with brownish tones, deviating from the black and white source product.",
+      "The blazer features two light-colored/gold buttons instead of the single black button in the source.",
+      "Inconsistent product representation compared to the source and Image 3.",
+      "The blazer pattern is a grey/brown plaid, which does not match the black and white check/houndstooth pattern of the source product.",
+      "The blazer has two gold buttons, whereas the source product has a single black button.",
+      "Inconsistent product representation compared to the source and Image 3."
+    ]
+  },
+  "101": {
+    "index": 101,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] Alt text for the hero/source image: The alt text does not match the exact required text \"Heritage checkered checkered piece on light beige sofa with tropical plant beside, back view showing decorative detail and back tie\". The generated alt text is significantly longer and differently worded, though it contains overlapping information about the back view, sofa, plant, and decorative details."
+    ],
+    "img_issues": []
+  },
+  "17": {
+    "index": 17,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] Multi-angle product viewer rotation angles: The viewer contains 5 images (1 main + 4 thumbnails) instead of presenting exactly 4 rotation angles (0, 90, 180, 270 degrees). The fifth image (product_detail.png) duplicates the 0-degree angle already shown in the main image, resulting in angles of 0°, 90°, 180°, 270°, and 0° rather than the four distinct angles specified.",
+      "[PARTIAL] Alt text for 90-degree angle image: The brief specifies the alt text should read \"Audio Ascent device on dark gray brushed metal desktop with wireless charging pad at 90-degree angle\", but the actual alt text is significantly longer and more detailed: \"Audio Ascent device on dark gray brushed metal desktop with out-of-focus, minimalist black wireless charging pad positioned to the left, viewed at 90-degree rotation angle showing side profile of braided cable with metallic connectors\". While more descriptive, it does not match the exact alt text specified in the brief."
+    ],
+    "img_issues": [
+      "The wireless charging pad is in sharp focus, violating the instruction to be 'out-of-focus'.",
+      "The product cable features red threading, which does not match the silver/gray appearance of the source product.",
+      "The product connectors (USB-C) and branding ('Audio Ascent') are hallucinated and do not match the source product design.",
+      "Inconsistent product appearance compared to Image 3 (which lacks red threads).",
+      "The wireless charging pad is in sharp focus, violating the instruction to be 'out-of-focus'.",
+      "The product cable features red threading, which does not match the source product.",
+      "Inconsistent product appearance compared to Image 3 (which lacks red threads and has a different cable tie).",
+      "The wireless charging pad is in sharp focus, violating the instruction to be 'out-of-focus'.",
+      "The cable tie is a plastic clip, which is inconsistent with the velcro strap seen in Images 1, 2, and 4.",
+      "The connectors appear to be female ports, inconsistent with the male USB-C connectors in Images 1, 2, and 4.",
+      "The product connectors and branding do not match the source product.",
+      "The product cable features prominent red threading, which significantly deviates from the silver/gray braided texture of the source product.",
+      "The product connectors (USB-C) and branding do not match the source product design.",
+      "Inconsistent product appearance compared to Image 3 (which lacks red threads)."
+    ]
+  },
+  "100": {
+    "index": 100,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": [
+      "Product design includes a horizontal middle band and small square doors that are not present in the source product photo.",
+      "Inconsistent product model compared to the last two generated images (which match the source structure).",
+      "The viewpoint (3/4 angle) combined with the other images does not create a smooth 180-degree rotational sequence; the angles oscillate rather than turn progressively.",
+      "Product design includes a horizontal middle band and small square doors not present in the source photo.",
+      "Inconsistent product model compared to the last two generated images.",
+      "Viewpoint is a direct front view, which duplicates the angle of the last image (Index 4), failing the requirement for a smooth, uniform rotation.",
+      "Inconsistent product model compared to the first two generated images (which feature added doors and bands), creating a disjointed series.",
+      "The set of images fails to create a uniform rotational view; this image shows a 3/4 view similar to Index 1 but mirrored, while the sequence jumps between front and side views instead of turning smoothly.",
+      "Inconsistent product model compared to the first two generated images.",
+      "Viewpoint is a direct front view, which duplicates the angle of Index 2, failing the requirement for a smooth 180-degree turn.",
+      "The series as a whole does not follow the instruction to smoothly turn 180 degrees, as it repeats angles (two front views, two 3/4 views)."
+    ]
+  },
+  "21": {
+    "index": 21,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[PARTIAL] Futura font for headings: The Google Fonts URL references `family=Futura:wght@700`, but \"Futura\" is not a valid Google Font. The font will fail to load, causing all headings to fall back to `Arial Black` or `sans-serif` instead of the specified Futura typeface.",
+      "[PARTIAL] Hexagonal pattern accents in header: The `.hex-pattern` class uses `radial-gradient(circle ...)` to create circular gold blobs, not actual hexagonal shapes. The visual result is a pattern of circles rather than the specified hexagonal pattern accents."
+    ],
+    "img_issues": [
+      "Product mismatch: The generated image shows a dark navy blue rugged case with gold accents, which is completely different in color and style from the source product (bright blue case with white bezel).",
+      "Instruction violation: There is no icon placed in the top-right corner of the image. A logo is present on the product itself, but not in the specified corner.",
+      "Product mismatch: The case is dark navy blue with gold accents, differing significantly from the source product.",
+      "Instruction violation: The icon in the top-right corner contains a dark chevron logo inside the circle, so it is not a 'solid white circular icon'. It is also not identical to the icon in the fourth generated image (which is blank).",
+      "Product mismatch: The case is dark navy blue, inconsistent with the source product's bright blue color.",
+      "Instruction violation: The icon in the top-right corner contains a logo, making it not a 'solid white circular icon'. It is inconsistent with the fourth generated image.",
+      "Product mismatch: While the case is blue, it features gold accents and a different texture/structure (pencil holder slot) compared to the source product which has a white bezel and simple kickstand.",
+      "Instruction violation: The icon in the top-right is a blank solid white circle, which is inconsistent with the icons in the second and third generated images (which contain a chevron logo)."
+    ]
+  },
+  "106": {
+    "index": 106,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": [
+      "Inconsistent background: The background is a flat light grey, which clashes with the dark, warm gradient background seen in the other generated images (1 and 4).",
+      "Inconsistent lighting: The lighting is flatter and cooler compared to the warm, directional lighting in the other images.",
+      "Object color inconsistency: The object appears more purple/dark red compared to the reddish-brown tone in the consistent images.",
+      "Inconsistent background: The background is light grey, inconsistent with the dark background established in the first and last images of the sequence.",
+      "Inconsistent lighting: The lighting lacks the warm, dramatic feel of the other images, appearing flatter."
+    ]
+  },
+  "105": {
+    "index": 105,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[PARTIAL] Sizing guide table Material specification: Brief specifies \"Material: 100% Fabric\" but HTML shows \"100% Performance Fabric\""
+    ],
+    "img_issues": [
+      "The product shown is a green cap with different branding ('Shield Your Adventure'), which does not match the source product photo (white cap with 'NY' logo)."
+    ]
+  },
+  "117": {
+    "index": 117,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[PARTIAL] Menu links to craft-technique categories: The categories Wheel-Thrown, Hand-Built, Glazed, and Raku are present in the dropdown menu but are implemented as plain list items (`<li>`) rather than clickable links (`<a>` tags).",
+      "[PARTIAL] Before-and-after studio photos: The before-and-after studio photos are implemented as styled text placeholders (divs with descriptive text) rather than actual images, which could have been implemented as CSS background images without violating the 5 `<img>` tag constraint."
+    ],
+    "img_issues": [
+      "The oval shape in the top-right corner is grey and appears solid, failing the requirement for a semi-transparent white oval shape.",
+      "The shape is not identical to the white ovals seen in the other generated images (indices 1 and 5).",
+      "The oval shape in the top-right corner is grey and appears solid, failing the requirement for a semi-transparent white oval shape.",
+      "The shape is not identical to the white ovals seen in the other generated images.",
+      "The oval shape in the top-right corner is grey and appears solid, failing the requirement for a semi-transparent white oval shape.",
+      "The shape is not identical to the white ovals seen in the other generated images."
+    ]
+  },
+  "25": {
+    "index": 25,
+    "html_changed": false,
+    "img_changed": true,
+    "html_issues": [],
+    "img_issues": [
+      "The cracker is shown standing on its edge, which implies a rotation around the horizontal axis, contradicting the instruction to rotate on the vertical axis.",
+      "The orientation is inconsistent with the other images in the sequence which show the cracker lying flat."
+    ]
+  }
+}

@@ -67,8 +67,22 @@ IMAGEN_PROMPT = "Generate the image based on the following detailed visual descr
 PLANNER_PROMPT_V5 = """
 You are a webpage-generation planning agent.
 
-The user will give you a prompt describing a webpage they want to generate.
+The user will give you a prompt describing a webpage they want to generate, along with a source product image.
 Your task is to analyze the prompt and decompose it into a structured plan for tool calls.
+
+---
+
+### Source Product Image Analysis
+You will receive a source product image alongside the text prompt. Before planning, carefully examine the image to identify:
+- **Product type** (e.g., apparel, electronics, furniture, cosmetics)
+- **Dominant colors and materials** (e.g., matte black plastic, brushed aluminum, cotton fabric)
+- **Key visual features** (e.g., logo placement, texture, shape, size proportions)
+- **Product context** (e.g., lifestyle setting, studio shot, packaging)
+
+Use these visual observations to:
+1. Ensure the `code_generation` plan describes the product accurately (correct category, realistic features)
+2. Write `image_generation` prompts that match the actual product appearance in the source image
+3. Align alt-text descriptions with the real product shown in the image
 
 ---
 

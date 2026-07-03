@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Woven Piece [MS-DN-048] | MODERN STYLES Heritage Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;0,6..96,900;1,6..96,400&family=Playfair+Display:wght@400;600;700;900&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --coral: #E8756A;
+    --coral-dark: #C46B5F;
+    --white: #FFFFFF;
+    --ink: #2a2a2a;
+    --muted: #6b6b6b;
+    --light-bg: #fbf6f4;
+    --line: #ead9d5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Source Sans Pro', sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+  }
+  h1, h2, h3, h4, .serif {
+    font-family: 'Bodoni Moda', 'Didot Decor', 'Didot', 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* Parallax fabric texture background */
+  .parallax-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 120%;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(232,117,106,0.08), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(196,107,95,0.06), transparent 45%),
+      repeating-linear-gradient(45deg, rgba(75,75,120,0.03) 0 2px, transparent 2px 6px),
+      repeating-linear-gradient(-45deg, rgba(232,117,106,0.02) 0 2px, transparent 2px 6px),
+      linear-gradient(180deg, #fdfaf8 0%, #f7efec 100%);
+    z-index: -1;
+    will-change: transform;
+  }
+
+  /* Inclusive Message Banner */
+  .inclusive-banner {
+    width: 100%;
+    background: var(--coral);
+    color: var(--white);
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* Announcement Bar */
+  .announcement {
+    width: 100%;
+    background: var(--light-bg);
+    color: var(--coral-dark);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Header */
+  header.site-header {
+    width: 100%;
+    background: var(--white);
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(6px);
+  }
+  .brand {
+    font-family: 'Bodoni Moda', 'Didot Decor', 'Didot', 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--coral);
+    letter-spacing: 3px;
+  }
+  nav.main-nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+  }
+  nav.main-nav a {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ink);
+    transition: color 0.3s;
+  }
+  nav.main-nav a:hover { color: var(--coral); }
+  .header-right { display: flex; align-items: center; gap: 24px; }
+  .cart-badge {
+    position: relative;
+    width: 36px; height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cart-badge::after {
+    content: '2';
+    position: absolute;
+    top: -6px; right: -6px;
+    background: var(--coral);
+    color: var(--white);
+    font-size: 10px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Style guide tabs */
+  .style-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+  }
+  .style-tabs a {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 6px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+  }
+  .style-tabs a.active, .style-tabs a:hover {
+    color: var(--coral);
+    border-bottom-color: var(--coral);
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 40px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .breadcrumb a:hover { color: var(--coral); }
+  .breadcrumb span { margin: 0 8px; }
+
+  /* Hero Section */
+  .hero {
+    max-width: 1400px;
+    margin: 0 auto 60px;
+    padding: 20px 40px;
+    display: grid;
+    grid-template-columns: 65% 35%;
+    gap: 40px;
+    align-items: start;
+  }
+  .showcase {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #f4ecea;
+  }
+  .showcase img {
+    width: 100%;
+    height: auto;
+    max-height: 700px;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+  /* Texture simulator overlay */
+  .texture-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(232,117,106,0.35) 0%, rgba(196,107,95,0.15) 20%, transparent 55%);
+    mix-blend-mode: multiply;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .showcase:hover .texture-overlay { opacity: 1; }
+  .texture-zones {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .showcase:hover .texture-zones { opacity: 1; }
+  .zone {
+    position: absolute;
+    border: 1px dashed rgba(255,255,255,0.7);
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(42,42,42,0.35);
+  }
+  .zone.z1 { top: 15%; left: 10%; }
+  .zone.z2 { top: 45%; left: 55%; }
+  .zone.z3 { bottom: 20%; left: 25%; }
+
+  /* Spec column */
+  .spec-column {
+    position: sticky;
+    top: 120px;
+    padding: 30px 20px;
+  }
+  .product-name {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .sku {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .price-block {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .price {
+    font-family: 'Bodoni Moda', 'Didot Decor', 'Didot', 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--coral);
+  }
+  .price-old {
+    font-size: 18px;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  .selector-group { margin-bottom: 22px; }
+  .selector-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .color-swatches { display: flex; gap: 10px; }
+  .swatch {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .swatch:hover { transform: scale(1.1); }
+  .swatch.coral { background: var(--coral); }
+  .swatch.indigo { background: #3a3a6b; }
+  .swatch.cream { background: #efe6d8; }
+  .swatch.charcoal { background: #2e2e2e; }
+  .size-options { display: flex; gap: 8px; flex-wrap: wrap; }
+  .size-btn {
+    min-width: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .size-btn:hover, .size-btn.active {
+    border-color: var(--coral);
+    color: var(--coral);
+  }
+
+  .shipping-bar {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    margin: 20px 0;
+    border-radius: 3px;
+  }
+  .stock-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #2e7d32;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .stock-dot {
+    width: 10px; height: 10px;
+    background: #2e7d32;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(46,125,50,0.2);
+  }
+  .cta-group { display: flex; flex-direction: column; gap: 10px; }
+  .btn {
+    padding: 16px 24px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+  }
+  .btn-primary {
+    background: var(--coral);
+    color: var(--white);
+  }
+  .btn-primary:hover { background: var(--coral-dark); }
+  .btn-secondary {
+    background: var(--white);
+    color: var(--coral);
+    border: 2px solid var(--coral);
+  }
+  .btn-secondary:hover {
+    background: var(--coral);
+    color: var(--white);
+  }
+
+  /* Comparison Viewer */
+  .comparison {
+    max-width: 1400px;
+    margin: 80px auto;
+    padding: 0 40px;
+  }
+  .section-heading {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 50px;
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+  .comparison-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  .comparison-card {
+    width: 320px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .comparison-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(196,107,95,0.15);
+  }
+  .comparison-card img {
+    width: 320px;
+    height: 400px;
+    object-fit: cover;
+    margin-bottom: 16px;
+  }
+  .comparison-card h3 {
+    font-size: 20px;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .comparison-card .desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .comparison-card .card-price {
+    font-family: 'Bodoni Moda', 'Didot Decor', 'Didot', 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--coral);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  /* Stretch-Test Infographic */
+  .infographic {
+    max-width: 1200px;
+    margin: 100px auto;
+    padding: 60px 40px;
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .infographic h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 40px;
+  }
+  .infographic-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+  }
+  .tensile-graph {
+    background: var(--light-bg);
+    padding: 30px;
+    border-radius: 4px;
+  }
+  .tensile-graph svg { width: 100%; height: auto; }
+  .detail-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .detail-table tr { border-bottom: 1px solid var(--line); }
+  .detail-table td {
+    padding: 16px 0;
+    font-size: 15px;
+  }
+  .detail-table td:first-child {
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--muted);
+    width: 40%;
+  }
+  .detail-table td:last-child {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Reviews */
+  .reviews {
+    max-width: 1200px;
+    margin: 100px auto;
+    padding: 0 40px;
+  }
+  .reviews-header {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--line);
+  }
+  .rating-big {
+    font-family: 'Bodoni Moda', 'Didot Decor', 'Didot', 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--coral);
+    line-height: 1;
+  }
+  .rating-meta .stars {
+    color: #f5a623;
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .rating-meta .count {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .rating-bars { flex: 1; }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .bar-row .label { width: 60px; color: var(--muted); }
+  .bar-row .star { color: #f5a623; }
+  .bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--light-bg);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--coral), var(--coral-dark));
+    border-radius: 4px;
+  }
+  .bar-row .pct { width: 40px; text-align: right; font-weight: 600; }
+
+  .testimonials { display: flex; flex-direction: column; gap: 16px; }
+  details.testimonial {
+    border: 1px solid var(--line);
+    padding: 18px 22px;
+    background: var(--white);
+    transition: all 0.3s;
+  }
+  details.testimonial[open] {
+    border-color: var(--coral);
+    box-shadow: 0 8px 24px rgba(196,107,95,0.08);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '+';
+    font-size: 22px;
+    color: var(--coral);
+    transition: transform 0.3s;
+  }
+  details[open] summary::after {
+    content: '−';
+  }
+  .testimonial-body {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .testimonial-stars { color: #f5a623; font-size: 14px; margin-top: 6px; }
+
+  /* Chart Section */
+  .chart-section {
+    max-width: 1200px;
+    margin: 100px auto;
+    padding: 60px 40px;
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .chart-section h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+  }
+  .chart-container {
+    width: 100%;
+    height: 280px;
+    border: 0;
+  }
+
+  /* Quiz CTA */
+  .quiz-cta {
+    max-width: 1200px;
+    margin: 100px auto;
+    padding: 80px 40px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(232,117,106,0.08), rgba(196,107,95,0.04));
+    border-radius: 6px;
+  }
+  .quiz-cta h2 {
+    font-size: 42px;
+    margin-bottom: 16px;
+  }
+  .quiz-cta p {
+    color: var(--muted);
+    margin-bottom: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .quiz-btn {
+    display: inline-block;
+    padding: 18px 40px;
+    background: var(--coral);
+    color: var(--white);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .quiz-btn:hover {
+    background: var(--coral-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(196,107,95,0.3);
+  }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--white);
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    border-radius: 6px;
+    position: relative;
+  }
+  .modal h3 { font-size: 26px; margin-bottom: 16px; }
+  .modal p { color: var(--muted); margin-bottom: 20px; }
+  .modal-close {
+    position: absolute;
+    top: 14px; right: 18px;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--muted);
+    background: none;
+    border: none;
+  }
+  .proportion-list { list-style: none; }
+  .proportion-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Detail image section */
+  .detail-section {
+    max-width: 1200px;
+    margin: 100px auto;
+    padding: 0 40px;
+    text-align: center;
+  }
+  .detail-section img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 4px;
+  }
+
+  /* Footer */
+  footer {
+    background: #2a2322;
+    color: #e8e0dd;
+    padding: 60px 40px 30px;
+    margin-top: 80px;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 50px;
+    margin-bottom: 40px;
+  }
+  footer h4 {
+    color: var(--coral);
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  footer p, footer li {
+    font-size: 14px;
+    color: #bdb3b0;
+    line-height: 1.8;
+  }
+  footer ul { list-style: none; }
+  footer a:hover { color: var(--coral); }
+  .subscribe-form {
+    display: flex;
+    gap: 0;
+    margin-top: 10px;
+  }
+  .subscribe-form input {
+    flex: 1;
+    padding: 12px 14px;
+    background: transparent;
+    border: 1px solid #554a48;
+    color: #e8e0dd;
+    font-size: 13px;
+  }
+  .subscribe-form input::placeholder { color: #8a7d7a; }
+  .subscribe-form button {
+    padding: 12px 20px;
+    background: var(--coral);
+    color: var(--white);
+    border: none;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .subscribe-form button:hover { background: var(--coral-dark); }
+  .copyright {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid #443a38;
+    text-align: center;
+    font-size: 13px;
+    color: #8a7d7a;
+  }
+
+  /* Scroll to top */
+  .scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--coral);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s;
+    z-index: 500;
+    box-shadow: 0 6px 20px rgba(196,107,95,0.4);
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.1) 0 2px, transparent 2px 6px);
+  }
+  .scroll-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .scroll-top:hover { background: var(--coral-dark); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    header.site-header { padding: 16px 20px; flex-wrap: wrap; gap: 14px; }
+    .brand { font-size: 22px; }
+    nav.main-nav ul { gap: 16px; }
+    nav.main-nav a { font-size: 12px; }
+    .hero { grid-template-columns: 1fr; padding: 20px; }
+    .spec-column { position: static; padding: 20px 0; }
+    .product-name { font-size: 36px; }
+    .comparison-grid { flex-direction: column; align-items: center; }
+    .infographic-content { grid-template-columns: 1fr; }
+    .reviews-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+    .breadcrumb { padding: 16px 20px; }
+    .comparison, .infographic, .reviews, .chart-section, .quiz-cta, .detail-section { padding-left: 20px; padding-right: 20px; }
+  }
+  @media (max-width: 480px) {
+    .announcement { font-size: 11px; letter-spacing: 0.5px; }
+    .inclusive-banner { font-size: 11px; letter-spacing: 0.5px; }
+    nav.main-nav ul { gap: 10px; }
+    .product-name { font-size: 30px; }
+    .price { font-size: 28px; }
+    .section-heading, .infographic h2, .chart-section h2 { font-size: 26px; }
+    .quiz-cta h2 { font-size: 30px; }
+    .rating-big { font-size: 56px; }
+    .style-tabs { gap: 20px; }
+    .style-tabs a { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="parallax-bg" id="parallaxBg"></div>
+
+<!-- Body-Positive Inclusive Message Banner -->
+<div class="inclusive-banner">
+  Comfort for Every Body - Buy 2 Get 1 Free Collection Event
+</div>
+
+<!-- Announcement Bar -->
+<div class="announcement">
+  Free Shipping on All Orders Over $50
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="brand">MODERN STYLES</div>
+  <nav class="main-nav">
+    <ul>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">Heritage</a></li>
+      <li><a href="#">Journal</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="header-right">
+    <div class="cart-badge" aria-label="Shopping cart with 2 items"></div>
+  </div>
+</header>
+
+<!-- Style Tabs -->
+<div class="style-tabs">
+  <a href="#" class="active">Style A</a>
+  <a href="#">Style B</a>
+  <a href="#">Style C</a>
+</div>
+
+<!-- Breadcrumb -->
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="#">Home</a><span>›</span>
+  <a href="#">Collection</a><span>›</span>
+  <a href="#">Fabric piece</a><span>›</span>
+  <a href="#">Style A</a><span>›</span>
+  <strong>MS-DN-048</strong>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="showcase" id="showcase">
+    <img src="source_images/148.jpg" alt="Real-life male model showing his face while displaying the Premium Woven Piece MS-DN-048, showcasing the intricate coral-toned indigo weave pattern with raw fabric edges bleeding into warm highlights, captured from a front-facing angle with subtle natural lighting revealing the tactile texture of the heritage loomed textile and the model's confident expression.">
+    <div class="texture-overlay" id="textureOverlay"></div>
+    <div class="texture-zones">
+      <div class="zone z1">Zone A · Raw Indigo</div>
+      <div class="zone z2">Zone B · Coral Accent</div>
+      <div class="zone z3">Zone C · Weave Core</div>
+    </div>
+  </div>
+
+  <aside class="spec-column">
+    <h1 class="product-name">Premium Woven Piece</h1>
+    <div class="sku">SKU · MS-DN-048</div>
+    <div class="price-block">
+      <span class="price">$79.99</span>
+      <span class="price-old">$110.00</span>
+    </div>
+
+    <div class="selector-group">
+      <label>Color</label>
+      <div class="color-swatches">
+        <div class="swatch coral" title="Coral"></div>
+        <div class="swatch indigo" title="Indigo"></div>
+        <div class="swatch cream" title="Cream"></div>
+        <div class="swatch charcoal" title="Charcoal"></div>
+      </div>
+    </div>
+
+    <div class="selector-group">
+      <label>Size</label>
+      <div class="size-options">
+        <button class="size-btn">XS</button>
+        <button class="size-btn">S</button>
+        <button class="size-btn active">M</button>
+        <button class="size-btn">L</button>
+        <button class="size-btn">XL</button>
+      </div>
+    </div>
+
+    <div class="shipping-bar">🚚 Free Shipping Over $50</div>
+
+    <div class="stock-indicator">
+      <span class="stock-dot"></span>
+      <span>In Stock — Ready to ship</span>
+    </div>
+
+    <div class="cta-group">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-secondary">Buy Now</button>
+    </div>
+  </aside>
+</section>
+
+<!-- Comparison Viewer -->
+<section class="comparison">
+  <h2 class="section-heading">Model Showcase</h2>
+  <p class="section-sub">Three angles of the Premium Woven Piece in motion</p>
+  <div class="comparison-grid">
+    <article class="comparison-card">
+      <img src="assets/model_front.png" alt="Front-facing full-body view of a real-life male model showing his face while wearing the Premium Woven Piece MS-DN-048, highlighting the coral-gray fabric with indigo weave accents, antique copper hardware at the waist, and tailored stitching detail, photographed against a minimalist white studio backdrop with soft directional lighting emphasizing the textile's texture.">
+      <h3>Premium Woven Piece</h3>
+      <p class="desc">Stretch-fabric comfort with heritage weave detailing</p>
+      <div class="card-price">$79.99</div>
+      <div class="stock-indicator"><span class="stock-dot"></span><span>In Stock</span></div>
+    </article>
+    <article class="comparison-card">
+      <img src="assets/model_side.png" alt="Side-profile three-quarter angle of a real-life male model showing his face while showcasing the Premium Woven Piece's drape and silhouette, revealing the raw indigo fabric bleeding into coral highlights along the seam, with visible stretch-fabric flexibility and copper rivet hardware catching ambient light against a clean off-white canvas background.">
+      <h3>Premium Woven Piece</h3>
+      <p class="desc">Stretch-fabric comfort with heritage weave detailing</p>
+      <div class="card-price">$79.99</div>
+      <div class="stock-indicator"><span class="stock-dot"></span><span>In Stock</span></div>
+    </article>
+    <article class="comparison-card">
+      <img src="assets/model_back.png" alt="Three-quarter rear view of a real-life male model looking over his shoulder with his face clearly visible, wearing the Premium Woven Piece MS-DN-048, displaying the structured back panel with double-needle stitching, coral-gray weave texture transitioning into indigo accents, and antique copper button details, captured in a boutique studio setting with warm neutral lighting.">
+      <h3>Premium Woven Piece</h3>
+      <p class="desc">Stretch-fabric comfort with heritage weave detailing</p>
+      <div class="card-price">$79.99</div>
+      <div class="stock-indicator"><span class="stock-dot"></span><span>In Stock</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- Stretch-Test Infographic -->
+<section class="infographic">
+  <h2>12oz Stretch Material Breakdown</h2>
+  <div class="infographic-content">
+    <div class="tensile-graph">
+      <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- Grid -->
+        <line x1="40" y1="220" x2="380" y2="220" stroke="#c9b8b4" stroke-width="1"/>
+        <line x1="40" y1="40" x2="40" y2="220" stroke="#c9b8b4" stroke-width="1"/>
+        <line x1="40" y1="175" x2="380" y2="175" stroke="#ead9d5" stroke-width="0.5" stroke-dasharray="3,3"/>
+        <line x1="40" y1="130" x2="380" y2="130" stroke="#ead9d5" stroke-width="0.5" stroke-dasharray="3,3"/>
+        <line x1="40" y1="85" x2="380" y2="85" stroke="#ead9d5" stroke-width="0.5" stroke-dasharray="3,3"/>
+        <!-- Curve: comfort vs rigidity -->
+        <path d="M 50,200 Q 120,120 200,100 T 370,60" fill="none" stroke="#E8756A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 50,200 Q 120,120 200,100 T 370,60 L 370,220 L 50,220 Z" fill="url(#grad)" opacity="0.25"/>
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E8756A"/>
+            <stop offset="100%" stop-color="#E8756A" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Data points -->
+        <circle cx="50" cy="200" r="4" fill="#C46B5F"/>
+        <circle cx="120" cy="140" r="4" fill="#C46B5F"/>
+        <circle cx="200" cy="100" r="4" fill="#C46B5F"/>
+        <circle cx="280" cy="80" r="4" fill="#C46B5F"/>
+        <circle cx="370" cy="60" r="4" fill="#C46B5F"/>
+        <!-- Labels -->
+        <text x="210" y="250" text-anchor="middle" font-family="Source Sans Pro" font-size="11" fill="#6b6b6b">Stretch % →</text>
+        <text x="20" y="130" text-anchor="middle" font-family="Source Sans Pro" font-size="11" fill="#6b6b6b" transform="rotate(-90 20 130)">Comfort</text>
+        <text x="50" y="235" font-family="Source Sans Pro" font-size="10" fill="#6b6b6b">0</text>
+        <text x="370" y="235" font-family="Source Sans Pro" font-size="10" fill="#6b6b6b" text-anchor="end">100</text>
+      </svg>
+    </div>
+    <div>
+      <table class="detail-table">
+        <tr><td>Material</td><td>98% Fabric · 2% Fiber</td></tr>
+        <tr><td>Weight</td><td>12oz Stretch Denim</td></tr>
+        <tr><td>Cut</td><td>Standard</td></tr>
+        <tr><td>Length</td><td>32in</td></tr>
+        <tr><td>Hardware</td><td>Antique Copper</td></tr>
+        <tr><td>Origin</td><td>Heritage Loom · Portugal</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="reviews">
+  <h2 class="section-heading">Customer Reviews</h2>
+  <div class="reviews-header">
+    <div class="rating-big">4.6</div>
+    <div class="rating-meta">
+      <div class="stars">★★★★★</div>
+      <div class="count">Based on 198 buyers</div>
+    </div>
+    <div class="rating-bars">
+      <div class="bar-row"><span class="label">5 star</span><span class="star">★</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><span class="pct">82%</span></div>
+      <div class="bar-row"><span class="label">4 star</span><span class="star">★</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div><span class="pct">12%</span></div>
+      <div class="bar-row"><span class="label">3 star</span><span class="star">★</span><div class="bar-track"><div class="bar-fill" style="width:4%"></div></div><span class="pct">4%</span></div>
+      <div class="bar-row"><span class="label">2 star</span><span class="star">★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="pct">1%</span></div>
+      <div class="bar-row"><span class="label">1 star</span><span class="star">★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="pct">1%</span></div>
+    </div>
+  </div>
+
+  <div class="testimonials">
+    <details class="testimonial" open>
+      <summary>
+        <span>"Perfect stretch" — David K. <span class="testimonial-stars">★★★★★</span></span>
+      </summary>
+      <div class="testimonial-body">
+        The stretch on this piece is unreal. I've worn it for 12-hour days and it still holds its shape. The coral weave catches the light beautifully — worth every penny.
+      </div>
+    </details>
+    <details class="testimonial">
+      <summary>
+        <span>"Heritage quality" — Amelia R. <span class="testimonial-stars">★★★★★</span></span>
+      </summary>
+      <div class="testimonial-body">
+        You can feel the loom work in every thread. The indigo bleeding into the coral accent is exactly what my wardrobe needed.
+      </div>
+    </details>
+    <details class="testimonial">
+      <summary>
+        <span>"Runs true to size" — Marcus T. <span class="testimonial-stars">★★★★</span></span>
+      </summary>
+      <div class="testimonial-body">
+        Ordered my usual M and it fits perfectly. The 12oz fabric has just the right amount of give without feeling flimsy.
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- Revenue Chart -->
+<section class="chart-section">
+  <h2>6-Month Revenue Trend</h2>
+  <div id="revenueChart" class="chart-container"></div>
+</section>
+
+<!-- Quiz CTA -->
+<section class="quiz-cta">
+  <h2>Find Your Perfect Style</h2>
+  <p>Take our 60-second proportion guide to discover the silhouette, weave, and fit that matches your body and lifestyle.</p>
+  <button class="quiz-btn" id="quizBtn">Start the Quiz</button>
+</section>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">×</button>
+    <h3>Proportion Guide</h3>
+    <p>Recommended pairings based on your body type and style preference.</p>
+    <ul class="proportion-list">
+      <li><span>Slim Build</span><span>Standard Cut · 32in</span></li>
+      <li><span>Athletic</span><span>Tapered · 30in</span></li>
+      <li><span>Relaxed</span><span>Loose · 32in</span></li>
+      <li><span>Tall Frame</span><span>Extended · 34in</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Fourth Model Image -->
+<section class="detail-section">
+  <h2 class="section-heading">Detail Close-Up</h2>
+  <p class="section-sub" style="margin-bottom:30px;">Antique copper hardware and hand-finished stitching</p>
+  <img src="assets/model_detail.png" alt="Side view of MODERN STYLES woven piece showing antique copper hardware and stitching detail, with a real-life male model showing his face while displaying the Premium Woven Piece MS-DN-048, revealing the intricate coral-gray weave texture and hand-finished double-needle stitching in warm boutique lighting.">
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Modern Styles</h4>
+      <p>Heritage woven pieces crafted for the modern wardrobe. Each textile tells a story of loom, hand, and time — designed in our atelier and finished with antique copper details.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Shop All</a></li>
+        <li><a href="#">Heritage Collection</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Stay in the Loop</h4>
+      <p>Subscribe for early access to new drops and private collection previews.</p>
+      <form class="subscribe-form" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="your@email.com" required>
+        <button type="submit">Get Style Updates</button>
+      </form>
+    </div>
+  </div>
+  <div class="copyright">
+    &copy; 2023 MODERN STYLES. All rights reserved.
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+
+<script>
+  // Texture simulator - follow cursor
+  const showcase = document.getElementById('showcase');
+  const overlay = document.getElementById('textureOverlay');
+  showcase.addEventListener('mousemove', (e) => {
+    const rect = showcase.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    overlay.style.setProperty('--mx', x + '%');
+    overlay.style.setProperty('--my', y + '%');
+  });
+
+  // Parallax
+  const parallaxBg = document.getElementById('parallaxBg');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    parallaxBg.style.transform = `translateY(${y * 0.5}px)`;
+  });
+
+  // Scroll to top
+  const scrollTopBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) scrollTopBtn.classList.add('visible');
+    else scrollTopBtn.classList.remove('visible');
+  });
+  scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Quiz modal
+  const quizBtn = document.getElementById('quizBtn');
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalClose = document.getElementById('modalClose');
+  quizBtn.addEventListener('click', () => modalOverlay.classList.add('active'));
+  modalClose.addEventListener('click', () => modalOverlay.classList.remove('active'));
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) modalOverlay.classList.remove('active');
+  });
+
+  // Size buttons
+  document.querySelectorAll('.size-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Revenue Chart
+  const chartDom = document.getElementById('revenueChart');
+  const myChart = echarts.init(chartDom);
+  const option = {
+    xAxis: {
+      type: 'category',
+      data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
+    },
+    yAxis: {
+      type: 'value',
+      axisLabel: {
+        formatter: '${value}'
+      }
+    },
+    series: [{
+      data: [4200, 5100, 4800, 6300, 7200, 8100],
+      type: 'line',
+      smooth: true,
+      lineStyle: {
+        color: '#E8756A',
+        width: 3
+      },
+      itemStyle: {
+        color: '#E8756A'
+      },
+      symbol: 'circle',
+      symbolSize: 8
+    }]
+  };
+  myChart.setOption(option);
+</script>
+
+</body>
+</html>

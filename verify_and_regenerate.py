@@ -1,20 +1,12 @@
 """
 图片验证与迭代重绘脚本
-在图片生成后，主agent（qwen3.7-plus）验证图片是否符合 visual_content_instruction，
-不符合则输出结构化修改意见，驱动图像模型重新生成，最多重试3次。
+
 
 输出：
-  - verify_result.json: 验证循环详细结果（迭代次数、通过率、修改原因）
-  - 更新后的图片文件（替换到 assets/ 目录）
+  
 
 用法:
-  cd MM-WebAgent-main
-  source setup_env.sh
-  python verify_and_regenerate.py \
-    --benchmark_path ../ProductWebGen-main/ProductWebGen_benchmark_15.json \
-    --inference_result_path outputs/pwg_15 \
-    --output_path outputs/pwg_15_verify_results \
-    --max_retries 3 --pass_threshold 3
+  
 """
 import json
 import os

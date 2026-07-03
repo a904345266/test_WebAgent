@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Quality Assessment</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #radar-chart {
+      width: 400px;
+      height: 400px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart">
+    <div id="radar-chart"></div>
+  </div>
+  <script>
+    const chartDom = document.getElementById('radar-chart');
+    const myChart = echarts.init(chartDom);
+
+    const option = {
+      backgroundColor: 'transparent',
+      title: {
+        text: 'Product Quality Assessment',
+        left: 'center',
+        top: 12,
+        textStyle: {
+          fontFamily: 'Roboto Slab, serif',
+          fontSize: 15,
+          fontWeight: 600,
+          color: '#2C3E50'
+        }
+      },
+      animation: true,
+      animationDuration: 1500,
+      animationEasing: 'cubicOut',
+      animationDelay: function(idx) {
+        return idx * 100;
+      },
+      radar: {
+        center: ['50%', '55%'],
+        radius: '62%',
+        startAngle: 90,
+        indicator: [
+          { name: 'Comfort', max: 10 },
+          { name: 'Durability', max: 10 },
+          { name: 'Fit', max: 10 },
+          { name: 'Style', max: 10 },
+          { name: 'Value', max: 10 }
+        ],
+        shape: 'polygon',
+        splitNumber: 5,
+        axisName: {
+          fontFamily: 'Noto Sans, sans-serif',
+          fontSize: 11,
+          fontWeight: 500,
+          color: function(value) {
+            return value === 'Style' ? '#D4AF37' : '#2C3E50';
+          },
+          formatter: function(value) {
+            if (value === 'Style') {
+              return '{highlight|Style}';
+            }
+            return value;
+          },
+          rich: {
+            highlight: {
+              fontFamily: 'Noto Sans, sans-serif',
+              fontSize: 12,
+              fontWeight: 700,
+              color: '#D4AF37'
+            }
+          }
+        },
+        splitLine: {
+          lineStyle: {
+            color: 'rgba(44, 62, 80, 0.12)',
+            width: 1
+          }
+        },
+        splitArea: {
+          show: true,
+          areaStyle: {
+            color: [
+              'rgba(44, 62, 80, 0.02)',
+              'rgba(44, 62, 80, 0.04)',
+              'rgba(44, 62, 80, 0.02)',
+              'rgba(44, 62, 80, 0.04)',
+              'rgba(44, 62, 80, 0.02)'
+            ]
+          }
+        },
+        axisLine: {
+          lineStyle: {
+            color: 'rgba(44, 62, 80, 0.15)',
+            width: 1
+          }
+        }
+      },
+      series: [
+        {
+          type: 'radar',
+          symbol: 'circle',
+          symbolSize: 7,
+          data: [
+            {
+              value: [8.5, 9.0, 8.8, 9.5, 8.2],
+              name: 'Quality Rating',
+              lineStyle: {
+                color: '#2C3E50',
+                width: 2,
+                opacity: 0.85
+              },
+              areaStyle: {
+                color: 'rgba(44, 62, 80, 0.30)'
+              },
+              itemStyle: {
+                color: '#D4AF37',
+                borderColor: '#D4AF37',
+                borderWidth: 2,
+                shadowColor: 'rgba(212, 175, 55, 0.3)',
+                shadowBlur: 6
+              },
+              emphasis: {
+                lineStyle: {
+                  color: '#2C3E50',
+                  width: 2.5
+                },
+                areaStyle: {
+                  color: 'rgba(44, 62, 80, 0.35)'
+                },
+                itemStyle: {
+                  color: '#D4AF37',
+                  borderColor: '#D4AF37',
+                  borderWidth: 3,
+                  shadowColor: 'rgba(212, 175, 55, 0.5)',
+                  shadowBlur: 10
+                }
+              }
+            }
+          ]
+        }
+      ],
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: 'rgba(255, 255, 255, 0.96)',
+        borderColor: 'rgba(44, 62, 80, 0.15)',
+        borderWidth: 1,
+        textStyle: {
+          fontFamily: 'Noto Sans, sans-serif',
+          fontSize: 12,
+          color: '#2C3E50'
+        },
+        formatter: function(params) {
+          const dimensions = ['Comfort', 'Durability', 'Fit', 'Style', 'Value'];
+          const values = params.value;
+          let html = '<div style="font-family:Roboto Slab,serif;font-weight:600;margin-bottom:6px;color:#2C3E50;">Quality Rating</div>';
+          for (let i = 0; i < dimensions.length; i++) {
+            const isHighlight = dimensions[i] === 'Style';
+            html += '<div style="display:flex;justify-content:space-between;gap:16px;margin:3px 0;">' +
+              '<span style="font-family:Noto Sans,sans-serif;color:#2C3E50;' + (isHighlight ? 'font-weight:700;color:#D4AF37;' : '') + '">' + dimensions[i] + '</span>' +
+              '<span style="font-family:Noto Sans,sans-serif;font-weight:600;color:#2C3E50;' + (isHighlight ? 'color:#D4AF37;' : '') + '">' + values[i].toFixed(1) + '</span>' +
+              '</div>';
+          }
+          return html;
+        }
+      }
+    };
+
+    myChart.setOption(option);
+
+    window.addEventListener('resize', function() {
+      myChart.resize();
+    });
+  </script>
+</body>
+</html>

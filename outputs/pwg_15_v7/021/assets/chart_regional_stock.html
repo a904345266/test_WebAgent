@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Regional Stock Distribution</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 340px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    var chart = echarts.init(document.getElementById('chart'));
+
+    var option = {
+      backgroundColor: '#ffffff',
+      title: {
+        text: 'Regional Stock Distribution',
+        left: 'center',
+        top: 8,
+        textStyle: {
+          fontFamily: 'Futura, "Trebuchet MS", Arial, sans-serif',
+          fontSize: 16,
+          fontWeight: 700,
+          color: '#1a2744'
+        }
+      },
+      legend: {
+        top: 36,
+        left: 'center',
+        itemGap: 24,
+        itemWidth: 14,
+        itemHeight: 10,
+        textStyle: {
+          fontFamily: 'Lato, sans-serif',
+          fontSize: 12,
+          color: '#1a2744'
+        },
+        data: ['In Stock', 'Pre-Order']
+      },
+      grid: {
+        top: 80,
+        left: 50,
+        right: 30,
+        bottom: 40,
+        containLabel: false
+      },
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: {
+          type: 'shadow'
+        },
+        backgroundColor: '#1a2744',
+        borderColor: '#c9a84c',
+        borderWidth: 1,
+        textStyle: {
+          fontFamily: 'Lato, sans-serif',
+          color: '#ffffff',
+          fontSize: 12
+        },
+        formatter: function (params) {
+          var result = '<strong>' + params[0].axisValue + '</strong><br/>';
+          params.forEach(function (item) {
+            result += item.marker + ' ' + item.seriesName + ': <strong>' + item.value + '</strong><br/>';
+          });
+          return result;
+        }
+      },
+      xAxis: {
+        type: 'category',
+        data: ['North', 'South', 'East', 'West'],
+        axisLine: {
+          lineStyle: {
+            color: '#d0d0d0'
+          }
+        },
+        axisTick: {
+          show: false
+        },
+        axisLabel: {
+          fontFamily: 'Lato, sans-serif',
+          fontSize: 13,
+          fontWeight: 700,
+          color: '#1a2744',
+          margin: 12
+        }
+      },
+      yAxis: {
+        type: 'value',
+        max: 75,
+        axisLine: {
+          show: false
+        },
+        axisTick: {
+          show: false
+        },
+        axisLabel: {
+          fontFamily: 'Lato, sans-serif',
+          fontSize: 11,
+          color: '#8a8a8a'
+        },
+        splitLine: {
+          lineStyle: {
+            color: '#e8e8e8',
+            type: 'dashed'
+          }
+        }
+      },
+      series: [
+        {
+          name: 'In Stock',
+          type: 'bar',
+          stack: 'stock',
+          barWidth: '42%',
+          data: [45, 38, 52, 41],
+          itemStyle: {
+            color: '#1a2744',
+            borderRadius: [0, 0, 0, 0]
+          },
+          label: {
+            show: true,
+            position: 'inside',
+            fontFamily: 'Lato, sans-serif',
+            fontSize: 11,
+            fontWeight: 700,
+            color: '#ffffff',
+            formatter: '{c}'
+          },
+          emphasis: {
+            itemStyle: {
+              color: '#243660'
+            }
+          }
+        },
+        {
+          name: 'Pre-Order',
+          type: 'bar',
+          stack: 'stock',
+          barWidth: '42%',
+          data: [12, 8, 15, 6],
+          itemStyle: {
+            color: '#c9a84c',
+            borderRadius: [4, 4, 0, 0]
+          },
+          label: {
+            show: true,
+            position: 'top',
+            fontFamily: 'Lato, sans-serif',
+            fontSize: 11,
+            fontWeight: 700,
+            color: '#1a2744',
+            formatter: function (params) {
+              var inStock = [45, 38, 52, 41];
+              var total = inStock[params.dataIndex] + params.value;
+              return total;
+            }
+          },
+          emphasis: {
+            itemStyle: {
+              color: '#d4b65e'
+            }
+          }
+        }
+      ],
+      animationDuration: 800,
+      animationEasing: 'cubicOut'
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', function () {
+      chart.resize();
+    });
+  </script>
+</body>
+</html>

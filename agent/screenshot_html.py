@@ -126,10 +126,15 @@ def screenshot_main_html_dirs_http(
                 time.sleep(0.1)
         return False
 
+    # Use Python built-in HTTP server (npx may not be available)
+    server_cmd = [
+        sys.executable, "-m", "http.server", str(port),
+        "--bind", "127.0.0.1", "--directory", ".",
+    ]
     if debug:
-        print(f"[HTTP] Serving {root} at http://localhost:{port}/")
+        print(f"[HTTP] Serving {root} at http://localhost:{port}/ (python)")
     server = subprocess.Popen(
-        ["npx", "http-server", "-p", str(port), "."],
+        server_cmd,
         cwd=str(root),
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -157,29 +162,159 @@ def screenshot_main_html_dirs_http(
             if debug:
                 print(f"[+] Opening {url}")
 
+            # 0. Block Google Fonts requests (prevent timeout)
+            def _block_fonts(route):
+                u = route.request.url
+                if "fonts.googleapis.com" in u or "fonts.gstatic.com" in u:
+                    route.abort()
+                else:
+                    route.continue_()
+            page.route("**/*", _block_fonts)
+
             page.goto(url, wait_until="load", timeout=timeout_ms)
 
             if wait_ms:
                 page.wait_for_timeout(wait_ms)
 
-            # Scroll to trigger lazy loading
+            # 1. Wait for all images to load
+            try:
+                page.wait_for_function(
+                    """() => {
+                        const imgs = Array.from(document.images);
+                        return imgs.every(img => img.complete && img.naturalWidth > 0);
+                    }""",
+                    timeout=30000
+                )
+            except Exception:
+                if debug:
+                    print("[WARN] Not all images loaded within 30s, continuing...")
+            page.wait_for_timeout(2000)
+
+            # 2. Unhide iframes + force-show hidden elements
+            page.evaluate("""
+                () => {
+                    document.querySelectorAll('iframe').forEach(iframe => {
+                        if (iframe.style.display === 'none' ||
+                            window.getComputedStyle(iframe).display === 'none') {
+                            iframe.style.display = 'block';
+                            iframe.style.visibility = 'visible';
+                            iframe.style.opacity = '1';
+                        }
+                    });
+                    document.querySelectorAll('.fade-section, .fade-in, .hidden, .invisible, [style*="display:none"], [style*="display: none"]').forEach(el => {
+                        el.style.display = 'block';
+                        el.style.visibility = 'visible';
+                        el.style.opacity = '1';
+                        el.style.transform = 'none';
+                    });
+                    document.querySelectorAll('.gallery-grid .frame, [class*="reveal"], [style*="clip-path"]').forEach(el => {
+                        el.style.clipPath = 'none';
+                        el.classList.add('reveal', 'visible', 'show', 'active');
+                    });
+                    document.querySelectorAll('*').forEach(el => {
+                        const cs = window.getComputedStyle(el);
+                        if (cs.clipPath && cs.clipPath !== 'none') {
+                            el.style.clipPath = 'none';
+                        }
+                    });
+                }
+            """)
+            page.wait_for_timeout(1000)
+
+            # 3. Scroll to trigger lazy loading + ECharts render
             _scroll_to_bottom_and_top(page)
 
-            # Take the screenshot
+            # 4. Wait for ECharts in iframes and resize
+            _resize_js = """
+                () => {
+                    if (typeof echarts === 'undefined') return;
+                    document.querySelectorAll('div, canvas').forEach(el => {
+                        const inst = echarts.getInstanceByDom(el);
+                        if (inst) {
+                            if (el.offsetWidth === 0) el.style.width = '1200px';
+                            inst.resize();
+                        }
+                    });
+                }
+            """
+            chart_iframes = [f for f in page.frames if f != page.main_frame]
+            for iframe_frame in chart_iframes:
+                try:
+                    iframe_frame.wait_for_function("typeof echarts !== 'undefined'", timeout=15000)
+                    iframe_frame.evaluate(_resize_js)
+                except Exception:
+                    pass
+            page.wait_for_timeout(2000)
+
+            # 5. Freeze layout BEFORE viewport expansion:
+            #    - Convert vh-based heights to pixel values (so they don't scale with expanded viewport)
+            #    - Convert sticky positioning to static (prevent sticky columns from spanning entire page)
+            #    - Force hidden/fade-in elements visible
+            page.evaluate("""
+                () => {
+                    const vh = window.innerHeight;
+                    document.querySelectorAll('*').forEach(el => {
+                        const cs = window.getComputedStyle(el);
+                        // Fix vh-based heights
+                        const h = cs.height;
+                        if (h && h.includes('vh')) {
+                            el.style.setProperty('height', el.offsetHeight + 'px', 'important');
+                        }
+                        if (parseInt(h) === vh) {
+                            el.style.setProperty('height', 'auto', 'important');
+                            el.style.setProperty('min-height', vh + 'px', 'important');
+                        }
+                        // Fix vh-based min-height
+                        const mh = cs.minHeight;
+                        if (mh && mh !== '0px' && mh.includes('vh')) {
+                            el.style.setProperty('min-height', el.offsetHeight + 'px', 'important');
+                        }
+                        // Fix calc() with vh (e.g., height: calc(100vh - 70px))
+                        if (h && h.includes('px') && parseInt(h) > vh * 0.8) {
+                            el.style.setProperty('height', 'auto', 'important');
+                        }
+                        // Fix sticky positioning (sticky sidebar columns)
+                        if (cs.position === 'sticky') {
+                            el.style.setProperty('position', 'relative', 'important');
+                            el.style.setProperty('height', 'auto', 'important');
+                            el.style.setProperty('top', 'auto', 'important');
+                        }
+                        // Fix grid min-height with vh
+                        if (cs.display && cs.display.includes('grid')) {
+                            if (mh && mh !== '0px' && (mh.includes('vh') || parseInt(mh) > vh * 0.7)) {
+                                el.style.setProperty('min-height', 'auto', 'important');
+                            }
+                        }
+                        // Force fade-in elements visible
+                        if (cs.opacity === '0') {
+                            el.style.setProperty('opacity', '1', 'important');
+                            el.style.setProperty('transform', 'none', 'important');
+                        }
+                    });
+                }
+            """)
+            page.wait_for_timeout(500)
+
+            # 6. Expand viewport to cover entire page
+            try:
+                page_height = page.evaluate("document.body.scrollHeight")
+            except Exception:
+                page_height = 3000
+            new_height = min(page_height + 100, 16384)
+            page.set_viewport_size({"width": width, "height": new_height})
+            page.wait_for_timeout(2000)
+
+            # 7. Take screenshot
             if selector:
                 locator = page.locator(selector)
                 if locator.count() == 0:
                     if debug:
-                        print(f"Selector {selector} not found; falling back to full-page screenshot.")
-                    image_bytes = page.screenshot(
-                        path=out_file, full_page=full_page
-                    )
+                        print(f"Selector {selector} not found; falling back to viewport screenshot.")
+                    image_bytes = page.screenshot(path=out_file, full_page=False)
                 else:
                     image_bytes = locator.first.screenshot(path=out_file)
             else:
-                image_bytes = page.screenshot(
-                    path=out_file, full_page=full_page
-                )
+                image_bytes = page.screenshot(path=out_file, full_page=False)
 
             if debug:
                 print(f"Saved screenshot to {out_file}")

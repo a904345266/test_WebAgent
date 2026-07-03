@@ -1,0 +1,109 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for the ELITEGUARD Sun Cap with the following structure and specifications:\n\n**Global Styles:**\n- Color palette: sage green (#8A9A7B), dark gray (#3A3A3A), reflective stripe accent (#C0C0C0), white background\n- Typography: 'Didot Display' for headings, 'Source Sans Pro' for body text (import from Google Fonts)\n- Trail-earth tones with activewear theme\n\n**Browser Tab Title:** 'ELITEGUARD Sun Cap | Protection Rating 50+ Trail & Outdoor Sun Protection Hat'\n\n**Fixed Header (full width, shadow, top:0):**\n- Brand name 'ELITEGUARD' prominently displayed in Didot Display\n- Navigation links: Home, Shop All, About Us, Contact, Cart\n- Activity filter nav: Trail, Beach, Golf, Running\n\n**UV Index Alert Banner:**\n- Pulsing animation in sage green background\n- Text: 'Trail Season Sale - 25% Off All Sun Protection - UV Index 8 Today!'\n\n**Breadcrumb:** Home > Sun Protection > Protection Rating 50+ > ELITEGUARD Sun Cap\n\n**Hero/Spotlight Section:**\n- Product name 'ELITEGUARD Sun Cap' as bold performance heading with reflective stripe underline\n- Price: $24.99 displayed next to adjustable strap visual\n- Source product image: `<img src='source_images/105.jpg' alt='ELITEGUARD sun cap in sage green shown front view with reinforced brim and adjustable strap, UV blocking demo' width='500' height='500'>`\n- UV-protection demo viewer with sun position slider showing how cap blocks rays at different angles\n- Protection Rating 50+ description\n\n**Image Showcase Gallery (4 additional images, each with identical solid black square in bottom-left corner):**\n- `<img src='assets/showcase_side.png' alt='ELITEGUARD sun cap side profile view showing curved brim silhouette and ventilation eyelets in sage green fabric with dark gray stitching detail' width='400' height='400'>`\n- `<img src='assets/showcase_back.png' alt='ELITEGUARD sun cap rear view displaying adjustable strap closure mechanism and woven inner label with Shield Your Adventure tagline printed in dark gray on sage green fabric' width='400' height='400'>`\n- `<img src='assets/showcase_detail.png' alt='Close-up macro shot of ELITEGUARD brand name embroidered as quoted text patch on front panel of sage green sun cap showing raised thread texture and precision stitching' width='400' height='400'>`\n- `<img src='assets/showcase_lifestyle.png' alt='Lifestyle action shot of hiker wearing ELITEGUARD sun cap on mountain trail at golden hour with reflective stripe catching sunlight and sage green cap contrasting against rocky terrain' width='400' height='400'>`\n\n**Protection Rating Bar Graph Section:**\n- ECharts bar chart (path: assets/chart_protection.html, width: 100%, height: 350px) visualizing: Protection Rating 50+ sun protection, Quick-dry moisture-wicking fabric, Adjustable strap\n\n**UV Protection Gauge Chart:**\n- ECharts gauge chart (path: assets/chart_gauge.html, width: 300px, height: 350px) titled 'UV Protection Rating' showing value 92/100, sage green for 0-60, dark gray for 60-90, dark green for 90-100, needle at 92\n\n**Why Protection Rating 50+ Matters Section:**\n- Heading in Didot Display explaining UV blocking benefit in plain language\n- 'Calculate Your UV Exposure' button opening sun-time calculator widget\n- 'Build Your Adventure Kit - Bundle & Save 15%' button\n\n**Sizing Guide Table:**\n- Material: 100% Fabric, Protection: 50+, Sizes: Adjustable 54-60cm, Care: Hand wash\n\n**Activity-Card Grid:**\n- 4 lifestyle scenario cards in responsive 2-column desktop layout\n- Expandable detail rows collapsing to single-column accordion on mobile\n- Cards for: Hiking, Running, Beach, Golf activities\n\n**Activity-Filtered Review Section:**\n- Filter tabs: Hiking, Running, Beach, Golf\n- 4.6 rating from 189 buyers with star displays\n- Quoted review: 'Absolutely love this cap! It has become my go-to for sunny days and quick errands.' from trail runner Megan S.\n\n**Footer:**\n- Trail-community footer with interactive adventure map showing recommended hiking spots\n- UV protection facts\n- Size chart links\n- SMS signup form for weekly outdoor tips\n- 'Subscribe for Trail Tips' button offering free hiking gear checklist PDF\n- Copyright: '&copy; 2023 ELITEGUARD. All rights reserved' on inner sweatband tag reference\n\n**Interactive Elements:**\n- Hovering color options triggers UV ray animation (rays deflecting off cap brim)\n- Wind effect sways cap image slightly on scroll\n- Compass-shaped scroll-to-top button rotating into position at bottom-right corner\n- Sun position slider in UV demo viewer\n\n**Brand Details:**\n- ELITEGUARD embroidered as quoted text patch on front panel\n- 'Shield Your Adventure' tagline on woven inner label\n- Copyright on inner sweatband tag\n\nEnsure exactly 5 img tags total. Use CSS animations for pulsing banner, wind sway, compass rotation, and UV ray deflection. Make fully responsive."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_side.png",
+            "context": {
+                "section": "product showcase gallery",
+                "role": "product angle illustration",
+                "page_style": "activewear premium outdoor with sage green and dark gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "sage green and dark gray with neutral background",
+                "composition": "centered object, side profile view, clean negative space",
+                "lighting": "soft studio lighting with subtle shadow"
+            },
+            "prompt": "Photorealistic product photography of a sage green sun cap shown in side profile view. The cap has a curved brim silhouette, ventilation eyelets visible on the side panel, and dark gray stitching detail along the seams. The fabric shows a subtle woven texture. An identical solid black square is consistently positioned in the bottom-left corner of the image. Clean neutral light gray background with soft studio lighting creating a gentle shadow beneath the cap. Premium activewear product shot style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_back.png",
+            "context": {
+                "section": "product showcase gallery",
+                "role": "product feature illustration",
+                "page_style": "activewear premium outdoor with sage green and dark gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "sage green and dark gray with neutral background",
+                "composition": "centered object, rear view, detail-focused",
+                "lighting": "soft studio lighting with even illumination"
+            },
+            "prompt": "Photorealistic product photography of a sage green sun cap shown from the rear/back view. The image clearly displays the adjustable strap closure mechanism at the back of the cap, with a woven inner label visible showing 'Shield Your Adventure' tagline printed in dark gray text on sage green fabric. The strap has a plastic buckle adjuster. An identical solid black square is consistently positioned in the bottom-left corner of the image. Clean neutral light gray background with soft even studio lighting. Premium activewear product detail shot.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_detail.png",
+            "context": {
+                "section": "product showcase gallery",
+                "role": "product detail close-up",
+                "page_style": "activewear premium outdoor with sage green and dark gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro product photography",
+                "color_tone": "sage green and dark gray with neutral background",
+                "composition": "cropped detail, extreme close-up, texture-focused",
+                "lighting": "directional studio lighting highlighting texture"
+            },
+            "prompt": "Extreme close-up macro product photography of the ELITEGUARD brand name embroidered as a quoted text patch on the front panel of a sage green sun cap. The raised thread texture of the embroidery is clearly visible with precision stitching details. The fabric weave pattern is discernible. The embroidered text shows dimensional depth with subtle shadows between stitches. An identical solid black square is consistently positioned in the bottom-left corner of the image. Neutral light gray background with directional studio lighting that highlights the three-dimensional texture of the embroidery. Premium luxury product detail photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_lifestyle.png",
+            "context": {
+                "section": "product showcase gallery",
+                "role": "lifestyle context illustration",
+                "page_style": "activewear premium outdoor with sage green and dark gray palette"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle photography",
+                "color_tone": "warm golden hour tones with sage green accent",
+                "composition": "centered subject, environmental context, dynamic angle",
+                "lighting": "golden hour natural sunlight with warm highlights"
+            },
+            "prompt": "Photorealistic lifestyle action photography of a hiker wearing a sage green ELITEGUARD sun cap on a mountain trail during golden hour. The hiker is seen from a three-quarter angle, mid-stride on a rocky trail path. The cap's reflective stripe catches the warm sunlight creating a bright highlight. The sage green cap contrasts beautifully against the rocky terrain and warm golden sky. An identical solid black square is consistently positioned in the bottom-left corner of the image. The background shows blurred mountain landscape with warm amber and orange tones. Adventure outdoor photography style with dynamic composition.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_gauge.html",
+            "context": {
+                "section": "UV Protection Rating display",
+                "role": "analytical performance indicator",
+                "page_style": "activewear premium outdoor with sage green and dark gray palette"
+            },
+            "compiled_attributes": {
+                "chart_type": "gauge chart",
+                "chart_style": "clean dashboard-style",
+                "color_palette": "sage green (#8A9A7B) for 0-60, dark gray (#3A3A3A) for 60-90, dark green (#2D5A27) for 90-100",
+                "visual_emphasis": "needle pointing to 92 in the dark green zone"
+            },
+            "prompt": "ECharts gauge chart titled 'UV Protection Rating' with a single gauge displaying value 92 out of 100. The gauge has three color zones: sage green (#8A9A7B) for the 0-60 range, dark gray (#3A3A3A) for the 60-90 range, and dark green (#2D5A27) for the 90-100 range. A needle points to 92, landing in the dark green zone. The chart container is exactly 300px width and 350px height. Clean minimal design with Didot Display font for the title and Source Sans Pro for labels. Background is transparent/white to match the page.",
+            "source_data": "UV Protection Rating: 92 out of 100\nRanges: 0-60 (sage green #8A9A7B), 60-90 (dark gray #3A3A3A), 90-100 (dark green #2D5A27)\nCurrent value: 92"
+        },
+        {
+            "save_path": "assets/chart_protection.html",
+            "context": {
+                "section": "Protection Rating features comparison",
+                "role": "comparative feature visualization",
+                "page_style": "activewear premium outdoor with sage green and dark gray palette"
+            },
+            "compiled_attributes": {
+                "chart_type": "bar chart",
+                "chart_style": "clean presentation-oriented",
+                "color_palette": "sage green (#8A9A7B), dark gray (#3A3A3A), reflective silver (#C0C0C0)",
+                "visual_emphasis": "Protection Rating 50+ as the tallest bar"
+            },
+            "prompt": "ECharts horizontal bar chart visualizing key product features of the ELITEGUARD Sun Cap. Three bars: 'Protection Rating 50+ Sun Protection' (value 95, sage green #8A9A7B), 'Quick-dry Moisture-wicking Fabric' (value 88, dark gray #3A3A3A), 'Adjustable Strap Comfort' (value 92, reflective silver #C0C0C0). Clean minimal design with Didot Display font for title and Source Sans Pro for axis labels. White background. Chart width 100% of container, height 350px. Include grid lines and value labels at end of each bar.",
+            "source_data": "Feature,Score\nProtection Rating 50+ Sun Protection,95\nQuick-dry Moisture-wicking Fabric,88\nAdjustable Strap Comfort,92"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/105.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. In every image of the series, a recurring identical solid black square is consistently positioned in the bottom-left corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. Use a color palette of sage green and dark gray with 'Didot Display' for headings and 'Source Sans Pro' for body text. The header prominently features the brand name 'ELITEGUARD' and navigation links for Home, Shop All, About Us, Contact, and Cart. The header has a fixed position at the top with a shadow and spans the full width of the page. The customer review section contains the quoted review \"Absolutely love this cap! It's become my go-to for sunny days and quick errands.\\ A UV-protection demo viewer in the showcase area features a sun position slider that shows how the ELITEGUARD Sun Cap blocks rays at different angles, with a Protection Rating 50+ protection description and the $24.99 price next to an adjustable strap visual. Trail-earth tones of sage green and dark gray pair with a safety-visibility reflective stripe accent, using Didot Display for outdoor-premium headings and Source Sans Pro for clear body text in an activewear theme. A trail-community footer embeds an interactive adventure map showing recommended hiking spots, with UV protection facts, size chart links, and an SMS signup form for weekly outdoor tips. An activity-filtered review section lets users filter testimonials by activity type (Hiking, Running, Beach, Golf), showing a 4.6 rating from 189 buyers with star displays and the quoted review \"Absolutely love this cap! It is become my go-to for sunny days and quick errands.\" from trail runner Megan S. The ELITEGUARD brand name is embroidered as a quoted text patch on the front panel, the tagline 'Shield Your Adventure' is printed on a woven inner label, and the copyright '&copy; 2023 ELITEGUARD. All rights reserved' appears on the inner sweatband tag. An activity-card grid arranges four lifestyle scenario cards in a responsive two-column layout on desktop, with expandable detail rows that collapse into a single-column accordion on mobile screens. A Protection Rating protection level chart visualizes key features like Protection Rating 50+ sun protection and Quick-dry moisture-wicking fabric with Adjustable strap as a bar graph, a sizing guide table lists Material: 100% Fabric, Protection: 50+, Sizes: Adjustable 54-60cm, Care: Hand wash, and alt text reads \"ELITEGUARD sun cap in sage green shown front view with reinforced brim and adjustable strap, UV blocking demo\". A UV index alert banner pulses \"Trail Season Sale - 25% Off All Sun Protection - UV Index 8 Today!\" in sage green, and the product name ELITEGUARD Sun Cap is rendered as a bold performance heading with a reflective stripe underline in the spotlight area. The browser tab displays the activity-Protection Rating page title \"ELITEGUARD Sun Cap | Protection Rating 50+ Trail & Outdoor Sun Protection Hat\", and the section heading \"Why Protection Rating 50+ Matters\" explains the UV blocking benefit in plain language. A \"Calculate Your UV Exposure\" button opens a sun-time calculator widget, a \"Build Your Adventure Kit - Bundle & Save 15%\" button promotes the gear combo, and a \"Subscribe for Trail Tips\" button in the footer offers a free hiking gear checklist PDF. The nav bar filters by activity: Trail, Beach, Golf, and Running, and the breadcrumb trail follows the protection level: Home > Sun Protection > Protection Rating 50+ > ELITEGUARD Sun Cap. Hovering over color options triggers a UV ray animation showing rays deflecting off the cap brim in real time, and a wind effect sways the cap image slightly as the user scrolls, while a compass-shaped scroll-to-top button rotates into position at the bottom-right corner. The page includes an ECharts gauge chart titled \"UV Protection Rating\" displaying a single gauge with value 92 out of 100, colored in sage green for the 0-60 range, dark gray for the 60-90 range, and dark green for the 90-100 range, with a needle pointing to 92, and the chart container set to exactly 300px width and 350px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

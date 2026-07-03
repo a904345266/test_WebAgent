@@ -1,22 +1,34 @@
 """
-v1 评估驱动反思迭代脚本（批量轮次 + 并行 + 检查点）
+基模自查反思迭代脚本
 
-与原框架一致的执行流程（评估器 → penalty → issues → 反思）：
-  Round 0: 全部样本评估 → 提取 issues → 保存基线 + 检查点 r0
-  Round 1: 全部样本并行反思（基于 issues）→ 全部样本并行评估 → 提取新 issues → 保存检查点 r1
-  Round 2: 同上 → 保存检查点 r2
-  Round 3: 同上 → 保存检查点 r3
-  最终:   逐样本选最优轮次 → 恢复检查点
+流程:
+  R0 基线评估 → R1-R3 反思迭代（每轮：基模自查HTML+图片 → 修复 → 重新截图 → 双模型评估）→ Best Round Selection
 
 用法:
-  cd MM-WebAgent-main
-  source setup_env.sh
-  conda run --no-capture-output -n webgen python run_v1_reflection.py \
-    --benchmark_path ../ProductWebGen-main/ProductWebGen_benchmark_15.json \
-    --inference_dir outputs/pwg_15_v1_reflection \
-    --output_dir outputs/pwg_15_v1_reflection/reflection_eval \
-    --max_rounds 3 --max_workers 4 \
-    --start_index 0 --end_index 3
+  python run_v1_reflection.py \\
+    --benchmark_path ../ProductWebGen-main/ProductWebGen_benchmark_15_v7.json \\
+    --inference_dir outputs/pwg_15_v7 \\
+    --output_dir outputs/pwg_15_v7/reflection_eval \\
+    --max_rounds 3 \\
+    --max_workers 4 \\
+    --start_index 0 \\
+    --end_index 12
+
+参数:
+  --benchmark_path   Benchmark JSON 文件路径（含 final_user_instruction 等字段）
+  --inference_dir    生成阶段输出目录（含各样本的 main.html / assets / screenshot.jpg）
+  --output_dir       评估+反思结果输出目录
+  --max_rounds       反思轮数（默认 3，即 R1-R3）
+  --max_workers      并行 worker 数（默认 4）
+  --start_index      起始样本索引
+  --end_index        结束样本索引
+  --skip_r0          跳过 R0 评估，从已有 eval_result_r0.json 加载
+
+输出:
+  eval_result_r{0-3}.json        各轮评估结果（增量保存，支持断点恢复）
+  reflect_checkpoint_r{1-3}.json 各轮反思记录
+  reflection_log.json            全量反思日志
+  reflection_result.json         最终结果（含 Best Round Selection）
 """
 import json
 import os
@@ -60,7 +72,7 @@ from prompt.v1_reflection_prompts import (
 
 # === 从 evaluate_baseline.py 复用评估函数（仅选优用，不提取 issues）===
 from evaluate_baseline import (
-    eval_wca, eval_wdq, eval_wif, eval_vcif, eval_ipq,
+    eval_wca_dual, eval_wdq_dual, eval_wif_dual, eval_vcif_dual, eval_ipq_dual,
     encode_image, parse_int_score, parse_wdq_array,
     enrich_html_with_iframes,
 )
@@ -179,14 +191,14 @@ def call_qwen_multimodal(text_prompt, image_paths=None, system_prompt=None, max_
 # ============================================================
 
 def generate_screenshot(html_path, screenshot_path, force=True):
-    """用 Playwright 从 HTML 生成截图（支持 iframe/内联 ECharts + CDN 渲染）。
+    """用 Playwright 从 HTML 生成截图（修复版：解决 ECharts iframe + 图片未加载 + 图表未渲染问题）。
 
-    修复要点：
+    核心修复：
     1. 拦截 Google Fonts 请求避免超时
-    2. 用 domcontentloaded + 手动等待 ECharts CDN 加载
-    3. 同时处理 iframe 内和内联 ECharts 实例
+    2. 等待所有 <img> 加载完成
+    3. 移除所有 iframe 的 display:none 样式（图表可见）
     4. 滚动页面触发 ECharts 懒渲染
-    5. 强制 chart div 宽度（修复 iframe 0 宽度问题）
+    5. 在 iframe 内 resize 所有 ECharts 实例
     6. 用高 viewport 截图（避免 full_page resize 清空 canvas）
     """
     if not force and os.path.exists(screenshot_path):
@@ -206,13 +218,54 @@ def generate_screenshot(html_path, screenshot_path, force=True):
             page.route("**/*", _block_fonts)
 
             page.goto(f"file://{os.path.abspath(html_path)}", wait_until="domcontentloaded", timeout=60000)
-            page.wait_for_timeout(5000)  # 等待 ECharts CDN 加载
 
-            # 1. 检测 ECharts 类型（iframe 或内联）
-            chart_iframes = [f for f in page.frames if f != page.main_frame]
-            has_inline = page.evaluate("typeof echarts !== 'undefined'")
+            # 1. 等待所有图片加载完成
+            try:
+                page.wait_for_function(
+                    """() => {
+                        const imgs = Array.from(document.images);
+                        return imgs.every(img => img.complete && img.naturalWidth > 0);
+                    }""",
+                    timeout=30000
+                )
+            except Exception:
+                print("  [WARN] Not all images loaded within 30s, continuing...")
+            page.wait_for_timeout(2000)
 
-            # 2. 滚动整个页面触发 ECharts 懒渲染
+            # 2. 移除所有 iframe 的 display:none 样式 + 强制显示隐藏元素
+            page.evaluate("""
+                () => {
+                    document.querySelectorAll('iframe').forEach(iframe => {
+                        if (iframe.style.display === 'none' ||
+                            window.getComputedStyle(iframe).display === 'none') {
+                            iframe.style.display = 'block';
+                            iframe.style.visibility = 'visible';
+                            iframe.style.opacity = '1';
+                        }
+                    });
+                    document.querySelectorAll('.fade-section, .fade-in, .hidden, .invisible, [style*="display:none"], [style*="display: none"]').forEach(el => {
+                        el.style.display = 'block';
+                        el.style.visibility = 'visible';
+                        el.style.opacity = '1';
+                        el.style.transform = 'none';
+                    });
+                    // 移除 clip-path 隐藏（gallery curtain-reveal 动画等）
+                    document.querySelectorAll('.gallery-grid .frame, [class*="reveal"], [style*="clip-path"]').forEach(el => {
+                        el.style.clipPath = 'none';
+                        el.classList.add('reveal', 'visible', 'show', 'active');
+                    });
+                    // 通用：移除所有非 none 的 clip-path
+                    document.querySelectorAll('*').forEach(el => {
+                        const cs = window.getComputedStyle(el);
+                        if (cs.clipPath && cs.clipPath !== 'none') {
+                            el.style.clipPath = 'none';
+                        }
+                    });
+                }
+            """)
+            page.wait_for_timeout(1000)
+
+            # 3. 滚动整个页面触发 ECharts 懒渲染
             try:
                 page_height = page.evaluate("document.body.scrollHeight")
                 for y in range(0, page_height + 800, 800):
@@ -223,14 +276,13 @@ def generate_screenshot(html_path, screenshot_path, force=True):
                 pass
             page.wait_for_timeout(500)
 
-            # 3. 等待 iframe ECharts 加载并 resize 所有实例
+            # 4. 等待 iframe 内 ECharts 加载并 resize
             _resize_js = """
                 () => {
                     if (typeof echarts === 'undefined') return;
                     document.querySelectorAll('div, canvas').forEach(el => {
                         const inst = echarts.getInstanceByDom(el);
                         if (inst) {
-                            // 强制设置宽度（修复 iframe 0 宽度问题）
                             if (el.offsetWidth === 0) {
                                 el.style.width = '1200px';
                             }
@@ -239,37 +291,63 @@ def generate_screenshot(html_path, screenshot_path, force=True):
                     });
                 }
             """
+            chart_iframes = [f for f in page.frames if f != page.main_frame]
             for iframe in chart_iframes:
                 try:
                     iframe.wait_for_function("typeof echarts !== 'undefined'", timeout=15000)
                     iframe.evaluate(_resize_js)
                 except Exception:
                     pass
+            # 也处理内联 ECharts
+            has_inline = page.evaluate("typeof echarts !== 'undefined'")
             if has_inline:
                 page.evaluate(_resize_js)
             page.wait_for_timeout(2000)
 
-            # 4. 强制显示隐藏元素
+            # 4.5 冻结布局（在 viewport 扩展前）：
+            #     - vh 高度 → 像素值（防止随 viewport 缩放）
+            #     - sticky → relative（防止粘柱撑满页面）
+            #     - fade-in opacity:0 → 1
             page.evaluate("""
                 () => {
+                    const vh = window.innerHeight;
                     document.querySelectorAll('*').forEach(el => {
-                        const style = window.getComputedStyle(el);
-                        if (style.opacity === '0') {
-                            el.style.opacity = '1';
-                            el.style.transform = 'none';
+                        const cs = window.getComputedStyle(el);
+                        const h = cs.height;
+                        if (h && h.includes('vh')) {
+                            el.style.setProperty('height', el.offsetHeight + 'px', 'important');
                         }
-                    });
-                    document.querySelectorAll('.fade-section, .fade-in, .hidden, .invisible').forEach(el => {
-                        el.classList.add('visible', 'show', 'active');
-                        el.style.opacity = '1';
-                        el.style.transform = 'none';
-                        el.style.display = el.style.display || 'block';
+                        if (parseInt(h) === vh) {
+                            el.style.setProperty('height', 'auto', 'important');
+                            el.style.setProperty('min-height', vh + 'px', 'important');
+                        }
+                        const mh = cs.minHeight;
+                        if (mh && mh !== '0px' && mh.includes('vh')) {
+                            el.style.setProperty('min-height', el.offsetHeight + 'px', 'important');
+                        }
+                        if (h && h.includes('px') && parseInt(h) > vh * 0.8) {
+                            el.style.setProperty('height', 'auto', 'important');
+                        }
+                        if (cs.position === 'sticky') {
+                            el.style.setProperty('position', 'relative', 'important');
+                            el.style.setProperty('height', 'auto', 'important');
+                            el.style.setProperty('top', 'auto', 'important');
+                        }
+                        if (cs.display && cs.display.includes('grid')) {
+                            if (mh && mh !== '0px' && (mh.includes('vh') || parseInt(mh) > vh * 0.7)) {
+                                el.style.setProperty('min-height', 'auto', 'important');
+                            }
+                        }
+                        if (cs.opacity === '0') {
+                            el.style.setProperty('opacity', '1', 'important');
+                            el.style.setProperty('transform', 'none', 'important');
+                        }
                     });
                 }
             """)
-            page.wait_for_timeout(1000)
+            page.wait_for_timeout(500)
 
-            # 5. 设置高 viewport 覆盖整个页面（避免 full_page resize 清空 canvas）
+            # 5. 设置高 viewport 覆盖整个页面
             try:
                 page_height = page.evaluate("document.body.scrollHeight")
             except Exception:
@@ -278,7 +356,7 @@ def generate_screenshot(html_path, screenshot_path, force=True):
             page.set_viewport_size({"width": 1280, "height": new_height})
             page.wait_for_timeout(2000)
 
-            # 6. viewport 变化后再次 resize 所有 ECharts
+            # 6. viewport 变化后再次 resize ECharts
             for iframe in [f for f in page.frames if f != page.main_frame]:
                 try:
                     iframe.evaluate(_resize_js)
@@ -701,8 +779,8 @@ def reflect_one_sample(item, project_dir):
 # ============================================================
 
 def evaluate_one_sample(item, project_dir):
-    """评估单个样本 5 大指标。在线程池中并行调用。
-    返回: (eval_result_dict, html_issues, img_issues)
+    """评估单个样本 5 大指标（双模型并行交叉验证）。在线程池中并行调用。
+    使用 gemini + claude 双模型并行评估，取平均分，保存双模型原始响应。
     """
     index = item["index"]
     html_path = os.path.join(project_dir, "main.html")
@@ -725,75 +803,86 @@ def evaluate_one_sample(item, project_dir):
 
     result = {"index": index}
 
+    # WCA (双模型并行)
     try:
-        score, raw = eval_wca(screenshot_path)
-        result["wca"] = score
-        result["wca_raw"] = raw
+        avg, dual = eval_wca_dual(screenshot_path)
+        result["wca"] = avg
+        result["wca_dual"] = dual
     except Exception as e:
         result["wca"] = None
-        result["wca_raw"] = ""
+        result["wca_dual"] = {}
         print(f"  [{index}] WCA ERROR: {e}")
     time.sleep(0.3)
 
+    # WDQ (双模型并行)
     try:
-        avg, subs, raw = eval_wdq(screenshot_path)
-        result["wdq"] = {"average_score": avg, "sub_scores": subs}
-        result["wdq_raw"] = raw
+        avg, dual = eval_wdq_dual(screenshot_path)
+        result["wdq"] = {"average_score": avg}
+        result["wdq_dual"] = dual
     except Exception as e:
         result["wdq"] = {"average_score": None, "error": str(e)}
-        result["wdq_raw"] = ""
+        result["wdq_dual"] = {}
         print(f"  [{index}] WDQ ERROR: {e}")
     time.sleep(0.3)
 
+    # WIF (双模型并行)
     try:
         instructions = item.get("user_instructions", [])
         if instructions:
-            wif_results = eval_wif(html_code, instructions)
-            passed_count = sum(1 for r in wif_results if r["passed"])
-            wif_score = passed_count / len(instructions) * 10
-            result["wif"] = {"details": wif_results, "score": round(wif_score, 2),
-                             "passed": passed_count, "total": len(instructions)}
+            dual = eval_wif_dual(html_code, instructions)
+            avg_score = dual["avg_score"]
+            g_data = dual["gemini"]
+            c_data = dual["claude"]
+            result["wif"] = {"score": avg_score,
+                            "passed": g_data["passed"],
+                            "total": g_data["total"],
+                            "details": g_data["details"]}
+            result["wif_dual"] = dual
         else:
             result["wif"] = {"score": 0, "passed": 0, "total": 0, "details": []}
+            result["wif_dual"] = {}
     except Exception as e:
         result["wif"] = {"score": 0, "error": str(e), "passed": 0, "total": 0, "details": []}
+        result["wif_dual"] = {}
         print(f"  [{index}] WIF ERROR: {e}")
     time.sleep(0.3)
 
+    # VCIF (双模型并行)
     try:
         vci_type = item.get("visual_content_instruction_type", "")
         vci_instruction = item.get("visual_content_instruction", "")
         if vci_type and vci_instruction and source_images and gen_images:
-            score, raw = eval_vcif(source_images[0], gen_images, vci_type, vci_instruction)
-            result["vcif"] = {"score": score, "type": vci_type}
-            result["vcif_raw"] = raw
+            avg, dual = eval_vcif_dual(source_images[0], gen_images, vci_type, vci_instruction)
+            result["vcif"] = {"score": avg, "type": vci_type}
+            result["vcif_dual"] = dual
         else:
             result["vcif"] = {"score": None}
-            result["vcif_raw"] = ""
+            result["vcif_dual"] = {}
     except Exception as e:
         result["vcif"] = {"score": None, "error": str(e)}
-        result["vcif_raw"] = ""
+        result["vcif_dual"] = {}
         print(f"  [{index}] VCIF ERROR: {e}")
     time.sleep(0.3)
 
+    # IPQ (双模型并行)
     try:
         if gen_images:
-            avg, scores, raws = eval_ipq(gen_images)
-            per_image = [{"image": r.get("image", ""), "score": r.get("score")} for r in raws]
-            result["ipq"] = {"average_score": avg, "per_image_scores": scores, "per_image": per_image}
-            result["ipq_raw"] = raws
-            # 图片冻结：IPQ >= 8 的图片加入冻结集合
-            to_freeze = [r["image"] for r in raws
+            avg, dual = eval_ipq_dual(gen_images)
+            result["ipq"] = {"average_score": avg}
+            result["ipq_dual"] = dual
+            # 图片冻结：使用 gemini 模型的 IPQ 分数判断冻结（>= 8）
+            g_raws = dual.get("gemini", {}).get("raw", [])
+            to_freeze = [r["image"] for r in g_raws
                          if r.get("score") is not None and r["score"] >= FROZEN_THRESHOLD and r.get("image")]
             new_frozen = add_frozen_images(project_dir, to_freeze)
             if new_frozen:
                 print(f"  [{index}] Frozen images (IPQ>={FROZEN_THRESHOLD}): {new_frozen}")
         else:
             result["ipq"] = {"average_score": None}
-            result["ipq_raw"] = []
+            result["ipq_dual"] = {}
     except Exception as e:
         result["ipq"] = {"average_score": None, "error": str(e)}
-        result["ipq_raw"] = []
+        result["ipq_dual"] = {}
         print(f"  [{index}] IPQ ERROR: {e}")
 
     print(f"  [{index}] WCA={result.get('wca')} WDQ={result.get('wdq', {}).get('average_score')} "
@@ -807,65 +896,149 @@ def evaluate_one_sample(item, project_dir):
 # ============================================================
 
 def composite_score(eval_result):
-    """v1 composite score: 5 指标归一化平均 (WIF + WCA + WDQ + VCIF + IPQ) / 5"""
-    wif_data = eval_result.get("wif", {})
-    if wif_data.get("passed") is not None and wif_data.get("total"):
-        wif_pass_rate = wif_data["passed"] / wif_data["total"]
-    else:
-        wif_pass_rate = 0.0
+    """v1 composite score: 5 指标归一化平均 (WIF + WCA + WDQ + VCIF + IPQ) / 5
+    使用双模型 avg_score"""
+    wif_score = eval_result.get("wif", {}).get("score") or 0
+    wif = wif_score / 10.0
     wca = (eval_result.get("wca") or 0) / 10.0
     wdq_avg = eval_result.get("wdq", {}).get("average_score") or 0
     wdq = wdq_avg / 10.0
     vcif = (eval_result.get("vcif", {}).get("score") or 0) / 10.0
     ipq = (eval_result.get("ipq", {}).get("average_score") or 0) / 10.0
-    return (wif_pass_rate + wca + wdq + vcif + ipq) / 5.0
+    return (wif + wca + wdq + vcif + ipq) / 5.0
 
 
 # ============================================================
 # 批量并行执行
 # ============================================================
 
-def batch_evaluate(samples, max_workers):
-    """并行对全部样本执行 5 指标评估（仅选优用，不提取 issues）。
+def batch_evaluate(samples, max_workers, output_dir=None, round_id=0):
+    """并行对全部样本执行 5 指标评估。
+    - 增量保存：每个样本完成后立即写入 eval_result_r{round_id}.json
+    - 断点恢复：如果已有结果文件，跳过已评估的样本
     Returns: eval_results
     """
-    print(f"  [EVAL] {len(samples)} samples, {max_workers} workers")
+    # 1. 加载已有结果（断点恢复）
     eval_results = {}
+    save_path = None
+    if output_dir:
+        save_path = os.path.join(output_dir, f"eval_result_r{round_id}.json")
+        if os.path.exists(save_path):
+            with open(save_path, "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+            for k, v in loaded.items():
+                idx = int(k) if isinstance(k, str) else k
+                eval_results[idx] = v
+            print(f"  [CHECKPOINT] Loaded {len(eval_results)} existing results from {save_path}")
+
+    # 2. 过滤出未评估的样本
+    pending = [(item, pdir) for item, pdir in samples if item["index"] not in eval_results]
+    done_count = len(samples) - len(pending)
+    if done_count > 0:
+        print(f"  [SKIP] {done_count} samples already evaluated")
+    if not pending:
+        print(f"  [EVAL] All {len(samples)} samples already evaluated, skipping")
+        return eval_results
+
+    print(f"  [EVAL] {len(pending)} pending samples, {max_workers} workers")
+
+    # 3. 并行评估 + 增量保存
+    import threading
+    save_lock = threading.Lock()
+
+    def _save_incremental():
+        """线程安全地保存当前结果"""
+        if save_path:
+            with save_lock:
+                with open(save_path, "w", encoding="utf-8") as f:
+                    json.dump(eval_results, f, indent=2, ensure_ascii=False)
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
         future_map = {}
-        for item, project_dir in samples:
+        for item, project_dir in pending:
             future = executor.submit(evaluate_one_sample, item, project_dir)
             future_map[future] = item["index"]
         for future in concurrent.futures.as_completed(future_map):
             index = future_map[future]
             try:
-                eval_r = future.result()
+                eval_r = future.result(timeout=1800)  # 30分钟超时
                 eval_results[index] = eval_r
+            except concurrent.futures.TimeoutError:
+                print(f"  [{index}] EVAL TIMEOUT after 30min")
+                eval_results[index] = {"index": index, "error": "timeout"}
             except Exception as e:
                 print(f"  [{index}] EVAL ERROR: {e}")
                 eval_results[index] = {"index": index, "error": str(e)}
+            # 增量保存
+            _save_incremental()
+
+    # 4. 最终保存
+    _save_incremental()
     return eval_results
 
 
-def batch_reflect(samples, max_workers):
-    """串行/并行对全部样本执行基模自查驱动反思。不接收评估器 issues。"""
+def batch_reflect(samples, max_workers, output_dir=None, round_id=0):
+    """并行对全部样本执行基模自查驱动反思。不接收评估器 issues。
+    - 30分钟超时保护
+    - 增量保存 reflect_checkpoint_r{round_id}.json
+    """
     print(f"  [REFLECT] {len(samples)} samples, {max_workers} workers (self-check driven)")
     results = {}
+
+    # 加载已有 checkpoint（断点恢复）
+    ckpt_path = None
+    if output_dir:
+        ckpt_path = os.path.join(output_dir, f"reflect_checkpoint_r{round_id}.json")
+        if os.path.exists(ckpt_path):
+            with open(ckpt_path, "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+            for k, v in loaded.items():
+                idx = int(k) if isinstance(k, str) else k
+                results[idx] = v
+            print(f"  [CHECKPOINT] Loaded {len(results)} reflect results from {ckpt_path}")
+
+    pending = [(item, pdir) for item, pdir in samples if item["index"] not in results]
+    done_count = len(samples) - len(pending)
+    if done_count > 0:
+        print(f"  [SKIP] {done_count} samples already reflected")
+    if not pending:
+        print(f"  [REFLECT] All {len(samples)} samples already reflected, skipping")
+        return results
+
+    print(f"  [REFLECT] {len(pending)} pending samples")
+
+    import threading
+    save_lock = threading.Lock()
+
+    def _save_ckpt():
+        if ckpt_path:
+            with save_lock:
+                with open(ckpt_path, "w", encoding="utf-8") as f:
+                    json.dump(results, f, indent=2, ensure_ascii=False)
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
         future_map = {}
-        for item, project_dir in samples:
+        for item, project_dir in pending:
             index = item["index"]
             future = executor.submit(reflect_one_sample, item, project_dir)
             future_map[future] = index
         for future in concurrent.futures.as_completed(future_map):
             index = future_map[future]
             try:
-                results[index] = future.result()
+                results[index] = future.result(timeout=1800)  # 30分钟超时
+            except concurrent.futures.TimeoutError:
+                print(f"  [{index}] REFLECT TIMEOUT after 30min")
+                results[index] = {"index": index, "error": "timeout",
+                                  "html_changed": False, "img_changed": False,
+                                  "html_issues": [], "img_issues": []}
             except Exception as e:
                 print(f"  [{index}] REFLECT ERROR: {e}")
                 results[index] = {"index": index, "error": str(e),
                                   "html_changed": False, "img_changed": False,
                                   "html_issues": [], "img_issues": []}
+            _save_ckpt()
+
+    _save_ckpt()
     return results
 
 
@@ -874,7 +1047,7 @@ def batch_reflect(samples, max_workers):
 # ============================================================
 
 def main():
-    parser = argparse.ArgumentParser(description="v1 Evaluation-Driven Reflection (batch, parallel, checkpoint)")
+    parser = argparse.ArgumentParser(description="v1 Self-Check Reflection (batch, parallel, checkpoint)")
     parser.add_argument("--benchmark_path", type=str, required=True)
     parser.add_argument("--inference_dir", type=str, required=True)
     parser.add_argument("--output_dir", type=str, required=True)
@@ -906,7 +1079,7 @@ def main():
             print(f"[SKIP] {index}: main.html not found")
 
     print(f"\n{'='*60}")
-    print(f"=== v1 Evaluation-Driven Reflection (Batch + Parallel) ===")
+    print(f"=== v1 Self-Check Reflection (Batch + Parallel) ===")
     print(f"{'='*60}")
     print(f"Samples: {len(samples)}")
     print(f"Max rounds: {args.max_rounds}")
@@ -958,7 +1131,7 @@ def main():
             print(f"  R0 results not found at {r0_path}, evaluating from scratch...")
             args.skip_r0 = False
     if not args.skip_r0:
-        eval_r0 = batch_evaluate(samples, args.max_workers)
+        eval_r0 = batch_evaluate(samples, args.max_workers, args.output_dir, 0)
     all_rounds_eval[0] = eval_r0
     all_rounds_reflect[0] = {}
 
@@ -989,15 +1162,15 @@ def main():
     # === Round 1-3: 批量反思 + 批量评估 ===
     for round_id in range(1, args.max_rounds + 1):
         print(f"\n{'='*60}")
-        print(f"Round {round_id}: Evaluation-Driven Reflection (all samples, parallel)")
+        print(f"Round {round_id}: Reflection (self-check driven, all samples, parallel)")
         print(f"{'='*60}")
 
-        # 1. 全部样本基模自查驱动反思（串行避免streaming并行超时）
-        reflect_results = batch_reflect(samples, 1)
+        # 1. 全部样本基模自查驱动反思（并行）
+        reflect_results = batch_reflect(samples, args.max_workers, args.output_dir, round_id)
         all_rounds_reflect[round_id] = reflect_results
 
-        # 2. 全部样本并行评估（仅选优用，不提取 issues）
-        eval_results = batch_evaluate(samples, args.max_workers)
+        # 2. 全部样本并行评估（增量保存 + 断点恢复）
+        eval_results = batch_evaluate(samples, args.max_workers, args.output_dir, round_id)
         all_rounds_eval[round_id] = eval_results
 
         # 3. 保存检查点 + 日志
@@ -1023,9 +1196,7 @@ def main():
             })
             print(f"  [{index}] Round {round_id} composite_score = {cs:.4f}")
 
-        eval_path = os.path.join(args.output_dir, f"eval_result_r{round_id}.json")
-        with open(eval_path, "w", encoding="utf-8") as f:
-            json.dump(eval_results, f, indent=2, ensure_ascii=False)
+        # eval_result already saved incrementally by batch_evaluate
 
         log_path = os.path.join(args.output_dir, "reflection_log.json")
         with open(log_path, "w", encoding="utf-8") as f:

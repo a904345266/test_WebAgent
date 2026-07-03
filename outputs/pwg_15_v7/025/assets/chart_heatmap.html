@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nutritional Comparison</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  #chart {
+    width: 100%;
+    height: 420px;
+  }
+</style>
+</head>
+<body>
+<div id="chart"></div>
+<script>
+  const chart = echarts.init(document.getElementById('chart'));
+
+  const variants = ['Original', 'Honey', 'Matcha', 'Chocolate'];
+  const nutrients = ['Calories', 'Protein', 'Fat', 'Carbs', 'Fiber'];
+
+  const rawData = [
+    [75, 45, 60, 80, 30],
+    [80, 40, 55, 85, 25],
+    [70, 50, 50, 75, 35],
+    [85, 42, 65, 78, 28]
+  ];
+
+  const data = [];
+  for (let x = 0; x < variants.length; x++) {
+    for (let y = 0; y < nutrients.length; y++) {
+      data.push([x, y, rawData[x][y]]);
+    }
+  }
+
+  const option = {
+    backgroundColor: 'transparent',
+    title: {
+      text: 'Nutritional Comparison',
+      left: 'center',
+      top: 10,
+      textStyle: {
+        color: '#8B4513',
+        fontSize: 18,
+        fontWeight: 'bold'
+      }
+    },
+    tooltip: {
+      formatter: function(p) {
+        return variants[p.value[0]] + ' - ' + nutrients[p.value[1]] + ': ' + p.value[2];
+      }
+    },
+    grid: {
+      left: 90,
+      right: 90,
+      top: 60,
+      bottom: 60
+    },
+    xAxis: {
+      type: 'category',
+      data: variants,
+      splitArea: { show: true },
+      axisLabel: {
+        color: '#8B4513',
+        fontSize: 13,
+        fontWeight: 'bold'
+      },
+      axisLine: { lineStyle: { color: '#8B4513' } }
+    },
+    yAxis: {
+      type: 'category',
+      data: nutrients,
+      splitArea: { show: true },
+      axisLabel: {
+        color: '#8B4513',
+        fontSize: 13,
+        fontWeight: 'bold'
+      },
+      axisLine: { lineStyle: { color: '#8B4513' } }
+    },
+    visualMap: {
+      min: 0,
+      max: 100,
+      calculable: true,
+      orient: 'vertical',
+      right: 10,
+      top: 'center',
+      inRange: {
+        color: ['#ffffff', '#FFD700', '#000000']
+      },
+      textStyle: {
+        color: '#8B4513',
+        fontWeight: 'bold'
+      },
+      text: ['High (100)', 'Low (0)']
+    },
+    series: [{
+      name: 'Nutrients',
+      type: 'heatmap',
+      data: data,
+      label: {
+        show: true,
+        fontSize: 14,
+        fontWeight: 'bold',
+        formatter: function(p) {
+          return p.value[2];
+        },
+        color: function(p) {
+          const v = p.value[2];
+          if (v >= 40 && v <= 60) return '#FFD700';
+          if (v < 40) return '#8B4513';
+          return '#FFD700';
+        }
+      },
+      itemStyle: {
+        borderColor: '#8B4513',
+        borderWidth: 1
+      },
+      emphasis: {
+        itemStyle: {
+          shadowBlur: 10,
+          shadowColor: 'rgba(0,0,0,0.5)'
+        }
+      }
+    }]
+  };
+
+  // Apply dynamic label color via setOption after rendering
+  chart.setOption(option);
+
+  // Override label color dynamically based on value
+  const seriesData = option.series[0].data;
+  seriesData.forEach(item => {
+    const v = item[2];
+    let c = '#8B4513';
+    if (v >= 40 && v <= 60) c = '#FFD700';
+    else if (v > 60) c = '#FFD700';
+    item.label = { color: c };
+  });
+  chart.setOption(option);
+
+  window.addEventListener('resize', () => chart.resize());
+</script>
+</body>
+</html>

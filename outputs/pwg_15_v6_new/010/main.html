@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LHHOMME Classic Comfort Essential | Premium Fabric Essential Piece in 5 Colors</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;800&family=Noto+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lhhomme.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Men", "item": "https://lhhomme.com/men"},
+    {"@type": "ListItem", "position": 3, "name": "Essential Pieces", "item": "https://lhhomme.com/men/essential-pieces"},
+    {"@type": "ListItem", "position": 4, "name": "LHHOMME Classic Comfort Essential", "item": "https://lhhomme.com/men/essential-pieces/classic-comfort-essential"}
+  ]
+}
+</script>
+<style>
+  :root{
+    --gray:#2b2b2b;
+    --warm-gray:#e8e4dc;
+    --golden:#f4c430;
+    --crimson:#c8102e;
+    --white:#ffffff;
+    --ink:#1a1a1a;
+    --muted:#6b6b6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Noto Sans',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4,.slab{font-family:'Roboto Slab',serif;letter-spacing:.3px}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+
+  /* HEADER */
+  header.site{
+    position:sticky;top:0;z-index:100;
+    background:#fff;
+    box-shadow:0 4px 18px rgba(0,0,0,.08);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 32px;gap:24px;
+  }
+  .logo{
+    font-family:'Roboto Slab',serif;font-weight:800;font-size:26px;
+    letter-spacing:3px;color:var(--ink);
+  }
+  .logo span{color:var(--crimson)}
+  nav.main{display:flex;gap:28px;align-items:center}
+  nav.main > a{font-weight:500;font-size:14px;text-transform:uppercase;letter-spacing:1.2px;position:relative;padding:8px 0}
+  nav.main > a:hover{color:var(--crimson)}
+  .mega-wrap{position:relative}
+  .mega{
+    position:absolute;top:100%;left:-200px;width:720px;
+    background:#fff;border:1px solid #eee;box-shadow:0 20px 40px rgba(0,0,0,.12);
+    padding:28px;display:none;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .mega-wrap:hover .mega{display:grid}
+  .mega h5{font-family:'Roboto Slab',serif;font-size:13px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;color:var(--crimson)}
+  .mega ul{list-style:none}
+  .mega li{padding:5px 0;font-size:13px;color:var(--muted);cursor:pointer}
+  .mega li:hover{color:var(--ink)}
+  .search-bar{
+    display:flex;align-items:center;background:#f4f4f4;border-radius:30px;padding:8px 16px;width:240px;
+  }
+  .search-bar input{border:none;background:transparent;outline:none;flex:1;font-size:13px}
+  .search-bar button{border:none;background:transparent;cursor:pointer;font-size:14px}
+
+  /* BREADCRUMB */
+  .breadcrumb{
+    padding:14px 32px;font-size:12px;color:var(--muted);
+    background:var(--warm-gray);letter-spacing:.5px;
+  }
+  .breadcrumb span{margin:0 8px;opacity:.5}
+
+  /* MARQUEE */
+  .marquee{
+    background:var(--ink);color:var(--golden);
+    overflow:hidden;white-space:nowrap;padding:14px 0;
+    font-family:'Roboto Slab',serif;font-weight:800;font-size:22px;letter-spacing:4px;
+    border-top:3px solid var(--crimson);border-bottom:3px solid var(--crimson);
+  }
+  .marquee-track{display:inline-block;animation:scroll 22s linear infinite}
+  .marquee-track span{margin:0 40px}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(135deg,var(--warm-gray) 0%,#fff 60%);
+    padding:60px 32px;
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+    position:relative;
+  }
+  .spin-viewer{
+    background:#fff;border:1px solid #eee;border-radius:12px;
+    aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+  }
+  .spin-viewer img{transition:opacity .4s ease, transform .6s ease;width:85%}
+  .spin-badge{
+    position:absolute;top:16px;left:16px;background:var(--crimson);color:#fff;
+    font-size:11px;padding:6px 12px;border-radius:20px;letter-spacing:1.5px;font-weight:700;
+  }
+  .spin-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);letter-spacing:2px}
+  .color-tabs{
+    display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;
+  }
+  .color-tab{
+    width:48px;height:48px;border-radius:50%;cursor:pointer;
+    border:3px solid transparent;transition:all .3s;
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+  }
+  .color-tab.active{border-color:var(--ink);transform:scale(1.1)}
+  .color-tab:hover{transform:scale(1.1)}
+  .tab-midnight{background:#1a1a1a}
+  .tab-sky{background:#7ec8e3}
+  .tab-mustard{background:#f4c430}
+  .tab-gray{background:#b8b8b8}
+  .tab-crimson{background:#c8102e}
+  .fabric-panel{
+    background:#fff;padding:24px;border-left:4px solid var(--golden);
+    margin-top:24px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.05);
+  }
+  .fabric-panel h4{font-size:14px;text-transform:uppercase;letter-spacing:2px;color:var(--crimson);margin-bottom:8px}
+  .fabric-panel p{font-size:14px;color:var(--muted)}
+  .hero-price{
+    margin-top:28px;font-family:'Roboto Slab',serif;font-weight:800;font-size:42px;
+    color:var(--ink);
+  }
+  .hero-price small{font-size:14px;color:var(--muted);font-weight:400;margin-left:8px;text-decoration:line-through}
+
+  /* ASYMMETRIC GRID */
+  .asym{
+    display:grid;grid-template-columns:60% 40%;gap:0;
+    background:var(--warm-gray);
+  }
+  .gallery{
+    position:sticky;top:80px;align-self:start;
+    padding:40px;background:#fff;height:100vh;overflow-y:auto;
+  }
+  .gallery-main{
+    width:100%;aspect-ratio:5/6;background:#f6f6f6;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    position:relative;margin-bottom:20px;
+  }
+  .gallery-main img{
+    width:100%;height:100%;object-fit:cover;
+    transition:opacity .6s ease;
+  }
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .thumb{
+    aspect-ratio:5/6;background:#f0f0f0;border-radius:8px;overflow:hidden;
+    cursor:pointer;border:2px solid transparent;
+    opacity:0;transform:translateY(10px);
+    transition:opacity .6s ease, transform .6s ease, border-color .3s;
+  }
+  .thumb.visible{opacity:1;transform:translateY(0)}
+  .thumb.active{border-color:var(--crimson)}
+  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .thumb:hover img{transform:scale(1.08)}
+
+  .details{padding:50px 40px;background:var(--warm-gray)}
+  .details h1{font-size:36px;line-height:1.2;margin-bottom:12px}
+  .details .tagline{font-style:italic;color:var(--muted);margin-bottom:20px;font-size:14px}
+  .details .price-big{
+    font-family:'Roboto Slab',serif;font-size:44px;font-weight:800;color:var(--crimson);margin-bottom:20px;
+  }
+  .details .desc{font-size:15px;color:#333;margin-bottom:28px}
+  .size-picker{margin-bottom:28px}
+  .size-picker h4{font-size:13px;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+  .sizes{display:flex;gap:10px;flex-wrap:wrap}
+  .size{
+    width:48px;height:48px;border:2px solid #ccc;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;font-weight:700;
+    cursor:pointer;transition:all .2s;background:#fff;
+  }
+  .size:hover,.size.active{border-color:var(--ink);background:var(--ink);color:#fff}
+  .color-selector{margin-bottom:28px}
+  .color-selector h3{font-size:22px;margin-bottom:14px;color:var(--ink)}
+  .swatches{display:flex;gap:14px;flex-wrap:wrap}
+  .swatch{
+    width:56px;height:56px;border-radius:50%;cursor:pointer;
+    border:3px solid #fff;box-shadow:0 0 0 2px #ccc;
+    transition:all .3s;position:relative;
+  }
+  .swatch:hover{transform:translateY(-4px)}
+  .swatch.active{box-shadow:0 0 0 3px var(--crimson)}
+  .swatch::after{
+    content:attr(data-name);
+    position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);
+    font-size:10px;white-space:nowrap;color:var(--muted);opacity:0;transition:opacity .2s;
+  }
+  .swatch:hover::after{opacity:1}
+  .sw-midnight{background:#1a1a1a}
+  .sw-sky{background:#7ec8e3}
+  .sw-mustard{background:#f4c430}
+  .sw-gray{background:#b8b8b8}
+  .sw-crimson{background:#c8102e}
+
+  .actions{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+  .btn-cart{
+    flex:1;padding:16px 24px;border:none;border-radius:40px;
+    font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase;
+    cursor:pointer;transition:all .4s;
+    background:var(--crimson);color:#fff;
+    box-shadow:0 8px 20px rgba(200,16,46,.3);
+  }
+  .btn-cart:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(200,16,46,.4)}
+  .btn-wish{
+    width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);
+    background:#fff;cursor:pointer;font-size:22px;transition:all .3s;
+  }
+  .btn-wish:hover{background:var(--crimson);border-color:var(--crimson);color:#fff}
+  .btn-club{
+    width:100%;padding:16px;background:var(--ink);color:var(--golden);
+    border:none;border-radius:40px;font-weight:700;letter-spacing:2px;
+    text-transform:uppercase;cursor:pointer;transition:all .3s;
+  }
+  .btn-club:hover{background:var(--golden);color:var(--ink)}
+
+  /* COLOR BLOCKING */
+  .block-warm{background:var(--warm-gray);padding:60px 32px;position:relative}
+  .block-golden{background:var(--golden);padding:60px 32px;color:var(--ink)}
+  .accent-strip{height:6px;background:var(--crimson);margin:0}
+
+  /* ICON TILES */
+  .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:30px}
+  .tile{
+    background:#fff;padding:24px 16px;border-radius:12px;text-align:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.06);transition:transform .3s;
+  }
+  .tile:hover{transform:translateY(-6px)}
+  .tile .ico{font-size:30px;margin-bottom:10px}
+  .tile h5{font-size:13px;font-family:'Roboto Slab',serif;margin-bottom:4px}
+  .tile p{font-size:11px;color:var(--muted)}
+
+  /* CARE TABLE */
+  .care-wrap{background:var(--ink);color:#fff;padding:60px 32px}
+  .care-wrap h2{color:var(--golden);margin-bottom:24px;font-size:28px}
+  .care-table{width:100%;border-collapse:collapse;background:#fff;color:var(--ink);border-radius:8px;overflow:hidden}
+  .care-table th,.care-table td{padding:16px;text-align:left;border-bottom:1px solid #eee}
+  .care-table th{background:var(--golden);font-family:'Roboto Slab',serif;text-transform:uppercase;letter-spacing:1.5px;font-size:13px}
+  .care-table tr:last-child td{border-bottom:none}
+
+  /* COUNTDOWN */
+  .countdown{
+    background:var(--crimson);color:#fff;padding:28px;text-align:center;
+    font-family:'Roboto Slab',serif;
+  }
+  .countdown h3{font-size:22px;margin-bottom:14px;letter-spacing:1px}
+  .timer{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .unit{background:rgba(0,0,0,.3);padding:14px 20px;border-radius:10px;min-width:80px}
+  .unit b{display:block;font-size:32px}
+  .unit small{font-size:11px;letter-spacing:2px;opacity:.8}
+
+  /* REVIEWS */
+  .reviews{background:var(--warm-gray);padding:60px 32px}
+  .reviews-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;flex-wrap:wrap;gap:16px}
+  .reviews-head h2{font-size:28px}
+  .rating-badge{
+    background:var(--ink);color:var(--golden);padding:10px 20px;border-radius:40px;
+    font-family:'Roboto Slab',serif;font-weight:800;
+  }
+  .carousel{position:relative;overflow:hidden}
+  .carousel-track{display:flex;transition:transform .6s ease}
+  .review{
+    flex:0 0 100%;background:#fff;padding:30px;border-radius:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,.06);
+  }
+  .stars{color:var(--golden);font-size:18px;margin-bottom:12px;letter-spacing:2px}
+  .review blockquote{font-size:18px;font-style:italic;color:var(--ink);margin-bottom:16px;line-height:1.5}
+  .review cite{font-size:13px;color:var(--muted);font-style:normal;letter-spacing:1px}
+  .dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
+  .dot{width:10px;height:10px;border-radius:50%;background:#ccc;cursor:pointer;transition:all .3s}
+  .dot.active{background:var(--crimson);transform:scale(1.3)}
+
+  /* CHART */
+  .chart-section{padding:60px 32px;background:#fff}
+  .chart-section h2{font-size:28px;margin-bottom:20px;text-align:center}
+  .chart-frame{width:100%;height:320px;border:none;border-radius:12px;background:var(--warm-gray)}
+
+  /* UGC GRID */
+  .ugc{padding:60px 32px;background:var(--ink);color:#fff}
+  .ugc h2{text-align:center;color:var(--golden);margin-bottom:8px;font-size:28px}
+  .ugc .sub{text-align:center;color:#bbb;margin-bottom:30px;font-size:14px;letter-spacing:2px}
+  .ugc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:720px;margin:0 auto}
+  .ugc-cell{
+    aspect-ratio:1/1;background:#444;border-radius:4px;overflow:hidden;
+    position:relative;cursor:pointer;
+  }
+  .ugc-cell::before{
+    content:'📷';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:40px;opacity:.4;
+  }
+  .ugc-cell:nth-child(1){background:linear-gradient(135deg,#1a1a1a,#333)}
+  .ugc-cell:nth-child(2){background:linear-gradient(135deg,#7ec8e3,#4a9cc4)}
+  .ugc-cell:nth-child(3){background:linear-gradient(135deg,#f4c430,#d4a017)}
+  .ugc-cell:nth-child(4){background:linear-gradient(135deg,#c8102e,#8a0a1f)}
+  .ugc-cell:nth-child(5){background:linear-gradient(135deg,#b8b8b8,#7a7a7a)}
+  .ugc-cell:nth-child(6){background:linear-gradient(135deg,#1a1a1a,#c8102e)}
+  .ugc-cell:nth-child(7){background:linear-gradient(135deg,#f4c430,#1a1a1a)}
+  .ugc-cell:nth-child(8){background:linear-gradient(135deg,#7ec8e3,#f4c430)}
+  .ugc-cell:nth-child(9){background:linear-gradient(135deg,#c8102e,#f4c430)}
+  .ugc-cell:hover::before{opacity:.8}
+  .ugc-cell::after{
+    content:'#LHHOMME';position:absolute;bottom:8px;left:10px;
+    font-size:11px;letter-spacing:1px;color:#fff;opacity:0;transition:opacity .3s;
+    text-shadow:0 1px 3px rgba(0,0,0,.6);
+  }
+  .ugc-cell:hover::after{opacity:1}
+
+  .newsletter{
+    max-width:600px;margin:40px auto 0;background:var(--golden);color:var(--ink);
+    padding:24px;border-radius:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  }
+  .newsletter input{
+    flex:1;padding:12px 16px;border:none;border-radius:30px;font-size:14px;outline:none;min-width:180px;
+  }
+  .newsletter button{
+    padding:12px 24px;background:var(--ink);color:var(--golden);border:none;border-radius:30px;
+    font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;
+  }
+  .brand-links{display:flex;gap:20px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+  .brand-links a{color:#bbb;font-size:13px;letter-spacing:1.5px}
+  .brand-links a:hover{color:var(--golden)}
+
+  /* FOOTER */
+  footer{background:#0d0d0d;color:#888;padding:30px;text-align:center;font-size:13px;letter-spacing:1px}
+
+  /* SCROLL TOP */
+  .scroll-top{
+    position:fixed;bottom:30px;right:30px;width:50px;height:50px;border-radius:50%;
+    background:var(--crimson);color:#fff;border:none;cursor:pointer;font-size:20px;
+    box-shadow:0 6px 18px rgba(200,16,46,.4);
+    opacity:0;pointer-events:none;transition:all .3s;z-index:200;
+  }
+  .scroll-top.show{opacity:1;pointer-events:auto}
+  .scroll-top:hover{background:var(--ink);transform:translateY(-4px)}
+
+  /* RESPONSIVE */
+  @media (max-width:1024px){
+    .tiles{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:768px){
+    .header-inner{flex-wrap:wrap;padding:14px 18px}
+    nav.main{order:3;width:100%;justify-content:center;gap:16px;margin-top:10px}
+    .search-bar{width:100%;order:4;margin-top:10px}
+    .hero{grid-template-columns:1fr;padding:30px 18px}
+    .asym{grid-template-columns:1fr}
+    .gallery{position:static;height:auto;padding:24px 18px}
+    .details{padding:30px 18px}
+    .details h1{font-size:26px}
+    .details .price-big{font-size:32px}
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .ugc-grid{grid-template-columns:repeat(3,1fr)}
+    .marquee{font-size:16px}
+    .mega{width:90vw;left:-30px;grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site">
+  <div class="header-inner">
+    <div class="logo">LH<span>H</span>OMME</div>
+    <nav class="main">
+      <div class="mega-wrap">
+        <a href="#">Men ▾</a>
+        <div class="mega">
+          <div>
+            <h5>Midnight Black</h5>
+            <ul><li>Essential Tee</li><li>Essential Hoodie</li><li>Essential Jogger</li></ul>
+          </div>
+          <div>
+            <h5>Sky Blue</h5>
+            <ul><li>Essential Tee</li><li>Essential Hoodie</li><li>Essential Shorts</li></ul>
+          </div>
+          <div>
+            <h5>Golden Mustard</h5>
+            <ul><li>Essential Tee</li><li>Essential Crewneck</li><li>Essential Cap</li></ul>
+          </div>
+        </div>
+      </div>
+      <a href="#">Women</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Sale</a>
+      <a href="#">Journal</a>
+    </nav>
+    <div class="search-bar">
+      <input type="text" placeholder="Search essentials...">
+      <button>🔍</button>
+    </div>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  Home <span>›</span> Men <span>›</span> Essential Pieces <span>›</span> <strong>LHHOMME Classic Comfort Essential</strong>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>LHHOMME Classic Comfort Essential</span><span>★</span>
+    <span>LHHOMME Classic Comfort Essential</span><span>★</span>
+    <span>LHHOMME Classic Comfort Essential</span><span>★</span>
+    <span>LHHOMME Classic Comfort Essential</span><span>★</span>
+    <span>LHHOMME Classic Comfort Essential</span><span>★</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="spin-viewer" id="spinViewer">
+      <span class="spin-badge">360° VIEW</span>
+      <span class="spin-hint">DRAG TO ROTATE</span>
+    </div>
+    <div class="color-tabs">
+      <div class="color-tab tab-midnight active" data-color="midnight" title="Midnight Black"></div>
+      <div class="color-tab tab-sky" data-color="sky" title="Sky Blue"></div>
+      <div class="color-tab tab-mustard" data-color="mustard" title="Golden Mustard"></div>
+      <div class="color-tab tab-gray" data-color="gray" title="Heather Gray"></div>
+      <div class="color-tab tab-crimson" data-color="crimson" title="Crimson Red"></div>
+    </div>
+    <div class="fabric-panel">
+      <h4>Breathable Fabric Technology</h4>
+      <p>Engineered from a premium 60/40 combed cotton-modal blend with micro-perforated ventilation zones. The 180gsm mid-weight construction offers year-round comfort — cool in summer, layerable in winter — while retaining its shape wash after wash.</p>
+    </div>
+    <div class="hero-price">$29.99 <small>$49.99</small></div>
+  </div>
+  <div>
+    <h2 style="font-size:42px;line-height:1.1;margin-bottom:16px">Classic Comfort,<br>Modern Style.</h2>
+    <p style="color:var(--muted);font-size:15px;max-width:420px">The essential tee reimagined. Cut from premium fabric, finished with an embroidered chest logo, and built for the streets that raised us.</p>
+  </div>
+</section>
+
+<div class="accent-strip"></div>
+
+<!-- ASYMMETRIC GRID -->
+<section class="asym">
+  <!-- GALLERY (sticky 60%) -->
+  <div class="gallery">
+    <div class="gallery-main" id="galleryMain">
+      <img src="source_images/10.jpg" alt="Front view of LHHOMME Classic Comfort Essential in Midnight Black on model standing pose, featuring a photo-realistic male model wearing the deep obsidian-black premium cotton-modal blend t-shirt with a smooth matte finish, ribbed crew neckline, reinforced double-needle sleeve stitching, and tonal LHHOMME monogram embroidery on the left chest, set against an identical background with a dark wooden room divider, an antique-style table with a warm-glow lamp, and a brown upholstered chair.">
+    </div>
+    <div class="thumbs">
+      <div class="thumb active" data-src="assets/product_midnight_black.png">
+        <img src="assets/product_midnight_black.png" width="500" height="600" alt="Front view of LHHOMME essential in Midnight Black on model standing pose, showing a photo-realistic male model in the deep black premium fabric t-shirt with matte texture, structured crewneck, and subtle chest embroidery, against a consistent background featuring a dark wooden room divider, an antique-style table with a lamp, and a brown upholstered chair.">
+      </div>
+      <div class="thumb" data-src="assets/product_sky_blue.png">
+        <img src="assets/product_sky_blue.png" width="500" height="600" alt="Front view of LHHOMME essential in Sky Blue on model standing pose, depicting a photo-realistic male model wearing the airy pastel-blue premium cotton-modal t-shirt with a smooth breathable sheen, crisp ribbed neckline, and delicate LHHOMME monogram on the chest, against the same background with a dark wooden room divider, an antique-style table with a lamp, and a brown upholstered chair.">
+      </div>
+      <div class="thumb" data-src="assets/product_golden_mustard.png">
+        <img src="assets/product_golden_mustard.png" width="500" height="600" alt="Front view of LHHOMME essential in Golden Mustard on model standing pose, presenting a photo-realistic male model in the rich honey-yellow premium fabric t-shirt with saturated warmth, mid-weight cotton-modal weave, and tonal LHHOMME chest embroidery, against the identical background of a dark wooden room divider, an antique-style table with a lamp, and a brown upholstered chair.">
+      </div>
+      <div class="thumb" data-src="assets/product_crimson_red.png">
+        <img src="assets/product_crimson_red.png" width="500" height="600" alt="Front view of LHHOMME essential in Crimson Red on model standing pose, showcasing a photo-realistic male model wearing the vivid scarlet-red premium cotton-modal t-shirt with a smooth matte finish, reinforced crewneck, and LHHOMME monogram detail on the chest, against the consistent background featuring a dark wooden room divider, an antique-style table with a lamp, and a brown upholstered chair.">
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAILS (scrolling 40%) -->
+  <div class="details">
+    <h1>LHHOMME Classic Comfort Essential</h1>
+    <p class="tagline">"Classic Comfort, Modern Style" — woven neck tag</p>
+    <div class="price-big">$29.99</div>
+    <p class="desc">Your new everyday uniform. Cut from a premium cotton-modal blend with a relaxed urban fit, reinforced seams, and the signature LHHOMME chest embroidery. Designed for the streets, built for comfort.</p>
+
+    <div class="size-picker">
+      <h4>Select Size</h4>
+      <div class="sizes">
+        <div class="size">XS</div>
+        <div class="size">S</div>
+        <div class="size active">M</div>
+        <div class="size">L</div>
+        <div class="size">XL</div>
+        <div class="size">XXL</div>
+      </div>
+    </div>
+
+    <div class="color-selector">
+      <h3>Which Color Matches Your Vibe?</h3>
+      <div class="swatches">
+        <div class="swatch sw-midnight active" data-name="Midnight Black" data-hue="#1a1a1a"></div>
+        <div class="swatch sw-sky" data-name="Sky Blue" data-hue="#7ec8e3"></div>
+        <div class="swatch sw-mustard" data-name="Golden Mustard" data-hue="#f4c430"></div>
+        <div class="swatch sw-gray" data-name="Heather Gray" data-hue="#b8b8b8"></div>
+        <div class="swatch sw-crimson" data-name="Crimson Red" data-hue="#c8102e"></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-cart" id="btnCart">Add to Cart</button>
+      <button class="btn-wish" title="Add to wishlist">♡</button>
+    </div>
+
+    <button class="btn-club">Join LHHOMME Club for 10% Off</button>
+  </div>
+</section>
+
+<!-- COLOR BLOCKING -->
+<section class="block-warm">
+  <h2 style="font-size:32px;margin-bottom:10px">Built Different. Worn Daily.</h2>
+  <p style="color:var(--muted);max-width:640px">Six reasons why the Classic Comfort Essential has become the uniform of a generation.</p>
+  <div class="tiles">
+    <div class="tile"><div class="ico">🧵</div><h5>Premium Fabric</h5><p>60/40 cotton-modal</p></div>
+    <div class="tile"><div class="ico">✨</div><h5>Seamless Comfort</h5><p>Flatlock stitching</p></div>
+    <div class="tile"><div class="ico">🌬️</div><h5>Breathable</h5><p>Micro-vented zones</p></div>
+    <div class="tile"><div class="ico">🎨</div><h5>5 Colorways</h5><p>Seasonal drops</p></div>
+    <div class="tile"><div class="ico">♻️</div><h5>Shape Retention</h5><p>Pre-shrunk blend</p></div>
+    <div class="tile"><div class="ico">🏷️</div><h5>Tagless Neck</h5><p>Printed label</p></div>
+  </div>
+</section>
+
+<div class="accent-strip"></div>
+
+<section class="block-golden">
+  <h2 style="font-size:32px;margin-bottom:10px">Every Detail, Considered.</h2>
+  <p style="max-width:640px">From the woven neck tag to the reinforced hem, every stitch tells a story of craftsmanship.</p>
+</section>
+
+<div class="accent-strip"></div>
+
+<!-- CARE GUIDE -->
+<section class="care-wrap">
+  <h2>Care Guide Matrix</h2>
+  <table class="care-table">
+    <thead>
+      <tr><th>Attribute</th><th>Specification</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Material</td><td>Premium Fabric (60% Combed Cotton, 40% Modal)</td></tr>
+      <tr><td>Weight</td><td>180gsm mid-weight</td></tr>
+      <tr><td>Variants</td><td>5 color options — Midnight Black, Sky Blue, Golden Mustard, Heather Gray, Crimson Red</td></tr>
+      <tr><td>Fit</td><td>Relaxed urban drop-shoulder</td></tr>
+      <tr><td>Care Label</td><td>© 2023 LHHOMME Collection</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="countdown">
+  <h3>🔥 48 Hours Left — Summer Collection Sale 20% Off 🔥</h3>
+  <div class="timer" id="timer">
+    <div class="unit"><b id="d">00</b><small>DAYS</small></div>
+    <div class="unit"><b id="h">00</b><small>HOURS</small></div>
+    <div class="unit"><b id="m">00</b><small>MINUTES</small></div>
+    <div class="unit"><b id="s">00</b><small>SECONDS</small></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="reviews-head">
+    <h2>What The Streets Are Saying</h2>
+    <div class="rating-badge">★ 4.8 / 5.0</div>
+  </div>
+  <div class="carousel">
+    <div class="carousel-track" id="cTrack">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Softest essential I own. The fabric feels luxurious without being heavy — perfect for layering or solo."</blockquote>
+        <cite>— Marcus T., Verified Buyer</cite>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Bought the Golden Mustard and now I need every color. The fit is relaxed but structured — exactly what I wanted."</blockquote>
+        <cite>— Aisha R., Verified Buyer</cite>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Washed it 10 times, still looks brand new. The color hasn't faded and the shape hasn't stretched. Worth every penny."</blockquote>
+        <cite>— Jordan K., Verified Buyer</cite>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★☆</div>
+        <blockquote>"The Midnight Black is my go-to daily tee. The embroidery detail is subtle but premium. Highly recommend."</blockquote>
+        <cite>— Daniel P., Verified Buyer</cite>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Finally an essential tee that actually feels essential. The cotton-modal blend is next level."</blockquote>
+        <cite>— Naomi L., Verified Buyer</cite>
+      </div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- CHART -->
+<section class="chart-section">
+  <h2>Color Variant Sales This Month</h2>
+  <div id="salesChart" class="chart-frame" style="width:100%;height:320px;"></div>
+</section>
+
+<!-- UGC -->
+<section class="ugc">
+  <h2>#LHHOMME</h2>
+  <p class="sub">TAG YOUR FIT • JOIN THE MOVEMENT</p>
+  <div class="ugc-grid">
+    <div class="ugc-cell"></div><div class="ugc-cell"></div><div class="ugc-cell"></div>
+    <div class="ugc-cell"></div><div class="ugc-cell"></div><div class="ugc-cell"></div>
+    <div class="ugc-cell"></div><div class="ugc-cell"></div><div class="ugc-cell"></div>
+  </div>
+  <div class="newsletter">
+    <input type="email" placeholder="Enter your email for 10% off">
+    <button>Subscribe</button>
+  </div>
+  <div class="brand-links">
+    <a href="#">Instagram</a>
+    <a href="#">TikTok</a>
+    <a href="#">Twitter</a>
+    <a href="#">YouTube</a>
+    <a href="#">Pinterest</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  &copy; 2023 LHHOMME Collection
+</footer>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTop" title="Back to top">↑</button>
+
+<script>
+  // Color swatch -> cart button hue shift on click + cross-fade on hover
+  const swatches = document.querySelectorAll('.swatch');
+  const btnCart = document.getElementById('btnCart');
+  const galleryMain = document.querySelector('#galleryMain img');
+  const thumbs = document.querySelectorAll('.thumb');
+
+  swatches.forEach(sw => {
+    sw.addEventListener('mouseenter', () => {
+      galleryMain.style.opacity = 0;
+      setTimeout(() => { galleryMain.style.opacity = 1; }, 300);
+    });
+    sw.addEventListener('click', () => {
+      swatches.forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      const hue = sw.dataset.hue;
+      btnCart.style.background = hue;
+      btnCart.style.boxShadow = `0 8px 20px ${hue}66`;
+    });
+  });
+
+  // Thumb click -> swap main image
+  thumbs.forEach(t => {
+    t.addEventListener('click', () => {
+      thumbs.forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      const src = t.dataset.src;
+      galleryMain.style.opacity = 0;
+      setTimeout(() => {
+        galleryMain.src = src;
+        galleryMain.style.opacity = 1;
+      }, 300);
+    });
+  });
+
+  // Size picker
+  document.querySelectorAll('.size').forEach(s => {
+    s.addEventListener('click', () => {
+      document.querySelectorAll('.size').forEach(x => x.classList.remove('active'));
+      s.classList.add('active');
+    });
+  });
+
+  // Color tabs in hero
+  document.querySelectorAll('.color-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.color-tab').forEach(x => x.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Countdown timer (48 hours from now)
+  const end = Date.now() + 48*60*60*1000;
+  function tick(){
+    const diff = end - Date.now();
+    if(diff <= 0) return;
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor((diff%86400000)/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    document.getElementById('d').textContent = String(d).padStart(2,'0');
+    document.getElementById('h').textContent = String(h).padStart(2,'0');
+    document.getElementById('m').textContent = String(m).padStart(2,'0');
+    document.getElementById('s').textContent = String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Review carousel
+  const track = document.getElementById('cTrack');
+  const total = track.children.length;
+  const dotsWrap = document.getElementById('dots');
+  let idx = 0;
+  for(let i=0;i<total;i++){
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.addEventListener('click', () => go(i));
+    dotsWrap.appendChild(d);
+  }
+  function go(i){
+    idx = i;
+    track.style.transform = `translateX(-${i*100}%)`;
+    document.querySelectorAll('.dot').forEach((d,j) => d.classList.toggle('active', j===i));
+  }
+  setInterval(() => go((idx+1) % total), 5000);
+
+  // Scroll to top
+  const st = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    st.classList.toggle('show', window.scrollY > 300);
+  });
+  st.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  // Lazy fade-in on thumbnails
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:.2});
+  document.querySelectorAll('.thumb').forEach(t => io.observe(t));
+
+  // ECharts bar chart
+  (function(){
+    var chartDom = document.getElementById('salesChart');
+    var myChart = echarts.init(chartDom);
+    var option = {
+      title: {
+        text: 'Color Variant Sales This Month',
+        left: 'center',
+        textStyle: {
+          fontFamily: 'Roboto Slab',
+          fontSize: 18,
+          color: '#1a1a1a'
+        }
+      },
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' }
+      },
+      grid: {
+        left: '8%',
+        right: '8%',
+        bottom: '12%',
+        top: '18%',
+        containLabel: true
+      },
+      xAxis: {
+        type: 'category',
+        data: ['Midnight Black', 'Sky Blue', 'Golden Mustard', 'White'],
+        axisLabel: {
+          fontFamily: 'Noto Sans',
+          fontSize: 12,
+          color: '#1a1a1a'
+        }
+      },
+      yAxis: {
+        type: 'value',
+        name: 'Units Sold',
+        axisLabel: {
+          fontFamily: 'Noto Sans',
+          fontSize: 12,
+          color: '#6b6b6b'
+        },
+        nameTextStyle: {
+          fontFamily: 'Noto Sans',
+          fontSize: 12,
+          color: '#6b6b6b'
+        }
+      },
+      series: [{
+        name: 'Units Sold',
+        type: 'bar',
+        barWidth: '45%',
+        data: [
+          { value: 320, itemStyle: { color: '#1a1a1a' } },
+          { value: 275, itemStyle: { color: '#7ec8e3' } },
+          { value: 180, itemStyle: { color: '#f4c430' } },
+          { value: 245, itemStyle: { color: '#f0f0f0', borderColor: '#cccccc', borderWidth: 1 } }
+        ],
+        label: {
+          show: true,
+          position: 'top',
+          fontFamily: 'Noto Sans',
+          fontSize: 13,
+          fontWeight: 'bold',
+          color: '#1a1a1a'
+        }
+      }]
+    };
+    myChart.setOption(option);
+    window.addEventListener('resize', function(){ myChart.resize(); });
+  })();
+</script>
+
+</body>
+</html>

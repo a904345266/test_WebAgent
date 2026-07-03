@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heritage Twin | CRICKET HAVEN Artisan Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sienna: #A0522D;
+    --beige: #F5F5DC;
+    --dark: #3d2416;
+    --wood: #8B5A2B;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--beige);
+    color: var(--dark);
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4, .brand-logo { font-family: 'Playfair Display', serif; }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--beige);
+    border-bottom: 1px solid rgba(160, 82, 45, 0.2);
+    z-index: 1000;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(160, 82, 45, 0.08);
+  }
+  .brand-logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--sienna);
+    letter-spacing: 2px;
+    font-style: italic;
+  }
+  .brand-logo::before, .brand-logo::after { content: '"'; color: var(--sienna); }
+  nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: var(--sienna); }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .search-bar {
+    padding: 8px 14px;
+    border: 1px solid var(--sienna);
+    border-radius: 20px;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    width: 180px;
+  }
+  .icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--sienna);
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    padding: 14px 40px;
+    font-size: 0.85rem;
+    color: var(--sienna);
+  }
+  .breadcrumb a {
+    color: var(--sienna);
+    text-decoration: none;
+  }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb span { margin: 0 6px; color: rgba(160, 82, 45, 0.5); }
+
+  /* Banner */
+  .promo-banner {
+    background: var(--sienna);
+    color: white;
+    text-align: center;
+    padding: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    padding: 50px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .orbit-viewer {
+    width: 100%;
+    max-width: 500px;
+    background: linear-gradient(135deg, #e8d5b7, #f5f5dc);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: inset 0 0 40px rgba(160, 82, 45, 0.1);
+    cursor: grab;
+    overflow: hidden;
+  }
+  .orbit-viewer img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    display: block;
+    transition: transform 0.1s ease-out;
+  }
+  .orbit-hint {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: var(--sienna);
+    opacity: 0.7;
+  }
+  .product-title {
+    font-size: 2.5rem;
+    color: var(--sienna);
+    margin-top: 24px;
+    font-weight: 700;
+  }
+  .product-price {
+    font-size: 2rem;
+    color: var(--dark);
+    margin: 10px 0;
+    font-weight: 700;
+  }
+  .product-note {
+    font-style: italic;
+    color: var(--wood);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+  }
+  .cta-row {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn-primary {
+    background: var(--sienna);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-family: inherit;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--dark); transform: translateY(-2px); }
+  .btn-secondary {
+    background: var(--beige);
+    color: var(--sienna);
+    border: 2px solid var(--sienna);
+    padding: 12px 26px;
+    font-family: inherit;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { background: var(--sienna); color: white; }
+  .features {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .feature {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--wood);
+    max-width: 130px;
+  }
+  .feature-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--sienna);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+    font-size: 1.3rem;
+  }
+
+  .hero-right h2 {
+    font-size: 2rem;
+    color: var(--sienna);
+    margin-bottom: 18px;
+  }
+  .hero-right p {
+    margin-bottom: 16px;
+    color: var(--dark);
+  }
+  .care-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(160, 82, 45, 0.1);
+  }
+  .care-table th, .care-table td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid rgba(160, 82, 45, 0.15);
+  }
+  .care-table th {
+    background: var(--sienna);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+  .care-table tr:last-child td { border-bottom: none; }
+  .care-table td:first-child { font-weight: 600; color: var(--sienna); }
+
+  /* Gallery */
+  .gallery-section {
+    padding: 60px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-size: 2.2rem;
+    color: var(--sienna);
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 700;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .gallery-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(160, 82, 45, 0.12);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .gallery-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(160, 82, 45, 0.35);
+  }
+  .gallery-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+  }
+  .gallery-card p {
+    padding: 16px 20px;
+    font-size: 0.95rem;
+    color: var(--dark);
+    font-style: italic;
+  }
+
+  /* Craft section */
+  .craft-section {
+    background: linear-gradient(180deg, var(--beige), #e8d5b7);
+    padding: 70px 40px;
+    text-align: center;
+  }
+  .craft-section .content {
+    max-width: 850px;
+    margin: 0 auto;
+  }
+  .craft-section p {
+    margin: 16px 0;
+    font-size: 1.05rem;
+  }
+  .tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--sienna);
+    margin: 24px 0;
+    padding: 14px 24px;
+    display: inline-block;
+    border: 2px solid var(--sienna);
+    border-radius: 4px;
+    background: rgba(245, 245, 220, 0.5);
+  }
+
+  /* Testimonials */
+  .testimonials {
+    padding: 70px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .rating-summary {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .rating-number {
+    font-size: 3rem;
+    color: var(--sienna);
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+  }
+  .stars { color: #d4a017; font-size: 1.4rem; letter-spacing: 4px; }
+  .rating-count { color: var(--wood); margin-top: 6px; }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testimonial {
+    background: white;
+    padding: 26px;
+    border-radius: 10px;
+    border-left: 4px solid var(--sienna);
+    box-shadow: 0 4px 14px rgba(160, 82, 45, 0.1);
+  }
+  .testimonial .quote {
+    font-style: italic;
+    margin-bottom: 14px;
+    color: var(--dark);
+  }
+  .testimonial .author {
+    font-weight: 600;
+    color: var(--sienna);
+  }
+  .testimonial .meta {
+    font-size: 0.8rem;
+    color: var(--wood);
+    margin-top: 4px;
+  }
+  .verified {
+    display: inline-block;
+    background: var(--sienna);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+  }
+
+  /* Chart */
+  .chart-section {
+    padding: 60px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .chart-frame {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(160, 82, 45, 0.15);
+  }
+  #craftsmanship-chart {
+    width: 100%;
+    height: 320px;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--dark);
+    color: var(--beige);
+    padding: 60px 40px 20px;
+    margin-top: 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  footer h4 {
+    color: white;
+    margin-bottom: 18px;
+    font-size: 1.3rem;
+  }
+  footer ul { list-style: none; }
+  footer li { margin-bottom: 8px; }
+  footer a {
+    color: var(--beige);
+    text-decoration: none;
+    opacity: 0.85;
+    transition: opacity 0.3s;
+  }
+  footer a:hover { opacity: 1; color: white; }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .newsletter-form input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid var(--sienna);
+    background: transparent;
+    color: white;
+    border-radius: 4px;
+    font-family: inherit;
+  }
+  .newsletter-form input::placeholder { color: rgba(245, 245, 220, 0.6); }
+  .newsletter-form button {
+    background: var(--sienna);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+  }
+  .copyright {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(245, 245, 220, 0.2);
+    font-size: 0.85rem;
+    opacity: 0.75;
+  }
+
+  /* Scroll top */
+  .scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: var(--sienna);
+    color: white;
+    border: none;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    transform: rotate(-45deg) scale(0);
+    cursor: pointer;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 16px rgba(160, 82, 45, 0.4);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 999;
+  }
+  .scroll-top.visible { transform: rotate(-45deg) scale(1); }
+  .scroll-top span {
+    display: block;
+    transform: rotate(45deg);
+    margin-top: 4px;
+  }
+
+  @media (max-width: 768px) {
+    header { flex-direction: column; gap: 14px; padding: 14px 20px; }
+    nav ul { flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .hero { grid-template-columns: 1fr; padding: 30px 20px; gap: 30px; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .search-bar { width: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-logo">CRICKET HAVEN</div>
+  <nav>
+    <ul>
+      <li><a href="#">New Arrivals</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">Artisan Series</a></li>
+      <li><a href="#">Natural wood</a></li>
+      <li><a href="#">Brass</a></li>
+      <li><a href="#">Gift Sets</a></li>
+    </ul>
+  </nav>
+  <div class="header-right">
+    <input type="text" class="search-bar" placeholder="Search artisan pieces...">
+    <button class="icon-btn" title="Account">👤</button>
+    <button class="icon-btn" title="Wishlist">♡</button>
+    <button class="icon-btn" title="Cart">🛒</button>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <a href="#">Home</a><span>›</span>
+  <a href="#">Collections</a><span>›</span>
+  <a href="#">Artisan Series</a><span>›</span>
+  Heritage Twin
+</div>
+
+<div class="promo-banner">Artisan Market Days - Save 20% this week!</div>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="orbit-viewer" id="orbitViewer">
+      <img src="source_images/100.jpg" alt="Cricket Haven Heritage Twin showing dual-section natural wood structure with brass floral accent, front view" id="productImage">
+    </div>
+    <div class="orbit-hint">↔ Drag to rotate 360°</div>
+    <h1 class="product-title">Heritage Twin</h1>
+    <div class="product-price">$49.99</div>
+    <div class="product-note">Mounting hardware included</div>
+    <div class="cta-row">
+      <button class="btn-primary">Add to Cart</button>
+      <button class="btn-secondary">Book Artisan Consultation</button>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">🌳</div>
+        <div>Natural natural wood construction</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">✿</div>
+        <div>Brass floral accent</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⚖</div>
+        <div>Twin-section symmetry</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <h2>Handcrafted Artisan Description</h2>
+    <p>The Heritage Twin is a meticulously handcrafted cricket cage that embodies the timeless marriage of natural wood and polished brass. Each piece is shaped by our master artisans using traditional joinery techniques passed down through three generations of woodworkers.</p>
+    <p>The twin-section design offers symmetrical harmony — two equal chambers separated by a central carved support, each adorned with delicate brass floral inlays that catch the light like morning dew on petals. The natural wood, sourced from sustainably managed forests, reveals unique grain patterns that make every Heritage Twin truly one-of-a-kind.</p>
+    <h2 style="margin-top:30px;">Care Guide</h2>
+    <table class="care-table">
+      <tr><th>Specification</th><th>Detail</th></tr>
+      <tr><td>Material</td><td>Natural Natural wood</td></tr>
+      <tr><td>Finish</td><td>Light matte seal</td></tr>
+      <tr><td>Dimensions</td><td>18x12x24cm</td></tr>
+      <tr><td>Hardware</td><td>Brass alloy</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <h2 class="section-title">Rotational Showcase</h2>
+  <div class="gallery-grid">
+    <div class="gallery-card">
+      <img src="assets/heritage_twin_45deg.png" alt="Heritage Twin cricket cage captured at a 45-degree front-left angle, revealing the intricate natural wood grain patterns running diagonally across the left twin-section panel, warm honey-amber tones deepening in the shadowed recesses, brass floral corner accents gleaming softly where petals meet the frame, the central carved divider visible with partial view of the etched CRICKET HAVEN monogram, matte-sealed surface catching directional light to emphasize the organic texture of the aged natural timber.">
+      <p>45° angle view showing wood grain detail</p>
+    </div>
+    <div class="gallery-card">
+      <img src="assets/heritage_twin_90deg.png" alt="Heritage Twin cricket cage photographed in perfect side profile at 90 degrees, showcasing the twin-section symmetry with both arched compartments aligned vertically, the central wooden support pillar prominently displayed with engraved brand lettering, brass floral accents at top and bottom corners framing the silhouette, the clean rectangular outline emphasizing the balanced proportions, natural wood texture showing end-grain patterns on the side panels under soft diffused studio lighting.">
+      <p>Side profile revealing twin-section symmetry</p>
+    </div>
+    <div class="gallery-card">
+      <img src="assets/heritage_twin_135deg.png" alt="Heritage Twin cricket cage viewed from the rear three-quarter angle at 135 degrees, highlighting the ornate brass floral accent on the back panel with its detailed leaf-and-petal engraving catching warm light, the natural wood backboard displaying a cathedral grain pattern, the twin-section internal structure partially visible through the rear ventilation slots, deep sienna-brown shadows giving dimensionality to the hand-carved edges, demonstrating the artisanal joinery where brass fittings meet the wooden frame.">
+      <p>Rear-three-quarter view of brass accent</p>
+    </div>
+    <div class="gallery-card">
+      <img src="assets/heritage_twin_180deg.png" alt="Heritage Twin cricket cage shown in full back view at 180 degrees, revealing the complete construction detail with the rear wooden panel displaying a rich natural grain pattern, symmetrical brass mounting hardware visible at four corners, the central support structure's reverse side showing precise mortise-and-tenon joinery, the base etched with the copyright inscription, matte finish revealing the hand-sanded smoothness of the natural wood, with warm ambient lighting emphasizing the depth and craftsmanship of the heritage piece.">
+      <p>Full back view showing construction detail</p>
+    </div>
+  </div>
+</section>
+
+<section class="craft-section">
+  <div class="content">
+    <h2 class="section-title">The Craft Behind It</h2>
+    <p>Each Heritage Twin begins its journey in the quiet forests of sustainably managed woodlands, where our master artisans personally select timber with the most expressive grain. The wood is then air-dried for six months before a single cut is made — a ritual that honors both the material and the tradition.</p>
+    <p>The twin-section design is carved using hand chisels and traditional templates, ensuring each chamber mirrors its counterpart with mathematical precision. Brass floral accents are cast in small batches and hand-fitted to the wooden frame, creating a union of materials that will age gracefully together over decades.</p>
+    <div class="tagline">"Crafted Symmetry in Every Grain"</div>
+    <p>This tagline, engraved on a small brass-finished tag affixed to each piece, captures our philosophy. The CRICKET HAVEN brand name is carefully engraved into the central support structure — a signature of authenticity — while the copyright <em>&copy; 2023 CRICKET HAVEN. All rights reserved</em> is etched discreetly into the base, a quiet reminder of the hands and heritage behind every piece.</p>
+  </div>
+</section>
+
+<section class="testimonials">
+  <h2 class="section-title">Customer Testimonials</h2>
+  <div class="rating-summary">
+    <div class="rating-number">4.7</div>
+    <div class="stars">★ ★ ★ ★ ★</div>
+    <div class="rating-count">Based on 128 verified buyers</div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="quote">"The craftsmanship is extraordinary — you can feel the care in every grain. The brass floral accents are breathtaking and the twin symmetry is flawless. A true heirloom piece."</div>
+      <div class="author">Margaret H. <span class="verified">Verified</span></div>
+      <div class="meta">Purchased: Heritage Twin · Satisfaction: 10/10</div>
+    </div>
+    <div class="testimonial">
+      <div class="quote">"The natural wood has a warmth and character you simply cannot find in mass-produced items. The matte finish feels luxurious and the mounting hardware was a thoughtful bonus."</div>
+      <div class="author">David R. <span class="verified">Verified</span></div>
+      <div class="meta">Purchased: Heritage Twin · Satisfaction: 9.5/10</div>
+    </div>
+    <div class="testimonial">
+      <div class="quote">"I bought this as a gift and the recipient was speechless. The engraving, the brass detail, the weight of it in your hands — everything speaks to authentic artisan quality."</div>
+      <div class="author">Priya S. <span class="verified">Verified</span></div>
+      <div class="meta">Purchased: Heritage Twin · Satisfaction: 10/10</div>
+    </div>
+  </div>
+</section>
+
+<section class="chart-section">
+  <h2 class="section-title">Craftsmanship Ratings</h2>
+  <div class="chart-frame">
+    <div id="craftsmanship-chart"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Care Guides</h4>
+      <ul>
+        <li><a href="#">Wood Maintenance</a></li>
+        <li><a href="#">Brass Polishing</a></li>
+        <li><a href="#">Seasonal Storage</a></li>
+        <li><a href="#">Repair Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Material Sourcing Info</h4>
+      <ul>
+        <li><a href="#">Our Forest Partners</a></li>
+        <li><a href="#">Sustainability Report</a></li>
+        <li><a href="#">Brass Supplier Ethics</a></li>
+        <li><a href="#">Artisan Profiles</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Seasonal-craft Newsletter</h4>
+      <p style="opacity:0.85; margin-bottom:12px;">Subscribe for New Arrivals and artisan stories delivered to your inbox.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe for New Arrivals</button>
+      </form>
+    </div>
+  </div>
+  <div class="copyright">&copy; 2023 CRICKET HAVEN. All rights reserved</div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" title="Back to top"><span>↑</span></button>
+
+<script>
+  // 360 rotation on drag
+  const orbitViewer = document.getElementById('orbitViewer');
+  const productImage = document.getElementById('productImage');
+  let isDragging = false, startX = 0, currentRotation = 0;
+  orbitViewer.addEventListener('mousedown', (e) => { isDragging = true; startX = e.clientX; orbitViewer.style.cursor = 'grabbing'; });
+  document.addEventListener('mouseup', () => { isDragging = false; orbitViewer.style.cursor = 'grab'; });
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const delta = e.clientX - startX;
+    currentRotation += delta * 0.5;
+    productImage.style.transform = `rotateY(${currentRotation}deg)`;
+    startX = e.clientX;
+  });
+
+  // Scroll rotation effect
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const rot = (scrollY * 0.1) % 360;
+    productImage.style.transform = `rotateY(${rot}deg)`;
+    const btn = document.getElementById('scrollTop');
+    if (scrollY > 400) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  });
+
+  document.getElementById('scrollTop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ECharts Craftsmanship Ratings
+  const chartDom = document.getElementById('craftsmanship-chart');
+  const myChart = echarts.init(chartDom);
+  const option = {
+    title: {
+      text: 'Craftsmanship Ratings',
+      left: 'center',
+      textStyle: {
+        fontFamily: 'Playfair Display, serif',
+        fontSize: 18,
+        color: '#A0522D'
+      }
+    },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' }
+    },
+    grid: {
+      left: '3%',
+      right: '4%',
+      bottom: '3%',
+      top: '15%',
+      containLabel: true
+    },
+    xAxis: {
+      type: 'category',
+      data: ['Material Quality', 'Finish', 'Symmetry', 'Durability', 'Artistic Value'],
+      axisLabel: {
+        fontFamily: 'Open Sans, sans-serif',
+        fontSize: 12,
+        color: '#3d2416'
+      },
+      axisLine: { lineStyle: { color: '#A0522D' } }
+    },
+    yAxis: {
+      type: 'value',
+      max: 10,
+      axisLabel: {
+        fontFamily: 'Open Sans, sans-serif',
+        color: '#3d2416'
+      },
+      axisLine: { lineStyle: { color: '#A0522D' } },
+      splitLine: { lineStyle: { color: 'rgba(160, 82, 45, 0.15)' } }
+    },
+    series: [{
+      name: 'Score',
+      type: 'bar',
+      data: [
+        { value: 9.2, itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#A0522D' }, { offset: 1, color: '#F5F5DC' }]) } },
+        { value: 8.8, itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#A0522D' }, { offset: 1, color: '#F5F5DC' }]) } },
+        { value: 9.5, itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#A0522D' }, { offset: 1, color: '#F5F5DC' }]) } },
+        { value: 8.6, itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#A0522D' }, { offset: 1, color: '#F5F5DC' }]) } },
+        { value: 9.3, itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#A0522D' }, { offset: 1, color: '#F5F5DC' }]) } }
+      ],
+      barWidth: '50%',
+      label: {
+        show: true,
+        position: 'top',
+        fontFamily: 'Open Sans, sans-serif',
+        fontSize: 14,
+        fontWeight: 'bold',
+        color: '#A0522D',
+        formatter: '{c}'
+      }
+    }]
+  };
+  myChart.setOption(option);
+  window.addEventListener('resize', () => { myChart.resize(); });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIÈRE ProVision 4K | Ultra HD Device with Studio Microphone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --light-grey-blue: #B0C4DE;
+            --dark-navy: #1B2A4A;
+            --accent-blue: #4A90D9;
+            --glow-blue: #5BA3E6;
+            --text-light: #E8EDF3;
+            --text-muted: #8A9BB5;
+            --card-bg: #1E3155;
+            --border-color: #2A3F6A;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-navy);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Film grain overlay */
+        .film-grain {
+            position: relative;
+        }
+
+        .film-grain::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0F1B33 0%, var(--dark-navy) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            flex-direction: column;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--light-grey-blue);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--light-grey-blue);
+        }
+
+        .breadcrumb {
+            margin-top: 0.75rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .breadcrumb a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--light-grey-blue);
+        }
+
+        .breadcrumb span {
+            color: var(--light-grey-blue);
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 65% 35%;
+            grid-template-rows: auto auto;
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            gap: 2rem;
+        }
+
+        /* Product Viewer Panel */
+        .product-viewer {
+            grid-column: 1;
+            grid-row: 1;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-viewer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        .main-product-image {
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid var(--border-color);
+            transition: border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .main-product-image.aperture-open {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 30px rgba(74, 144, 217, 0.3), inset 0 0 30px rgba(74, 144, 217, 0.1);
+        }
+
+        .main-product-image img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .thumbnail-strip {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .thumbnail-strip img {
+            border-radius: 6px;
+            cursor: pointer;
+            border: 2px solid var(--border-color);
+            transition: border-color 0.3s, transform 0.3s;
+            object-fit: cover;
+        }
+
+        .thumbnail-strip img:hover {
+            border-color: var(--accent-blue);
+            transform: scale(1.05);
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            position: relative;
+            display: inline-block;
+            color: var(--text-light);
+        }
+
+        .product-title::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--glow-blue), transparent);
+            animation: glowUnderline 2s ease-in-out infinite;
+            border-radius: 2px;
+        }
+
+        @keyframes glowUnderline {
+            0%, 100% { opacity: 0.6; box-shadow: 0 0 8px var(--glow-blue); }
+            50% { opacity: 1; box-shadow: 0 0 16px var(--glow-blue); }
+        }
+
+        .product-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--light-grey-blue);
+            margin-top: 1rem;
+        }
+
+        .port-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            align-items: center;
+        }
+
+        .port-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(74, 144, 217, 0.15);
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--light-grey-blue);
+            font-weight: 600;
+        }
+
+        .tagline {
+            margin-top: 1rem;
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), #3A7BC8);
+            color: #fff;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 144, 217, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light-grey-blue);
+            border: 2px solid var(--light-grey-blue);
+            padding: 0.9rem 2rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-grey-blue);
+            color: var(--dark-navy);
+        }
+
+        .countdown-banner {
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, rgba(74, 144, 217, 0.15), rgba(91, 163, 230, 0.08));
+            border: 1px solid var(--accent-blue);
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            animation: pulseBorder 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseBorder {
+            0%, 100% { border-color: var(--accent-blue); }
+            50% { border-color: var(--glow-blue); box-shadow: 0 0 15px rgba(91, 163, 230, 0.2); }
+        }
+
+        .countdown-banner p {
+            font-size: 0.9rem;
+            color: var(--light-grey-blue);
+            font-weight: 500;
+        }
+
+        .countdown-banner .timer {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        /* Spec Sidebar */
+        .spec-sidebar {
+            grid-column: 2;
+            grid-row: 1;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            align-self: start;
+        }
+
+        .spec-sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        .spec-sidebar > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .spec-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            color: var(--light-grey-blue);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+        }
+
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+        }
+
+        .spec-table tr {
+            border-bottom: 1px solid rgba(42, 63, 106, 0.5);
+        }
+
+        .spec-table td {
+            padding: 0.7rem 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .spec-table td:first-child {
+            color: var(--text-muted);
+            font-weight: 500;
+            width: 40%;
+        }
+
+        .spec-table td:last-child {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* Sensor Diagram */
+        .sensor-diagram {
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            background: rgba(15, 27, 51, 0.5);
+        }
+
+        .sensor-diagram h4 {
+            font-size: 0.9rem;
+            color: var(--light-grey-blue);
+            margin-bottom: 0.75rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        .sensor-diagram svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .tech-callouts {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-callout {
+            background: rgba(74, 144, 217, 0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: border-color 0.3s, background 0.3s;
+            cursor: default;
+        }
+
+        .tech-callout:hover {
+            border-color: var(--accent-blue);
+            background: rgba(74, 144, 217, 0.18);
+        }
+
+        .tech-callout-icon {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #E74C3C;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .tech-callout:hover .tech-callout-icon {
+            animation: recBlink 0.8s ease-in-out infinite;
+        }
+
+        @keyframes recBlink {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
+            50% { opacity: 0.3; box-shadow: 0 0 8px 2px rgba(231, 76, 60, 0.4); }
+        }
+
+        .tech-callout span {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .chart-container {
+            margin-top: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background: rgba(15, 27, 51, 0.5);
+        }
+
+        .chart-container h4 {
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            color: var(--light-grey-blue);
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        #featureChart {
+            width: 350px;
+            height: 300px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Bottom Gallery Strip */
+        .gallery-strip {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .gallery-strip h3 {
+            font-size: 1.2rem;
+            color: var(--light-grey-blue);
+        }
+
+        .gallery-thumbs {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .gallery-thumb {
+            width: 60px;
+            height: 45px;
+            background: var(--border-color);
+            border-radius: 4px;
+            border: 1px solid rgba(74, 144, 217, 0.3);
+        }
+
+        .btn-gallery {
+            background: linear-gradient(135deg, var(--accent-blue), #3A7BC8);
+            color: #fff;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-gallery:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(74, 144, 217, 0.4);
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .testimonials-section h2 {
+            font-size: 1.8rem;
+            color: var(--light-grey-blue);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .testimonial-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        .testimonial-stars {
+            color: #F5A623;
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .testimonial-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Compare Section */
+        .compare-section {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .btn-compare {
+            background: transparent;
+            color: var(--light-grey-blue);
+            border: 2px solid var(--light-grey-blue);
+            padding: 1rem 2.5rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s, transform 0.2s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-compare:hover {
+            background: var(--light-grey-blue);
+            color: var(--dark-navy);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #0F1B33 0%, #0A1225 100%);
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+            padding: 3rem 2rem 2rem;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-col h3 {
+            font-size: 1.1rem;
+            color: var(--light-grey-blue);
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .footer-col form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-col input[type="text"],
+        .footer-col input[type="email"],
+        .footer-col input[type="number"] {
+            background: rgba(42, 63, 106, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.7rem 1rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            font-family: 'Montserrat', sans-serif;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .footer-col input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .footer-col button {
+            background: linear-gradient(135deg, var(--accent-blue), #3A7BC8);
+            color: #fff;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .footer-col button:hover {
+            transform: translateY(-1px);
+        }
+
+        .footer-col .download-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .footer-col .download-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-col .download-links a:hover {
+            color: var(--light-grey-blue);
+        }
+
+        .footer-col .download-links a::before {
+            content: '⬇';
+            font-size: 0.75rem;
+        }
+
+        .footer-bonus {
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Floating Elements */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 90px;
+            right: 25px;
+            width: 48px;
+            height: 48px;
+            background: var(--card-bg);
+            border: 2px solid var(--accent-blue);
+            border-radius: 8px 8px 50% 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            transition: transform 0.3s, background 0.3s;
+            color: var(--light-grey-blue);
+            font-size: 1.2rem;
+        }
+
+        .scroll-to-top:hover {
+            background: var(--accent-blue);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .scroll-to-top::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            width: 20px;
+            height: 14px;
+            border: 2px solid currentColor;
+            border-radius: 3px 3px 0 0;
+        }
+
+        .scroll-to-top::after {
+            content: '▲';
+            font-size: 0.7rem;
+            margin-top: 4px;
+        }
+
+        .live-chat {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--accent-blue), #3A7BC8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(74, 144, 217, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .live-chat:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(74, 144, 217, 0.6);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 18, 37, 0.92);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--light-grey-blue);
+        }
+
+        .modal-content h2 {
+            font-size: 1.6rem;
+            color: var(--light-grey-blue);
+            margin-bottom: 1.5rem;
+            padding-right: 2rem;
+        }
+
+        /* Compare Table */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .compare-table th,
+        .compare-table td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.85rem;
+        }
+
+        .compare-table th {
+            color: var(--light-grey-blue);
+            font-weight: 600;
+            background: rgba(74, 144, 217, 0.1);
+        }
+
+        .compare-table td {
+            color: var(--text-light);
+        }
+
+        .compare-table td:first-child {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .compare-table .highlight-col {
+            background: rgba(74, 144, 217, 0.08);
+        }
+
+        /* Gallery Modal */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            background: var(--border-color);
+            border-radius: 8px;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            border: 1px solid rgba(74, 144, 217, 0.2);
+            transition: border-color 0.3s, transform 0.3s;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--accent-blue);
+            transform: scale(1.03);
+        }
+
+        .gallery-item-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 27, 51, 0.85);
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--light-grey-blue);
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .header-inner {
+                flex-direction: column;
+            }
+
+            .header-top {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto;
+            }
+
+            .product-viewer {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            .spec-sidebar {
+                grid-column: 1;
+                grid-row: 2;
+            }
+
+            .gallery-strip {
+                grid-column: 1;
+                grid-row: 3;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .thumbnail-strip img {
+                width: 140px;
+                height: 105px;
+            }
+
+            #featureChart {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .product-title {
+                font-size: 1.5rem;
+            }
+
+            .product-price {
+                font-size: 1.8rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .compare-table th,
+            .compare-table td {
+                padding: 0.5rem;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="header-top">
+                <div class="logo">LUMIÈRE</div>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Cameras</a></li>
+                        <li><a href="#">Lenses</a></li>
+                        <li><a href="#">Accessories</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="breadcrumb">
+                <a href="#">Home</a> &gt; <a href="#">Cameras</a> &gt; <a href="#">ProVision Series</a> &gt; <span>LUMIÈRE ProVision 4K</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="main-grid">
+
+        <!-- Product Viewer Panel -->
+        <section class="product-viewer film-grain">
+            <div class="main-product-image" id="mainProductImage">
+                <img src="source_images/11.jpg" alt="LUMIÈRE ProVision 4K device with mounted shotgun microphone on woven sisal rug with olive green sofa in background, front three-quarter view" width="100%" height="auto">
+            </div>
+
+            <div class="thumbnail-strip">
+                <img src="assets/product_front_view.png" alt="LUMIÈRE ProVision 4K device front view showing large lens barrel with ZOOM and OPTICAL markings, mounted shotgun microphone with foam windscreen, on woven beige sisal rug with blurred olive green tufted sofa background" width="200px" height="150px">
+                <img src="assets/product_side_view.png" alt="LUMIÈRE ProVision 4K device side profile view showing USB and HD port labels on body, coiled microphone cable, mounted shotgun mic extending right, on woven beige sisal rug with olive green sofa background" width="200px" height="150px">
+                <img src="assets/product_top_view.png" alt="LUMIÈRE ProVision 4K device top-down view showing laser-etched LUMIÈRE brand name on top plate, 4K ULTRA HD marking, hot shoe mount with shotgun microphone attached, on woven beige sisal rug with olive green sofa background" width="200px" height="150px">
+                <img src="assets/product_rear_view.png" alt="LUMIÈRE ProVision 4K device rear view showing LCD screen, control buttons, USB-C and HDMI ports, on woven beige sisal rug with olive green sofa background" width="200px" height="150px">
+            </div>
+
+            <h1 class="product-title">LUMIÈRE ProVision 4K Device</h1>
+
+            <div class="product-price">$199.99</div>
+
+            <div class="port-icons">
+                <span class="port-icon">⚡ USB-C</span>
+                <span class="port-icon">📺 HDMI</span>
+            </div>
+
+            <p class="tagline">"Capture Every Detail in 4K" — featured on packaging sleeve</p>
+
+            <div class="cta-buttons">
+                <button class="btn-primary">Add to Cart</button>
+                <button class="btn-secondary">Buy Now</button>
+            </div>
+
+            <div class="countdown-banner">
+                <p>🎬 Launch Special — Free Carrying Case with Every ProVision Order This Week</p>
+                <div class="timer" id="countdownTimer">06d : 23h : 45m : 12s</div>
+            </div>
+        </section>
+
+        <!-- Spec Sidebar -->
+        <aside class="spec-sidebar film-grain">
+            <h2 class="spec-heading">Technical Specifications</h2>
+
+            <table class="spec-table">
+                <tr>
+                    <td>Sensor</td>
+                    <td>1/2.3" CMOS</td>
+                </tr>
+                <tr>
+                    <td>Resolution</td>
+                    <td>3840×2160</td>
+                </tr>
+                <tr>
+                    <td>Storage</td>
+                    <td>SDXC 128GB</td>
+                </tr>
+                <tr>
+                    <td>Battery</td>
+                    <td>1500mAh</td>
+                </tr>
+            </table>
+
+            <!-- Sensor Diagram Area -->
+            <div class="sensor-diagram">
+                <h4>Sensor Diagram — 1/2.3" CMOS</h4>
+                <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of the 1/2.3 inch CMOS sensor showing pixel array, photodiode grid, color filter mosaic, and readout circuitry layout">
+                    <!-- Sensor body -->
+                    <rect x="30" y="20" width="240" height="160" rx="6" fill="#0F1B33" stroke="#2A3F6A" stroke-width="1.5"/>
+                    <!-- Active pixel area -->
+                    <rect x="50" y="35" width="200" height="120" rx="3" fill="#1B2A4A" stroke="#4A90D9" stroke-width="1"/>
+                    <!-- Pixel grid lines -->
+                    <g stroke="#4A90D9" stroke-width="0.3" opacity="0.4">
+                        <line x1="50" y1="55" x2="250" y2="55"/>
+                        <line x1="50" y1="75" x2="250" y2="75"/>
+                        <line x1="50" y1="95" x2="250" y2="95"/>
+                        <line x1="50" y1="115" x2="250" y2="115"/>
+                        <line x1="50" y1="135" x2="250" y2="135"/>
+                        <line x1="90" y1="35" x2="90" y2="155"/>
+                        <line x1="130" y1="35" x2="130" y2="155"/>
+                        <line x1="170" y1="35" x2="170" y2="155"/>
+                        <line x1="210" y1="35" x2="210" y2="155"/>
+                    </g>
+                    <!-- Color filter mosaic (Bayer pattern representation) -->
+                    <g opacity="0.6">
+                        <rect x="55" y="40" width="12" height="12" fill="#5BA3E6" rx="1"/>
+                        <rect x="69" y="40" width="12" height="12" fill="#B0C4DE" rx="1"/>
+                        <rect x="83" y="40" width="12" height="12" fill="#5BA3E6" rx="1"/>
+                        <rect x="97" y="40" width="12" height="12" fill="#B0C4DE" rx="1"/>
+                        <rect x="55" y="54" width="12" height="12" fill="#B0C4DE" rx="1"/>
+                        <rect x="69" y="54" width="12" height="12" fill="#4A90D9" rx="1"/>
+                        <rect x="83" y="54" width="12" height="12" fill="#B0C4DE" rx="1"/>
+                        <rect x="97" y="54" width="12" height="12" fill="#4A90D9" rx="1"/>
+                        <rect x="55" y="68" width="12" height="12" fill="#5BA3E6" rx="1"/>
+                        <rect x="69" y="68" width="12" height="12" fill="#B0C4DE" rx="1"/>
+                        <rect x="83" y="68" width="12" height="12" fill="#5BA3E6" rx="1"/>
+                        <rect x="97" y="68" width="12" height="12" fill="#B0C4DE" rx="1"/>
+                    </g>
+                    <!-- Readout circuitry area -->
+                    <rect x="50" y="158" width="200" height="14" rx="2" fill="#1E3155" stroke="#2A3F6A" stroke-width="0.8"/>
+                    <text x="150" y="168" text-anchor="middle" fill="#8A9BB5" font-size="6" font-family="Montserrat, sans-serif">READOUT CIRCUITRY</text>
+                    <!-- Labels -->
+                    <text x="150" y="12" text-anchor="middle" fill="#B0C4DE" font-size="7" font-family="Montserrat, sans-serif" font-weight="600">1/2.3" CMOS SENSOR</text>
+                    <text x="275" y="95" text-anchor="start" fill="#8A9BB5" font-size="5.5" font-family="Montserrat, sans-serif" transform="rotate(90, 275, 95)">6.17 × 4.55 mm</text>
+                    <!-- Photodiode indicator -->
+                    <circle cx="230" cy="50" r="8" fill="none" stroke="#5BA3E6" stroke-width="0.8" stroke-dasharray="2,1"/>
+                    <text x="230" y="53" text-anchor="middle" fill="#5BA3E6" font-size="4.5" font-family="Montserrat, sans-serif">μm</text>
+                    <!-- Wire bonds -->
+                    <g stroke="#4A90D9" stroke-width="0.5" opacity="0.5">
+                        <line x1="50" y1="30" x2="40" y2="25"/>
+                        <line x1="80" y1="30" x2="75" y2="25"/>
+                        <line x1="110" y1="30" x2="110" y2="25"/>
+                        <line x1="150" y1="30" x2="150" y2="25"/>
+                        <line x1="190" y1="30" x2="190" y2="25"/>
+                        <line x1="220" y1="30" x2="225" y2="25"/>
+                        <line x1="250" y1="30" x2="260" y2="25"/>
+                    </g>
+                    <!-- Legend -->
+                    <rect x="180" y="40" width="8" height="8" fill="#5BA3E6" rx="1" opacity="0.6"/>
+                    <text x="192" y="47" fill="#8A9BB5" font-size="5" font-family="Montserrat, sans-serif">Blue filter</text>
+                    <rect x="180" y="52" width="8" height="8" fill="#B0C4DE" rx="1" opacity="0.6"/>
+                    <text x="192" y="59" fill="#8A9BB5" font-size="5" font-family="Montserrat, sans-serif">Green filter</text>
+                    <rect x="180" y="64" width="8" height="8" fill="#4A90D9" rx="1" opacity="0.6"/>
+                    <text x="192" y="71" fill="#8A9BB5" font-size="5" font-family="Montserrat, sans-serif">Red filter</text>
+                    <!-- 3840x2160 label -->
+                    <text x="150" y="100" text-anchor="middle" fill="#E8EDF3" font-size="8" font-family="Montserrat, sans-serif" font-weight="600" opacity="0.7">3840 × 2160</text>
+                </svg>
+            </div>
+
+            <div class="tech-callouts">
+                <div class="tech-callout">
+                    <div class="tech-callout-icon"></div>
+                    <span>4K Ultra HD Recording</span>
+                </div>
+                <div class="tech-callout">
+                    <div class="tech-callout-icon"></div>
+                    <span>Studio-Grade Microphone</span>
+                </div>
+                <div class="tech-callout">
+                    <div class="tech-callout-icon"></div>
+                    <span>Optical Image Stabilization</span>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h4>Feature Importance</h4>
+                <div id="featureChart"></div>
+            </div>
+        </aside>
+
+        <!-- Bottom Gallery Strip -->
+        <section class="gallery-strip">
+            <h3>4K Sample Gallery</h3>
+            <div class="gallery-thumbs">
+                <div class="gallery-thumb"></div>
+                <div class="gallery-thumb"></div>
+                <div class="gallery-thumb"></div>
+                <div class="gallery-thumb"></div>
+                <div class="gallery-thumb"></div>
+                <div class="gallery-thumb"></div>
+            </div>
+            <button class="btn-gallery" id="btnViewGallery">View 4K Sample Gallery</button>
+        </section>
+
+    </main>
+
+    <!-- Customer Testimonials -->
+    <section class="testimonials-section">
+        <h2>Customer Testimonials</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"The 4K quality on this device is absolutely stunning. The built-in studio microphone picks up crystal-clear audio even in noisy environments. Best purchase I've made this year!"</p>
+                <div class="testimonial-author">Jessica L.</div>
+                <div class="testimonial-date">March 2023</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★☆</div>
+                <p class="testimonial-text">"Solid build quality and excellent image stabilization. The optical zoom is smooth and precise. Only wish the battery lasted a bit longer for extended shoots, but overall a great device."</p>
+                <div class="testimonial-author">Samuel T.</div>
+                <div class="testimonial-date">February 2023</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"I'm a professional videographer and this device exceeded my expectations. The color accuracy is phenomenal and the HDMI output makes it perfect for live streaming setups."</p>
+                <div class="testimonial-author">Emily R.</div>
+                <div class="testimonial-date">January 2023</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compare Section -->
+    <section class="compare-section">
+        <button class="btn-compare" id="btnCompare">Compare with Other Models</button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer film-grain">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Warranty Registration</h3>
+                <form onsubmit="return false;">
+                    <input type="text" placeholder="Full Name" aria-label="Full Name">
+                    <input type="email" placeholder="Email Address" aria-label="Email Address">
+                    <input type="text" placeholder="Device Serial Number" aria-label="Device Serial Number">
+                    <button type="submit">Register Warranty</button>
+                </form>
+            </div>
+            <div class="footer-col">
+                <h3>Firmware Downloads</h3>
+                <ul class="download-links">
+                    <li><a href="#">ProVision 4K Firmware v3.2.1</a></li>
+                    <li><a href="#">Microphone Driver v2.0.4</a></li>
+                    <li><a href="#">USB-C Controller Update v1.8</a></li>
+                    <li><a href="#">Image Processing Engine v4.1</a></li>
+                    <li><a href="#">Release Notes & Changelog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Driver Update Subscription</h3>
+                <form onsubmit="return false;">
+                    <input type="email" placeholder="Email for Updates" aria-label="Email for firmware updates">
+                    <button type="submit">Subscribe for Firmware Updates</button>
+                </form>
+                <p class="footer-bonus">🎁 Free color calibration guide included with subscription!</p>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            &copy; 2023 LUMIÈRE Optics. All rights reserved
+        </div>
+    </footer>
+
+    <!-- Compare Modal -->
+    <div class="modal-overlay" id="compareModal">
+        <div class="modal-content">
+            <button class="modal-close" id="compareModalClose">&times;</button>
+            <h2>Compare with Other Models</h2>
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>Specification</th>
+                        <th class="highlight-col">LUMIÈRE ProVision 4K</th>
+                        <th>LUMIÈRE ProVision HD</th>
+                        <th>LUMIÈRE ProVision Lite</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Sensor</td>
+                        <td class="highlight-col">1/2.3" CMOS</td>
+                        <td>1/2.5" CMOS</td>
+                        <td>1/2.8" CMOS</td>
+                    </tr>
+                    <tr>
+                        <td>Resolution</td>
+                        <td class="highlight-col">3840 × 2160 (4K)</td>
+                        <td>1920 × 1080 (Full HD)</td>
+                        <td>1280 × 720 (HD)</td>
+                    </tr>
+                    <tr>
+                        <td>Microphone</td>
+                        <td class="highlight-col">Studio-Grade Shotgun</td>
+                        <td>Dual Stereo</td>
+                        <td>Built-in Mono</td>
+                    </tr>
+                    <tr>
+                        <td>Image Stabilization</td>
+                        <td class="highlight-col">Optical (OIS)</td>
+                        <td>Electronic (EIS)</td>
+                        <td>Digital</td>
+                    </tr>
+                    <tr>
+                        <td>Storage</td>
+                        <td class="highlight-col">SDXC 128GB</td>
+                        <td>SDHC 64GB</td>
+                        <td>SDHC 32GB</td>
+                    </tr>
+                    <tr>
+                        <td>Battery</td>
+                        <td class="highlight-col">1500mAh</td>
+                        <td>1200mAh</td>
+                        <td>900mAh</td>
+                    </tr>
+                    <tr>
+                        <td>Connectivity</td>
+                        <td class="highlight-col">USB-C + HDMI</td>
+                        <td>USB-C + Micro HDMI</td>
+                        <td>Micro USB</td>
+                    </tr>
+                    <tr>
+                        <td>Display</td>
+                        <td class="highlight-col">3.2" IPS LCD</td>
+                        <td>2.8" IPS LCD</td>
+                        <td>2.4" TFT</td>
+                    </tr>
+                    <tr>
+                        <td>Weight</td>
+                        <td class="highlight-col">385g</td>
+                        <td>340g</td>
+                        <td>280g</td>
+                    </tr>
+                    <tr>
+                        <td>Price</td>
+                        <td class="highlight-col">$199.99</td>
+                        <td>$129.99</td>
+                        <td>$79.99</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div class="modal-overlay" id="galleryModal">
+        <div class="modal-content">
+            <button class="modal-close" id="galleryModalClose">&times;</button>
+            <h2>4K Sample Gallery</h2>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">High-resolution sample footage captured with the LUMIÈRE ProVision 4K Device at 3840×2160 resolution.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <span>🎬 4K Clip 01</span>
+                    <div class="gallery-item-label">Urban Landscape — 3840×2160</div>
+                </div>
+                <div class="gallery-item">
+                    <span>🎬 4K Clip 02</span>
+                    <div class="gallery-item-label">Nature Macro — 3840×2160</div>
+                </div>
+                <div class="gallery-item">
+                    <span>🎬 4K Clip 03</span>
+                    <div class="gallery-item-label">Studio Portrait — 3840×2160</div>
+                </div>
+                <div class="gallery-item">
+                    <span>🎬 4K Clip 04</span>
+                    <div class="gallery-item-label">Low-Light Scene — 3840×2160</div>
+                </div>
+                <div class="gallery-item">
+                    <span>🎬 4K Clip 05</span>
+                    <div class="gallery-item-label">Action Sequence — 3840×2160</div>
+                </div>
+                <div class="gallery-item">
+                    <span>🎬 4K Clip 06</span>
+                    <div class="gallery-item-label">Aerial Overview — 3840×2160</div>
+                </div>
+                <div class="gallery-item">
+                    <span>🎬 4K Clip 07</span>
+                    <div class="gallery-item-label">Product Showcase — 3840×2160</div>
+                </div>
+                <div class="gallery-item">
+                    <span>🎬 4K Clip 08</span>
+                    <div class="gallery-item-label">Event Coverage — 3840×2160</div>
+                </div>
+                <div class="gallery-item">
+                    <span>🎬 4K Clip 09</span>
+                    <div class="gallery-item-label">Time-Lapse — 3840×2160</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="scroll-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Scroll to top"></div>
+    <div class="live-chat" title="Live Chat">💬</div>
+
+    <!-- Scripts -->
+    <script>
+        // Countdown Timer
+        (function() {
+            const timerEl = document.getElementById('countdownTimer');
+            let totalSeconds = 6 * 86400 + 23 * 3600 + 45 * 60 + 12;
+
+            function updateTimer() {
+                if (totalSeconds <= 0) return;
+                totalSeconds--;
+                const d = Math.floor(totalSeconds / 86400);
+                const h = Math.floor((totalSeconds % 86400) / 3600);
+                const m = Math.floor((totalSeconds % 3600) / 60);
+                const s = totalSeconds % 60;
+                timerEl.textContent =
+                    String(d).padStart(2, '0') + 'd : ' +
+                    String(h).padStart(2, '0') + 'h : ' +
+                    String(m).padStart(2, '0') + 'm : ' +
+                    String(s).padStart(2, '0') + 's';
+            }
+
+            setInterval(updateTimer, 1000);
+        })();
+
+        // Lens Aperture Effect on Scroll
+        (function() {
+            const mainImage = document.getElementById('mainProductImage');
+            let ticking = false;
+
+            window.addEventListener('scroll', function() {
+                if (!ticking) {
+                    window.requestAnimationFrame(function() {
+                        const scrollY = window.scrollY;
+                        const maxScroll = 400;
+                        const progress = Math.min(scrollY / maxScroll, 1);
+
+                        if (progress > 0.1 && progress < 0.9) {
+                            mainImage.classList.add('aperture-open');
+                        } else {
+                            mainImage.classList.remove('aperture-open');
+                        }
+
+                        const scale = 1 + progress * 0.02;
+                        const borderRadius = 8 + progress * 20;
+                        mainImage.style.borderRadius = borderRadius + 'px';
+                        mainImage.querySelector('img').style.transform = 'scale(' + scale + ')';
+
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+        })();
+
+        // Thumbnail click to swap main image
+        (function() {
+            const thumbnails = document.querySelectorAll('.thumbnail-strip img');
+            const mainImg = document.querySelector('.main-product-image img');
+
+            thumbnails.forEach(function(thumb) {
+                thumb.addEventListener('click', function() {
+                    mainImg.src = this.src;
+                    mainImg.alt = this.alt;
+                });
+            });
+        })();
+
+        // ECharts Feature Importance Pie Chart
+        (function() {
+            var chartDom = document.getElementById('featureChart');
+            var myChart = echarts.init(chartDom);
+
+            var option = {
+                backgroundColor: 'transparent',
+                tooltip: {
+                    trigger: 'item',
+                    backgroundColor: '#1E3155',
+                    borderColor: '#2A3F6A',
+                    textStyle: {
+                        color: '#E8EDF3',
+                        fontFamily: 'Montserrat, sans-serif',
+                        fontSize: 12
+                    },
+                    formatter: '{b}: {d}%'
+                },
+                legend: {
+                    orient: 'horizontal',
+                    bottom: 5,
+                    textStyle: {
+                        color: '#8A9BB5',
+                        fontFamily: 'Montserrat, sans-serif',
+                        fontSize: 10
+                    },
+                    itemWidth: 10,
+                    itemHeight: 10,
+                    itemGap: 8
+                },
+                series: [
+                    {
+                        name: 'Feature Importance',
+                        type: 'pie',
+                        radius: ['30%', '60%'],
+                        center: ['50%', '45%'],
+                        avoidLabelOverlap: true,
+                        itemStyle: {
+                            borderRadius: 4,
+                            borderColor: '#1E3155',
+                            borderWidth: 2
+                        },
+                        label: {
+                            show: true,
+                            color: '#E8EDF3',
+                            fontFamily: 'Montserrat, sans-serif',
+                            fontSize: 10,
+                            formatter: '{b}\n{d}%'
+                        },
+                        labelLine: {
+                            lineStyle: {
+                                color: '#4A90D9'
+                            }
+                        },
+                        data: [
+                            {
+                                value: 35,
+                                name: '4K Video Recording',
+                                itemStyle: { color: '#4A90D9' }
+                            },
+                            {
+                                value: 25,
+                                name: 'Studio-Grade Audio',
+                                itemStyle: { color: '#B0C4DE' }
+                            },
+                            {
+                                value: 20,
+                                name: 'Battery Life',
+                                itemStyle: { color: '#1B2A4A' }
+                            },
+                            {
+                                value: 12,
+                                name: 'Display Quality',
+                                itemStyle: { color: '#5BA3E6' }
+                            },
+                            {
+                                value: 8,
+                                name: 'Connectivity',
+                                itemStyle: { color: '#8FA8C8' }
+                            }
+                        ]
+                    }
+                ]
+            };
+
+            myChart.setOption(option);
+
+            window.addEventListener('resize', function() {
+                myChart.resize();
+            });
+        })();
+
+        // Compare Modal
+        (function() {
+            var btnCompare = document.getElementById('btnCompare');
+            var compareModal = document.getElementById('compareModal');
+            var compareClose = document.getElementById('compareModalClose');
+
+            btnCompare.addEventListener('click', function() {
+                compareModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            compareClose.addEventListener('click', function() {
+                compareModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+
+            compareModal.addEventListener('click', function(e) {
+                if (e.target === compareModal) {
+                    compareModal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        })();
+
+        // Gallery Modal
+        (function() {
+            var btnGallery = document.getElementById('btnViewGallery');
+            var galleryModal = document.getElementById('galleryModal');
+            var galleryClose = document.getElementById('galleryModalClose');
+
+            btnGallery.addEventListener('click', function() {
+                galleryModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            galleryClose.addEventListener('click', function() {
+                galleryModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+
+            galleryModal.addEventListener('click', function(e) {
+                if (e.target === galleryModal) {
+                    galleryModal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>

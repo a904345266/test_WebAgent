@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feature Importance</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #chart {
+      width: 350px;
+      height: 300px;
+      background: linear-gradient(145deg, #1B2A4A 0%, #16213D 100%);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35), 0 2px 6px rgba(0,0,0,0.25);
+      border: 1px solid rgba(176,196,222,0.12);
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    const chart = echarts.init(document.getElementById('chart'), null, { renderer: 'canvas' });
+
+    const option = {
+      backgroundColor: 'transparent',
+      title: {
+        text: 'Feature Importance',
+        left: 16,
+        top: 12,
+        textStyle: {
+          fontFamily: 'Montserrat, Arial, sans-serif',
+          fontSize: 14,
+          fontWeight: 600,
+          color: '#E8EEF7'
+        }
+      },
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: 'rgba(27,42,74,0.95)',
+        borderColor: '#8FA8C8',
+        textStyle: {
+          fontFamily: 'Montserrat, Arial, sans-serif',
+          color: '#E8EEF7',
+          fontSize: 12
+        },
+        formatter: '{b}: {d}%'
+      },
+      legend: {
+        orient: 'vertical',
+        right: 10,
+        top: 'middle',
+        itemWidth: 10,
+        itemHeight: 10,
+        itemGap: 10,
+        icon: 'roundRect',
+        textStyle: {
+          fontFamily: 'Montserrat, Arial, sans-serif',
+          fontSize: 10.5,
+          color: '#C8D8E8',
+          fontWeight: 500
+        }
+      },
+      series: [
+        {
+          name: 'Feature Importance',
+          type: 'pie',
+          radius: ['32%', '62%'],
+          center: ['38%', '58%'],
+          avoidLabelOverlap: true,
+          startAngle: 120,
+          itemStyle: {
+            borderColor: '#1B2A4A',
+            borderWidth: 2,
+            borderRadius: 3
+          },
+          label: {
+            show: true,
+            position: 'outside',
+            fontFamily: 'Montserrat, Arial, sans-serif',
+            fontSize: 10,
+            fontWeight: 600,
+            color: '#E8EEF7',
+            formatter: '{d}%',
+            distanceToLabelLine: 2
+          },
+          labelLine: {
+            show: true,
+            length: 6,
+            length2: 6,
+            lineStyle: {
+              color: '#8FA8C8',
+              width: 1
+            }
+          },
+          emphasis: {
+            scale: true,
+            scaleSize: 6,
+            itemStyle: {
+              shadowBlur: 16,
+              shadowColor: 'rgba(0,0,0,0.5)'
+            }
+          },
+          data: [
+            { value: 35, name: '4K Video Recording', itemStyle: { color: '#1B2A4A', shadowBlur: 10, shadowColor: 'rgba(0,0,0,0.4)' } },
+            { value: 25, name: 'Studio-Grade Audio', itemStyle: { color: '#2C3E6B' } },
+            { value: 20, name: 'Battery Life', itemStyle: { color: '#8FA8C8' } },
+            { value: 12, name: 'Display Quality', itemStyle: { color: '#B0C4DE' } },
+            { value: 8, name: 'Connectivity', itemStyle: { color: '#C8D8E8' } }
+          ]
+        }
+      ]
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', () => chart.resize());
+  </script>
+</body>
+</html>

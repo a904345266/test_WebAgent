@@ -1,0 +1,454 @@
+{
+  "10": {
+    "index": 10,
+    "wca": 5.0,
+    "wca_dual": {
+      "gemini": {
+        "score": 5,
+        "raw": "ISSUES:\n- Top 360-degree product image is missing/blank.\n- User-generated content images at the bottom are broken placeholders.\n- Sales data chart adds unnecessary clutter for consumers.\n- Redundant pricing and color swatches appear above the main buy box.\n- Yellow detail banner lacks visual support.\n\nSCORE: 5"
+      },
+      "claude": {
+        "score": 5,
+        "raw": "ISSUES:\n- Top hero product image area appears empty/broken with only a \"360° VIEW\" badge and \"DRAG TO ROTATE\" text but no visible product\n- Only one customer review shown, limiting social proof depth\n- \"Color Variant Sales This Month\" bar chart is unusual for a product page and may confuse rather than persuade\n- Instagram/UGC section shows placeholder-like colored blocks rather than real customer photos\n- Countdown timer for \"Summer Collection Sale\" feels generic/high-pressure and may reduce trust\n- Repetitive product imagery (same model pose in multiple thumbnails) reduces styling inspiration\n- Value proposition copy is somewhat generic (\"built for the streets\") without differentiators\n- No shipping, returns, or guarantee information visible near CTA\n- Discount from $49 to $29.99 shown but no urgency/context tying it to the timer\n- \"Which Color Matches Your Vibe?\" duplicates the color swatches shown earlier\n- No size guide link near size selector\n- Missing brand credibility signals (press mentions, total customers, ratings count)\n- Care Guide Matrix table is text-heavy and disrupts visual flow\nSCORE: 5"
+      }
+    },
+    "wdq": {
+      "average_score": 4.8
+    },
+    "wdq_dual": {
+      "gemini": {
+        "average_score": 4.2,
+        "sub_scores": [
+          5,
+          5,
+          4,
+          3,
+          4
+        ],
+        "raw": "ISSUES:\n- Missing product image in the top 360-view container.\n- Redundant price displays with inconsistent styling across sections.\n- Disjointed color palette mixing clashing reds, harsh yellows, and muted greys.\n- Feature icons lack stylistic consistency and are too small.\n- Sales chart has poor contrast (white bar on grey) and feels out of place.\n- Harsh visual transitions between full-width colored banner sections.\n- Footer image grid uses low-quality gradient placeholders.\n\nSCORES: [5,5,4,3,4]"
+      },
+      "claude": {
+        "average_score": 5.4,
+        "sub_scores": [
+          5,
+          5,
+          6,
+          6,
+          5
+        ],
+        "raw": "ISSUES:\n- Top 360° view area appears empty/blank, creating a large void next to the product title\n- Duplicate product information sections (two \"Classic Comfort, Modern Style\" blocks with pricing and color swatches)\n- Redundant color swatches appearing in multiple places\n- The #LHHOMME Instagram grid at the bottom shows abstract colored gradients rather than actual user photos, feeling disconnected from a product page\n- Sales bar chart section feels out of place on a consumer product page (too data-heavy/corporate)\n- Marquee banner at top repeats the same text redundantly\n- Care Guide Matrix table styling is plain and clashes with the more polished sections\n- Countdown timer red block is visually aggressive and breaks the refined aesthetic\n- Inconsistent section dividers and background colors (white, yellow, red, black) create a fragmented feel\n- Thumbnail gallery images appear nearly identical, reducing their usefulness\n- \"Breathable Fabric Technology\" callout card placement feels awkward under the empty 360° area\n- Typography hierarchy inconsistent between sections (serif headings mixed with varied sans-serif treatments)\n\nSCORES: [5,5,6,6,5]"
+      }
+    },
+    "wif": {
+      "score": 8.24,
+      "passed": 14,
+      "total": 17,
+      "details": [
+        {
+          "instruction": "The webpage uses a primary color palette of gray white yellow and red with 'Roboto Slab' for headings and 'Noto Sans' for body text.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The product image gallery highlights various color options of the Essential piece, including Midnight Black, Sky Blue, and Golden Mustard, displayed with descriptive text.",
+          "passed": false,
+          "reason": "The product image gallery includes the specified color options, but the descriptive text is hidden within the image `alt` attributes rather than being visibly displayed in the gallery.",
+          "raw": "REASON: The product image gallery includes the specified color options, but the descriptive text is "
+        },
+        {
+          "instruction": "The header has a shadow effect and uses a flex layout to arrange the logo, navigation, and search bar.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "\"LHHOMME Classic Comfort Essential\" is prominently displayed in the main product showcase.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A 360-degree spin viewer occupies the hero showcase, letting users rotate the LHHOMME Classic Comfort Essential through five color tabs (Midnight Black, Sky Blue, Golden Mustard, Heather Gray, Crimson Red), with a breathable fabric description panel and a $29.99 price tag anchored at the bottom.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Streetwear color blocking splits the page into warm gray and golden yellow zones with crimson accent strips, using Roboto Slab for display headings and Noto Sans for body copy to create an urban fashion aesthetic.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "An Instagram-style UGC grid fills the footer area, pulling customer photos tagged #LHHOMME into a 3x3 thumbnail mosaic alongside brand links and a newsletter capture bar.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "An auto-rotating review carousel cycles through buyer testimonials every 5 seconds with pagination dots, displaying a 4.8 aggregate rating badge and 5-star clusters alongside quotes like \"Softest essential I own\" from Marcus T.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The LHHOMME brand name is embroidered as a quoted logo on the chest area, the tagline 'Classic Comfort, Modern Style' appears on a woven neck tag, and the copyright '&copy; 2023 LHHOMME Collection' is printed on the care label inside.",
+          "passed": false,
+          "reason": "The HTML mentions an embroidered chest logo and LHHOMME monogram embroidery, but it fails to include that the brand name is embroidered as a \"quoted logo\" on the chest area as specifically requested in the instruction.",
+          "raw": "REASON: The HTML mentions an embroidered chest logo and LHHOMME monogram embroidery, but it fails to"
+        },
+        {
+          "instruction": "An asymmetric 60/40 grid split gives the sticky image gallery the larger left column while the right column holds scrolling details, collapsing to a single stacked column below 768px for responsive mobile viewing.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Six icon tiles highlight key features like Premium fabric blend and Seamless comfort, below which a care guide matrix table specifies Material: Premium Fabric, Weight: 180gsm, variants: 5 color options, and each gallery image carries alt text such as \"Front view of LHHOMME essential in Midnight Black on model standing pose\".",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A live countdown timer ticks down to the limited-edition drop deadline with the promotional text \"48 Hours Left - Summer Collection Sale 20% Off\", while the product name LHHOMME Classic Comfort Essential scrolls as a marquee headline across the showcase banner.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The browser tab carries the SEO-optimized page title \"LHHOMME Classic Comfort Essential | Premium Fabric Essential Piece in 5 Colors\", and the section heading \"Which Color Matches Your Vibe?\" introduces the interactive color selector.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Below the size picker, a color-matched \"Add to Cart\" button shifts hue to match the selected swatch on click, while a heart-shaped wishlist icon sits beside it, and a \"Join LHHOMME Club for 10% Off\" subscribe button appears in the footer banner.",
+          "passed": false,
+          "reason": "The \"Join LHHOMME Club for 10% Off\" button is placed in the product details section rather than in the footer banner as requested.",
+          "raw": "REASON: The \"Join LHHOMME Club for 10% Off\" button is placed in the product details section rather t"
+        },
+        {
+          "instruction": "A mega-menu drops down from the \"Men\" tab revealing color-filtered Essential piece categories, and structured breadcrumb schema marks the trail as Home > Men > Essential Pieces > LHHOMME Classic Comfort Essential for search engines.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Hovering over color swatches triggers a smooth cross-fade transition on the main product image, and a lazy-loading fade-in effect brings gallery thumbnails into view as the user scrolls, with a floating scroll-to-top button appearing after 300px.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The page includes an ECharts bar chart titled \"Color Variant Sales This Month\" showing units sold for four Essential piece colors: Midnight Black (320), Sky Blue (275), Golden Mustard (180), and White (245), with bar colors matching each variant name and the chart container set to exactly 100% width and 320px height.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        }
+      ]
+    },
+    "wif_dual": {
+      "gemini": {
+        "score": 8.24,
+        "passed": 14,
+        "total": 17,
+        "details": [
+          {
+            "instruction": "The webpage uses a primary color palette of gray white yellow and red with 'Roboto Slab' for headings and 'Noto Sans' for body text.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The product image gallery highlights various color options of the Essential piece, including Midnight Black, Sky Blue, and Golden Mustard, displayed with descriptive text.",
+            "passed": false,
+            "reason": "The product image gallery includes the specified color options, but the descriptive text is hidden within the image `alt` attributes rather than being visibly displayed in the gallery.",
+            "raw": "REASON: The product image gallery includes the specified color options, but the descriptive text is "
+          },
+          {
+            "instruction": "The header has a shadow effect and uses a flex layout to arrange the logo, navigation, and search bar.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "\"LHHOMME Classic Comfort Essential\" is prominently displayed in the main product showcase.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "A 360-degree spin viewer occupies the hero showcase, letting users rotate the LHHOMME Classic Comfort Essential through five color tabs (Midnight Black, Sky Blue, Golden Mustard, Heather Gray, Crimson Red), with a breathable fabric description panel and a $29.99 price tag anchored at the bottom.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "Streetwear color blocking splits the page into warm gray and golden yellow zones with crimson accent strips, using Roboto Slab for display headings and Noto Sans for body copy to create an urban fashion aesthetic.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "An Instagram-style UGC grid fills the footer area, pulling customer photos tagged #LHHOMME into a 3x3 thumbnail mosaic alongside brand links and a newsletter capture bar.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "An auto-rotating review carousel cycles through buyer testimonials every 5 seconds with pagination dots, displaying a 4.8 aggregate rating badge and 5-star clusters alongside quotes like \"Softest essential I own\" from Marcus T.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The LHHOMME brand name is embroidered as a quoted logo on the chest area, the tagline 'Classic Comfort, Modern Style' appears on a woven neck tag, and the copyright '&copy; 2023 LHHOMME Collection' is printed on the care label inside.",
+            "passed": false,
+            "reason": "The HTML mentions an embroidered chest logo and LHHOMME monogram embroidery, but it fails to include that the brand name is embroidered as a \"quoted logo\" on the chest area as specifically requested in the instruction.",
+            "raw": "REASON: The HTML mentions an embroidered chest logo and LHHOMME monogram embroidery, but it fails to"
+          },
+          {
+            "instruction": "An asymmetric 60/40 grid split gives the sticky image gallery the larger left column while the right column holds scrolling details, collapsing to a single stacked column below 768px for responsive mobile viewing.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "Six icon tiles highlight key features like Premium fabric blend and Seamless comfort, below which a care guide matrix table specifies Material: Premium Fabric, Weight: 180gsm, variants: 5 color options, and each gallery image carries alt text such as \"Front view of LHHOMME essential in Midnight Black on model standing pose\".",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "A live countdown timer ticks down to the limited-edition drop deadline with the promotional text \"48 Hours Left - Summer Collection Sale 20% Off\", while the product name LHHOMME Classic Comfort Essential scrolls as a marquee headline across the showcase banner.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The browser tab carries the SEO-optimized page title \"LHHOMME Classic Comfort Essential | Premium Fabric Essential Piece in 5 Colors\", and the section heading \"Which Color Matches Your Vibe?\" introduces the interactive color selector.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "Below the size picker, a color-matched \"Add to Cart\" button shifts hue to match the selected swatch on click, while a heart-shaped wishlist icon sits beside it, and a \"Join LHHOMME Club for 10% Off\" subscribe button appears in the footer banner.",
+            "passed": false,
+            "reason": "The \"Join LHHOMME Club for 10% Off\" button is placed in the product details section rather than in the footer banner as requested.",
+            "raw": "REASON: The \"Join LHHOMME Club for 10% Off\" button is placed in the product details section rather t"
+          },
+          {
+            "instruction": "A mega-menu drops down from the \"Men\" tab revealing color-filtered Essential piece categories, and structured breadcrumb schema marks the trail as Home > Men > Essential Pieces > LHHOMME Classic Comfort Essential for search engines.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "Hovering over color swatches triggers a smooth cross-fade transition on the main product image, and a lazy-loading fade-in effect brings gallery thumbnails into view as the user scrolls, with a floating scroll-to-top button appearing after 300px.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The page includes an ECharts bar chart titled \"Color Variant Sales This Month\" showing units sold for four Essential piece colors: Midnight Black (320), Sky Blue (275), Golden Mustard (180), and White (245), with bar colors matching each variant name and the chart container set to exactly 100% width and 320px height.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          }
+        ]
+      },
+      "claude": {
+        "score": 8.24,
+        "passed": 14,
+        "total": 17,
+        "details": [
+          {
+            "instruction": "The webpage uses a primary color palette of gray white yellow and red with 'Roboto Slab' for headings and 'Noto Sans' for body text.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The product image gallery highlights various color options of the Essential piece, including Midnight Black, Sky Blue, and Golden Mustard, displayed with descriptive text.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The header has a shadow effect and uses a flex layout to arrange the logo, navigation, and search bar.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "\"LHHOMME Classic Comfort Essential\" is prominently displayed in the main product showcase.",
+            "passed": true,
+            "reason": "The product name \"LHHOMME Classic Comfort Essential\" is prominently displayed in the details section of the main product showcase as an h1 heading, along with in the breadcrumb and marquee.",
+            "raw": "REASON: The product name \"LHHOMME Classic Comfort Essential\" is prominently displayed in the details"
+          },
+          {
+            "instruction": "A 360-degree spin viewer occupies the hero showcase, letting users rotate the LHHOMME Classic Comfort Essential through five color tabs (Midnight Black, Sky Blue, Golden Mustard, Heather Gray, Crimson Red), with a breathable fabric description panel and a $29.99 price tag anchored at the bottom.",
+            "passed": false,
+            "reason": "The hero has 5 color tabs, fabric panel, and $29.99 price, but the \"360-degree spin viewer\" is essentially an empty box with just a badge and hint text—no actual rotatable image or spin functionality is implemented.",
+            "raw": "REASON: The hero has 5 color tabs, fabric panel, and $29.99 price, but the \"360-degree spin viewer\" "
+          },
+          {
+            "instruction": "Streetwear color blocking splits the page into warm gray and golden yellow zones with crimson accent strips, using Roboto Slab for display headings and Noto Sans for body copy to create an urban fashion aesthetic.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "An Instagram-style UGC grid fills the footer area, pulling customer photos tagged #LHHOMME into a 3x3 thumbnail mosaic alongside brand links and a newsletter capture bar.",
+            "passed": true,
+            "reason": "The UGC grid, newsletter, and brand links are in a section above the footer, not within the footer element itself; however the instruction says \"footer area\" which the section arguably represents. The 3x3 grid, #LHHOMME tag, brand links, and newsletter capture are all present.",
+            "raw": "REASON: The UGC grid, newsletter, and brand links are in a section above the footer, not within the "
+          },
+          {
+            "instruction": "An auto-rotating review carousel cycles through buyer testimonials every 5 seconds with pagination dots, displaying a 4.8 aggregate rating badge and 5-star clusters alongside quotes like \"Softest essential I own\" from Marcus T.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The LHHOMME brand name is embroidered as a quoted logo on the chest area, the tagline 'Classic Comfort, Modern Style' appears on a woven neck tag, and the copyright '&copy; 2023 LHHOMME Collection' is printed on the care label inside.",
+            "passed": false,
+            "reason": "The tagline appears as a quoted text label but not clearly represented as being on a woven neck tag visually; more importantly, the LHHOMME brand name is not shown as a \"quoted\" embroidered logo on the chest (it's mentioned in descriptive text but not displayed as a quoted logo element). The copyright appears in the footer and care table but not explicitly identified as \"printed on the care label inside\" — though the care table row does say \"Care Label © 2023 LHHOMME Collection\". The chest embroidery quoted logo requirement is not clearly fulfilled.",
+            "raw": "REASON: The tagline appears as a quoted text label but not clearly represented as being on a woven n"
+          },
+          {
+            "instruction": "An asymmetric 60/40 grid split gives the sticky image gallery the larger left column while the right column holds scrolling details, collapsing to a single stacked column below 768px for responsive mobile viewing.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "Six icon tiles highlight key features like Premium fabric blend and Seamless comfort, below which a care guide matrix table specifies Material: Premium Fabric, Weight: 180gsm, variants: 5 color options, and each gallery image carries alt text such as \"Front view of LHHOMME essential in Midnight Black on model standing pose\".",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "A live countdown timer ticks down to the limited-edition drop deadline with the promotional text \"48 Hours Left - Summer Collection Sale 20% Off\", while the product name LHHOMME Classic Comfort Essential scrolls as a marquee headline across the showcase banner.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The browser tab carries the SEO-optimized page title \"LHHOMME Classic Comfort Essential | Premium Fabric Essential Piece in 5 Colors\", and the section heading \"Which Color Matches Your Vibe?\" introduces the interactive color selector.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "Below the size picker, a color-matched \"Add to Cart\" button shifts hue to match the selected swatch on click, while a heart-shaped wishlist icon sits beside it, and a \"Join LHHOMME Club for 10% Off\" subscribe button appears in the footer banner.",
+            "passed": false,
+            "reason": "The \"Join LHHOMME Club for 10% Off\" button is placed in the details section (below the wishlist button), not in the footer banner as instructed.",
+            "raw": "REASON: The \"Join LHHOMME Club for 10% Off\" button is placed in the details section (below the wishl"
+          },
+          {
+            "instruction": "A mega-menu drops down from the \"Men\" tab revealing color-filtered Essential piece categories, and structured breadcrumb schema marks the trail as Home > Men > Essential Pieces > LHHOMME Classic Comfort Essential for search engines.",
+            "passed": true,
+            "reason": "The mega-menu drops from Men with color-filtered Essential piece categories (Midnight Black, Sky Blue, Golden Mustard sections listing Essential items), and BreadcrumbList schema correctly marks Home > Men > Essential Pieces > LHHOMME Classic Comfort Essential.",
+            "raw": "REASON: The mega-menu drops from Men with color-filtered Essential piece categories (Midnight Black,"
+          },
+          {
+            "instruction": "Hovering over color swatches triggers a smooth cross-fade transition on the main product image, and a lazy-loading fade-in effect brings gallery thumbnails into view as the user scrolls, with a floating scroll-to-top button appearing after 300px.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The page includes an ECharts bar chart titled \"Color Variant Sales This Month\" showing units sold for four Essential piece colors: Midnight Black (320), Sky Blue (275), Golden Mustard (180), and White (245), with bar colors matching each variant name and the chart container set to exactly 100% width and 320px height.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          }
+        ]
+      },
+      "avg_score": 8.24
+    },
+    "vcif": {
+      "score": 10.0,
+      "type": "model"
+    },
+    "vcif_dual": {
+      "gemini": {
+        "score": 10,
+        "raw": "ISSUES:\n- (none)\n\nSCORE: 5"
+      },
+      "claude": {
+        "score": 10,
+        "raw": "ISSUES:\n- (none)\n\nSCORE: 5"
+      }
+    },
+    "ipq": {
+      "average_score": 6.5
+    },
+    "ipq_dual": {
+      "gemini": {
+        "average_score": 6.0,
+        "per_image_scores": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "raw": [
+          {
+            "image": "product_crimson_red.png",
+            "raw": "ISSUES:\n- Shirt text is slightly warped.\n- Hands in pockets lack clear definition.\n- Model lighting mismatches the environmental lamp light.\n- Minor asymmetry in the lamp base.\n\nSCORE: 6",
+            "score": 6
+          },
+          {
+            "image": "product_golden_mustard.png",
+            "raw": "ISSUES:\n- Lighting on subject doesn't match background lamp.\n- Shirt text is slightly distorted.\n- Minor structural flaws in lamp and chair.\n- Background wood details are muddled.\n\nSCORE: 6",
+            "score": 6
+          },
+          {
+            "image": "product_midnight_black.png",
+            "raw": "ISSUES:\n- Nonsensical text on the shirt.\n- Hands blend unnaturally into the jean pockets.\n- Minor warping on the lampshade and chair details.\n- Necklace pendant lacks clear definition.\n\nSCORE: 6",
+            "score": 6
+          },
+          {
+            "image": "product_sky_blue.png",
+            "raw": "ISSUES:\n- Shirt text is slightly warped.\n- Hands blend unnaturally into pockets.\n- Minor warping on lamp base and chair legs.\n- Subject lighting slightly mismatches background.\nSCORE: 6",
+            "score": 6
+          }
+        ]
+      },
+      "claude": {
+        "average_score": 7.0,
+        "per_image_scores": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "raw": [
+          {
+            "image": "product_crimson_red.png",
+            "raw": "ISSUES:\n- Slightly stiff, symmetrical pose typical of AI generation\n- Model's proportions appear slightly elongated\n- T-shirt logo text \"LHHOMME\" looks somewhat flat/pasted on\n- Lighting on model is slightly flat compared to ambient room lighting\n- Background carved panels have repetitive, overly symmetrical patterns\n- Minor lack of natural shadow interaction between model and floor\nSCORE: 7",
+            "score": 7
+          },
+          {
+            "image": "product_golden_mustard.png",
+            "raw": "ISSUES:\n- Slightly elongated body proportions\n- Logo text \"LHOMME\" appears slightly blurred/imperfect\n- Symmetrical background feels artificially staged\n- Minor stiffness in pose\n- Lamp shade edges slightly soft\n\nSCORE: 7",
+            "score": 7
+          },
+          {
+            "image": "product_midnight_black.png",
+            "raw": "ISSUES:\n- Slightly soft focus on facial details\n- Jeans texture appears somewhat flat and uniform\n- Lighting on model is slightly even/artificial-looking compared to ambient room\n- Minor proportional oddness in lower body length\n- Background carved panels look slightly repetitive/AI-patterned\n\nSCORE: 7",
+            "score": 7
+          },
+          {
+            "image": "product_sky_blue.png",
+            "raw": "ISSUES:\n- Slightly flat lighting on the subject compared to the rich background\n- T-shirt logo text appears slightly blurry/low-resolution\n- Minor perspective inconsistency between floor and furniture\n- Shoes look somewhat generic and lack detail\n- Overall image has a slight AI-rendered smoothness on skin\nSCORE: 7",
+            "score": 7
+          }
+        ]
+      }
+    }
+  }
+}

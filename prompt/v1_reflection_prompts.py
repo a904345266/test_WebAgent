@@ -1,15 +1,26 @@
 """
-v1 评估驱动反思 Prompt
+基模自查反思提示词模块（v1 版本）
 
-设计原则（与原框架一致）：
-- 评估器输出 issues + 分数 → extract_issues 提取 issues（去掉分数和指标名）→ 传给反思模型
-- 反思模型只看到具体问题描述，不知道指标名称（WCA/WDQ 等）和分数
-- HTML 反思：基于评估器发现的问题修复 HTML
-- 图片反思：基于评估器发现的问题重新生成图片
+提供反思阶段使用的 6 组提示词模板，供 run_v1_reflection.py 导入：
+
+  V1_HTML_CHECK_SYSTEM / V1_HTML_CHECK_PROMPT
+    HTML 自查：基模对照 design brief 逐条检查 HTML 是否满足指令要求，输出 issues 列表
+
+  V1_HTML_FIX_SYSTEM / V1_HTML_FIX_PROMPT
+    HTML 修复：根据自查发现的 issues，基模修复 HTML 代码（仅修改问题部分，保留已正确的内容）
+
+  V1_IMAGE_CHECK_SYSTEM / V1_IMAGE_CHECK_PROMPT
+    图片四维自查：基模对 4 张生成图进行 VCI一致性 / 源图匹配 / 指令遵循 / 画质 四个维度的检查，
+    输出每张图的 PASS/FAIL 判定及修复建议
+
+设计原则：
+  - Plan 驱动：对照 design brief（final_user_instruction）自查，不接触评估分数
+  - 零指标泄露：提示词中不包含任何评估指标名称或评分标准
+  - 最小修改：HTML 修复仅改动问题部分，不重写已正确的内容
 """
 
 # ============================================================
-# HTML 修复 Prompt（纯文字，基于评估器输出的 issues）
+# HTML 修复 Prompt
 # ============================================================
 
 V1_HTML_FIX_SYSTEM = """You are a senior front-end developer. Fix the identified issues in the HTML code.

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Craftsmanship Ratings</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 320px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    var chart = echarts.init(document.getElementById('chart'));
+
+    var regularGradient = new echarts.graphic.LinearGradient(0, 1, 0, 0, [
+      { offset: 0, color: '#A0522D' },
+      { offset: 0.6, color: '#B8764E' },
+      { offset: 1, color: '#D2B48C' }
+    ]);
+
+    var symmetryGradient = new echarts.graphic.LinearGradient(0, 1, 0, 0, [
+      { offset: 0, color: '#7B3F00' },
+      { offset: 0.4, color: '#A0522D' },
+      { offset: 0.8, color: '#C4883E' },
+      { offset: 1, color: '#DAA520' }
+    ]);
+
+    var option = {
+      backgroundColor: 'rgba(253, 249, 243, 1)',
+      title: {
+        text: 'Craftsmanship Ratings',
+        left: 'center',
+        top: 12,
+        textStyle: {
+          fontFamily: '"Playfair Display", Georgia, serif',
+          fontSize: 22,
+          fontWeight: 700,
+          color: '#4A2810'
+        }
+      },
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        backgroundColor: 'rgba(253, 249, 243, 0.95)',
+        borderColor: '#D2B48C',
+        borderWidth: 1,
+        textStyle: {
+          fontFamily: '"Open Sans", sans-serif',
+          color: '#5C3317',
+          fontSize: 13
+        },
+        formatter: function(params) {
+          var d = params[0];
+          var name = d.name.replace('\n', ' ');
+          return '<strong>' + name + '</strong><br/>Score: ' + d.value;
+        }
+      },
+      grid: {
+        left: '6%',
+        right: '5%',
+        bottom: '14%',
+        top: '25%',
+        containLabel: true
+      },
+      xAxis: {
+        type: 'category',
+        data: ['Material\nQuality', 'Finish', 'Symmetry', 'Durability', 'Artistic\nValue'],
+        axisLabel: {
+          fontFamily: '"Open Sans", sans-serif',
+          fontSize: 11,
+          color: '#6B4226',
+          interval: 0,
+          lineHeight: 15
+        },
+        axisLine: {
+          lineStyle: { color: '#C9A882', width: 1 }
+        },
+        axisTick: { show: false }
+      },
+      yAxis: {
+        type: 'value',
+        min: 0,
+        max: 10,
+        interval: 2,
+        axisLabel: {
+          fontFamily: '"Open Sans", sans-serif',
+          fontSize: 11,
+          color: '#8B7355',
+          formatter: '{value}'
+        },
+        splitLine: {
+          lineStyle: {
+            color: 'rgba(160, 82, 45, 0.1)',
+            type: [4, 4],
+            width: 1
+          }
+        },
+        axisLine: { show: false },
+        axisTick: { show: false }
+      },
+      series: [{
+        type: 'bar',
+        data: [
+          {
+            value: 9.2,
+            itemStyle: {
+              color: regularGradient,
+              borderRadius: [5, 5, 0, 0]
+            }
+          },
+          {
+            value: 8.8,
+            itemStyle: {
+              color: regularGradient,
+              borderRadius: [5, 5, 0, 0]
+            }
+          },
+          {
+            value: 9.5,
+            itemStyle: {
+              color: symmetryGradient,
+              borderRadius: [5, 5, 0, 0],
+              shadowColor: 'rgba(139, 69, 19, 0.35)',
+              shadowBlur: 12,
+              shadowOffsetY: 4
+            },
+            label: {
+              show: true,
+              position: 'top',
+              fontFamily: '"Open Sans", sans-serif',
+              fontSize: 14,
+              fontWeight: 700,
+              color: '#7B3F00',
+              formatter: '★ {c}'
+            }
+          },
+          {
+            value: 8.6,
+            itemStyle: {
+              color: regularGradient,
+              borderRadius: [5, 5, 0, 0]
+            }
+          },
+          {
+            value: 9.3,
+            itemStyle: {
+              color: regularGradient,
+              borderRadius: [5, 5, 0, 0]
+            }
+          }
+        ],
+        barWidth: '42%',
+        barMaxWidth: 60,
+        label: {
+          show: true,
+          position: 'top',
+          fontFamily: '"Open Sans", sans-serif',
+          fontSize: 13,
+          fontWeight: 600,
+          color: '#5C3317',
+          formatter: '{c}'
+        },
+        emphasis: {
+          itemStyle: {
+            shadowColor: 'rgba(139, 69, 19, 0.3)',
+            shadowBlur: 10
+          }
+        },
+        animationDuration: 1200,
+        animationEasing: 'cubicOut'
+      }]
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', function() {
+      chart.resize();
+    });
+  </script>
+</body>
+</html>

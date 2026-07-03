@@ -115,13 +115,16 @@ def main() -> None:
             keep_proj_names = [line.strip() for line in f.readlines()]
         new_user_prompts = []
         new_file_ids = []
-        for prompt, fid in zip(user_prompts, file_ids):
+        new_source_images = []
+        for prompt, fid, src_img in zip(user_prompts, file_ids, source_images):
             if fid in keep_proj_names:
                 new_user_prompts.append(prompt)
                 new_file_ids.append(fid)
+                new_source_images.append(src_img)
         print(f"[data] Selected {len(new_user_prompts)} cases from {len(user_prompts)} via eval IDs")
         user_prompts = new_user_prompts
         file_ids = new_file_ids
+        source_images = new_source_images
 
 
     if args.limit is not None:

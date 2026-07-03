@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for 'Checkered Piece' - a sophisticated checkered blazer for office-to-evening formal wear. The page must contain EXACTLY 5 <img> tags total (no more, no less): one referencing 'source_images/132.jpg' as the main product flat-lay image, and four additional images at 'assets/model_front.png' (width: 500px, height: 700px), 'assets/model_side.png' (width: 500px, height: 700px), 'assets/model_detail.png' (width: 500px, height: 700px), and 'assets/model_lifestyle.png' (width: 500px, height: 700px). Each image must have an exceptionally detailed alt attribute describing the product's appearance, texture, color, angle, and context.\n\nDesign specifications:\n- Color palette: dark blue-gray (#2C3E50) and white (#FFFFFF) base with charcoal pinstripe overlay patterns and gold thread accents (#D4AF37)\n- Typography: Noto Sans for body text, Roboto Slab for headings\n- Browser tab title: 'Checkered Piece | Office-to-Evening Formal Collection'\n\nPage structure:\n1. HEADER: Minimalist serif header with brand name 'Checkered Piece' anchored in a thin gold rule line. Center-aligned navigation links (Work, Wedding, Cocktail, Accessories). Discreet user account icon on far right edge. Breadcrumb: Home > Formal Wear > Pieces > Office Collection > Checkered Piece.\n\n2. PROMOTIONAL BANNER: Full-width banner reading 'New Arrivals - Complimentary Tailoring on All Pieces This Week' in gold text on dark blue-gray background.\n\n3. PRODUCT OVERVIEW (two-column layout): Left column shows the source product image (source_images/132.jpg, width: 600px, height: 700px) - a flat lay of the checkered blazer. Right column contains product title 'Checkered Piece' as elegant serif heading, tagline 'Tailored for the Modern Professional', price ($289), detailed description of the charcoal pinstripe pattern with gold thread details, color/size selectors, 'Add to Cart' and 'Buy Now' CTAs, and 'Free Alterations Included' badge button.\n\n4. GALLERY SECTION: Four model showcase images arranged in a grid with curtain-reveal effect (wipes from center outward on scroll). Each image shows a real-life model with her face visible, wearing the checkered blazer in different poses:\n   - assets/model_front.png: Front-facing professional pose\n   - assets/model_side.png: Three-quarter side view\n   - assets/model_detail.png: Close-up showing lapel and button detail\n   - assets/model_lifestyle.png: Lifestyle pose in office setting\n\n5. FIT & SPECIFICATIONS SECTION: Centered narrow column at 600px max-width with side annotation callouts at 200px grid offsets (collapsing to single column on mobile). Contains:\n   - Fit silhouette comparison chart showing slim vs. regular fit outlines with hover morphing effect (CSS transition)\n   - Material composition pie chart (70% Fabric blend, 30% Composite fiber)\n   - Spec details: Buttons: dual-clasp front, notch lapel\n   - 'Book Free Fitting Appointment' CTA opening scheduling interface\n   - 'Your Tailoring Guide' section heading for measurement customization\n\n6. PRODUCT QUALITY ASSESSMENT: ECharts radar chart titled 'Product Quality Assessment' comparing Comfort (8.5), Durability (9.0), Fit (8.8), Style (9.5), Value (8.2). Radar area filled in dark blue-gray at 30% opacity. Container: 400px width x 400px height. Reference: assets/chart_radar.html (width: 400px, height: 400px).\n\n7. CUSTOMER REVIEWS SECTION: Heading 'What Our Customers Say'. Dual-panel layout:\n   - Left panel: Expert stylist Maria Chen rating 4.7/5 with 5-star marks for cut and drape\n   - Right panel: 87 buyer testimonials including quote 'Sharp checkered pattern, perfect slim fit for the office' from Sarah M.\n\n8. FOOTER: Appointment-booking section with mini calendar widget for free tailoring consultations. Customer service hours. Social media icons. 'Subscribe for Style Tips' button offering complimentary formalwear lookbook PDF. Copyright '&copy; 2023 All rights reserved' styled as woven hem label.\n\n9. SCROLL-TO-TOP: Minimalist arrow button fading in at bottom-right past the fold.\n\nInclude all CSS inline or in <style> tag. Implement curtain-reveal animation, hover morphing on fit silhouettes, and scroll-to-top fade-in with JavaScript. Load ECharts from CDN for the radar chart. Load Google Fonts for Noto Sans and Roboto Slab."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/model_front.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "sophisticated business formalwear, dark blue-gray and white with gold accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "neutral with charcoal and white checkered pattern, gold accents",
+                "composition": "centered full-body portrait, model facing camera directly",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "Professional fashion photograph of an elegant woman with her face clearly visible, wearing a sophisticated charcoal and white checkered blazer with fine pinstripe pattern and subtle gold thread details. The blazer features a notch lapel, dual-clasp front buttons, and tailored slim fit. Model stands facing camera directly in a confident professional pose, hands relaxed at sides. Clean white or light gray studio background. The checkered pattern is crisp and detailed, showing the houndstooth-like small check design. Model has polished business-appropriate styling with minimal jewelry. High-end fashion editorial quality, sharp focus on the garment texture and fit.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_side.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "sophisticated business formalwear, dark blue-gray and white with gold accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "neutral with charcoal and white checkered pattern, gold accents",
+                "composition": "three-quarter view, model turned slightly to show side profile of garment",
+                "lighting": "soft studio lighting emphasizing garment drape"
+            },
+            "prompt": "Professional fashion photograph of an elegant woman with her face clearly visible, wearing a sophisticated charcoal and white checkered blazer with fine pinstripe pattern and subtle gold thread details. Model is turned at a three-quarter angle, showing the side profile and drape of the tailored blazer. One hand lightly touching the lapel, showcasing the notch lapel detail and gold button. The blazer's slim fit silhouette is clearly visible from this angle. Clean white or light gray studio background. High-end fashion editorial quality, emphasizing the garment's tailored construction and how it fits the body's contours.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_detail.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "sophisticated business formalwear, dark blue-gray and white with gold accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion photography",
+                "color_tone": "neutral with charcoal and white checkered pattern, gold accents",
+                "composition": "medium close-up focusing on upper torso, lapel, and button details",
+                "lighting": "directional studio lighting highlighting texture and gold details"
+            },
+            "prompt": "Professional fashion photograph showing a medium close-up of an elegant woman with her face partially visible, wearing a sophisticated charcoal and white checkered blazer. The shot focuses on the upper torso area, prominently displaying the notch lapel, the fine checkered pinstripe pattern texture, and the dual-clasp gold buttons. The gold thread details are visible and catching light. Model's face shows a confident, professional expression. The tailored precision of the cut is evident in the shoulder construction and lapel roll. Clean studio background. High-end fashion editorial quality with sharp detail on fabric texture and construction.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_lifestyle.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "sophisticated business formalwear, dark blue-gray and white with gold accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle fashion photography",
+                "color_tone": "warm office environment with charcoal and white checkered pattern",
+                "composition": "full-body lifestyle shot in office setting, model in motion or natural pose",
+                "lighting": "natural office lighting mixed with warm ambient light"
+            },
+            "prompt": "Professional lifestyle fashion photograph of an elegant woman with her face clearly visible, wearing a sophisticated charcoal and white checkered blazer with fine pinstripe pattern and gold thread details. Model is in a modern office environment - perhaps walking through a sleek corporate lobby or standing near floor-to-ceiling windows with city view. She carries a leather portfolio or briefcase, exuding confident professional energy. The blazer is paired with tailored trousers. Natural office lighting creates a warm, aspirational atmosphere. The checkered pattern and gold details of the blazer remain clearly visible. High-end fashion editorial quality showing the garment in a real-world professional context, office-to-evening versatility.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_radar.html",
+            "context": {
+                "section": "product quality assessment",
+                "role": "analytical",
+                "page_style": "sophisticated business formalwear, dark blue-gray and white with gold accents"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean, presentation-oriented, minimalist",
+                "chart_type": "radar chart",
+                "color_palette": "dark blue-gray (#2C3E50) at 30% opacity fill, gold (#D4AF37) accents, white background",
+                "visual_emphasis": "Style dimension (9.5) should stand out as highest rating"
+            },
+            "prompt": "Create an ECharts radar chart titled 'Product Quality Assessment' with five dimensions: Comfort (8.5), Durability (9.0), Fit (8.8), Style (9.5), and Value (8.2). The chart container must be exactly 400px width and 400px height. The radar area should be filled with dark blue-gray color (#2C3E50) at 30% opacity. The radar axis lines should be in light gray. Data points should be marked with gold (#D4AF37) dots. The chart should have a clean, minimalist appearance consistent with a sophisticated business formalwear brand. Include a subtle grid background. The title should use Roboto Slab font in dark blue-gray. Axis labels should use Noto Sans font. Maximum scale should be 10. Add a subtle animation on load where the radar shape expands from center.",
+            "source_data": "| Dimension | Rating |\n|-----------|--------|\n| Comfort   | 8.5    |\n| Durability| 9.0    |\n| Fit       | 8.8    |\n| Style     | 9.5    |\n| Value     | 8.2    |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/132.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Each image features a real-life model, showing her face and displaying this piece, posing in different positions to showcase it. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. The primary color palette of the webpage is dark blue-gray and white with Noto Sans used for body text and Roboto Slab for headings. The product overview section features a large image of the checkered piece along with a detailed description of its style and price. The product overview section is organized in a two-column layout with images on one side and text on the other. \"What Our Customers Say\" is a heading in the customer reviews section. Charcoal pinstripe patterns overlay a dark blue-gray and white base, accented with gold thread details, using Noto Sans for body readability and Roboto Slab for authoritative formalwear headings, conveying a sophisticated business aesthetic. A minimalist serif header anchors the brand name in a thin gold rule line, with center-aligned navigation links and a discreet user account icon positioned on the far right edge. An appointment-booking footer embeds a mini calendar widget for free tailoring consultations, flanked by customer service hours, social media icons, and a style tips subscription form. A dual-panel review layout splits expert stylist assessments from customer feedback: the left panel shows stylist Maria Chen rating the piece 4.7 with 5-star marks for cut and drape, while the right panel aggregates 87 buyer testimonials including \"Sharp checkered pattern, perfect slim fit for the office\" from Sarah M. The Checkered Piece brand product name is printed inside the satin lining as quoted text, the tagline 'Tailored for the Modern Professional' appears on an inside breast-pocket tag, and the copyright '&copy; 2023 All rights reserved' is stitched as a woven hem label. A centered narrow column at 600px max-width holds the main product narrative, with side annotation callouts popping out at 200px grid offsets on desktop, responsively collapsing to a single reading column with inline annotations on mobile. A fit silhouette comparison chart shows slim vs. regular fit outlines highlighting key features like Tailored precision cut and Premium fabric blend blend, next to a material composition pie chart (70% Fabric blend, 30% Composite fiber) with spec details (Buttons: dual-clasp front), and alt text reading \"Checkered piece flat lay showing notch lapel and gold button detail\". A free tailoring promotional banner reads \"New Arrivals - Complimentary Tailoring on All Pieces This Week\" and the product name Checkered Piece is typeset as an elegant serif heading in the spotlight region. The browser tab displays the occasion-collection page title \"Checkered Piece | Office-to-Evening Formal Collection\", and the section heading \"Your Tailoring Guide\" opens the measurement and fit customization area. A \"Book Free Fitting Appointment\" call-to-action opens a scheduling interface, a \"Free Alterations Included\" badge button sits below the size chart, and a \"Subscribe for Style Tips\" button in the footer offers a complimentary formalwear lookbook PDF. The menu bar organizes links by occasion: Work, Wedding, Cocktail, and Accessories, and the breadcrumb path follows the collection hierarchy: Home > Formal Wear > Pieces > Office Collection > Checkered Piece. Hovering over fit options morphs the silhouette outline from slim to regular with a smooth CSS transition, and an elegant curtain-reveal effect wipes the gallery images into view from center outward on scroll, while a minimalist arrow scroll-to-top button fades in at the bottom-right past the fold. The page includes an ECharts radar chart titled \"Product Quality Assessment\" comparing ratings across five dimensions: Comfort (8.5), Durability (9.0), Fit (8.8), Style (9.5), and Value (8.2), with the radar area filled in dark blue-gray at 30% opacity and the chart container set to exactly 400px width and 400px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML page for the Audio Ascent AA-17 premium audio device product page. The page must use a red and white primary color palette with black panels, white text, and vivid red accent lines for a tech-industrial look. Typography uses bold sans-serif headings and clean sans body text.\n\n**Browser Tab**: Title must be 'Audio Ascent AA-17 | Premium High-Fidelity Audio Device'.\n\n**Header**: Flexbox layout with 'Audio Ascent' brand logo/name on the left and navigation links (Home, Audio Devices, Accessories, Cables, Support) on the right. Red accent underline on active nav items.\n\n**Breadcrumb Trail**: Home > Audio Devices > Over-Ear Series > Audio Ascent AA-17\n\n**Hero/Launch Banner**: Bold tech-style headline 'Audio Ascent' with glowing red underline. Launch countdown timer with promotional text 'Launch Special - Free Carrying Case with Every Order This Week'.\n\n**Dashboard-Style Multi-Panel Grid Layout**: Divides page into:\n- Large product viewer panel (left/center)\n- Compact spec sidebar column (right)\n- Bottom comparison strip\n- Responsively reflows to single-column stack on phone screens\n\n**Multi-Angle Product Viewer**: Presents the Audio Ascent device from four rotation angles (0°, 90°, 180°, 270°) on dark gray brushed metal desktop. Uses exactly 5 <img> tags total:\n1. Source product image: src='source_images/17.jpg' with alt='Audio Ascent AA-17 braided audio cable with 3.5mm gold-plated connector and dual USB-C connectors coiled on dark gray brushed metal desktop with out-of-focus minimalist black wireless charging pad to the left, top-down view at 0-degree angle'\n2. 90-degree view: src='assets/product_90deg.png' with alt='Audio Ascent device on dark gray brushed metal desktop with wireless charging pad at 90-degree angle, showing side profile of braided cable with metallic connectors'\n3. 180-degree view: src='assets/product_180deg.png' with alt='Audio Ascent AA-17 audio cable viewed from 180-degree rotated angle on dark gray brushed metal desktop surface with black wireless charging pad visible to the left, connectors facing upward'\n4. 270-degree view: src='assets/product_270deg.png' with alt='Audio Ascent device at 270-degree rotation angle on dark gray brushed metal desktop with wireless charging pad to the left, showing reverse side profile of braided cable assembly'\n5. Detail/close-up: src='assets/product_detail.png' with alt='Close-up detail view of Audio Ascent AA-17 braided cable connectors showing 3.5mm gold-plated jack and USB-C ports on dark gray brushed metal desktop with wireless charging pad blurred in background'\n\nEach image shows the product consistently on the exact same surface of a sleek, dark gray brushed metal desktop, accompanied by a single, identical, out-of-focus, minimalist black wireless charging pad positioned to the left. No other <img> tags are permitted.\n\n**Price & Compatibility**: $129.99 price displayed alongside USB-C and 3.5mm compatibility icons. High-fidelity sound description.\n\n**Tech Callout Boxes**: Highlight 'Universal Compatibility: Seamlessly connects with a wide range of devices' and 'High-fidelity sound with Noise isolation'.\n\n**Technical Specifications Section**: Section heading 'Technical Specifications' introduces spec table (Driver: 40mm, Frequency: 20Hz-20kHz, Impedance: 32ohm, Cable: 1.2m) and frequency response graph. Hovering over spec icons triggers EQ bar animation visualizing frequency response curve in real time.\n\n**ECharts Chart**: Horizontal bar chart titled 'Device Compatibility Scores' showing connection quality ratings: Smartphones (9.5), Tablets (9.0), Laptops (8.8), Smart TVs (8.2), Gaming Consoles (7.5), Speakers (9.2). Bars colored in red and white gradient, value labels on each bar. Chart container set to exactly 100% width and 360px height. Reference: src='assets/chart_compatibility.html' (width: 100%, height: 360px).\n\n**Buttons**: 'Compare with Other Models' button opens side-by-side spec comparison sheet. 'View Sound Demo Specs' button opens frequency response visualization panel. 'Add to Cart' and 'Buy Now' CTAs in red.\n\n**Audiophile Review Section**: 4.9 rating from 456 verified buyers broken into frequency analysis sub-scores (Bass: 4.9, Mids: 4.8, Highs: 5.0) with star indicators. Detailed testimonial: 'The sound clarity is unreal - best audio device I have owned' from Kevin R. who describes preferred EQ profile settings.\n\n**Footer**: Three-column layout with warranty registration, driver download links, and firmware update notification subscription form. 'Subscribe for Audio Tips' button offers free EQ preset guide download. Copyright: '© 2023 Audio Ascent. All rights reserved'.\n\n**Floating Elements**: Live-chat support floating chat bubble at bottom-right corner. Headphone-shaped scroll-to-top button at bottom-right. Waveform pulse effect ripples across product image border on scroll.\n\n**Brand Details**: 'Audio Ascent' laser-etched as quoted text on aluminum housing, tagline 'Sound That Elevates' printed on packaging sleeve."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/product_90deg.png",
+            "context": {
+                "section": "multi-angle product viewer",
+                "role": "product showcase",
+                "page_style": "tech-industrial, red and white, precision audio-technology"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark gray metallic with red accents",
+                "composition": "centered product on brushed metal surface, charging pad to left",
+                "lighting": "studio lighting with soft shadows"
+            },
+            "prompt": "A premium braided audio cable (Audio Ascent AA-17) with 3.5mm gold-plated connector and dual USB-C connectors, photographed at a 90-degree side angle on a sleek dark gray brushed metal desktop surface. A single out-of-focus minimalist black wireless charging pad is positioned to the left of the cable. The cable is coiled neatly showing its braided texture and metallic connectors. Professional product photography with studio lighting, soft shadows, high detail on the braided cable texture and connector finishes. Dark gray metallic background with subtle brushed metal grain pattern.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_180deg.png",
+            "context": {
+                "section": "multi-angle product viewer",
+                "role": "product showcase",
+                "page_style": "tech-industrial, red and white, precision audio-technology"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark gray metallic with red accents",
+                "composition": "centered product on brushed metal surface, charging pad to left",
+                "lighting": "studio lighting with soft shadows"
+            },
+            "prompt": "A premium braided audio cable (Audio Ascent AA-17) with 3.5mm gold-plated connector and dual USB-C connectors, photographed at a 180-degree rotated angle (upside-down view) on a sleek dark gray brushed metal desktop surface. A single out-of-focus minimalist black wireless charging pad is positioned to the left of the cable. The connectors face upward showing their metallic finishes. Professional product photography with studio lighting, soft shadows, high detail on the braided cable texture. Dark gray metallic background with subtle brushed metal grain pattern.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_270deg.png",
+            "context": {
+                "section": "multi-angle product viewer",
+                "role": "product showcase",
+                "page_style": "tech-industrial, red and white, precision audio-technology"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark gray metallic with red accents",
+                "composition": "centered product on brushed metal surface, charging pad to left",
+                "lighting": "studio lighting with soft shadows"
+            },
+            "prompt": "A premium braided audio cable (Audio Ascent AA-17) with 3.5mm gold-plated connector and dual USB-C connectors, photographed at a 270-degree rotation angle (reverse side profile) on a sleek dark gray brushed metal desktop surface. A single out-of-focus minimalist black wireless charging pad is positioned to the left of the cable. The cable shows its reverse side profile with braided texture and metallic connectors visible. Professional product photography with studio lighting, soft shadows, high detail. Dark gray metallic background with subtle brushed metal grain pattern.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_detail.png",
+            "context": {
+                "section": "multi-angle product viewer",
+                "role": "product detail close-up",
+                "page_style": "tech-industrial, red and white, precision audio-technology"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro product photography",
+                "color_tone": "dark gray metallic with gold and silver accents",
+                "composition": "close-up centered on connectors, shallow depth of field",
+                "lighting": "studio lighting with highlight reflections on metal"
+            },
+            "prompt": "Extreme close-up macro detail shot of the Audio Ascent AA-17 braided audio cable connectors, showing the 3.5mm gold-plated jack and dual USB-C ports in sharp focus. The braided cable texture is highly detailed showing individual woven strands. The connectors have a premium metallic finish with light reflections. Background is a dark gray brushed metal desktop surface with a blurred out-of-focus minimalist black wireless charging pad visible to the left. Shallow depth of field with bokeh effect on background. Professional product macro photography with studio lighting.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_compatibility.html",
+            "context": {
+                "section": "technical specifications",
+                "role": "analytical comparison",
+                "page_style": "tech-industrial, red and white, precision audio-technology"
+            },
+            "compiled_attributes": {
+                "chart_type": "horizontal bar chart",
+                "chart_style": "dashboard-style, clean, presentation-oriented",
+                "color_palette": "red and white gradient bars on dark background",
+                "visual_emphasis": "bar length comparison across device types with value labels"
+            },
+            "prompt": "Create an ECharts horizontal bar chart titled 'Device Compatibility Scores' with a dark background matching the tech-industrial theme. The chart shows connection quality ratings for six device types as horizontal bars: Smartphones (9.5), Tablets (9.0), Laptops (8.8), Smart TVs (8.2), Gaming Consoles (7.5), and Speakers (9.2). Bars should use a red to white gradient (from deep red #CC0000 to lighter red/pink #FF4444). Each bar should have its value label displayed at the end. The x-axis should range from 0 to 10. The chart container must be exactly 100% width and 360px height. Use clean sans-serif typography in white for labels. Include subtle grid lines. The chart should have a title in white bold text at the top.",
+            "source_data": "| Device Type | Compatibility Score |\n|---|---|\n| Smartphones | 9.5 |\n| Tablets | 9.0 |\n| Laptops | 8.8 |\n| Smart TVs | 8.2 |\n| Gaming Consoles | 7.5 |\n| Speakers | 9.2 |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/17.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For each image, the product is consistently presented on the exact same surface of a sleek, dark gray brushed metal desktop, accompanied by a single, identical, out-of-focus, minimalist black wireless charging pad positioned to the left. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. The webpage uses a primary color palette of red and white, with headings in a sans-serif font and body text in the font family sans. The header region prominently features the brand name 'Audio Ascent' along with navigation links such as Home, Audio Devices, Accessories, and Cables. The header contains a flexbox layout with the brand logo on the left and navigation links on the right. One of the product features listed is 'Universal Compatibility: Seamlessly connects with a wide range of devices. A multi-angle product viewer in the showcase area presents the Audio Ascent device from four rotation angles (0, 90, 180, 270 degrees) on brushed metal, with a high-fidelity sound description and the $129.99 price alongside USB-C and 3.5mm compatibility icons. High-contrast black panels with white text and a vivid red accent line create a tech-industrial look, using bold sans-serif headings and clean sans body text for a precision audio-technology theme. A live-chat support footer positions a floating chat bubble at the bottom-right corner, with warranty registration, driver download links, and a firmware update notification subscription form organized in three columns. An audiophile review section breaks down the 4.9 rating from 456 verified buyers into frequency analysis sub-scores (Bass: 4.9, Mids: 4.8, Highs: 5.0), with star indicators and detailed testimonials like \"The sound clarity is unreal - best audio device I have owned\" from Kevin R. who describes his preferred EQ profile settings. The Audio Ascent brand name is laser-etched as quoted text on the aluminum housing, the tagline 'Sound That Elevates' is printed on the packaging sleeve, and the copyright '&copy; 2023 Audio Ascent. All rights reserved' appears in the user manual. A dashboard-style multi-panel grid divides the page into a large product viewer panel, a compact spec sidebar column, and a bottom comparison strip, responsively reflowing into a single-column stack on phone screens. Tech callout boxes highlight key features like Universal Compatibility and High-fidelity sound with Noise isolation, a frequency response graph visualizes the spec table data (Driver: 40mm, Frequency: 20Hz-20kHz, Impedance: 32ohm, Cable: 1.2m), and alt text reads \"Audio Ascent device on dark gray brushed metal desktop with wireless charging pad at 90-degree angle\". A launch event countdown timer ticks down with the promotional text \"Launch Special - Free Carrying Case with Every Order This Week\", and the product name Audio Ascent is rendered as a bold tech-style headline with a glowing red underline in the display area. The browser tab carries the model-number tech title \"Audio Ascent AA-17 | Premium High-Fidelity Audio Device\", and the section heading \"Technical Specifications\" introduces the spec table and frequency graph area. A \"Compare with Other Models\" button opens a side-by-side spec comparison sheet, a \"View Sound Demo Specs\" button opens a frequency response visualization panel, and a \"Subscribe for Audio Tips\" button in the footer offers a free EQ preset guide download. The nav bar links to product line pages: Home, Audio Devices, Accessories, Cables, and Support, and the breadcrumb trail encodes the series: Home > Audio Devices > Over-Ear Series > Audio Ascent AA-17. Hovering over spec icons triggers an EQ bar animation that visualizes the frequency response curve in real time, and a waveform pulse effect ripples across the product image border on scroll, with a headphone-shaped scroll-to-top button emerging at the bottom-right corner. The page includes an ECharts horizontal bar chart titled \"Device Compatibility Scores\" showing connection quality ratings for six device types: Smartphones (9.5), Tablets (9.0), Laptops (8.8), Smart TVs (8.2), Gaming Consoles (7.5), and Speakers (9.2), with bars colored in red and white gradient, value labels on each bar, and the chart container set to exactly 100% width and 360px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

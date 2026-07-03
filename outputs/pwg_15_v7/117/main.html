@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crackle Glaze Desktop Piece | Hand-Thrown Ceramic Desk Art by Studio Mira</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --green:#4A7C59;
+    --green-dark:#3a6347;
+    --white:#FFFFFF;
+    --black:#1A1A1A;
+    --cream:#F7F3EC;
+    --muted:#8a8a8a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Raleway',sans-serif;
+    color:var(--black);
+    background:var(--cream);
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:600;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  /* Header */
+  header.site-header{
+    position:relative;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.18), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(74,124,89,0.15), transparent 45%),
+      linear-gradient(135deg,#5a8e6a 0%, #4A7C59 50%, #3a6347 100%);
+    background-blend-mode:overlay;
+    color:var(--white);
+    padding:28px 60px;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+    box-shadow:inset 0 0 80px rgba(0,0,0,0.15);
+  }
+  header.site-header::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      radial-gradient(ellipse at 10% 20%, rgba(255,255,255,0.08) 0, transparent 30%),
+      radial-gradient(ellipse at 90% 80%, rgba(0,0,0,0.12) 0, transparent 30%);
+    pointer-events:none;
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    position:relative;z-index:2;
+  }
+  .logo{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:30px;
+    letter-spacing:1px;
+    text-shadow:1px 1px 0 rgba(0,0,0,0.2);
+  }
+  .logo span{font-style:normal;font-weight:700;}
+  nav.main-nav ul{
+    list-style:none;display:flex;gap:34px;align-items:center;
+  }
+  nav.main-nav a{
+    font-size:14px;letter-spacing:1.2px;text-transform:uppercase;
+    padding:8px 0;position:relative;transition:opacity .25s;
+  }
+  nav.main-nav a:hover{opacity:.75;}
+  .dropdown{position:relative;}
+  .dropdown > a::after{content:" ▾";font-size:10px;opacity:.7;}
+  .dropdown-menu{
+    position:absolute;top:100%;left:-10px;
+    background:var(--white);color:var(--black);
+    min-width:200px;padding:10px 0;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    border-top:2px solid var(--green);
+    opacity:0;visibility:hidden;transform:translateY(6px);
+    transition:all .25s;
+  }
+  .dropdown:hover .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0);}
+  .dropdown-menu li{padding:0;}
+  .dropdown-menu li a{
+    display:block;padding:8px 20px;font-size:13px;letter-spacing:.5px;text-transform:none;
+    transition:background .2s, color .2s;
+  }
+  .dropdown-menu li a:hover{background:var(--cream);color:var(--green);}
+
+  /* Breadcrumb */
+  .breadcrumb{
+    padding:18px 60px;font-size:13px;color:var(--muted);
+    background:var(--white);border-bottom:1px solid #eee;
+  }
+  .breadcrumb a:hover{color:var(--green);}
+  .breadcrumb span.sep{margin:0 8px;opacity:.5;}
+
+  /* Product Display */
+  .product-section{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;
+    padding:60px;max-width:1400px;margin:0 auto;
+  }
+  .product-media .main-image-wrap{
+    position:relative;width:500px;height:500px;
+    background:var(--white);
+    border:1px solid #e5e0d6;
+    box-shadow:0 20px 50px rgba(0,0,0,0.08);
+    overflow:hidden;
+  }
+  .main-image-wrap img{
+    width:100%;height:100%;object-fit:cover;
+    transform-origin:center;
+  }
+  .macro-viewer{
+    margin-top:30px;position:relative;
+    width:500px;height:300px;
+    background-color: var(--black);
+    background-image: url('assets/gallery_macro.png');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    border:1px solid #e5e0d6;
+    overflow:hidden;cursor:zoom-in;
+    display:flex;align-items:center;justify-content:center;
+    transition: background-size 0.4s ease;
+  }
+  .macro-viewer:hover{
+    background-size: 1000% 1000%;
+    background-position: var(--mx, 50%) var(--my, 50%);
+  }
+  .macro-label{
+    position:absolute;bottom:12px;left:12px;
+    background:rgba(255,255,255,0.9);
+    padding:6px 12px;font-size:11px;letter-spacing:1.5px;
+    text-transform:uppercase;color:var(--black);
+    z-index:6;
+  }
+
+  .product-info h1{
+    font-size:44px;line-height:1.15;color:var(--black);
+    margin-bottom:10px;
+  }
+  .product-info h1::after{
+    content:"";display:block;width:80px;height:2px;
+    background:var(--green);margin-top:18px;
+    position:relative;
+  }
+  .product-info h1::after::before,
+  .product-info h1::after::after{
+    content:"";position:absolute;top:-2px;width:6px;height:6px;
+    background:var(--green);border-radius:50%;
+  }
+  .product-info h1::after::before{left:-3px;}
+  .product-info h1::after::after{right:-3px;}
+  .tagline{
+    display:inline-block;margin:22px 0 18px;
+    padding:10px 22px;
+    background:linear-gradient(180deg,#e8d9b8,#d4bf93);
+    color:var(--black);
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:15px;letter-spacing:.5px;
+    border-radius:2px;
+    box-shadow:inset 0 0 10px rgba(0,0,0,0.15), 0 3px 8px rgba(0,0,0,0.1);
+    position:relative;
+  }
+  .tagline::before,.tagline::after{
+    content:"";position:absolute;top:50%;width:10px;height:10px;
+    background:var(--black);border-radius:50%;opacity:.35;
+    transform:translateY(-50%);
+  }
+  .tagline::before{left:8px;}
+  .tagline::after{right:8px;}
+  .price-row{
+    display:flex;align-items:baseline;gap:14px;margin:18px 0 6px;
+  }
+  .price{font-family:'Playfair Display',serif;font-size:36px;color:var(--green);font-weight:700;}
+  .price-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+  .maker-note{font-size:13px;color:var(--muted);font-style:italic;margin-bottom:24px;}
+
+  .selector-group{margin:22px 0;}
+  .selector-group label{
+    display:block;font-size:12px;letter-spacing:2px;
+    text-transform:uppercase;color:var(--black);margin-bottom:10px;font-weight:600;
+  }
+  .color-options{display:flex;gap:12px;}
+  .color-swatch{
+    width:36px;height:36px;border-radius:50%;
+    border:2px solid #ddd;cursor:pointer;
+    transition:transform .2s, border-color .2s;
+    position:relative;
+  }
+  .color-swatch:hover{transform:scale(1.1);}
+  .color-swatch.active{border-color:var(--green);box-shadow:0 0 0 3px rgba(74,124,89,0.2);}
+  .color-swatch.green{background:var(--green);}
+  .color-swatch.white{background:var(--white);border-color:#ccc;}
+  .color-swatch.black{background:var(--black);}
+
+  .size-options{display:flex;gap:10px;}
+  .size-btn{
+    padding:10px 18px;border:1px solid #ccc;background:var(--white);
+    font-size:13px;letter-spacing:1px;cursor:pointer;
+    transition:all .2s;font-family:inherit;
+  }
+  .size-btn:hover{border-color:var(--green);color:var(--green);}
+  .size-btn.active{background:var(--green);color:var(--white);border-color:var(--green);}
+
+  .cta-row{display:flex;gap:14px;margin-top:28px;}
+  .btn{
+    flex:1;padding:16px 24px;border:none;cursor:pointer;
+    font-family:'Raleway',sans-serif;font-size:13px;
+    letter-spacing:2px;text-transform:uppercase;font-weight:600;
+    transition:all .25s;
+  }
+  .btn-primary{background:var(--green);color:var(--white);}
+  .btn-primary:hover{background:var(--green-dark);}
+  .btn-secondary{background:transparent;color:var(--black);border:1.5px solid var(--black);}
+  .btn-secondary:hover{background:var(--black);color:var(--white);}
+
+  .extras{display:flex;flex-direction:column;gap:12px;margin-top:24px;}
+  .extra-btn{
+    padding:14px 18px;background:var(--white);
+    border:1px dashed #bbb;text-align:left;cursor:pointer;
+    font-size:13px;letter-spacing:1px;transition:all .2s;
+    font-family:inherit;
+  }
+  .extra-btn:hover{border-color:var(--green);color:var(--green);}
+  .toggle-wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 18px;background:var(--white);border:1px solid #ddd;
+  }
+  .toggle-wrap span{font-size:13px;letter-spacing:1px;}
+  .toggle{
+    width:44px;height:24px;background:#ccc;border-radius:12px;
+    position:relative;cursor:pointer;transition:background .2s;
+  }
+  .toggle::after{
+    content:"";position:absolute;top:2px;left:2px;
+    width:20px;height:20px;background:var(--white);border-radius:50%;
+    transition:transform .2s;
+  }
+  .toggle.on{background:var(--green);}
+  .toggle.on::after{transform:translateX(20px);}
+
+  /* Glazed signature on base */
+  .base-signature{
+    margin-top:20px;
+    padding:14px 24px;
+    background:linear-gradient(180deg,#d4c9a8,#c4b896);
+    border-radius:4px;
+    text-align:center;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:14px;
+    color:var(--black);
+    letter-spacing:1px;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.1);
+    position:relative;
+    border:1px solid #b8a97e;
+  }
+  .base-signature::before{
+    content:"";position:absolute;top:3px;left:3px;right:3px;bottom:3px;
+    border:1px solid rgba(0,0,0,0.08);border-radius:2px;
+  }
+
+  /* Gallery */
+  .gallery-section{
+    padding:80px 60px;background:var(--white);
+  }
+  .section-heading{
+    text-align:center;margin-bottom:50px;
+  }
+  .section-heading h2{
+    font-size:38px;color:var(--black);
+  }
+  .section-heading .sub{
+    display:block;width:60px;height:2px;background:var(--green);
+    margin:16px auto 0;
+  }
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(4,280px);
+    gap:28px;justify-content:center;
+  }
+  .gallery-card{
+    position:relative;width:280px;height:280px;
+    overflow:hidden;background:var(--cream);
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    transition:transform .3s, box-shadow .3s;
+  }
+  .gallery-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.15);}
+  .gallery-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+  .gallery-card:hover img{transform:scale(1.05);}
+  .artisan-signature{
+    position:absolute;inset:0;
+    background:rgba(26,26,26,0.65);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--white);
+    font-family:'Playfair Display',serif;font-style:italic;font-size:20px;
+    opacity:0;transition:opacity .4s;
+  }
+  .gallery-card:hover .artisan-signature{opacity:1;}
+  .gallery-caption{
+    text-align:center;margin-top:14px;
+    font-size:13px;letter-spacing:1px;color:var(--muted);
+    font-style:italic;
+  }
+
+  /* Semi-transparent white oval overlay on images */
+  .img-oval-overlay{
+    position:absolute;
+    top:12px;right:12px;
+    width:60px;height:40px;
+    background:rgba(255,255,255,0.45);
+    border-radius:50%;
+    pointer-events:none;
+    z-index:5;
+  }
+
+  /* Process Timeline */
+  .process-section{
+    padding:90px 60px;background:var(--cream);
+  }
+  .process-section .section-heading h2{font-size:38px;}
+  .timeline{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:20px;
+    max-width:1200px;margin:40px auto 0;
+  }
+  .timeline-step{
+    background:var(--white);padding:24px 18px;
+    border-left:3px solid var(--green);
+    box-shadow:0 4px 14px rgba(0,0,0,0.05);
+  }
+  .step-num{
+    font-family:'Playfair Display',serif;font-size:36px;
+    color:var(--green);font-weight:700;line-height:1;
+  }
+  .timeline-step h3{font-size:16px;margin:10px 0 10px;}
+  .timeline-step p{font-size:13px;color:#555;}
+  .material-card{
+    max-width:1200px;margin:50px auto 0;
+    background:var(--white);padding:36px;
+    border:1px solid #e5e0d6;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:30px;
+  }
+  .material-card .item{
+    text-align:center;
+  }
+  .material-card .item .k{
+    font-size:11px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--muted);margin-bottom:8px;
+  }
+  .material-card .item .v{
+    font-family:'Playfair Display',serif;font-size:20px;color:var(--black);
+  }
+
+  /* Reviews */
+  .reviews-section{
+    padding:90px 60px;background:var(--white);
+  }
+  .reviews-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;
+    max-width:1200px;margin:40px auto 0;align-items:center;
+  }
+  .studio-photos{
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  }
+  .studio-photos .photo{
+    height:220px;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    border:1px solid #e5e0d6;
+    display:flex;align-items:flex-end;justify-content:center;
+    font-family:'Playfair Display',serif;font-style:italic;
+    color:var(--white);font-size:14px;text-align:center;padding:20px;
+    position:relative;
+    text-shadow:0 1px 3px rgba(0,0,0,0.8);
+  }
+  .studio-photos .photo::before{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+    pointer-events:none;
+  }
+
+  .review-card{
+    padding:30px;background:var(--cream);
+    border-left:4px solid var(--green);
+  }
+  .stars{color:#d4a017;font-size:18px;letter-spacing:2px;margin-bottom:12px;}
+  .review-card blockquote{
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:20px;line-height:1.5;color:var(--black);margin-bottom:18px;
+  }
+  .reviewer{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+  .reviewer-count{margin-top:14px;font-size:13px;color:var(--muted);}
+
+  /* Banner */
+  .banner{
+    background:linear-gradient(90deg,var(--green) 0%, var(--green-dark) 100%);
+    color:var(--white);padding:40px 60px;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .banner::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1), transparent 40%),
+      radial-gradient(circle at 80% 50%, rgba(0,0,0,0.15), transparent 40%);
+  }
+  .banner h2{
+    font-size:32px;position:relative;z-index:2;
+    font-style:italic;
+  }
+  .banner p{
+    position:relative;z-index:2;margin-top:8px;
+    font-size:14px;letter-spacing:2px;text-transform:uppercase;opacity:.9;
+  }
+
+  /* Story Scroll */
+  .story-section{
+    padding:90px 60px;background:var(--cream);
+  }
+  .story-column{
+    max-width:720px;margin:0 auto;
+    font-size:17px;line-height:1.9;color:#333;
+  }
+  .story-column p{margin-bottom:24px;}
+  .story-column h3{
+    font-size:26px;margin:30px 0 14px;color:var(--green);
+  }
+  .story-inset{
+    width:100%;
+    height:300px;
+    margin:30px 0;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    border:1px solid #e5e0d6;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    position:relative;
+    overflow:hidden;
+  }
+  .story-inset::after{
+    content:attr(data-caption);
+    position:absolute;
+    bottom:0;left:0;right:0;
+    padding:12px 16px;
+    background:rgba(26,26,26,0.75);
+    color:var(--white);
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:14px;
+    text-align:center;
+    letter-spacing:0.5px;
+  }
+
+  /* Chart */
+  .chart-section{
+    padding:60px;background:var(--white);
+  }
+  .chart-section h2{
+    text-align:center;font-size:30px;margin-bottom:24px;
+  }
+  .chart-wrap{
+    width:100%;height:260px;
+    border:1px solid #e5e0d6;background:var(--cream);
+  }
+
+  /* Footer */
+  footer.site-footer{
+    background:var(--black);color:var(--white);
+    padding:70px 60px 30px;
+  }
+  .footer-top{
+    display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:50px;
+    max-width:1200px;margin:0 auto 40px;
+  }
+  .footer-top h3{
+    font-size:22px;margin-bottom:18px;color:var(--white);
+  }
+  .footer-top p{font-size:14px;color:#bbb;margin-bottom:18px;}
+  .subscribe-form{display:flex;gap:0;}
+  .subscribe-form input{
+    flex:1;padding:14px 16px;border:1px solid #444;
+    background:transparent;color:var(--white);
+    font-family:inherit;font-size:13px;letter-spacing:1px;
+  }
+  .subscribe-form input::placeholder{color:#888;}
+  .subscribe-form button{
+    padding:14px 22px;background:var(--green);color:var(--white);
+    border:none;font-family:inherit;font-size:12px;
+    letter-spacing:2px;text-transform:uppercase;cursor:pointer;
+    transition:background .2s;
+  }
+  .subscribe-form button:hover{background:var(--green-dark);}
+  .footer-links{list-style:none;}
+  .footer-links li{margin-bottom:10px;}
+  .footer-links a{font-size:14px;color:#bbb;transition:color .2s;}
+  .footer-links a:hover{color:var(--green);}
+
+  /* Copyright etched on underside */
+  .copyright-underside{
+    text-align:center;padding-top:30px;
+    border-top:1px solid #333;
+    position:relative;
+  }
+  .copyright-underside .etched-text{
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:13px;color:#888;letter-spacing:2px;
+    display:inline-block;
+    padding:12px 28px;
+    background:linear-gradient(180deg,#2a2a2a,#1a1a1a);
+    border-radius:50% / 30%;
+    border:1px solid #333;
+    box-shadow:inset 0 1px 3px rgba(0,0,0,0.5), 0 1px 2px rgba(255,255,255,0.05);
+    text-shadow:0 -1px 0 rgba(0,0,0,0.8), 0 1px 1px rgba(255,255,255,0.05);
+    transform:scaleY(-1);
+  }
+  .copyright-underside .etched-label{
+    display:block;
+    font-size:10px;letter-spacing:3px;text-transform:uppercase;
+    color:#555;margin-top:10px;
+  }
+
+  /* Scroll to top - pottery wheel shape */
+  .scroll-top{
+    position:fixed;bottom:30px;right:30px;
+    width:64px;height:64px;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, #6b9e7a 0%, var(--green) 40%, var(--green-dark) 100%);
+    color:var(--white);
+    border:3px solid #3a6347;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;
+    box-shadow:0 8px 24px rgba(74,124,89,0.4), inset 0 0 12px rgba(0,0,0,0.2);
+    z-index:100;
+    opacity:0;
+    transform:scale(0) rotate(-720deg);
+    transition:opacity .5s, transform .5s;
+  }
+  .scroll-top::before{
+    content:"";
+    position:absolute;
+    width:44px;height:44px;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,0.2);
+  }
+  .scroll-top::after{
+    content:"";
+    position:absolute;
+    width:24px;height:24px;
+    border-radius:50%;
+    border:1.5px solid rgba(255,255,255,0.15);
+  }
+  .scroll-top .wheel-icon{
+    position:relative;z-index:2;
+    font-size:16px;
+    text-shadow:0 1px 2px rgba(0,0,0,0.3);
+  }
+  .scroll-top:hover{
+    background:radial-gradient(circle at 50% 50%, #7aae8a 0%, var(--green-dark) 60%, #2d4f37 100%);
+  }
+  .scroll-top.visible{
+    opacity:1;
+    transform:scale(1) rotate(0deg);
+  }
+
+  /* Engraving Modal */
+  .modal-overlay{
+    display:none;
+    position:fixed;inset:0;
+    background:rgba(0,0,0,0.6);
+    z-index:1000;
+    align-items:center;justify-content:center;
+  }
+  .modal-overlay.active{display:flex;}
+  .modal-box{
+    background:var(--white);
+    padding:40px;
+    border-radius:6px;
+    max-width:460px;width:90%;
+    box-shadow:0 20px 60px rgba(0,0,0,0.3);
+    position:relative;
+  }
+  .modal-box h3{
+    font-size:24px;margin-bottom:8px;color:var(--black);
+  }
+  .modal-box p{
+    font-size:14px;color:var(--muted);margin-bottom:20px;
+  }
+  .modal-box label{
+    display:block;font-size:12px;letter-spacing:2px;
+    text-transform:uppercase;color:var(--black);margin-bottom:8px;font-weight:600;
+  }
+  .modal-box input[type="text"]{
+    width:100%;padding:12px 16px;border:1px solid #ccc;
+    font-family:inherit;font-size:14px;letter-spacing:1px;
+    margin-bottom:16px;
+  }
+  .modal-box input[type="text"]:focus{outline:none;border-color:var(--green);}
+  .modal-preview{
+    padding:16px;background:var(--cream);border:1px solid #e5e0d6;
+    text-align:center;margin-bottom:20px;
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:18px;color:var(--green);letter-spacing:2px;
+    min-height:50px;
+  }
+  .modal-actions{display:flex;gap:12px;}
+  .modal-actions .btn{flex:1;}
+  .modal-close{
+    position:absolute;top:14px;right:18px;
+    background:none;border:none;font-size:22px;cursor:pointer;
+    color:var(--muted);transition:color .2s;
+  }
+  .modal-close:hover{color:var(--black);}
+
+  @media (max-width:1100px){
+    .product-section{grid-template-columns:1fr;}
+    .product-media .main-image-wrap,
+    .macro-viewer{width:100%;}
+    .gallery-grid{grid-template-columns:repeat(2,280px);}
+    .timeline{grid-template-columns:1fr;}
+    .material-card{grid-template-columns:repeat(2,1fr);}
+    .reviews-grid{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr;}
+    header.site-header{padding:20px;}
+    .breadcrumb,.product-section,.gallery-section,.process-section,.reviews-section,.story-section,.chart-section{padding-left:24px;padding-right:24px;}
+    .story-inset{height:220px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">Studio <span>Mira</span></div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li class="dropdown">
+          <a href="#">Collections</a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Wheel-Thrown</a></li>
+            <li><a href="#">Hand-Built</a></li>
+            <li><a href="#">Glazed</a></li>
+            <li><a href="#">Raku</a></li>
+          </ul>
+        </li>
+        <li><a href="#">About the Artisan</a></li>
+        <li><a href="#">Cart</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <a href="#">Home</a><span class="sep">›</span>
+  <a href="#">Ceramics</a><span class="sep">›</span>
+  <a href="#">Studio Mira Collection</a><span class="sep">›</span>
+  <span>Crackle Glaze Desktop Piece</span>
+</div>
+
+<section class="product-section">
+  <div class="product-media">
+    <div class="main-image-wrap" id="mainImageWrap">
+      <img src="source_images/117.jpg" width="500" height="500" id="mainProductImg"
+           alt="Crackle Glaze Desktop Piece by Studio Mira — a hand-thrown ceramic desk sculpture with intricate crackle glaze finish in muted green tones, displaying fine web-like fractures across its surface that reveal the layered clay body beneath, photographed against a neutral studio backdrop with a soft semi-transparent white oval watermark in the top-right corner.">
+      <div class="img-oval-overlay"></div>
+    </div>
+    <div class="base-signature">"Crackle Glaze Desktop Piece" — glazed signature on base</div>
+    <div class="macro-viewer" id="macroViewer">
+      <div class="macro-label">Macro Texture · 10× Zoom on Hover</div>
+    </div>
+  </div>
+
+  <div class="product-info">
+    <h1>Crackle Glaze Desktop Piece</h1>
+    <div class="tagline">Handcrafted Art for Your Desk</div>
+
+    <div class="price-row">
+      <span class="price">$34.99</span>
+      <span class="price-label">Unique Piece</span>
+    </div>
+    <div class="maker-note">✦ Maker's marks visible on base — signed & dated by the artisan.</div>
+
+    <div class="selector-group">
+      <label>Glaze Tone</label>
+      <div class="color-options">
+        <div class="color-swatch green active" title="Green glaze"></div>
+        <div class="color-swatch white" title="White glaze"></div>
+        <div class="color-swatch black" title="Black glaze"></div>
+      </div>
+    </div>
+
+    <div class="selector-group">
+      <label>Size</label>
+      <div class="size-options">
+        <button class="size-btn">Small</button>
+        <button class="size-btn active">Medium</button>
+        <button class="size-btn">Large</button>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-secondary">Buy Now</button>
+    </div>
+
+    <div class="extras">
+      <button class="extra-btn" id="engravingBtn">✎ Add Custom Engraving — Initials on Base</button>
+      <div class="toggle-wrap">
+        <span>🎁 Gift Wrap This Item</span>
+        <div class="toggle" onclick="this.classList.toggle('on')"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Engraving Modal -->
+<div class="modal-overlay" id="engravingModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <h3>Custom Engraving</h3>
+    <p>Add personalized initials to the base of your Crackle Glaze Desktop Piece. Up to 3 characters, hand-etched by the artisan.</p>
+    <label for="engravingInput">Enter Initials (max 3 characters)</label>
+    <input type="text" id="engravingInput" maxlength="3" placeholder="e.g. MJR">
+    <div class="modal-preview" id="engravingPreview">Your initials will appear here</div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+      <button class="btn btn-primary" id="modalConfirm">Confirm Engraving</button>
+    </div>
+  </div>
+</div>
+
+<section class="gallery-section">
+  <div class="section-heading">
+    <h2>From the Studio</h2>
+    <span class="sub"></span>
+  </div>
+  <div class="gallery-grid">
+    <div>
+      <div class="gallery-card">
+        <img src="assets/gallery_side.png" width="280" height="280"
+             alt="Side profile view of the Crackle Glaze Desktop Piece showing the curved silhouette and the way the green crackle glaze pools and fractures along the vertical contours, with the weighted base visible at the bottom, a semi-transparent white oval watermark in the top-right corner.">
+        <div class="img-oval-overlay"></div>
+        <div class="artisan-signature">— Mira, signed</div>
+      </div>
+      <p class="gallery-caption">Side profile — curved silhouette</p>
+    </div>
+    <div>
+      <div class="gallery-card">
+        <img src="assets/gallery_top.png" width="280" height="280"
+             alt="Overhead top-down view of the Crackle Glaze Desktop Piece revealing the three-compartment layout and the concentric crackle pattern radiating outward from the center, with glaze variations in tone, a semi-transparent white oval watermark in the top-right corner.">
+        <div class="img-oval-overlay"></div>
+        <div class="artisan-signature">— Mira, signed</div>
+      </div>
+      <p class="gallery-caption">Top-down — three compartments</p>
+    </div>
+    <div>
+      <div class="gallery-card">
+        <img src="assets/gallery_macro.png" width="280" height="280"
+             alt="Crackle glaze desktop piece showing green and white crackled surface texture with three compartments, macro view">
+        <div class="img-oval-overlay"></div>
+        <div class="artisan-signature">— Mira, signed</div>
+      </div>
+      <p class="gallery-caption">Macro — glaze fractures</p>
+    </div>
+    <div>
+      <div class="gallery-card">
+        <img src="assets/gallery_lifestyle.png" width="280" height="280"
+             alt="Lifestyle photograph of the Crackle Glaze Desktop Piece styled on a wooden desk alongside a notebook, fountain pen, and small potted plant, bathed in warm natural window light, demonstrating its scale and presence as desk art, a semi-transparent white oval watermark in the top-right corner.">
+        <div class="img-oval-overlay"></div>
+        <div class="artisan-signature">— Mira, signed</div>
+      </div>
+      <p class="gallery-caption">Lifestyle — styled on the desk</p>
+    </div>
+  </div>
+</section>
+
+<section class="process-section">
+  <div class="section-heading">
+    <h2>The Crackle Glaze Process</h2>
+    <span class="sub"></span>
+  </div>
+  <div class="timeline">
+    <div class="timeline-step">
+      <div class="step-num">01</div>
+      <h3>Clay Preparation</h3>
+      <p>Locally-sourced stoneware clay is wedged by hand to remove air pockets and align particles for an even, strong body.</p>
+    </div>
+    <div class="timeline-step">
+      <div class="step-num">02</div>
+      <h3>Wheel Throwing</h3>
+      <p>The form is centered and thrown on a kick wheel, rising into its distinctive cylindrical shape with three compartments.</p>
+    </div>
+    <div class="timeline-step">
+      <div class="step-num">03</div>
+      <h3>Handcrafted Crackle Glaze Finish</h3>
+      <p>A proprietary glaze formula is applied by brush in thin, even coats. During firing, controlled cooling creates the signature crackle network.</p>
+    </div>
+    <div class="timeline-step">
+      <div class="step-num">04</div>
+      <h3>Stable Weighted Base</h3>
+      <p>The base is thrown thick and trimmed to a low center of gravity, ensuring the piece sits firmly on any surface without tipping.</p>
+    </div>
+    <div class="timeline-step">
+      <div class="step-num">05</div>
+      <h3>Multi-Compartment Design</h3>
+      <p>Three hand-formed compartments are carved while the clay is leather-hard, creating dedicated spaces for pens, clips, and small desk essentials.</p>
+    </div>
+  </div>
+
+  <div class="material-card">
+    <div class="item">
+      <div class="k">Material</div>
+      <div class="v">Ceramic</div>
+    </div>
+    <div class="item">
+      <div class="k">Dimensions</div>
+      <div class="v">10 × 10 × 12 cm</div>
+    </div>
+    <div class="item">
+      <div class="k">Weight</div>
+      <div class="v">600 g</div>
+    </div>
+    <div class="item">
+      <div class="k">Compartments</div>
+      <div class="v">3</div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews-section">
+  <div class="section-heading">
+    <h2>Artisan Process & Reviews</h2>
+    <span class="sub"></span>
+  </div>
+  <div class="reviews-grid">
+    <div class="studio-photos">
+      <div class="photo" style="background-image:url('assets/gallery_side.png');">Before — raw clay form on the wheel</div>
+      <div class="photo" style="background-image:url('assets/gallery_macro.png');">After — finished crackle glaze piece</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★ ★ ★ ★ ★</div>
+      <blockquote>"Absolutely thrilled with this desktop piece! The crackle glaze is even more stunning and intricate in person."</blockquote>
+      <div class="reviewer">— Robert H., Collector</div>
+      <div class="reviewer-count">Based on 67 verified reviews</div>
+    </div>
+  </div>
+</section>
+
+<section class="banner">
+  <h2>Artisan Market Days</h2>
+  <p>Buy 2 Get 1 Free on All Ceramics This Weekend</p>
+</section>
+
+<section class="story-section">
+  <div class="story-column">
+    <h3>From Earth to Desk</h3>
+    <p>Every Crackle Glaze Desktop Piece begins as a lump of locally-sourced stoneware clay, wedged by hand to remove air pockets and align the particles. Mira centers the clay on her kick wheel, feeling for the subtle rhythm that tells her when the form is ready to rise.</p>
+
+    <div class="story-inset" data-caption="Centering the clay on the kick wheel — the form begins to rise" style="background-image:url('assets/gallery_side.png');">
+      <div class="img-oval-overlay"></div>
+    </div>
+
+    <p>The glaze itself is a family recipe — a balance of feldspar, silica, and a trace of iron oxide that yields the signature green. Applied in three thin coats, it waits patiently through the bisque firing before the real transformation begins.</p>
+
+    <h3>The Moment of Crackle</h3>
+    <p>During the final cooling phase, as the kiln temperature drops through a narrow window, the glaze contracts slightly faster than the clay body beneath. The resulting tension fractures the surface in an unpredictable web — no two pieces alike. Mira watches this moment through the kiln peephole, a ritual she has performed hundreds of times and never tires of.</p>
+
+    <div class="story-inset" data-caption="The signature crackle network — each fracture unique, born from the kiln's final breath" style="background-image:url('assets/gallery_macro.png');">
+      <div class="img-oval-overlay"></div>
+    </div>
+
+    <p>The finished piece is washed, inspected, and signed on the base with Mira's maker's mark and the date. It then rests in the studio for a week before being wrapped in handmade paper and shipped — a small piece of the artisan's day, now destined for yours.</p>
+
+    <div class="story-inset" data-caption="The finished Crackle Glaze Desktop Piece — ready to find its place on your desk" style="background-image:url('assets/gallery_lifestyle.png');">
+      <div class="img-oval-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<section class="chart-section">
+  <h2>Artisan Community Growth</h2>
+  <div class="chart-wrap" id="communityChart"></div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <h3>Join the Artisan Community</h3>
+      <p>Subscribe for exclusive craft preview invites, early access to limited firings, and studio dispatches from Mira's workshop.</p>
+      <form class="subscribe-form" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Join the Artisan Community</button>
+      </form>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul class="footer-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Collections</a></li>
+        <li><a href="#">About the Artisan</a></li>
+        <li><a href="#">Studio Journal</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Support</h3>
+      <ul class="footer-links">
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Care Guide</a></li>
+        <li><a href="#">Contact the Studio</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright-underside">
+    <span class="etched-text">&copy; 2023 All rights reserved</span>
+    <span class="etched-label">Etched on the underside</span>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">
+  <span class="wheel-icon">↑</span>
+</button>
+
+<script>
+  // Macro viewer zoom follows cursor
+  const mv = document.getElementById('macroViewer');
+  mv.addEventListener('mousemove', (e)=>{
+    const r = mv.getBoundingClientRect();
+    const x = ((e.clientX - r.left)/r.width)*100;
+    const y = ((e.clientY - r.top)/r.height)*100;
+    mv.style.setProperty('--mx', x+'%');
+    mv.style.setProperty('--my', y+'%');
+  });
+
+  // Color swatch selection
+  document.querySelectorAll('.color-swatch').forEach(s=>{
+    s.addEventListener('click',()=>{
+      document.querySelectorAll('.color-swatch').forEach(x=>x.classList.remove('active'));
+      s.classList.add('active');
+    });
+  });
+
+  // Size button selection
+  document.querySelectorAll('.size-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+
+  // Scroll-triggered 360-degree rotation
+  const mainImg = document.getElementById('mainProductImg');
+  const mainWrap = document.getElementById('mainImageWrap');
+  window.addEventListener('scroll', function(){
+    const rect = mainWrap.getBoundingClientRect();
+    const viewH = window.innerHeight;
+    const progress = Math.max(0, Math.min(1, (viewH - rect.top) / (viewH + rect.height)));
+    const rotation = progress * 360;
+    mainImg.style.transform = 'rotate(' + rotation + 'deg)';
+  });
+
+  // Scroll-to-top button visibility
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){
+      scrollTopBtn.classList.add('visible');
+    } else {
+      scrollTopBtn.classList.remove('visible');
+    }
+  });
+
+  // Engraving modal
+  const engravingBtn = document.getElementById('engravingBtn');
+  const engravingModal = document.getElementById('engravingModal');
+  const modalClose = document.getElementById('modalClose');
+  const modalCancel = document.getElementById('modalCancel');
+  const modalConfirm = document.getElementById('modalConfirm');
+  const engravingInput = document.getElementById('engravingInput');
+  const engravingPreview = document.getElementById('engravingPreview');
+
+  engravingBtn.addEventListener('click', function(){
+    engravingModal.classList.add('active');
+  });
+  modalClose.addEventListener('click', function(){
+    engravingModal.classList.remove('active');
+  });
+  modalCancel.addEventListener('click', function(){
+    engravingModal.classList.remove('active');
+  });
+  modalConfirm.addEventListener('click', function(){
+    engravingModal.classList.remove('active');
+  });
+  engravingInput.addEventListener('input', function(){
+    const val = engravingInput.value.toUpperCase();
+    engravingInput.value = val;
+    if(val.length > 0){
+      engravingPreview.textContent = val;
+    } else {
+      engravingPreview.textContent = 'Your initials will appear here';
+    }
+  });
+  engravingModal.addEventListener('click', function(e){
+    if(e.target === engravingModal){
+      engravingModal.classList.remove('active');
+    }
+  });
+
+  // ECharts area chart
+  const chartDom = document.getElementById('communityChart');
+  const myChart = echarts.init(chartDom);
+  const option = {
+    grid: {
+      top: 30,
+      right: 30,
+      bottom: 30,
+      left: 50
+    },
+    xAxis: {
+      type: 'category',
+      data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      axisLine: { lineStyle: { color: '#999' } },
+      axisLabel: { color: '#555', fontFamily: 'Raleway' }
+    },
+    yAxis: {
+      type: 'value',
+      axisLine: { lineStyle: { color: '#999' } },
+      axisLabel: { color: '#555', fontFamily: 'Raleway' },
+      splitLine: { lineStyle: { color: '#e5e0d6' } }
+    },
+    series: [{
+      data: [120, 185, 240, 310, 420, 580],
+      type: 'line',
+      smooth: true,
+      lineStyle: { color: '#4A7C59', width: 2 },
+      areaStyle: { color: 'rgba(74, 124, 89, 0.4)' },
+      itemStyle: { color: '#4A7C59' },
+      symbol: 'circle',
+      symbolSize: 6
+    }]
+  };
+  myChart.setOption(option);
+  window.addEventListener('resize', function(){ myChart.resize(); });
+</script>
+
+</body>
+</html>
