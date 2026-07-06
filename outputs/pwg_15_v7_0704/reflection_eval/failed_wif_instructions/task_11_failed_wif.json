@@ -1,0 +1,37 @@
+{
+  "task_id": "11",
+  "best_round": 1,
+  "wif_score": 9.07,
+  "wif_passed": 14,
+  "wif_total": 16,
+  "wif_dual_avg_score": 9.07,
+  "wif_dual_gemini_score": 8.75,
+  "wif_dual_gemini_passed": 14,
+  "wif_dual_claude_score": 9.38,
+  "wif_dual_claude_passed": 15,
+  "failed_count": 2,
+  "failed_instructions": [
+    {
+      "instruction": "The LUMIÈRE brand name is laser-etched as quoted text on the device body top panel, the tagline 'Capture Every Detail in 4K' is printed on the packaging sleeve, and the copyright '&copy; 2023 LUMIÈRE Optics. All rights reserved' appears in the user manual.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies that the LUMIÈRE brand name should be laser-etched as \"quoted text\" on the device body top panel, but the alt text describing the top panel (`laser-etched LUMIÈRE brand name on top panel`) does not enclose the brand name in quotation marks or use a quote HTML tag."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The LUMIÈRE brand name is not laser-etched as quoted text on the device body top panel in the HTML; it only appears in the alt text of an image, not as visible quoted text on the page."
+      }
+    },
+    {
+      "instruction": "A \"Add to Cart - $199.99\" button in dark navy initiates purchase, a \"Compare with Other Models\" button opens a side-by-side spec comparison sheet, a \"View 4K Sample Gallery\" button opens a high-resolution photo gallery, and a \"Subscribe for Firmware Updates\" button in the footer offers a free color calibration guide download.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The \"Add to Cart\" button uses an em dash (\"Add to Cart — $199.99\") instead of a hyphen as specified in the instruction (\"Add to Cart - $199.99\")."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The Add to Cart button text is \"Add to Cart — $199.99\" (with em dash) rather than \"Add to Cart - $199.99\" (with hyphen), but the intent and all four buttons/features are present."
+      }
+    }
+  ]
+}

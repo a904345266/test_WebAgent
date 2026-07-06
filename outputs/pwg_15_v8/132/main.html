@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkered Piece | Office-to-Evening Formal Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            color: #2C3E50;
+            background: #FAFAFA;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Roboto Slab', serif;
+        }
+
+        /* Header */
+        .site-header {
+            background: #fff;
+            border-bottom: 1px solid #C9A96E;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-name {
+            font-family: 'Roboto Slab', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #2C3E50;
+            letter-spacing: 1px;
+        }
+
+        .brand-name span {
+            color: #C9A96E;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: #2C3E50;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .main-nav a:hover {
+            color: #C9A96E;
+        }
+
+        .user-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            fill: #2C3E50;
+            transition: fill 0.3s;
+        }
+
+        .user-icon:hover {
+            fill: #C9A96E;
+        }
+
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 12px auto 0;
+            padding: 0 40px;
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+
+        .breadcrumb a {
+            color: #7f8c8d;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #C9A96E;
+        }
+
+        .breadcrumb span {
+            margin: 0 6px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 40px;
+            overflow: visible;
+        }
+
+        .hero-layout {
+            display: flex;
+            justify-content: center;
+            position: relative;
+            overflow: visible;
+        }
+
+        .hero-narrative {
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 500/650;
+            object-fit: cover;
+            border: 2px solid #C9A96E;
+            border-radius: 4px;
+        }
+
+        .annotation-callouts {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1000px;
+            height: 100%;
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        .callout {
+            position: absolute;
+            background: #fff;
+            border: 1px solid #C9A96E;
+            border-radius: 4px;
+            padding: 10px 14px;
+            font-size: 0.75rem;
+            color: #2C3E50;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            pointer-events: auto;
+            white-space: nowrap;
+        }
+
+        .callout-left {
+            left: 0;
+            width: 180px;
+            text-align: right;
+        }
+
+        .callout-right {
+            right: 0;
+            width: 180px;
+            text-align: left;
+        }
+
+        .callout:nth-child(1) { top: 60px; }
+        .callout:nth-child(2) { top: 200px; }
+        .callout:nth-child(3) { top: 340px; }
+        .callout:nth-child(4) { top: 480px; }
+
+        .hero-content {
+            text-align: left;
+            margin-top: 32px;
+        }
+
+        .product-title {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: #C9A96E;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .product-description {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 32px;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        .selectors {
+            display: flex;
+            gap: 24px;
+            justify-content: flex-start;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .selector-group label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            color: #2C3E50;
+            font-weight: 600;
+        }
+
+        .selector-group select {
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Noto Sans', sans-serif;
+            font-size: 0.9rem;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: flex-start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #2C3E50;
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #1a252f;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #2C3E50;
+            border: 2px solid #2C3E50;
+            padding: 14px 32px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #2C3E50;
+            color: #fff;
+        }
+
+        .btn-gold {
+            background: #C9A96E;
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-gold:hover {
+            background: #b8944f;
+            transform: translateY(-1px);
+        }
+
+        .badge-free-alterations {
+            display: inline-block;
+            margin-top: 16px;
+            background: #f0f7f0;
+            border: 1px solid #27ae60;
+            color: #27ae60;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Promotional Banner */
+        .promo-banner {
+            background: linear-gradient(135deg, #2C3E50 0%, #1a252f 100%);
+            color: #fff;
+            text-align: center;
+            padding: 24px 40px;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .promo-banner strong {
+            color: #C9A96E;
+        }
+
+        .promo-banner .promo-product-name {
+            font-family: 'Roboto Slab', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #C9A96E;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+
+        /* Fit & Specifications */
+        .fit-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 40px;
+        }
+
+        .section-heading {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 48px;
+            color: #2C3E50;
+            position: relative;
+        }
+
+        .section-heading::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: #C9A96E;
+            margin: 12px auto 0;
+        }
+
+        .fit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .fit-silhouettes {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .silhouette-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+
+        .silhouette-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(201, 169, 110, 0.3);
+        }
+
+        .silhouette-card svg {
+            transition: filter 0.4s ease;
+        }
+
+        .silhouette-card:hover svg {
+            filter: drop-shadow(0 0 8px rgba(201, 169, 110, 0.5));
+        }
+
+        .silhouette-label {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2C3E50;
+        }
+
+        .fit-features {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 30px;
+        }
+
+        .fit-features h4 {
+            font-size: 1rem;
+            margin-bottom: 16px;
+            color: #2C3E50;
+        }
+
+        .fit-features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .fit-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 0.88rem;
+            color: #555;
+        }
+
+        .fit-features li::before {
+            content: '✦';
+            color: #C9A96E;
+            margin-right: 10px;
+        }
+
+        .pie-chart-container {
+            text-align: center;
+        }
+
+        .pie-chart-container h4 {
+            font-size: 1rem;
+            margin-bottom: 16px;
+            color: #2C3E50;
+        }
+
+        .spec-table {
+            width: 100%;
+            margin-top: 40px;
+            border-collapse: collapse;
+        }
+
+        .spec-table th,
+        .spec-table td {
+            padding: 14px 20px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 0.88rem;
+        }
+
+        .spec-table th {
+            background: #2C3E50;
+            color: #fff;
+            font-weight: 600;
+            font-family: 'Roboto Slab', serif;
+        }
+
+        .spec-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        /* Radar Chart Section */
+        .radar-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 40px;
+            text-align: center;
+        }
+
+        .radar-panel {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 40px;
+            display: inline-block;
+        }
+
+        .radar-panel h3 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 1.4rem;
+            margin-bottom: 24px;
+            color: #2C3E50;
+        }
+
+        .radar-container {
+            width: 400px;
+            height: 400px;
+            margin: 0 auto;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 40px;
+        }
+
+        .brand-tagline {
+            text-align: center;
+            font-family: 'Roboto Slab', serif;
+            font-size: 1.1rem;
+            color: #C9A96E;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .reviews-heading {
+            text-align: center;
+            font-family: 'Roboto Slab', serif;
+            font-size: 2rem;
+            color: #2C3E50;
+            margin-bottom: 48px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .review-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .review-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #2C3E50;
+        }
+
+        .review-score {
+            color: #C9A96E;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .review-stars {
+            color: #C9A96E;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+
+        .review-text {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .review-images {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .review-image-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .review-image-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .review-image-card img {
+            width: 200px;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            width: 100%;
+        }
+
+        .review-image-card .caption {
+            padding: 10px;
+            font-size: 0.75rem;
+            color: #7f8c8d;
+            text-align: center;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: #2C3E50;
+            color: #fff;
+            padding: 60px 40px 30px;
+            margin-top: 80px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-section h4 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            color: #C9A96E;
+        }
+
+        .footer-section p,
+        .footer-section li {
+            font-size: 0.85rem;
+            color: #bdc3c7;
+            line-height: 1.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .mini-calendar {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .mini-calendar .cal-header {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #C9A96E;
+            font-size: 0.85rem;
+        }
+
+        .mini-calendar .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            font-size: 0.7rem;
+        }
+
+        .mini-calendar .cal-day {
+            padding: 4px;
+            border-radius: 3px;
+            color: #bdc3c7;
+        }
+
+        .mini-calendar .cal-day.available {
+            background: rgba(201, 169, 110, 0.2);
+            color: #C9A96E;
+            cursor: pointer;
+        }
+
+        .mini-calendar .cal-day.available:hover {
+            background: #C9A96E;
+            color: #fff;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .social-icons svg {
+            width: 24px;
+            height: 24px;
+            fill: #bdc3c7;
+            transition: fill 0.3s;
+            cursor: pointer;
+        }
+
+        .social-icons svg:hover {
+            fill: #C9A96E;
+        }
+
+        .subscribe-form {
+            margin-top: 12px;
+        }
+
+        .subscribe-form input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .subscribe-form input::placeholder {
+            color: #7f8c8d;
+        }
+
+        .subscribe-form button {
+            width: 100%;
+            padding: 10px;
+            background: #C9A96E;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .subscribe-form button:hover {
+            background: #b8944f;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 44px;
+            height: 44px;
+            background: #2C3E50;
+            border: 1px solid #C9A96E;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+            z-index: 999;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-2px);
+            background: #C9A96E;
+        }
+
+        .scroll-top svg {
+            width: 18px;
+            height: 18px;
+            fill: #C9A96E;
+        }
+
+        .scroll-top:hover svg {
+            fill: #fff;
+        }
+
+        /* Curtain reveal animation */
+        .reveal-card {
+            opacity: 0;
+            transform: scaleX(0);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal-card.revealed {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+
+        /* Scheduling Interface Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        .modal-content h3 {
+            font-family: 'Roboto Slab', serif;
+            margin-bottom: 20px;
+            color: #2C3E50;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .modal-content input,
+        .modal-content select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            font-family: 'Noto Sans', sans-serif;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-narrative {
+                max-width: 100%;
+                padding: 0 20px;
+            }
+
+            .annotation-callouts {
+                position: static;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                justify-content: center;
+                margin-top: 16px;
+                width: 100%;
+                transform: none;
+            }
+
+            .callout {
+                position: static !important;
+                margin: 0 !important;
+                width: auto !important;
+                text-align: center !important;
+            }
+
+            .fit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .review-images {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .main-nav {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-image-wrapper img {
+                width: 100%;
+                max-width: 500px;
+                height: auto;
+                aspect-ratio: 500/650;
+            }
+
+            .product-title {
+                font-size: 1.8rem;
+            }
+
+            .review-images {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .radar-container {
+                width: 100%;
+                max-width: 400px;
+                height: auto;
+                aspect-ratio: 1;
+            }
+
+            .fit-silhouettes {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand-name">CheckeredPiece<span>™</span></div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#wedding">Wedding</a></li>
+                    <li><a href="#cocktail">Cocktail</a></li>
+                    <li><a href="#accessories">Accessories</a></li>
+                </ul>
+            </nav>
+            <svg class="user-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+        </div>
+        <div class="breadcrumb">
+            <a href="#">Home</a><span>›</span>
+            <a href="#">Formal Wear</a><span>›</span>
+            <a href="#">Pieces</a><span>›</span>
+            <a href="#">Office Collection</a><span>›</span>
+            <strong>Checkered Piece</strong>
+        </div>
+    </header>
+
+    <!-- Hero / Product Showcase -->
+    <section class="hero-section">
+        <div class="hero-layout">
+            <div class="hero-narrative">
+                <div class="hero-image-wrapper">
+                    <img src="assets/hero_model_front.png" width="500" height="650" alt="Real-life model with face visible wearing the Checkered Piece suit, posing to showcase the tailored fit">
+                    <div class="annotation-callouts">
+                        <div class="callout callout-left">Notch Lapel — Hand-finished edges</div>
+                        <div class="callout callout-right">Gold Dual-Clasp Buttons</div>
+                        <div class="callout callout-left">Tailored Waist Suppression</div>
+                        <div class="callout callout-right">OEKO-TEX® Certified Blend</div>
+                    </div>
+                </div>
+                <div class="hero-content">
+                    <h1 class="product-title">Checkered Piece</h1>
+                    <div class="product-price">$389.00</div>
+                    <p class="product-description">
+                        The Checkered Piece is a masterfully tailored women's blazer-and-trouser ensemble that transitions seamlessly from boardroom authority to evening elegance. Crafted from a premium 70/30 fabric-composite blend certified to OEKO-TEX® Standard 100, this suit features a timeless black-and-white checkered pattern woven with subtle charcoal pinstripes and accented by genuine gold-thread button hardware.
+                    </p>
+                    <p class="product-description">
+                        Every stitch reflects our commitment to precision craftsmanship: the notch lapel is hand-finished, the waist is sculpted through darted suppression for a flattering silhouette, and the trousers fall in a clean, tailored line. The dual-clasp front closure and gold-tone buttons add a touch of understated luxury, while the fabric's natural stretch ensures all-day comfort without sacrificing structure.
+                    </p>
+                    <p class="product-description">
+                        Priced at $389, the Checkered Piece represents exceptional value in the formalwear category — offering designer-level construction, certified sustainable materials, and complimentary tailoring adjustments to ensure your perfect fit.
+                    </p>
+
+                    <div class="selectors">
+                        <div class="selector-group">
+                            <label>Color</label>
+                            <select>
+                                <option>Black & White Checkered</option>
+                                <option>Charcoal & Ivory</option>
+                                <option>Navy & Silver</option>
+                            </select>
+                        </div>
+                        <div class="selector-group">
+                            <label>Size</label>
+                            <select>
+                                <option>XS (US 0-2)</option>
+                                <option>S (US 4-6)</option>
+                                <option>M (US 8-10)</option>
+                                <option>L (US 12-14)</option>
+                                <option>XL (US 16-18)</option>
+                            </select>
+                        </div>
+                        <div class="selector-group">
+                            <label>Fit</label>
+                            <select>
+                                <option>Slim Fit</option>
+                                <option>Regular Fit</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="cta-group">
+                        <button class="btn-primary">Add to Cart</button>
+                        <button class="btn-secondary">Buy Now</button>
+                    </div>
+                    <button class="btn-gold" id="bookFittingBtn">Book Free Fitting Appointment</button>
+                    <br>
+                    <span class="badge-free-alterations">✦ Free Alterations Included</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotional Banner -->
+    <section class="promo-banner">
+        <span class="promo-product-name">Checkered Piece</span>
+        <span><strong>New Arrivals</strong> — Complimentary Tailoring on All Pieces This Week</span>
+    </section>
+
+    <!-- Fit & Specifications Section -->
+    <section class="fit-section">
+        <h2 class="section-heading">Your Tailoring Guide</h2>
+
+        <div class="fit-grid">
+            <!-- Fit Silhouettes -->
+            <div class="fit-silhouettes reveal-card">
+                <div class="silhouette-card">
+                    <svg width="100" height="180" viewBox="0 0 100 180" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 10 C55 10 60 12 62 16 L65 30 L72 40 L70 80 L65 100 L62 140 L60 170 L55 175 L50 175 L45 175 L40 170 L38 140 L35 100 L30 80 L28 40 L35 30 L38 16 C40 12 45 10 50 10Z" fill="none" stroke="#2C3E50" stroke-width="1.5"/>
+                        <path d="M38 16 L30 30 L28 40" fill="none" stroke="#2C3E50" stroke-width="1"/>
+                        <path d="M62 16 L70 30 L72 40" fill="none" stroke="#2C3E50" stroke-width="1"/>
+                        <line x1="50" y1="30" x2="50" y2="100" stroke="#C9A96E" stroke-width="0.5" stroke-dasharray="3,3"/>
+                    </svg>
+                    <div class="silhouette-label">Slim Fit</div>
+                </div>
+                <div class="silhouette-card">
+                    <svg width="100" height="180" viewBox="0 0 100 180" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 10 C56 10 62 12 64 16 L68 30 L78 42 L75 80 L70 100 L67 140 L65 170 L58 175 L50 175 L42 175 L35 170 L33 140 L30 100 L25 80 L22 42 L32 30 L36 16 C38 12 44 10 50 10Z" fill="none" stroke="#2C3E50" stroke-width="1.5"/>
+                        <path d="M36 16 L26 30 L22 42" fill="none" stroke="#2C3E50" stroke-width="1"/>
+                        <path d="M64 16 L74 30 L78 42" fill="none" stroke="#2C3E50" stroke-width="1"/>
+                        <line x1="50" y1="30" x2="50" y2="100" stroke="#C9A96E" stroke-width="0.5" stroke-dasharray="3,3"/>
+                    </svg>
+                    <div class="silhouette-label">Regular Fit</div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="fit-features reveal-card">
+                <h4>Key Features</h4>
+                <ul>
+                    <li>Tailored precision cut with darted waist suppression</li>
+                    <li>Premium fabric blend — OEKO-TEX® Standard 100 certified</li>
+                    <li>Hand-finished notch lapel with clean edges</li>
+                    <li>Gold-tone dual-clasp front closure</li>
+                    <li>Natural stretch for all-day comfort</li>
+                    <li>Fully lined interior with satin finish</li>
+                    <li>Complimentary alterations included</li>
+                </ul>
+            </div>
+
+            <!-- Pie Chart -->
+            <div class="pie-chart-container reveal-card">
+                <h4>Material Composition</h4>
+                <svg width="180" height="180" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="90" cy="90" r="80" fill="#f5f5f5" stroke="#eee" stroke-width="1"/>
+                    <!-- 70% Fabric blend -->
+                    <path d="M90 10 A80 80 0 1 1 34.72 147.02 L90 90 Z" fill="#2C3E50"/>
+                    <!-- 30% Composite fiber -->
+                    <path d="M34.72 147.02 A80 80 0 0 1 90 10 L90 90 Z" fill="#C9A96E"/>
+                    <text x="75" y="80" fill="#fff" font-size="11" font-family="Noto Sans" font-weight="600">70%</text>
+                    <text x="100" y="130" fill="#fff" font-size="9" font-family="Noto Sans">Fabric</text>
+                    <text x="100" y="142" fill="#fff" font-size="9" font-family="Noto Sans">blend</text>
+                    <text x="55" y="55" fill="#fff" font-size="10" font-family="Noto Sans" font-weight="600">30%</text>
+                    <text x="42" y="68" fill="#fff" font-size="8" font-family="Noto Sans">Composite</text>
+                </svg>
+                <div style="margin-top:12px; font-size:0.8rem; color:#7f8c8d;">
+                    <span style="display:inline-block;width:12px;height:12px;background:#2C3E50;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Fabric Blend (70%)
+                    <br>
+                    <span style="display:inline-block;width:12px;height:12px;background:#C9A96E;border-radius:2px;vertical-align:middle;margin-right:4px;margin-top:4px;"></span> Composite Fiber (30%)
+                </div>
+            </div>
+        </div>
+
+        <!-- Spec Table -->
+        <table class="spec-table">
+            <thead>
+                <tr>
+                    <th>Specification</th>
+                    <th>Detail</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Buttons</td>
+                    <td>Dual-clasp front with gold-tone finish</td>
+                </tr>
+                <tr>
+                    <td>Lapel</td>
+                    <td>Notch lapel, hand-finished edges</td>
+                </tr>
+                <tr>
+                    <td>Hardware</td>
+                    <td>Gold button detail with engraved logo</td>
+                </tr>
+                <tr>
+                    <td>Care</td>
+                    <td>30°C machine wash, gentle cycle</td>
+                </tr>
+                <tr>
+                    <td>Garment Box Dimensions</td>
+                    <td>45 × 30 × 5 cm</td>
+                </tr>
+                <tr>
+                    <td>Certification</td>
+                    <td>OEKO-TEX® Standard 100</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Product Quality Assessment -->
+    <section class="radar-section">
+        <div class="radar-panel reveal-card">
+            <h3>Product Quality Assessment</h3>
+            <div class="radar-container" id="radarChart"></div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="reviews-section">
+        <p class="brand-tagline">Tailored for the Modern Professional</p>
+        <h2 class="reviews-heading">What Our Customers Say</h2>
+
+        <div class="reviews-grid">
+            <div class="review-card reveal-card">
+                <h4>Maria Chen — Expert Stylist</h4>
+                <div class="review-score">4.7 / 5</div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">
+                    "The cut is impeccable — the way the checkered pattern aligns at the seams shows true craftsmanship. The drape of the fabric is luxurious without being heavy, and the gold hardware adds just the right amount of polish. I've recommended this piece to multiple clients for its versatility from day to evening."
+                </p>
+            </div>
+            <div class="review-card reveal-card">
+                <h4>87 Buyer Testimonials</h4>
+                <div class="review-score">4.6 / 5 Average</div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">
+                    Featured quote from <strong>Sarah M.</strong>: <em>"Sharp checkered pattern, perfect slim fit for the office. I've worn it to three client meetings and a wedding reception — it looks just as crisp at 9pm as it did at 9am. The complimentary alterations made it feel custom-made."</em>
+                </p>
+                <p class="review-text" style="margin-top:12px; font-size:0.82rem; color:#7f8c8d;">
+                    Based on 87 verified purchases · 94% would recommend
+                </p>
+            </div>
+        </div>
+
+        <div class="review-images">
+            <div class="review-image-card">
+                <img src="assets/model_three_quarter.png" width="200" height="260" alt="Real-life model with face visible in three-quarter angle pose wearing the Checkered Piece black-and-white checkered blazer, showcasing the structured shoulder line, gold dual-clasp button detail, and the precise pattern matching at the princess seam; the model turns slightly to reveal the tailored back darts and slim trouser break, photographed in warm studio lighting that highlights the charcoal pinstripe texture woven through the checkered pattern">
+                <div class="caption">Three-quarter view — Pattern alignment detail</div>
+            </div>
+            <div class="review-image-card">
+                <img src="assets/model_side_profile.png" width="200" height="260" alt="Real-life model with face visible in side profile pose wearing the Checkered Piece checkered suit, demonstrating the slim-fit silhouette from the lateral angle with the nipped waist suppression clearly visible, the notch lapel lying flat against the collarbone, and the trouser's clean straight-line drape from hip to hem; the model's posture is upright and confident, the black-and-white checkered pattern creating a visually striking geometric contrast against the soft neutral background">
+                <div class="caption">Side profile — Slim fit silhouette</div>
+            </div>
+            <div class="review-image-card">
+                <img src="assets/model_detail_closeup.png" width="200" height="260" alt="Real-life model with face visible in close-up detail shot wearing the Checkered Piece blazer, focusing on the gold-tone dual-clasp button hardware with engraved CheckeredPiece logo, the hand-finished notch lapel edge with precise topstitching, and the fine black-and-white checkered fabric texture showing the OEKO-TEX certified premium blend weave with subtle charcoal pinstripes catching light at the chest and shoulder area">
+                <div class="caption">Close-up — Hardware & fabric detail</div>
+            </div>
+            <div class="review-image-card">
+                <img src="assets/model_lifestyle_office.png" width="200" height="260" alt="Real-life model with face visible in a lifestyle office setting wearing the full Checkered Piece checkered suit ensemble — blazer and trousers — seated at a modern desk with a laptop, conveying professional confidence and office-to-evening versatility; the black-and-white checkered pattern reads as sophisticated under natural window light, the gold buttons catching ambient illumination, the tailored fit maintaining its structure even in a relaxed seated pose, demonstrating real-world wearability in a corporate environment">
+                <div class="caption">Lifestyle — Office environment</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-section">
+                <h4>Book a Consultation</h4>
+                <div class="mini-calendar">
+                    <div class="cal-header">January 2024 — Free Tailoring</div>
+                    <div class="cal-grid">
+                        <div class="cal-day">M</div>
+                        <div class="cal-day">T</div>
+                        <div class="cal-day">W</div>
+                        <div class="cal-day">T</div>
+                        <div class="cal-day">F</div>
+                        <div class="cal-day">S</div>
+                        <div class="cal-day">S</div>
+                        <div class="cal-day">1</div>
+                        <div class="cal-day">2</div>
+                        <div class="cal-day available">3</div>
+                        <div class="cal-day">4</div>
+                        <div class="cal-day available">5</div>
+                        <div class="cal-day">6</div>
+                        <div class="cal-day">7</div>
+                        <div class="cal-day available">8</div>
+                        <div class="cal-day">9</div>
+                        <div class="cal-day available">10</div>
+                        <div class="cal-day">11</div>
+                        <div class="cal-day">12</div>
+                        <div class="cal-day">13</div>
+                        <div class="cal-day">14</div>
+                        <div class="cal-day available">15</div>
+                        <div class="cal-day">16</div>
+                        <div class="cal-day available">17</div>
+                        <div class="cal-day">18</div>
+                        <div class="cal-day">19</div>
+                        <div class="cal-day">20</div>
+                        <div class="cal-day">21</div>
+                        <div class="cal-day available">22</div>
+                        <div class="cal-day">23</div>
+                        <div class="cal-day available">24</div>
+                        <div class="cal-day">25</div>
+                        <div class="cal-day">26</div>
+                        <div class="cal-day">27</div>
+                        <div class="cal-day">28</div>
+                        <div class="cal-day available">29</div>
+                        <div class="cal-day">30</div>
+                        <div class="cal-day available">31</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <p>Monday – Friday: 9am – 7pm EST</p>
+                <p>Saturday: 10am – 5pm EST</p>
+                <p>Sunday: Closed</p>
+                <p style="margin-top:12px;">Email: care@checkeredpiece.com</p>
+                <p>Phone: 1-800-CHECKERED</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Style Tips</h4>
+                <p>Get our complimentary formalwear lookbook PDF with every subscription.</p>
+                <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Thank you! Check your email for the lookbook.');">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe for Style Tips</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2023 CheckeredPiece. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top" id="scrollTop">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+        </svg>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h3>Book Free Fitting Appointment</h3>
+            <p style="font-size:0.9rem; color:#555; margin-bottom:20px;">Schedule a complimentary fitting session with our expert tailors.</p>
+            <input type="text" placeholder="Full Name">
+            <input type="email" placeholder="Email Address">
+            <input type="tel" placeholder="Phone Number">
+            <select>
+                <option value="">Select Preferred Date</option>
+                <option>January 3, 2024</option>
+                <option>January 5, 2024</option>
+                <option>January 8, 2024</option>
+                <option>January 10, 2024</option>
+                <option>January 15, 2024</option>
+                <option>January 17, 2024</option>
+            </select>
+            <select>
+                <option value="">Select Preferred Time</option>
+                <option>10:00 AM</option>
+                <option>11:30 AM</option>
+                <option>1:00 PM</option>
+                <option>2:30 PM</option>
+                <option>4:00 PM</option>
+            </select>
+            <button class="btn-primary" style="width:100%; margin-top:8px;" onclick="document.getElementById('bookingModal').classList.remove('active')">Confirm Appointment</button>
+        </div>
+    </div>
+
+    <script>
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 600) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Curtain reveal animation on scroll
+        const revealCards = document.querySelectorAll('.reveal-card');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealCards.forEach(card => revealObserver.observe(card));
+
+        // Booking modal
+        const bookBtn = document.getElementById('bookFittingBtn');
+        const modal = document.getElementById('bookingModal');
+        const modalClose = document.getElementById('modalClose');
+
+        bookBtn.addEventListener('click', () => {
+            modal.classList.add('active');
+        });
+
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // ECharts Radar Chart
+        const radarChartDom = document.getElementById('radarChart');
+        const radarChartInstance = echarts.init(radarChartDom);
+        const radarOption = {
+            radar: {
+                indicator: [
+                    { name: 'Comfort', max: 10 },
+                    { name: 'Durability', max: 10 },
+                    { name: 'Fit', max: 10 },
+                    { name: 'Style', max: 10 },
+                    { name: 'Value', max: 10 }
+                ],
+                shape: 'polygon',
+                splitNumber: 5,
+                axisName: {
+                    color: '#2C3E50',
+                    fontSize: 12,
+                    fontFamily: 'Noto Sans'
+                },
+                splitLine: {
+                    lineStyle: { color: '#eee' }
+                },
+                splitArea: {
+                    areaStyle: { color: ['#fff', '#f9f9f9'] }
+                },
+                axisLine: {
+                    lineStyle: { color: '#ddd' }
+                }
+            },
+            series: [{
+                type: 'radar',
+                data: [{
+                    value: [8.5, 9.0, 8.8, 9.5, 8.2],
+                    name: 'Quality Assessment',
+                    areaStyle: {
+                        color: 'rgba(44, 62, 80, 0.3)'
+                    },
+                    lineStyle: {
+                        color: '#2C3E50',
+                        width: 2
+                    },
+                    itemStyle: {
+                        color: '#2C3E50'
+                    }
+                }]
+            }]
+        };
+        radarChartInstance.setOption(radarOption);
+        window.addEventListener('resize', () => {
+            radarChartInstance.resize();
+        });
+    </script>
+</body>
+</html>

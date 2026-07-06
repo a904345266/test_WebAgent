@@ -1,0 +1,70 @@
+{
+  "task_id": "132",
+  "best_round": 0,
+  "wif_score": 7.06,
+  "wif_passed": 12,
+  "wif_total": 17,
+  "wif_dual_avg_score": 7.06,
+  "wif_dual_gemini_score": 7.06,
+  "wif_dual_gemini_passed": 12,
+  "wif_dual_claude_score": 7.06,
+  "wif_dual_claude_passed": 12,
+  "failed_count": 5,
+  "failed_instructions": [
+    {
+      "instruction": "The Checkered Piece brand product name is printed inside the satin lining as quoted text, the tagline 'Tailored for the Modern Professional' appears on an inside breast-pocket tag, and the copyright '&copy; 2023 All rights reserved' is stitched as a woven hem label.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The HTML includes the copyright text, but it lacks any text, class, or explicit visual representation indicating that it is \"stitched as a woven hem label\" (unlike the satin lining and pocket tag which are explicitly referenced)."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The copyright '© 2023 All rights reserved' appears in the footer but is not described/stitched as a woven hem label - it's just a standard footer copyright text."
+      }
+    },
+    {
+      "instruction": "A fit silhouette comparison chart shows slim vs. regular fit outlines highlighting key features like Tailored precision cut and Premium fabric blend blend, next to a material composition pie chart (70% Fabric blend, 30% Composite fiber) with spec details (Buttons: dual-clasp front), and alt text reading \"Checkered piece flat lay showing notch lapel and gold button detail\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt text for the image does not match the requested text (\"Checkered piece flat lay showing notch lapel and gold button detail\"), and the fit silhouette comparison chart does not highlight the specific key features (\"Tailored precision cut\" and \"Premium fabric blend blend\") as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The alt text on the hero image does not match the required alt text \"Checkered piece flat lay showing notch lapel and gold button detail\". Also, the fit silhouette callouts describe Slim/Regular fit generally but don't specifically highlight \"Tailored precision cut\" and \"Premium fabric blend\" as key features in the comparison callouts (though these appear in the features list elsewhere)."
+      }
+    },
+    {
+      "instruction": "A free tailoring promotional banner reads \"New Arrivals - Complimentary Tailoring on All Pieces This Week\" and the product name Checkered Piece is typeset as an elegant serif heading in the spotlight region.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The promotional banner text uses an em-dash (\"—\") instead of the specified hyphen (\"-\") in \"New Arrivals - Complimentary Tailoring on All Pieces This Week\"."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The promo banner uses \"—\" (em dash) instead of \"-\" (hyphen), but the wording matches. The product name \"Checkered Piece\" is in the hero h1 using Roboto Slab serif font. Both requirements are met."
+      }
+    },
+    {
+      "instruction": "The browser tab displays the occasion-collection page title \"Checkered Piece | Office-to-Evening Formal Collection\", and the section heading \"Your Tailoring Guide\" opens the measurement and fit customization area.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The section heading \"Your Tailoring Guide\" is a static `<h2>` element and does not have any functionality to open a measurement and fit customization area."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "A \"Book Free Fitting Appointment\" call-to-action opens a scheduling interface, a \"Free Alterations Included\" badge button sits below the size chart, and a \"Subscribe for Style Tips\" button in the footer offers a complimentary formalwear lookbook PDF.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The \"Book Free Fitting Appointment\" button does not open a scheduling interface (lacks functionality/link), and the \"Free Alterations Included\" badge is located in the Tailoring section rather than below the size chart as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The \"Book Free Fitting Appointment\" button doesn't open a scheduling interface (no onclick handler or modal); the \"Free Alterations Included\" is a div badge, not a button; the Subscribe button doesn't offer/deliver a lookbook PDF (only text mentions it)."
+      }
+    }
+  ]
+}

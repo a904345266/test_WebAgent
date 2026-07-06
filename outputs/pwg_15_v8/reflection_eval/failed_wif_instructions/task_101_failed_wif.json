@@ -1,0 +1,59 @@
+{
+  "task_id": "101",
+  "best_round": 1,
+  "wif_score": 8.21,
+  "wif_passed": 10,
+  "wif_total": 14,
+  "wif_dual_avg_score": 8.21,
+  "wif_dual_gemini_score": 7.14,
+  "wif_dual_gemini_passed": 10,
+  "wif_dual_claude_score": 9.29,
+  "wif_dual_claude_passed": 13,
+  "failed_count": 4,
+  "failed_instructions": [
+    {
+      "instruction": "The header region hosts a logo, navigation links leading to sections like New Arrivals and Collections, and a search bar next to account, wishlist, and cart icons.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies navigation links leading to sections like \"New Arrivals\" and \"Collections\", but the navigation menu in the HTML lacks a \"Collections\" link."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "A lookbook-style layout alternates image-text pairs left and right within a two-column grid rhythm; each pair responsively collapses into a centered single-column reading flow on screens below 768px width, and each lookbook image alt text reads \"Heritage checkered piece styled in casual setting\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The lookbook image alt texts contain additional descriptive text instead of exactly matching \"Heritage checkered piece styled in casual setting\", and the collapsed single-column layout on mobile does not explicitly center the text."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "Style feature icons mark key features like Breathable fabric and Decorative edge detail with Hidden back tie; a care guide table lists Material: Premium Fabric, Pattern: Heritage Checkered, Certification: OEKO-TEX® Standard 100, Care: 30°C machine wash gentle; and the back-view image alt text reads 'Heritage checkered piece, back view showing decorative detail and back tie'.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The back-view image alt text contains additional descriptive text instead of exactly matching the requested string 'Heritage checkered piece, back view showing decorative detail and back tie'."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "Include an ECharts doughnut chart panel titled 'Price Breakdown' whose three segments correspond to Original Price $89.99 (60%), Discount Amount $29.70 (20%), and Final Price $60.29 (20%), colored in pink, purple, and gray respectively; anchor a center label reading '33% OFF' inside the ring and lock the container to 380px by 320px.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The segment names in the chart are \"Original $89.99\", \"Discount $29.70\", and \"Final $60.29\", which omit the words \"Price\" and \"Amount\" as specified in the instruction."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

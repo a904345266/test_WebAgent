@@ -1,0 +1,48 @@
+{
+  "task_id": "17",
+  "best_round": 3,
+  "wif_score": 8.53,
+  "wif_passed": 14,
+  "wif_total": 17,
+  "wif_dual_avg_score": 8.53,
+  "wif_dual_gemini_score": 8.24,
+  "wif_dual_gemini_passed": 14,
+  "wif_dual_claude_score": 8.82,
+  "wif_dual_claude_passed": 15,
+  "failed_count": 3,
+  "failed_instructions": [
+    {
+      "instruction": "The webpage uses a primary color palette of red and white, with headings in a sans-serif font and body text in the font family sans.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The webpage uses a dark theme with predominantly black and dark gray backgrounds, which does not follow the instruction to use a primary color palette of red and white. Additionally, the body text does not explicitly use the \"sans\" font family."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The webpage uses a red accent color but the primary background is black (dark theme), not white. The palette is red and black rather than red and white."
+      }
+    },
+    {
+      "instruction": "The Audio Ascent brand name is laser-etched as quoted text on the aluminum housing, the tagline 'Sound That Elevates' is printed on the packaging sleeve, and the copyright '&copy; 2023 Audio Ascent. All rights reserved' appears in the user manual.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The tagline 'Sound That Elevates' is included in the HTML, but there is no mention or context of it being printed on the \"packaging sleeve\" as specified in the instruction."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The brand name \"Audio Ascent\" is shown as quoted text for laser-etched on aluminum housing, and copyright appears in user manual. However, the tagline 'Sound That Elevates' is shown on the product page but not specifically indicated as being printed on the packaging sleeve - it's just displayed as a tagline without context of being on packaging."
+      }
+    },
+    {
+      "instruction": "A product-drop countdown widget counts down with the promotional text \"Launch Special - Free Carrying Case with Every Order This Week\", and the product name Audio Ascent is rendered as a bold tech-style headline with a glowing red underline in the display area.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The promotional text in the countdown widget uses an em-dash (\"—\") instead of the requested hyphen (\"-\") in \"Launch Special - Free Carrying Case with Every Order This Week\"."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

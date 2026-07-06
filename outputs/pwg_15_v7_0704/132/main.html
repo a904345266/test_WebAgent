@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkered Piece | Office-to-Evening Formal Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700&family=Roboto+Slab:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --navy:#2C3E50;
+    --gold:#C9A96E;
+    --white:#ffffff;
+    --cream:#f7f4ee;
+    --muted:#6b7280;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Noto Sans',sans-serif;
+    color:var(--navy);
+    background:var(--white);
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{font-family:'Roboto Slab',serif;font-weight:500;letter-spacing:.5px}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* NAV */
+  .topbar{
+    padding:28px 48px 18px;
+    border-bottom:1px solid var(--gold);
+    position:relative;
+  }
+  .topbar-inner{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:20px;
+  }
+  .brand{
+    font-family:'Roboto Slab',serif;
+    font-size:22px;
+    letter-spacing:6px;
+    color:var(--navy);
+    font-weight:500;
+  }
+  .nav-links{
+    display:flex;
+    gap:38px;
+    justify-content:center;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+  }
+  .nav-links a{transition:color .3s}
+  .nav-links a:hover{color:var(--gold)}
+  .user-icon{
+    justify-self:end;
+    width:22px;height:22px;
+    border:1px solid var(--navy);
+    border-radius:50%;
+    position:relative;
+    cursor:pointer;
+  }
+  .user-icon::after{
+    content:"";
+    position:absolute;
+    left:5px;top:5px;
+    width:10px;height:10px;
+    border:1px solid var(--navy);
+    border-radius:50%;
+  }
+  .breadcrumb{
+    padding:14px 48px;
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:1px;
+  }
+  .breadcrumb span{margin:0 8px;color:var(--gold)}
+
+  /* PROMO BANNER */
+  .promo{
+    background:var(--navy);
+    color:var(--gold);
+    text-align:center;
+    padding:14px 20px;
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+  }
+
+  /* HERO */
+  .hero{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    padding:80px 60px;
+    max-width:1400px;
+    margin:0 auto;
+    align-items:center;
+  }
+  .hero-img-wrap{
+    background:var(--cream);
+    padding:20px;
+    border:1px solid rgba(201,169,110,.3);
+  }
+  .hero-img-wrap img{width:600px;height:700px;object-fit:cover}
+  .hero-text h1{
+    font-size:56px;
+    line-height:1.1;
+    margin-bottom:10px;
+    color:var(--navy);
+  }
+  .tagline{
+    font-style:italic;
+    color:var(--gold);
+    font-size:18px;
+    margin-bottom:28px;
+    font-family:'Roboto Slab',serif;
+  }
+  .price{
+    font-size:32px;
+    color:var(--navy);
+    font-family:'Roboto Slab',serif;
+    margin:20px 0;
+  }
+  .desc{color:#4a5568;margin-bottom:28px;font-size:15px}
+  .selectors{display:flex;gap:30px;margin-bottom:30px;flex-wrap:wrap}
+  .selector-group label{
+    display:block;
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:10px;
+    color:var(--muted);
+  }
+  .size-options{display:flex;gap:8px}
+  .size-options button{
+    width:44px;height:44px;
+    border:1px solid var(--navy);
+    background:transparent;
+    font-family:'Noto Sans',sans-serif;
+    font-size:13px;
+    cursor:pointer;
+    transition:all .3s;
+  }
+  .size-options button:hover,.size-options button.active{
+    background:var(--navy);
+    color:var(--white);
+  }
+  .color-options{display:flex;gap:10px}
+  .color-swatch{
+    width:30px;height:30px;
+    border-radius:50%;
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:transform .3s;
+  }
+  .color-swatch:hover{transform:scale(1.15)}
+  .sw-navy{background:var(--navy)}
+  .sw-gold{background:var(--gold)}
+  .sw-charcoal{background:#3a3a3a}
+  .cta-row{display:flex;gap:14px}
+  .btn{
+    padding:16px 36px;
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    border:none;
+    cursor:pointer;
+    transition:all .3s;
+    font-family:'Noto Sans',sans-serif;
+  }
+  .btn-primary{background:var(--navy);color:var(--white)}
+  .btn-primary:hover{background:var(--gold);color:var(--navy)}
+  .btn-outline{background:transparent;border:1px solid var(--navy);color:var(--navy)}
+  .btn-outline:hover{background:var(--navy);color:var(--white)}
+
+  /* SIZE CHART */
+  .size-chart{
+    margin:30px 0 20px;
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+  }
+  .size-chart th,.size-chart td{
+    padding:10px 14px;
+    border:1px solid rgba(44,62,80,.15);
+    text-align:center;
+  }
+  .size-chart th{
+    background:var(--navy);
+    color:var(--white);
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+  }
+  .size-chart tr:nth-child(even){background:var(--cream)}
+  .badge{
+    display:inline-block;
+    padding:10px 24px;
+    background:var(--gold);
+    color:var(--navy);
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-top:16px;
+    border-radius:2px;
+    border:none;
+    cursor:pointer;
+    font-family:'Noto Sans',sans-serif;
+  }
+
+  /* OVERVIEW */
+  .overview{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    padding:80px 60px;
+    max-width:1400px;
+    margin:0 auto;
+    align-items:center;
+    background:var(--cream);
+  }
+  .overview img{width:500px;height:650px;object-fit:cover}
+  .overview h2{font-size:38px;margin-bottom:20px}
+  .overview p{margin-bottom:18px;color:#4a5568}
+  .features{list-style:none;margin-top:24px}
+  .features li{
+    padding:12px 0;
+    border-bottom:1px solid rgba(44,62,80,.15);
+    font-size:14px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .features li::before{
+    content:"◆";
+    color:var(--gold);
+    font-size:10px;
+  }
+
+  /* FIT & MATERIAL */
+  .fit-section{
+    padding:80px 40px;
+    max-width:600px;
+    margin:0 auto;
+    text-align:center;
+    position:relative;
+  }
+  .fit-section h2{font-size:36px;margin-bottom:14px}
+  .fit-section .sub{color:var(--muted);margin-bottom:50px;font-style:italic}
+  .fit-container{
+    position:relative;
+    max-width:600px;
+    margin:0 auto;
+  }
+  .fit-svg{
+    width:100%;
+    max-width:400px;
+    margin:0 auto;
+    cursor:pointer;
+  }
+  .fit-svg .silhouette{
+    transition:all .6s ease;
+    transform-origin:center;
+  }
+  .fit-svg:hover .slim{opacity:0;transform:scaleX(1.15)}
+  .fit-svg:hover .regular{opacity:1;transform:scaleX(1)}
+  .fit-svg .regular{opacity:0}
+  .callout{
+    position:absolute;
+    width:200px;
+    text-align:left;
+    font-size:12px;
+    padding:14px;
+    background:var(--white);
+    border:1px solid var(--gold);
+  }
+  .callout-left{left:-220px;top:60px}
+  .callout-right{right:-220px;top:180px}
+  .callout strong{display:block;color:var(--gold);margin-bottom:6px;letter-spacing:2px;font-size:10px;text-transform:uppercase}
+  .material-chart{
+    margin:60px auto 0;
+    width:350px;height:350px;
+    border:1px solid rgba(44,62,80,.1);
+  }
+  .pie-chart-container{
+    margin:40px auto 0;
+    width:350px;height:350px;
+    border:1px solid rgba(44,62,80,.1);
+  }
+  .specs{
+    margin-top:40px;
+    display:inline-block;
+    text-align:left;
+    padding:20px 30px;
+    border-left:2px solid var(--gold);
+  }
+  .specs strong{color:var(--gold);letter-spacing:2px;font-size:11px;text-transform:uppercase}
+
+  /* GALLERY */
+  .gallery{
+    padding:80px 40px;
+    background:var(--navy);
+  }
+  .gallery h2{
+    text-align:center;
+    color:var(--white);
+    font-size:36px;
+    margin-bottom:50px;
+  }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+    max-width:1400px;
+    margin:0 auto;
+  }
+  .gallery-item{
+    overflow:hidden;
+    position:relative;
+    clip-path:inset(0 50% 0 50%);
+    transition:clip-path 1.2s cubic-bezier(.77,0,.18,1);
+  }
+  .gallery-item.revealed{clip-path:inset(0 0 0 0)}
+  .gallery-item img{
+    width:400px;height:520px;
+    object-fit:cover;
+    width:100%;
+    transition:transform .8s;
+  }
+  .gallery-item:hover img{transform:scale(1.05)}
+
+  /* TAILORING */
+  .tailoring{
+    padding:80px 40px;
+    text-align:center;
+    background:var(--cream);
+  }
+  .tailoring h2{font-size:36px;margin-bottom:14px}
+  .tailoring p{color:var(--muted);margin-bottom:30px;max-width:600px;margin-left:auto;margin-right:auto}
+
+  /* RADAR */
+  .quality{
+    padding:80px 40px;
+    text-align:center;
+  }
+  .quality h2{font-size:36px;margin-bottom:14px}
+  .quality .sub{color:var(--muted);margin-bottom:40px;font-style:italic}
+  .radar-chart{
+    width:400px;height:400px;
+    margin:0 auto;
+    border:1px solid rgba(44,62,80,.1);
+  }
+
+  /* REVIEWS */
+  .reviews{
+    padding:80px 60px;
+    background:var(--cream);
+  }
+  .reviews h2{
+    text-align:center;
+    font-size:36px;
+    margin-bottom:50px;
+  }
+  .reviews-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    max-width:1200px;
+    margin:0 auto;
+  }
+  .review-panel{
+    background:var(--white);
+    padding:40px;
+    border-top:3px solid var(--gold);
+  }
+  .reviewer{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:20px;
+  }
+  .avatar{
+    width:54px;height:54px;
+    border-radius:50%;
+    background:var(--navy);
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Roboto Slab',serif;
+    font-size:20px;
+  }
+  .reviewer-name{font-weight:500}
+  .reviewer-role{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+  .rating{color:var(--gold);font-size:18px;margin:10px 0}
+  .rating-num{font-family:'Roboto Slab',serif;font-size:32px;color:var(--navy)}
+  .quote{font-style:italic;color:#4a5568;margin-top:16px;line-height:1.7}
+  .testimonial-count{
+    font-size:13px;
+    color:var(--muted);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:20px;
+  }
+
+  /* FOOTER */
+  footer{
+    background:var(--navy);
+    color:var(--white);
+    padding:60px 60px 30px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr 1fr;
+    gap:40px;
+    max-width:1400px;
+    margin:0 auto 40px;
+  }
+  .footer-grid h4{
+    color:var(--gold);
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  .mini-calendar{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:4px;
+    font-size:11px;
+    text-align:center;
+  }
+  .mini-calendar .day{
+    padding:6px 0;
+    border:1px solid rgba(255,255,255,.15);
+    cursor:pointer;
+    transition:all .3s;
+  }
+  .mini-calendar .day:hover{background:var(--gold);color:var(--navy)}
+  .mini-calendar .day.header{border:none;color:var(--gold);font-weight:700}
+  .hours p,.social p{font-size:13px;margin-bottom:8px;color:rgba(255,255,255,.7)}
+  .social-icons{display:flex;gap:14px;margin-top:14px}
+  .social-icons a{
+    width:36px;height:36px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold);
+    font-size:13px;
+    transition:all .3s;
+  }
+  .social-icons a:hover{background:var(--gold);color:var(--navy)}
+  .subscribe input{
+    width:100%;
+    padding:12px;
+    background:transparent;
+    border:1px solid rgba(255,255,255,.3);
+    color:var(--white);
+    margin-bottom:10px;
+    font-family:'Noto Sans',sans-serif;
+  }
+  .subscribe button{
+    width:100%;
+    padding:12px;
+    background:var(--gold);
+    color:var(--navy);
+    border:none;
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:all .3s;
+  }
+  .subscribe button:hover{background:var(--white)}
+  .copyright{
+    text-align:center;
+    padding-top:30px;
+    border-top:1px dashed rgba(201,169,110,.4);
+    font-size:12px;
+    letter-spacing:3px;
+    color:rgba(255,255,255,.6);
+    font-style:italic;
+  }
+
+  /* SCROLL TOP */
+  .scroll-top{
+    position:fixed;
+    bottom:30px;right:30px;
+    width:48px;height:48px;
+    background:var(--gold);
+    color:var(--navy);
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:20px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .4s;
+    z-index:100;
+    box-shadow:0 4px 12px rgba(0,0,0,.2);
+  }
+  .scroll-top.visible{opacity:1;pointer-events:auto}
+
+  /* BRAND DETAILS */
+  .brand-details{
+    padding:60px 40px;
+    text-align:center;
+    background:var(--white);
+    border-top:1px solid rgba(44,62,80,.1);
+  }
+  .brand-details blockquote{
+    font-family:'Roboto Slab',serif;
+    font-style:italic;
+    color:var(--gold);
+    font-size:22px;
+    margin-bottom:10px;
+  }
+  .brand-details .pocket-tag{
+    display:inline-block;
+    padding:6px 20px;
+    border:1px solid var(--gold);
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin-top:20px;
+  }
+
+  /* MODAL */
+  .modal-overlay{
+    display:none;
+    position:fixed;
+    top:0;left:0;right:0;bottom:0;
+    background:rgba(0,0,0,.6);
+    z-index:1000;
+    align-items:center;
+    justify-content:center;
+  }
+  .modal-overlay.active{display:flex}
+  .modal-content{
+    background:var(--white);
+    padding:48px;
+    max-width:500px;
+    width:90%;
+    position:relative;
+    border-top:4px solid var(--gold);
+  }
+  .modal-content h3{
+    font-size:24px;
+    margin-bottom:8px;
+    color:var(--navy);
+  }
+  .modal-content .modal-sub{
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:28px;
+  }
+  .close-modal{
+    position:absolute;
+    top:16px;right:20px;
+    font-size:24px;
+    cursor:pointer;
+    color:var(--muted);
+    background:none;
+    border:none;
+    line-height:1;
+  }
+  .close-modal:hover{color:var(--navy)}
+  .modal-form label{
+    display:block;
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:6px;
+    margin-top:18px;
+  }
+  .modal-form input,.modal-form select{
+    width:100%;
+    padding:12px;
+    border:1px solid rgba(44,62,80,.2);
+    font-family:'Noto Sans',sans-serif;
+    font-size:14px;
+    color:var(--navy);
+  }
+  .modal-form .btn{margin-top:24px;width:100%}
+
+  @media(max-width:900px){
+    .hero,.overview,.reviews-grid{grid-template-columns:1fr}
+    .gallery-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .callout{position:static;width:100%;margin:14px 0}
+    .topbar-inner{grid-template-columns:1fr}
+    .nav-links{justify-content:flex-start;flex-wrap:wrap;gap:18px}
+    .hero-img-wrap img,.overview img{width:100%;height:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">LATTERLUGAN</div>
+    <nav class="nav-links">
+      <a href="#">Work</a>
+      <a href="#">Wedding</a>
+      <a href="#">Cocktail</a>
+      <a href="#">Accessories</a>
+    </nav>
+    <div class="user-icon" title="Account"></div>
+  </div>
+</header>
+<div class="breadcrumb">
+  Home <span>›</span> Formal Wear <span>›</span> Pieces <span>›</span> Office Collection <span>›</span> Checkered Piece
+</div>
+
+<!-- PROMO -->
+<div class="promo">New Arrivals - Complimentary Tailoring on All Pieces This Week</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img-wrap">
+    <img src="source_images/132.jpg" width="600" height="700" alt="Portrait photograph of a female model with her face clearly visible, wearing the Checkered Piece formal blazer, showcasing a charcoal and dark blue-gray checkered pattern interwoven with subtle gold thread accents, notch lapels folded precisely, two polished dual-clasp front buttons gleaming under soft studio lighting, tailored sleeves with four decorative buttonholes, and a slim silhouette cut revealing the premium fabric blend's refined texture, posed confidently against a neutral backdrop.">
+  </div>
+  <div class="hero-text">
+    <h1>Checkered Piece</h1>
+    <div class="tagline">Tailored for the Modern Professional</div>
+    <p class="desc">An office-to-evening essential, the Checkered Piece marries heritage British tailoring with a contemporary silhouette. Hand-finished in our atelier using a premium wool-silk blend, each jacket undergoes 47 individual construction steps to ensure the drape, structure, and finish meet the exacting standards of the modern gentleman.</p>
+    <div class="price">$289</div>
+    <div class="selectors">
+      <div class="selector-group">
+        <label>Size</label>
+        <div class="size-options">
+          <button>XS</button>
+          <button>S</button>
+          <button class="active">M</button>
+          <button>L</button>
+          <button>XL</button>
+        </div>
+      </div>
+      <div class="selector-group">
+        <label>Color</label>
+        <div class="color-options">
+          <div class="color-swatch sw-navy" title="Navy Check"></div>
+          <div class="color-swatch sw-charcoal" title="Charcoal"></div>
+          <div class="color-swatch sw-gold" title="Gold Accent"></div>
+        </div>
+      </div>
+    </div>
+    <table class="size-chart">
+      <thead>
+        <tr><th>Size</th><th>Chest</th><th>Waist</th><th>Length</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>XS</td><td>34"</td><td>28"</td><td>27"</td></tr>
+        <tr><td>S</td><td>36"</td><td>30"</td><td>28"</td></tr>
+        <tr><td>M</td><td>38"</td><td>32"</td><td>29"</td></tr>
+        <tr><td>L</td><td>40"</td><td>34"</td><td>30"</td></tr>
+        <tr><td>XL</td><td>42"</td><td>36"</td><td>31"</td></tr>
+      </tbody>
+    </table>
+    <button class="badge">Free Alterations Included</button>
+    <div class="cta-row" style="margin-top:20px">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-outline">Buy Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <img src="assets/model_front.png" width="500" height="650" alt="Front-facing portrait photograph of a female model with her face clearly visible, wearing the Checkered Piece blazer, standing confidently against a neutral studio backdrop, showcasing the charcoal pinstripe pattern overlaying a dark blue-gray and white base fabric, gold thread detailing visible along the lapel edge and pocket welt, notch lapel perfectly proportioned, dual-clasp front buttons fastened, slim tailored cut emphasizing the shoulders and tapered waist, paired with a crisp white dress shirt.">
+  <div>
+    <h2>The Checkered Piece, Reimagined</h2>
+    <p>Charcoal pinstripes overlay a sophisticated dark blue-gray and white base, accented with discreet gold thread details that catch the light as you move. A modern interpretation of classic suiting, designed to transition seamlessly from boardroom presentations to evening engagements.</p>
+    <p>Every stitch reflects our commitment to craftsmanship — from the hand-rolled lapel edges to the reinforced buttonholes that endure years of wear.</p>
+    <ul class="features">
+      <li>Notch lapel with hand-finished edges</li>
+      <li>Dual-clasp front buttons in polished horn</li>
+      <li>Premium wool-silk fabric blend (78/22)</li>
+      <li>Tailored precision cut with structured shoulder</li>
+      <li>Full canvas construction for natural drape</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FIT & MATERIAL -->
+<section class="fit-section">
+  <h2>Fit &amp; Material</h2>
+  <p class="sub">Hover to compare our signature silhouettes</p>
+  <div class="fit-container">
+    <div class="callout callout-left">
+      <strong>Tailored Precision Cut</strong>
+      Tapered through the waist and chest for a modern, streamlined silhouette. Ideal for lean builds and contemporary styling.
+    </div>
+    <div class="callout callout-right">
+      <strong>Premium Fabric Blend</strong>
+      Classic proportions with comfortable ease through the body. Timeless tailoring with room for layering, crafted from our signature wool-silk composite.
+    </div>
+    <svg class="fit-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#2C3E50"/>
+          <stop offset="1" stop-color="#1a252f"/>
+        </linearGradient>
+      </defs>
+      <!-- Slim silhouette -->
+      <path class="silhouette slim" fill="url(#g1)" d="M200 40 L160 60 L130 100 L140 180 L155 260 L165 360 L170 460 L230 460 L235 360 L245 260 L260 180 L270 100 L240 60 Z"/>
+      <!-- Regular silhouette -->
+      <path class="silhouette regular" fill="url(#g1)" d="M200 40 L150 65 L115 110 L125 200 L140 300 L150 400 L155 460 L245 460 L250 400 L260 300 L275 200 L285 110 L250 65 Z"/>
+      <!-- Lapel detail -->
+      <path fill="#C9A96E" d="M200 60 L175 90 L185 130 L200 110 L215 130 L225 90 Z" opacity=".8"/>
+    </svg>
+  </div>
+
+  <img class="material-chart" src="assets/chart_material.png" width="350" height="350" alt="Checkered piece flat lay showing notch lapel and gold button detail">
+
+  <div id="pieChart" class="pie-chart-container"></div>
+
+  <div class="specs">
+    <strong>Specifications</strong><br>
+    Buttons: dual-clasp front &nbsp;|&nbsp; Lining: satin with quoted branding<br>
+    Composition: 70% Fabric blend, 30% Composite fiber &nbsp;|&nbsp; Care: Dry Clean Only
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <h2>From Every Angle</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="assets/model_side.png" width="400" height="520" alt="Side-profile portrait photograph of a female model with her face clearly visible, wearing the Checkered Piece blazer, captured mid-stride to showcase the jacket's structured shoulder line and tapered waist, charcoal checkered pattern with gold thread accents visible along the sleeve seam, notch lapel catching ambient light, paired with tailored charcoal trousers.">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/model_angled.png" width="400" height="520" alt="Three-quarter angled portrait photograph of a female model with her face clearly visible, wearing the Checkered Piece blazer, highlighting the diagonal flow of the charcoal pinstripe pattern across the chest, dual-clasp front buttons aligned symmetrically, gold-threaded pocket square peeking from the breast pocket, slim tailored cut emphasizing a confident posture against a warm studio backdrop.">
+    </div>
+  </div>
+</section>
+
+<!-- TAILORING -->
+<section class="tailoring">
+  <h2>Your Tailoring Guide</h2>
+  <p>Every Checkered Piece is made to measure. Book a complimentary fitting with one of our master tailors, and receive free alterations for life.</p>
+  <button class="btn btn-primary" id="openScheduling">Book Free Fitting Appointment</button>
+</section>
+
+<!-- QUALITY -->
+<section class="quality">
+  <h2>Product Quality Assessment</h2>
+  <p class="sub">Independently rated across five key dimensions</p>
+  <div id="radarChart" class="radar-chart"></div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <h2>What Our Customers Say</h2>
+  <div class="reviews-grid">
+    <div class="review-panel">
+      <div class="reviewer">
+        <div class="avatar">M</div>
+        <div>
+          <div class="reviewer-name">Maria Chen</div>
+          <div class="reviewer-role">Professional Stylist</div>
+        </div>
+      </div>
+      <div class="rating-num">4.7</div>
+      <div class="rating">★★★★★</div>
+      <p>"The cut is impeccable and the drape is exactly what I look for when recommending pieces to my clients. A modern classic."</p>
+      <p style="margin-top:14px;font-size:12px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Rated for: Cut &amp; Drape</p>
+    </div>
+    <div class="review-panel">
+      <div class="testimonial-count">87 Verified Buyer Testimonials</div>
+      <div class="reviewer">
+        <div class="avatar">S</div>
+        <div>
+          <div class="reviewer-name">Sarah M.</div>
+          <div class="reviewer-role">Verified Buyer</div>
+        </div>
+      </div>
+      <div class="rating">★★★★★</div>
+      <p class="quote">"Sharp checkered pattern, perfect slim fit for the office."</p>
+      <p style="margin-top:14px;font-size:12px;color:var(--muted)">— among 87 five-star reviews from professionals worldwide</p>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND DETAILS -->
+<section class="brand-details">
+  <blockquote>"Checkered Piece"</blockquote>
+  <p style="font-size:12px;color:var(--muted);letter-spacing:2px">Printed inside satin lining</p>
+  <div class="pocket-tag">Tailored for the Modern Professional</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Book Consultation</h4>
+      <div class="mini-calendar">
+        <div class="day header">S</div><div class="day header">M</div><div class="day header">T</div><div class="day header">W</div><div class="day header">T</div><div class="day header">F</div><div class="day header">S</div>
+        <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day">6</div><div class="day">7</div>
+        <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div><div class="day">14</div>
+        <div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day">20</div><div class="day">21</div>
+        <div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day">27</div><div class="day">28</div>
+      </div>
+    </div>
+    <div class="hours">
+      <h4>Customer Service</h4>
+      <p>Mon – Fri: 9am – 8pm</p>
+      <p>Saturday: 10am – 6pm</p>
+      <p>Sunday: 12pm – 5pm</p>
+      <p style="margin-top:14px;color:var(--gold)">+1 (800) LATTER-LUG</p>
+    </div>
+    <div class="social">
+      <h4>Follow the Atelier</h4>
+      <p>Join our community of modern professionals.</p>
+      <div class="social-icons">
+        <a href="#" title="Instagram">IG</a>
+        <a href="#" title="Facebook">FB</a>
+        <a href="#" title="Pinterest">PN</a>
+        <a href="#" title="Twitter">TW</a>
+      </div>
+    </div>
+    <div class="subscribe">
+      <h4>Subscribe for Style Tips</h4>
+      <p style="font-size:12px;color:rgba(255,255,255,.6);margin-bottom:14px">Receive our complimentary formalwear lookbook PDF.</p>
+      <input type="email" placeholder="Your email address">
+      <button>Subscribe</button>
+    </div>
+  </div>
+  <div class="copyright">&copy; 2023 All rights reserved</div>
+</footer>
+
+<!-- SCHEDULING MODAL -->
+<div class="modal-overlay" id="schedulingModal">
+  <div class="modal-content">
+    <button class="close-modal" id="closeModal">&times;</button>
+    <h3>Book Free Fitting Appointment</h3>
+    <p class="modal-sub">Schedule a complimentary tailoring consultation with our master fitters.</p>
+    <form class="modal-form" onsubmit="return false;">
+      <label for="apptName">Full Name</label>
+      <input type="text" id="apptName" placeholder="Your name">
+      <label for="apptEmail">Email</label>
+      <input type="email" id="apptEmail" placeholder="your@email.com">
+      <label for="apptDate">Preferred Date</label>
+      <input type="date" id="apptDate">
+      <label for="apptTime">Preferred Time</label>
+      <select id="apptTime">
+        <option value="">Select a time slot</option>
+        <option value="9:00">9:00 AM</option>
+        <option value="10:00">10:00 AM</option>
+        <option value="11:00">11:00 AM</option>
+        <option value="13:00">1:00 PM</option>
+        <option value="14:00">2:00 PM</option>
+        <option value="15:00">3:00 PM</option>
+        <option value="16:00">4:00 PM</option>
+      </select>
+      <button type="submit" class="btn btn-primary">Confirm Appointment</button>
+    </form>
+  </div>
+</div>
+
+<button class="scroll-top" id="scrollTop" title="Back to top">↑</button>
+
+<script>
+  // ECharts Radar Chart
+  const radarChart = echarts.init(document.getElementById('radarChart'));
+  const radarOption = {
+    radar: {
+      indicator: [
+        { name: 'Comfort', max: 10 },
+        { name: 'Durability', max: 10 },
+        { name: 'Fit', max: 10 },
+        { name: 'Style', max: 10 },
+        { name: 'Value', max: 10 }
+      ],
+      shape: 'polygon',
+      splitNumber: 5,
+      axisName: {
+        color: '#2C3E50',
+        fontSize: 12,
+        fontFamily: 'Noto Sans'
+      },
+      splitLine: {
+        lineStyle: { color: 'rgba(44,62,80,0.2)' }
+      },
+      splitArea: {
+        areaStyle: { color: ['rgba(44,62,80,0.02)', 'rgba(44,62,80,0.05)'] }
+      },
+      axisLine: {
+        lineStyle: { color: 'rgba(44,62,80,0.2)' }
+      }
+    },
+    series: [{
+      type: 'radar',
+      data: [{
+        value: [8.5, 9.0, 8.8, 9.5, 8.2],
+        name: 'Product Quality',
+        areaStyle: {
+          color: 'rgba(44,62,80,0.3)'
+        },
+        lineStyle: {
+          color: '#2C3E50',
+          width: 2
+        },
+        itemStyle: {
+          color: '#2C3E50'
+        }
+      }]
+    }]
+  };
+  radarChart.setOption(radarOption);
+
+  // ECharts Pie Chart - Material Composition
+  const pieChart = echarts.init(document.getElementById('pieChart'));
+  const pieOption = {
+    title: {
+      text: 'Material Composition',
+      left: 'center',
+      top: 10,
+      textStyle: {
+        fontFamily: 'Roboto Slab',
+        fontSize: 14,
+        color: '#2C3E50'
+      }
+    },
+    tooltip: {
+      trigger: 'item',
+      formatter: '{b}: {d}%'
+    },
+    series: [{
+      type: 'pie',
+      radius: ['35%', '65%'],
+      center: ['50%', '55%'],
+      avoidLabelOverlap: true,
+      label: {
+        show: true,
+        formatter: '{b}\n{d}%',
+        fontFamily: 'Noto Sans',
+        fontSize: 12,
+        color: '#2C3E50'
+      },
+      data: [
+        { value: 70, name: 'Fabric blend', itemStyle: { color: '#2C3E50' } },
+        { value: 30, name: 'Composite fiber', itemStyle: { color: '#C9A96E' } }
+      ]
+    }]
+  };
+  pieChart.setOption(pieOption);
+
+  // Gallery curtain reveal on scroll
+  const items = document.querySelectorAll('.gallery-item');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('revealed');
+      }
+    });
+  },{threshold:.25});
+  items.forEach(i=>io.observe(i));
+
+  // Scroll top button
+  const topBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll',()=>{
+    if(window.scrollY > 600) topBtn.classList.add('visible');
+    else topBtn.classList.remove('visible');
+  });
+  topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  // Size selector
+  document.querySelectorAll('.size-options button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.size-options button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+
+  // Scheduling modal
+  const modal = document.getElementById('schedulingModal');
+  const openBtn = document.getElementById('openScheduling');
+  const closeBtn = document.getElementById('closeModal');
+  openBtn.addEventListener('click',()=>{
+    modal.classList.add('active');
+  });
+  closeBtn.addEventListener('click',()=>{
+    modal.classList.remove('active');
+  });
+  modal.addEventListener('click',(e)=>{
+    if(e.target === modal) modal.classList.remove('active');
+  });
+</script>
+</body>
+</html>

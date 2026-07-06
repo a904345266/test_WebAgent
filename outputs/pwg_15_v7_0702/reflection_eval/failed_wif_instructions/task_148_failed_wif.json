@@ -1,0 +1,70 @@
+{
+  "task_id": "148",
+  "best_round": 2,
+  "wif_score": 7.5,
+  "wif_passed": 11,
+  "wif_total": 16,
+  "wif_dual_avg_score": 7.5,
+  "wif_dual_gemini_score": 6.88,
+  "wif_dual_gemini_passed": 11,
+  "wif_dual_claude_score": 8.12,
+  "wif_dual_claude_passed": 13,
+  "failed_count": 5,
+  "failed_instructions": [
+    {
+      "instruction": "The quoted text 'MODERN STYLES' appears in the header as the brand name, the tagline 'Woven for the Modern Wardrobe' is printed on an interior woven label, and the copyright '© 2023 MODERN STYLES. All rights reserved' is stitched on the care tag.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The tagline 'Woven for the Modern Wardrobe' is missing (only a similar phrase appears in the footer) and is not on an interior woven label, and the copyright text is placed in the footer rather than being stitched on a care tag as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The header shows 'MODERN STYLES' and copyright is present, but the tagline 'Woven for the Modern Wardrobe' is not included anywhere in the HTML."
+      }
+    },
+    {
+      "instruction": "A magazine-style full-width hero image spans the top of the product page in a CSS grid, with an offset spec column floating at 35% width on the right, responsively flowing into a single-column stack on tablet and mobile breakpoints.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The hero image is placed in a 65% width grid column rather than spanning the full width of the page/grid, and the spec column is placed side-by-side rather than floating over a full-width image as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The hero uses CSS grid with 65%/35% columns and collapses to single column on tablet/mobile as required."
+      }
+    },
+    {
+      "instruction": "A stretch-test infographic renders key features as a tensile graph showing comfort vs. rigidity, paired with a detail diagram table listing Material: 98% Fabric 2% Fiber, Cut: Standard, Length: 32in, and alt text describing \"Side view of MODERN STYLES woven piece showing antique copper hardware and stitching detail\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The stretch-test infographic graph shows \"Comfort\" vs. \"Stretch %\" instead of \"Comfort vs. Rigidity\" as requested in the instruction."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "A \"Find Your Perfect Style\" quiz button opens an interactive proportion guide, a green \"Free Shipping Over $50\" bar sits above the checkout area, and a \"Get Style Updates\" subscribe button in the footer invites community membership.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies a \"Find Your Perfect Style\" quiz button, but the actual button text in the HTML is \"Start the Quiz\" (the text \"Find Your Perfect Style\" is used as a heading instead)."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The green \"Free Shipping Over $50\" bar is present but placed within the spec column (near the CTA/Add to Cart area), not directly above the checkout area in the typical sense—however it does sit above the Add to Cart buttons which serve as checkout. Quiz button opens proportion guide modal ✓, subscribe button \"Get Style Updates\" in footer ✓, green shipping bar above checkout CTAs ✓."
+      }
+    },
+    {
+      "instruction": "The page includes an ECharts line chart titled \"6-Month Revenue Trend\" displaying revenue data for Jan through Jun at $4,200, $5,100, $4,800, $6,300, $7,200, and $8,100, with a smooth curve line in coral color, data point markers, and the chart container set to exactly 100% width and 280px height.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies an \"ECharts line chart titled '6-Month Revenue Trend'\", but the title was implemented as an HTML `<h2>` heading outside the chart rather than using the ECharts `title` configuration option."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

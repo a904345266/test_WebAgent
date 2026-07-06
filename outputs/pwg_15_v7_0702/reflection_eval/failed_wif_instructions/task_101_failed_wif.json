@@ -1,0 +1,59 @@
+{
+  "task_id": "101",
+  "best_round": 1,
+  "wif_score": 7.0,
+  "wif_passed": 11,
+  "wif_total": 15,
+  "wif_dual_avg_score": 7.0,
+  "wif_dual_gemini_score": 7.33,
+  "wif_dual_gemini_passed": 11,
+  "wif_dual_claude_score": 6.67,
+  "wif_dual_claude_passed": 10,
+  "failed_count": 4,
+  "failed_instructions": [
+    {
+      "instruction": "The promotional text highlights \"Save 33% today!\" and the product name Heritage Check is rendered as an elegant display heading in the spotlight region.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The display heading in the spotlight (hero) region renders the brand name \"CHECKERED LANE\" instead of the requested product name \"Heritage Check\"."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The promo \"Save 33% today!\" is shown in the hero, but the main display heading (h1) in the hero/spotlight is \"CHECKERED LANE\", not \"Heritage Check\". \"Heritage Check\" only appears in the breadcrumb, and \"Heritage Checkered Piece\" appears as an h2 further down—not as the elegant display heading in the spotlight region."
+      }
+    },
+    {
+      "instruction": "The CHECKERED LANE brand name is rendered as metallic foil quoted text on the hero banner, the tagline 'Checkered Charm in Every Thread' is printed on a branded hangtag, and the copyright '&copy; 2023 CHECKERED LANE. All rights reserved' is woven into the inner label.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The brand name on the hero banner is missing the quotes (it lacks the `foil-quoted` class), and the copyright text is placed in a footer label rather than an inner label."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The brand name \"CHECKERED LANE\" in the hero has the .foil class but not .foil-quoted, so it lacks the quotation marks required for \"quoted text\" styling. Only the header logo uses foil-quoted, not the hero banner h1."
+      }
+    },
+    {
+      "instruction": "Style feature icons mark key features like Breathable fabric fabric and Decorative edge detail with Hidden back tie, a care guide table lists Material: Premium Fabric, Pattern: Heritage Checkered, Certification: OEKO-TEX Standard 100, Care: Machine wash gentle, and alt text reads \"Heritage checkered checkered piece on light beige upholstered display surface with tropical plant beside, back view showing decorative detail and back tie\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt text uses \"light beige sofa\" instead of \"light beige upholstered display surface\", and the feature text says \"Breathable Fabric\" instead of the requested \"Breathable fabric fabric\"."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The hero image alt text says \"on light beige sofa\" instead of the required \"on light beige upholstered display surface\"."
+      }
+    },
+    {
+      "instruction": "The menu bar filters by collection: New Arrivals, Classic, Seasonal, and Gift Sets, and the breadcrumb path follows the pattern type: Home > Collections > Heritage Checkered > SS24 > Heritage Check.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The menu bar includes \"Collections\" instead of \"Classic\" as requested in the instruction."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "Menu has New Arrivals, Collections, Seasonal, Gift Sets instead of the specified \"Classic\" (has \"Collections\" instead). Breadcrumb matches the required pattern."
+      }
+    }
+  ]
+}

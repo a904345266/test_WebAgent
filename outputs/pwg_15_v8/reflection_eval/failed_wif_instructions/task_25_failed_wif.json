@@ -1,0 +1,37 @@
+{
+  "task_id": "25",
+  "best_round": 2,
+  "wif_score": 8.75,
+  "wif_passed": 14,
+  "wif_total": 16,
+  "wif_dual_avg_score": 8.75,
+  "wif_dual_gemini_score": 8.75,
+  "wif_dual_gemini_passed": 14,
+  "wif_dual_claude_score": 8.75,
+  "wif_dual_claude_passed": 14,
+  "failed_count": 2,
+  "failed_instructions": [
+    {
+      "instruction": "As the page's centerpiece, the product showcase pairs a rich description block, an all-natural ingredients callout, and a Fresh Batch label pinned above the $12.99 price with an interactive 180° orbit viewer of the Golden Delight™ Egg Pancake Biscuits, where visitors drag to sweep the cracker smoothly from its current angled view over to the mirrored angled view on a neutral backdrop.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The interactive 180° orbit viewer is placed in a separate section below the hero, rather than being paired with the description, callout, and price in the page's centerpiece (product showcase) as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The orbit viewer uses a 4-frame grid rather than a smooth sweep, but drag interaction exists. However, the Fresh Batch label is not pinned above the $12.99 price—it's positioned at the top-right of the product-info block, above the product title, not directly above the price. Also, the description, ingredients callout, and price are in the left column while the image is in a separate recipe-card below, not paired side-by-side as a cohesive showcase centerpiece as described."
+      }
+    },
+    {
+      "instruction": "The webpage includes the distinct text 'Golden Delight Egg Pancake Biscuits' in the header.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The HTML code does not contain a `<header>` tag, although the requested text appears in the `<nav>` (visual header) and `<head>` elements."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The text 'Golden Delight Egg Pancake Biscuits' appears in the nav logo (header area)."
+      }
+    }
+  ]
+}

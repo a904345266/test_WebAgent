@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audio Ascent AA-17 | Premium High-Fidelity Audio Device</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: #0a0a0a;
+    color: #f2f2f2;
+    line-height: 1.5;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Segoe UI Black', 'Arial Black', sans-serif;
+    letter-spacing: 0.5px;
+  }
+  a { color: #ff2a2a; text-decoration: none; }
+  a:hover { color: #ff5555; }
+
+  /* Header */
+  header {
+    background: #000;
+    border-bottom: 2px solid #ff2a2a;
+    padding: 18px 32px;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .logo {
+    font-size: 24px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .logo span { color: #ff2a2a; }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+  }
+  nav a {
+    color: #ddd;
+    font-weight: 500;
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+  nav a:hover { color: #ff2a2a; }
+  .breadcrumb {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #888;
+  }
+  .breadcrumb a { color: #aaa; }
+  .breadcrumb span { margin: 0 6px; }
+
+  /* Main grid */
+  .dashboard {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 20px;
+    padding: 20px 32px;
+  }
+  @media (max-width: 900px) {
+    .dashboard { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: #141414;
+    border: 1px solid #222;
+    border-radius: 6px;
+    padding: 20px;
+    position: relative;
+  }
+  .panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 60px; height: 2px;
+    background: #ff2a2a;
+  }
+
+  /* Product display */
+  .product-viewer {
+    min-height: 520px;
+    background: radial-gradient(ellipse at center, #1a1a1a 0%, #0a0a0a 70%);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .viewer-stage {
+    position: relative;
+    height: 340px;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+  }
+  .viewer-stage:active { cursor: grabbing; }
+  .viewer-stage img {
+    max-width: 80%;
+    max-height: 85%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 30px rgba(255, 42, 42, 0.15));
+    transition: transform 0.2s ease;
+  }
+  .rotate-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: #666;
+    letter-spacing: 1px;
+  }
+  .charging-pad {
+    position: absolute;
+    left: 20px;
+    bottom: 40px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #1f1f1f 0%, #000 80%);
+    border-radius: 50%;
+    filter: blur(4px);
+    opacity: 0.7;
+  }
+
+  .product-title {
+    font-size: 32px;
+    font-weight: 900;
+    text-transform: uppercase;
+    display: inline-block;
+    position: relative;
+    padding-bottom: 6px;
+  }
+  .product-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 3px;
+    background: #ff2a2a;
+    box-shadow: 0 0 12px #ff2a2a, 0 0 24px rgba(255,42,42,0.5);
+  }
+  .engraved {
+    font-size: 12px;
+    color: #888;
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .price {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .compat-icons {
+    display: flex;
+    gap: 10px;
+  }
+  .compat-icons svg {
+    width: 28px;
+    height: 28px;
+    fill: #ff2a2a;
+  }
+
+  .blurb {
+    color: #bbb;
+    font-size: 14px;
+    margin-top: 12px;
+    max-width: 600px;
+  }
+
+  .promo {
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: linear-gradient(90deg, rgba(255,42,42,0.15) 0%, transparent 100%);
+    border-left: 3px solid #ff2a2a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .promo-text { font-size: 14px; font-weight: 600; }
+  .countdown {
+    display: flex;
+    gap: 6px;
+  }
+  .countdown div {
+    background: #000;
+    border: 1px solid #333;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 36px;
+    text-align: center;
+    color: #ff2a2a;
+  }
+
+  .showcase-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .showcase-strip img {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    border: 1px solid #2a2a2a;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .showcase-strip img:hover {
+    border-color: #ff2a2a;
+    transform: scale(1.03);
+  }
+
+  .selectors {
+    margin-top: 16px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .selector-group label {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .color-options, .size-options {
+    display: flex;
+    gap: 8px;
+  }
+  .color-swatch {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid #333;
+    cursor: pointer;
+  }
+  .color-swatch.active { border-color: #ff2a2a; }
+  .size-options button {
+    background: #1a1a1a;
+    color: #ddd;
+    border: 1px solid #333;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .size-options button.active {
+    border-color: #ff2a2a;
+    color: #fff;
+  }
+
+  .cta-row {
+    margin-top: 18px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 12px 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: #ff2a2a;
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: #ff5555;
+    box-shadow: 0 0 20px rgba(255,42,42,0.6);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+  }
+  .btn-secondary:hover {
+    background: #fff;
+    color: #000;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: #ff2a2a;
+    border: 1px solid #ff2a2a;
+  }
+  .btn-ghost:hover { background: rgba(255,42,42,0.1); }
+
+  /* Spec sidebar */
+  .spec-sidebar h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+    color: #fff;
+  }
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+  }
+  .spec-table td {
+    padding: 8px 4px;
+    font-size: 13px;
+    border-bottom: 1px solid #222;
+  }
+  .spec-table td:first-child {
+    color: #888;
+    width: 45%;
+  }
+  .spec-table td:last-child {
+    color: #fff;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .freq-graph {
+    background: #0a0a0a;
+    border: 1px solid #222;
+    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+  .freq-graph svg { width: 100%; height: 120px; }
+
+  .callout {
+    background: #0f0f0f;
+    border-left: 3px solid #ff2a2a;
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .callout strong {
+    display: block;
+    color: #fff;
+    margin-bottom: 4px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  .callout p { color: #aaa; font-size: 12px; }
+
+  .spec-icons {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .spec-icon {
+    width: 40px; height: 40px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .spec-icon:hover {
+    border-color: #ff2a2a;
+    box-shadow: 0 0 12px rgba(255,42,42,0.5);
+  }
+  .spec-icon svg { width: 20px; height: 20px; fill: #ff2a2a; }
+  .spec-icon:hover .eq-bars rect {
+    animation: eqPulse 0.6s infinite alternate;
+  }
+  @keyframes eqPulse {
+    from { transform: scaleY(0.3); }
+    to { transform: scaleY(1); }
+  }
+
+  /* Comparison strip */
+  .comparison-strip {
+    grid-column: 1 / -1;
+    background: #141414;
+    border: 1px solid #222;
+    border-radius: 6px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .comparison-strip h3 {
+    font-size: 16px;
+    color: #fff;
+  }
+  .comparison-strip p {
+    color: #888;
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  /* Review section */
+  .reviews {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 900px) {
+    .reviews { grid-template-columns: 1fr; }
+  }
+  .review-summary {
+    background: #141414;
+    border: 1px solid #222;
+    border-radius: 6px;
+    padding: 20px;
+  }
+  .score-big {
+    font-size: 56px;
+    font-weight: 900;
+    color: #ff2a2a;
+    line-height: 1;
+  }
+  .stars { color: #ffcc00; font-size: 18px; margin: 6px 0; }
+  .verified { font-size: 12px; color: #888; }
+  .band-scores {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .band-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .band-row span:first-child {
+    width: 50px;
+    color: #888;
+  }
+  .band-bar {
+    flex: 1;
+    height: 6px;
+    background: #222;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .band-bar div {
+    height: 100%;
+    background: linear-gradient(90deg, #ff2a2a, #ff7777);
+  }
+  .band-row .score {
+    width: 30px;
+    text-align: right;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .testimonial {
+    background: #141414;
+    border: 1px solid #222;
+    border-radius: 6px;
+    padding: 20px;
+    position: relative;
+  }
+  .testimonial::before {
+    content: '"';
+    position: absolute;
+    top: -10px; left: 16px;
+    font-size: 80px;
+    color: #ff2a2a;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .testimonial blockquote {
+    font-size: 15px;
+    color: #ddd;
+    font-style: italic;
+    margin-top: 20px;
+    padding-left: 10px;
+  }
+  .testimonial cite {
+    display: block;
+    margin-top: 12px;
+    color: #ff2a2a;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 600;
+  }
+  .testimonial .eq-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #888;
+  }
+
+  /* ECharts panel */
+  .echarts-panel {
+    grid-column: 1 / -1;
+    background: #141414;
+    border: 1px solid #222;
+    border-radius: 6px;
+    padding: 20px;
+  }
+  .echarts-panel h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  #compatibilityChart {
+    width: 100%;
+    height: 360px;
+    background: #0a0a0a;
+    border-radius: 4px;
+  }
+
+  /* Footer */
+  footer {
+    background: #000;
+    border-top: 2px solid #ff2a2a;
+    padding: 40px 32px 20px;
+    margin-top: 30px;
+  }
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  @media (max-width: 700px) {
+    .footer-cols { grid-template-columns: 1fr; }
+  }
+  .footer-cols h4 {
+    color: #ff2a2a;
+    font-size: 13px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  .footer-cols p, .footer-cols a, .footer-cols li {
+    font-size: 13px;
+    color: #bbb;
+    margin-bottom: 8px;
+  }
+  .footer-cols ul { list-style: none; }
+  .footer-cols input[type="email"] {
+    width: 100%;
+    padding: 8px 10px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 3px;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .footer-cols button {
+    width: 100%;
+    padding: 10px;
+    background: #ff2a2a;
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .footer-cols button:hover { background: #ff5555; }
+  .tagline {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 900;
+    margin: 30px 0 20px;
+    color: #fff;
+    letter-spacing: 2px;
+  }
+  .tagline span { color: #ff2a2a; }
+  .copyright {
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+    padding-top: 20px;
+    border-top: 1px solid #222;
+  }
+
+  /* Floating chat */
+  .chat-bubble {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    background: #ff2a2a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(255,42,42,0.5);
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.2s;
+  }
+  .chat-bubble:hover { transform: scale(1.1); }
+  .chat-bubble svg { width: 28px; height: 28px; fill: #fff; }
+
+  /* Scroll to top */
+  .scroll-top {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    background: #1a1a1a;
+    border: 1px solid #ff2a2a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 99;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .scroll-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .scroll-top svg { width: 24px; height: 24px; }
+
+  /* Overlay */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .overlay.active { display: flex; }
+  .overlay-content {
+    background: #141414;
+    border: 1px solid #ff2a2a;
+    border-radius: 6px;
+    padding: 30px;
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: auto;
+    position: relative;
+  }
+  .close-btn {
+    position: absolute;
+    top: 12px; right: 16px;
+    background: transparent;
+    border: none;
+    color: #ff2a2a;
+    font-size: 28px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo">Audio <span>Ascent</span>™</div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Audio Devices</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Cables</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="breadcrumb">
+    <a href="#">Home</a><span>›</span>
+    <a href="#">Audio Devices</a><span>›</span>
+    <a href="#">Over-Ear Series</a><span>›</span>
+    <span style="color:#fff;">Audio Ascent AA-17</span>
+  </div>
+</header>
+
+<main class="dashboard">
+
+  <!-- Product Display Region -->
+  <section class="panel product-viewer">
+    <div class="viewer-stage" id="viewerStage">
+      <div class="charging-pad"></div>
+      <img src="source_images/17.jpg" alt="Audio Ascent premium high-fidelity audio device">
+      <div class="rotate-hint">↔ DRAG TO ROTATE 180°</div>
+    </div>
+
+    <div>
+      <h1 class="product-title">Audio Ascent AA-17</h1>
+      <div class="engraved">"Audio Ascent" engraved into the aluminum housing</div>
+    </div>
+
+    <div class="price-row">
+      <div class="price">$129.99</div>
+      <div class="compat-icons" title="USB-C & 3.5mm compatible">
+        <svg viewBox="0 0 24 24" aria-label="USB-C connector"><path d="M12 2a2 2 0 0 0-2 2v8h-2l4 6 4-6h-2V4a2 2 0 0 0-2-2zm-5 16v2a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-2H7z"/></svg>
+        <svg viewBox="0 0 24 24" aria-label="3.5mm audio jack"><circle cx="12" cy="12" r="9" fill="none" stroke="#ff2a2a" stroke-width="2"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+    </div>
+
+    <p class="blurb">Experience high-fidelity sound with precision-engineered braided conductors delivering pristine signal clarity, ultra-low interference, and studio-grade audio performance across every frequency band.</p>
+
+    <div class="promo">
+      <div class="promo-text">Launch Special - Free Carrying Case with Every Order This Week</div>
+      <div class="countdown" id="countdown">
+        <div><span id="cd-d">02</span><br><small>D</small></div>
+        <div><span id="cd-h">14</span><br><small>H</small></div>
+        <div><span id="cd-m">32</span><br><small>M</small></div>
+        <div><span id="cd-s">08</span><br><small>S</small></div>
+      </div>
+    </div>
+
+    <div class="showcase-strip">
+      <img src="assets/showcase_angle1.png" alt="Audio Ascent AA-17 cable viewed from the front-right angle showing the twisted black and silver braided texture, gold-plated 3.5mm jack, and dual USB-C connectors against a sleek dark gray brushed metal desktop, with a single identical out-of-focus minimalist black wireless charging pad positioned to the left">
+      <img src="assets/showcase_angle2.png" alt="Audio Ascent AA-17 cable close-up of the small metal clip attachment and braided metallic strands, highlighting the premium build quality and silver threading on a sleek dark gray brushed metal desktop, with a single identical out-of-focus minimalist black wireless charging pad positioned to the left">
+      <img src="assets/showcase_angle3.png" alt="Audio Ascent AA-17 cable overhead top-down view of the coiled braided cable on a sleek dark gray brushed metal desktop, showing the full circular coil with both USB-C connectors visible, with a single identical out-of-focus minimalist black wireless charging pad positioned to the left">
+      <img src="assets/showcase_angle4.png" alt="Audio Ascent AA-17 cable rear three-quarter view displaying the engraved Audio Ascent logo on aluminum housing, gold 3.5mm jack, and the coiled braided cable on a sleek dark gray brushed metal desktop, with a single identical out-of-focus minimalist black wireless charging pad positioned to the left">
+    </div>
+
+    <div class="selectors">
+      <div class="selector-group">
+        <label>Color</label>
+        <div class="color-options">
+          <div class="color-swatch active" style="background:linear-gradient(135deg,#000,#888);" title="Black/Silver"></div>
+          <div class="color-swatch" style="background:linear-gradient(135deg,#000,#c9a227);" title="Black/Gold"></div>
+          <div class="color-swatch" style="background:linear-gradient(135deg,#1a1a1a,#ff2a2a);" title="Black/Red"></div>
+        </div>
+      </div>
+      <div class="selector-group">
+        <label>Length</label>
+        <div class="size-options">
+          <button>0.8m</button>
+          <button class="active">1.2m</button>
+          <button>1.8m</button>
+          <button>2.5m</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-secondary">Buy Now</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('compareOverlay').classList.add('active')">Compare Models Side by Side</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('demoOverlay').classList.add('active')">View Sound Demo Specs</button>
+    </div>
+  </section>
+
+  <!-- Spec Sidebar -->
+  <aside class="panel spec-sidebar">
+    <h2>Technical Specifications</h2>
+    <table class="spec-table">
+      <tr><td>Driver</td><td>40mm</td></tr>
+      <tr><td>Frequency</td><td>20Hz–20kHz</td></tr>
+      <tr><td>Impedance</td><td>32Ω</td></tr>
+      <tr><td>Cable</td><td>1.2m</td></tr>
+    </table>
+
+    <div class="freq-graph">
+      <svg viewBox="0 0 300 120" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="freqGrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#ff2a2a" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#ff2a2a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="0" y1="100" x2="300" y2="100" stroke="#333" stroke-width="1"/>
+        <line x1="0" y1="60" x2="300" y2="60" stroke="#222" stroke-width="1" stroke-dasharray="2,2"/>
+        <line x1="0" y1="20" x2="300" y2="20" stroke="#222" stroke-width="1" stroke-dasharray="2,2"/>
+        <path d="M0,80 Q30,70 60,55 T120,40 T180,35 T240,45 T300,60 L300,100 L0,100 Z" fill="url(#freqGrad)"/>
+        <path d="M0,80 Q30,70 60,55 T120,40 T180,35 T240,45 T300,60" fill="none" stroke="#ff2a2a" stroke-width="2"/>
+        <text x="10" y="115" fill="#666" font-size="9">20Hz</text>
+        <text x="140" y="115" fill="#666" font-size="9">1kHz</text>
+        <text x="265" y="115" fill="#666" font-size="9">20kHz</text>
+      </svg>
+    </div>
+
+    <div class="callout">
+      <strong>Universal Compatibility</strong>
+      <p>Seamlessly connects with a wide range of devices.</p>
+    </div>
+    <div class="callout">
+      <strong>High-Fidelity Sound</strong>
+      <p>Noise isolation for pure, immersive audio.</p>
+    </div>
+
+    <div class="spec-icons">
+      <div class="spec-icon" title="Bass Response">
+        <svg class="eq-bars" viewBox="0 0 24 24">
+          <rect x="3" y="10" width="3" height="10" fill="#ff2a2a"/>
+          <rect x="8" y="6" width="3" height="14" fill="#ff2a2a"/>
+          <rect x="13" y="12" width="3" height="8" fill="#ff2a2a"/>
+          <rect x="18" y="8" width="3" height="12" fill="#ff2a2a"/>
+        </svg>
+      </div>
+      <div class="spec-icon" title="Mid Range">
+        <svg class="eq-bars" viewBox="0 0 24 24">
+          <rect x="3" y="12" width="3" height="8" fill="#ff2a2a"/>
+          <rect x="8" y="8" width="3" height="12" fill="#ff2a2a"/>
+          <rect x="13" y="6" width="3" height="14" fill="#ff2a2a"/>
+          <rect x="18" y="10" width="3" height="10" fill="#ff2a2a"/>
+        </svg>
+      </div>
+      <div class="spec-icon" title="Highs">
+        <svg class="eq-bars" viewBox="0 0 24 24">
+          <rect x="3" y="14" width="3" height="6" fill="#ff2a2a"/>
+          <rect x="8" y="10" width="3" height="10" fill="#ff2a2a"/>
+          <rect x="13" y="6" width="3" height="14" fill="#ff2a2a"/>
+          <rect x="18" y="4" width="3" height="16" fill="#ff2a2a"/>
+        </svg>
+      </div>
+      <div class="spec-icon" title="Impedance">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-8-8V2z"/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Comparison strip -->
+  <section class="comparison-strip">
+    <div>
+      <h3>Bottom Line Comparison</h3>
+      <p>See how the AA-17 stacks up against the AA-12 and AA-20 series.</p>
+    </div>
+    <button class="btn btn-primary" onclick="document.getElementById('compareOverlay').classList.add('active')">Compare Models Side by Side</button>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews">
+    <div class="review-summary">
+      <div class="score-big">4.9</div>
+      <div class="stars">★★★★★</div>
+      <div class="verified">Based on 456 verified buyers</div>
+      <div class="band-scores">
+        <div class="band-row">
+          <span>Bass</span>
+          <div class="band-bar"><div style="width:98%"></div></div>
+          <span class="score">4.9</span>
+        </div>
+        <div class="band-row">
+          <span>Mids</span>
+          <div class="band-bar"><div style="width:96%"></div></div>
+          <span class="score">4.8</span>
+        </div>
+        <div class="band-row">
+          <span>Highs</span>
+          <div class="band-bar"><div style="width:100%"></div></div>
+          <span class="score">5.0</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <blockquote>The sound clarity is unreal - best audio device I have owned</blockquote>
+      <cite>— Kevin R., Verified Buyer</cite>
+      <div class="eq-note">Preferred EQ profile: +3dB Bass, Flat Mids, +2dB Highs</div>
+    </div>
+  </section>
+
+  <!-- ECharts panel -->
+  <section class="echarts-panel">
+    <h2>Device Compatibility Scores</h2>
+    <div id="compatibilityChart"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-cols">
+    <div>
+      <h4>Warranty Registration</h4>
+      <p>Register your AA-17 within 30 days to activate the 2-year premium warranty.</p>
+      <a href="#">Register Now →</a>
+    </div>
+    <div>
+      <h4>Driver Downloads</h4>
+      <ul>
+        <li><a href="#">Windows 10/11 Driver v2.4</a></li>
+        <li><a href="#">macOS Driver v3.1</a></li>
+        <li><a href="#">Linux ALSA Config</a></li>
+        <li><a href="#">Mobile Companion App</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Firmware Updates</h4>
+      <p>Subscribe to receive firmware update notifications.</p>
+      <form onsubmit="event.preventDefault(); alert('Subscribed!');">
+        <input type="email" placeholder="your@email.com" required>
+        <button type="submit">Notify Me</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="tagline">Sound That <span>Elevates</span></div>
+
+  <form style="max-width:400px; margin: 0 auto 20px;" onsubmit="event.preventDefault(); alert('Thanks! Your free EQ preset guide is on its way.');">
+    <button type="submit" class="btn btn-primary" style="width:100%;">Subscribe for Audio Tips — Get Free EQ Preset Guide</button>
+  </form>
+
+  <div class="copyright">&copy; 2023 Audio Ascent. All rights reserved.</div>
+</footer>
+
+<!-- Floating chat bubble -->
+<div class="chat-bubble" title="Live chat support">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+</div>
+
+<!-- Scroll to top -->
+<div class="scroll-top" id="scrollTop" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#ff2a2a" stroke-width="2.5">
+    <path d="M3 15 Q7 12 10 14 T17 13 T21 15"/>
+    <path d="M3 10 Q7 7 10 9 T17 8 T21 10"/>
+    <path d="M12 20 L12 4 M7 9 L12 4 L17 9"/>
+  </svg>
+</div>
+
+<!-- Compare overlay -->
+<div class="overlay" id="compareOverlay">
+  <div class="overlay-content">
+    <button class="close-btn" onclick="document.getElementById('compareOverlay').classList.remove('active')">×</button>
+    <h2 style="color:#ff2a2a; margin-bottom:16px;">Compare Models Side by Side</h2>
+    <table class="spec-table">
+      <tr><td>Model</td><td>AA-12</td><td style="color:#ff2a2a;">AA-17</td><td>AA-20</td></tr>
+      <tr><td>Driver</td><td>30mm</td><td>40mm</td><td>50mm</td></tr>
+      <tr><td>Frequency</td><td>20Hz-18kHz</td><td>20Hz-20kHz</td><td>15Hz-22kHz</td></tr>
+      <tr><td>Impedance</td><td>24Ω</td><td>32Ω</td><td>48Ω</td></tr>
+      <tr><td>Cable</td><td>1.0m</td><td>1.2m</td><td>1.5m</td></tr>
+      <tr><td>Price</td><td>$89.99</td><td>$129.99</td><td>$189.99</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Sound demo overlay -->
+<div class="overlay" id="demoOverlay">
+  <div class="overlay-content">
+    <button class="close-btn" onclick="document.getElementById('demoOverlay').classList.remove('active')">×</button>
+    <h2 style="color:#ff2a2a; margin-bottom:16px;">Full-Screen 180° Rotation Viewer</h2>
+    <div id="demoStage" style="background:#0a0a0a; height:400px; display:flex; align-items:center; justify-content:center; border-radius:4px; position:relative; cursor:grab;">
+      <div style="width:200px; height:200px; background:radial-gradient(circle, #2a2a2a 0%, #111 70%); border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid #ff2a2a; box-shadow:0 0 30px rgba(255,42,42,0.3);">
+        <div style="text-align:center; color:#fff;">
+          <div style="font-size:14px; font-weight:700; letter-spacing:1px;">Audio Ascent</div>
+          <div style="font-size:11px; color:#888; margin-top:4px;">AA-17</div>
+        </div>
+      </div>
+      <div style="position:absolute; left:30px; bottom:50px; width:60px; height:60px; background:radial-gradient(circle, #1f1f1f 0%, #000 80%); border-radius:50%; filter:blur(3px); opacity:0.7;"></div>
+      <div style="position:absolute; bottom:14px; left:50%; transform:translateX(-50%); color:#666; font-size:12px;">↔ DRAG TO ROTATE 180°</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script>
+  // Countdown
+  let total = 2*86400 + 14*3600 + 32*60 + 8;
+  setInterval(() => {
+    if (total <= 0) return;
+    total--;
+    const d = Math.floor(total/86400);
+    const h = Math.floor((total%86400)/3600);
+    const m = Math.floor((total%3600)/60);
+    const s = total%60;
+    document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }, 1000);
+
+  // Drag to rotate
+  const stage = document.getElementById('viewerStage');
+  const prodImg = stage.querySelector('img');
+  let dragging = false, startX = 0, currentRot = 0;
+  stage.addEventListener('mousedown', e => { dragging = true; startX = e.clientX; });
+  window.addEventListener('mouseup', () => dragging = false);
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    const rot = Math.max(-90, Math.min(90, dx * 0.5));
+    prodImg.style.transform = `rotateY(${rot}deg)`;
+  });
+
+  // Demo overlay drag to rotate
+  const demoStage = document.getElementById('demoStage');
+  const demoProduct = demoStage.querySelector('div > div');
+  let demoDragging = false, demoStartX = 0;
+  demoStage.addEventListener('mousedown', e => { demoDragging = true; demoStartX = e.clientX; demoStage.style.cursor = 'grabbing'; });
+  window.addEventListener('mouseup', () => { demoDragging = false; if(demoStage) demoStage.style.cursor = 'grab'; });
+  window.addEventListener('mousemove', e => {
+    if (!demoDragging) return;
+    const dx = e.clientX - demoStartX;
+    const rot = Math.max(-90, Math.min(90, dx * 0.5));
+    if(demoProduct) demoProduct.style.transform = `rotateY(${rot}deg)`;
+  });
+
+  // Scroll to top visibility
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) scrollBtn.classList.add('visible');
+    else scrollBtn.classList.remove('visible');
+  });
+  scrollBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  // Color / size selector
+  document.querySelectorAll('.color-swatch').forEach(s => {
+    s.addEventListener('click', () => {
+      document.querySelectorAll('.color-swatch').forEach(x => x.classList.remove('active'));
+      s.classList.add('active');
+    });
+  });
+  document.querySelectorAll('.size-options button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.size-options button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+
+  // ECharts - Device Compatibility Scores
+  const chartDom = document.getElementById('compatibilityChart');
+  const myChart = echarts.init(chartDom, 'dark');
+  const categories = ['Gaming Consoles', 'Smart TVs', 'Laptops', 'Tablets', 'Speakers', 'Smartphones'];
+  const values = [7.5, 8.2, 8.8, 9.0, 9.2, 9.5];
+  const option = {
+    backgroundColor: '#0a0a0a',
+    grid: {
+      left: '15%',
+      right: '10%',
+      top: '8%',
+      bottom: '8%'
+    },
+    xAxis: {
+      type: 'value',
+      max: 10,
+      axisLine: { lineStyle: { color: '#333' } },
+      axisLabel: { color: '#888' },
+      splitLine: { lineStyle: { color: '#1a1a1a' } }
+    },
+    yAxis: {
+      type: 'category',
+      data: categories,
+      axisLine: { lineStyle: { color: '#333' } },
+      axisLabel: { color: '#ccc', fontSize: 13 }
+    },
+    series: [{
+      type: 'bar',
+      data: values.map((val, idx) => ({
+        value: val,
+        itemStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+            { offset: 0, color: '#ff2a2a' },
+            { offset: 1, color: '#ffffff' }
+          ]),
+          borderRadius: [0, 4, 4, 0]
+        }
+      })),
+      barWidth: '50%',
+      label: {
+        show: true,
+        position: 'right',
+        color: '#fff',
+        fontSize: 13,
+        fontWeight: 'bold',
+        formatter: '{c}'
+      }
+    }]
+  };
+  myChart.setOption(option);
+  window.addEventListener('resize', () => myChart.resize());
+</script>
+
+</body>
+</html>

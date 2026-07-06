@@ -1,0 +1,418 @@
+{
+  "101": {
+    "index": 101,
+    "wca": 4.5,
+    "wca_dual": {
+      "gemini": {
+        "score": 5,
+        "raw": "FALLBACK: max retries exceeded"
+      },
+      "claude": {
+        "score": 4,
+        "raw": "ISSUES:\n- Product appears to be a children's clothing item but styling/copy (\"upholstered surface,\" \"decorative edge\") suggests home decor/fabric, creating confusion about what's actually being sold\n- Value proposition is unclear — mixing furniture/upholstery language with what visually looks like a girl's dress\n- Price ($59.99) placement is small and easy to miss; discount (\"Save 33% today!\") lacks urgency mechanism (no timer/stock limit)\n- Overly poetic, flowery copy (\"quiet mornings and slow afternoons\") delays comprehension of product utility\n- Multiple competing CTAs (Add to Cart, Explore Collection, Buy Now, Add to Wishlist, Book Virtual Consultation, Find Your Fit) dilute focus\n- \"Price Breakdown\" pie chart is an unusual and confusing element that doesn't aid purchase decisions\n- Trust signals are limited — only 234 reviews, no shipping/return info prominent, no guarantees visible\n- Lookbook images repeat the same shot, reducing perceived variety\n- No sizing information visible upfront despite appearing to be apparel\n- Care Guide lists \"Premium Fabric\" and \"Heritage Checkered\" — vague, non-informative material details\n- Brand appears niche/unfamiliar with no social proof beyond on-site reviews\n- Aesthetic is cohesive but overly pastel/soft, may not appeal broadly\n- Hero image is off-center relative to CTA block, weakening visual hierarchy\n\nSCORE: 4"
+      }
+    },
+    "wdq": {
+      "average_score": 6.4
+    },
+    "wdq_dual": {
+      "gemini": {
+        "average_score": 6.8,
+        "sub_scores": [
+          7,
+          7,
+          6,
+          7,
+          7
+        ],
+        "raw": "ISSUES:\n- Low contrast between the muted body text and pastel backgrounds reduces readability across the page.\n- Product imagery is highly repetitive, featuring the exact same setting and props in almost every section, leading to visual monotony.\n- The \"Price Breakdown\" donut chart is an overly complex and visually incongruous element for a simple apparel product page.\n- The \"Loved by Our Community\" review grid is unbalanced, with a single orphaned card on the second row creating awkward empty space.\n- Primary call-to-action buttons (like \"Add to Cart\") lack visual prominence due to low contrast between the white text and light purple background.\n\nSCORES: [7,7,6,7,7]"
+      },
+      "claude": {
+        "average_score": 6.0,
+        "sub_scores": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "raw": "ISSUES:\n- Hero left column feels sparse; large empty pink area beside product image reduces balance\n- Repetitive use of the same checkered top image across multiple sections lacks variety\n- Pink background dominates the entire page, creating monotony and reducing section differentiation\n- Weak visual hierarchy in hero: small tagline text competes with headline; price badge \"$324\" seems disconnected\n- Inconsistent alignment — \"Pattern Detail\" and \"Side Detail\" sections have text hugging edges without proper container padding\n- \"Hover to magnify\" label placement looks awkward and floats oddly on the fabric image\n- Feature bullets under Side Detail use tiny checkmark dots that lack visual weight\n- Care Guide table is very narrow and isolated, leaving large empty side space\n- Pie chart in Price Breakdown is small and legend text is hard to read\n- Review cards have inconsistent content lengths creating uneven visual rhythm\n- Footer contrast is heavy (dark purple) compared to airy pink body — abrupt transition\n- Overall palette is overly monochromatic pink with limited accent variety\n- Some CTA buttons (Add to Cart, Buy Now) repeat with slightly different styles, causing inconsistency\n- Product imagery cropping shows too much surrounding room, reducing product focus\n\nSCORES: [6,6,6,6,6]"
+      }
+    },
+    "wif": {
+      "score": 8.34,
+      "passed": 12,
+      "total": 15,
+      "details": [
+        {
+          "instruction": "The primary color palette of the webpage includes pink, purple, and gray, with the font family 'Source Sans Pro' for body text and 'Playfair Display' for headings.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The header region includes a logo, navigation links for sections like New Arrivals and Collections, and a search bar with icons for account, wishlist, and cart.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The footer is organized in a grid layout with responsive columns for different informational sections.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The promotional text highlights \"Save 33% today!\" and the product name Heritage Check is rendered as an elegant display heading in the spotlight region.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A pattern-detail viewer displays the Heritage Check piece with a magnifiable checkered pattern overlay, a breathable fabric texture description, and the $89.99 price marked with a 33% Off badge, showing the piece presented on a beige upholstered display surface with a tropical plant beside it.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Pastel watercolor washes of pink and purple blend over a soft gray background with metallic foil shimmer accents, using Source Sans Pro for body text and Playfair Display for elegant headings, evoking a dreamy aesthetic theme.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A social media style review feed displays hashtag handles and like counts in a card-based layout, showing a rating of 4.7 from 234 buyers with star displays, and featuring text testimonials about pattern quality and comfort from verified buyers.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The CHECKERED LANE brand name is rendered as metallic foil quoted text on the hero banner, the tagline 'Checkered Charm in Every Thread' is printed on a branded hangtag, and the copyright '&copy; 2023 CHECKERED LANE. All rights reserved' is woven into the inner label.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A lookbook-style layout alternates image-text pairs left and right in a two-column grid rhythm, with each pair responsively collapsing into a centered single-column reading flow on screens below 768px width.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Style feature icons mark key features like Breathable fabric fabric and Decorative edge detail with Hidden back tie, a care guide table lists Material: Premium Fabric, Pattern: Heritage Checkered, Certification: OEKO-TEX Standard 100, Care: Machine wash gentle, and alt text reads \"Heritage checkered checkered piece on light beige upholstered display surface with tropical plant beside, back view showing decorative detail and back tie\".",
+          "passed": false,
+          "reason": "The HTML uses \"Breathable Fabric\" instead of the requested \"Breathable fabric fabric\", and the alt text contains extra descriptive text appended to the required string.",
+          "raw": "REASON: The HTML uses \"Breathable Fabric\" instead of the requested \"Breathable fabric fabric\", and t"
+        },
+        {
+          "instruction": "The browser tab reads the season-collection page title \"Heritage Check | CHECKERED LANE SS24 Collection\", and the section heading \"How to Style It\" opens the pairing and styling tips area.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "A \"Book Virtual Consultation\" button opens a styling session overlay, a \"Find Your Fit\" quiz button launches a measurement guide, and a \"Subscribe for Styling Tips\" button in the footer offers weekly inspiration emails.",
+          "passed": false,
+          "reason": "The footer subscription section offers \"styling tips and early access to new drops\" instead of the requested \"weekly inspiration emails\".",
+          "raw": "REASON: The footer subscription section offers \"styling tips and early access to new drops\" instead "
+        },
+        {
+          "instruction": "The menu bar filters by collection: New Arrivals, Classic, Seasonal, and Gift Sets, and the breadcrumb path follows the pattern type: Home > Collections > Heritage Checkered > SS24 > Heritage Check.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "Hovering over gallery cards gently rotates them 2 degrees with a pink glow halo, and a pattern zoom effect reveals the checkered pattern close-up on scroll, while a checkered-square scroll-to-top button appears at the bottom-right corner.",
+          "passed": true,
+          "reason": "fully followed",
+          "raw": "REASON: fully followed\nFOLLOWED: yes"
+        },
+        {
+          "instruction": "The page includes an ECharts doughnut chart titled \"Price Breakdown\" showing three segments: Original Price $89.99 (55%), Discount Amount $29.70 (18%), and Final Price $59.99 (27%), with segment colors in pink, purple, and gray respectively, a center text showing \"33% OFF\", and the chart container set to exactly 380px width and 320px height.",
+          "passed": false,
+          "reason": "The segment names in the chart data do not exactly match the instruction; they are missing the words \"Price\" and \"Amount\" (e.g., using \"Original $89.99\" instead of \"Original Price $89.99\"). Additionally, the chart title \"Price Breakdown\" is implemented as an HTML heading rather than using the ECharts `title` configuration.",
+          "raw": "REASON: The segment names in the chart data do not exactly match the instruction; they are missing t"
+        }
+      ]
+    },
+    "wif_dual": {
+      "gemini": {
+        "score": 8.0,
+        "passed": 12,
+        "total": 15,
+        "details": [
+          {
+            "instruction": "The primary color palette of the webpage includes pink, purple, and gray, with the font family 'Source Sans Pro' for body text and 'Playfair Display' for headings.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The header region includes a logo, navigation links for sections like New Arrivals and Collections, and a search bar with icons for account, wishlist, and cart.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The footer is organized in a grid layout with responsive columns for different informational sections.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The promotional text highlights \"Save 33% today!\" and the product name Heritage Check is rendered as an elegant display heading in the spotlight region.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "A pattern-detail viewer displays the Heritage Check piece with a magnifiable checkered pattern overlay, a breathable fabric texture description, and the $89.99 price marked with a 33% Off badge, showing the piece presented on a beige upholstered display surface with a tropical plant beside it.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "Pastel watercolor washes of pink and purple blend over a soft gray background with metallic foil shimmer accents, using Source Sans Pro for body text and Playfair Display for elegant headings, evoking a dreamy aesthetic theme.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "A social media style review feed displays hashtag handles and like counts in a card-based layout, showing a rating of 4.7 from 234 buyers with star displays, and featuring text testimonials about pattern quality and comfort from verified buyers.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The CHECKERED LANE brand name is rendered as metallic foil quoted text on the hero banner, the tagline 'Checkered Charm in Every Thread' is printed on a branded hangtag, and the copyright '&copy; 2023 CHECKERED LANE. All rights reserved' is woven into the inner label.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "A lookbook-style layout alternates image-text pairs left and right in a two-column grid rhythm, with each pair responsively collapsing into a centered single-column reading flow on screens below 768px width.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "Style feature icons mark key features like Breathable fabric fabric and Decorative edge detail with Hidden back tie, a care guide table lists Material: Premium Fabric, Pattern: Heritage Checkered, Certification: OEKO-TEX Standard 100, Care: Machine wash gentle, and alt text reads \"Heritage checkered checkered piece on light beige upholstered display surface with tropical plant beside, back view showing decorative detail and back tie\".",
+            "passed": false,
+            "reason": "The HTML uses \"Breathable Fabric\" instead of the requested \"Breathable fabric fabric\", and the alt text contains extra descriptive text appended to the required string.",
+            "raw": "REASON: The HTML uses \"Breathable Fabric\" instead of the requested \"Breathable fabric fabric\", and t"
+          },
+          {
+            "instruction": "The browser tab reads the season-collection page title \"Heritage Check | CHECKERED LANE SS24 Collection\", and the section heading \"How to Style It\" opens the pairing and styling tips area.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "A \"Book Virtual Consultation\" button opens a styling session overlay, a \"Find Your Fit\" quiz button launches a measurement guide, and a \"Subscribe for Styling Tips\" button in the footer offers weekly inspiration emails.",
+            "passed": false,
+            "reason": "The footer subscription section offers \"styling tips and early access to new drops\" instead of the requested \"weekly inspiration emails\".",
+            "raw": "REASON: The footer subscription section offers \"styling tips and early access to new drops\" instead "
+          },
+          {
+            "instruction": "The menu bar filters by collection: New Arrivals, Classic, Seasonal, and Gift Sets, and the breadcrumb path follows the pattern type: Home > Collections > Heritage Checkered > SS24 > Heritage Check.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "Hovering over gallery cards gently rotates them 2 degrees with a pink glow halo, and a pattern zoom effect reveals the checkered pattern close-up on scroll, while a checkered-square scroll-to-top button appears at the bottom-right corner.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The page includes an ECharts doughnut chart titled \"Price Breakdown\" showing three segments: Original Price $89.99 (55%), Discount Amount $29.70 (18%), and Final Price $59.99 (27%), with segment colors in pink, purple, and gray respectively, a center text showing \"33% OFF\", and the chart container set to exactly 380px width and 320px height.",
+            "passed": false,
+            "reason": "The segment names in the chart data do not exactly match the instruction; they are missing the words \"Price\" and \"Amount\" (e.g., using \"Original $89.99\" instead of \"Original Price $89.99\"). Additionally, the chart title \"Price Breakdown\" is implemented as an HTML heading rather than using the ECharts `title` configuration.",
+            "raw": "REASON: The segment names in the chart data do not exactly match the instruction; they are missing t"
+          }
+        ]
+      },
+      "claude": {
+        "score": 8.67,
+        "passed": 13,
+        "total": 15,
+        "details": [
+          {
+            "instruction": "The primary color palette of the webpage includes pink, purple, and gray, with the font family 'Source Sans Pro' for body text and 'Playfair Display' for headings.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The header region includes a logo, navigation links for sections like New Arrivals and Collections, and a search bar with icons for account, wishlist, and cart.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The footer is organized in a grid layout with responsive columns for different informational sections.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The promotional text highlights \"Save 33% today!\" and the product name Heritage Check is rendered as an elegant display heading in the spotlight region.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "A pattern-detail viewer displays the Heritage Check piece with a magnifiable checkered pattern overlay, a breathable fabric texture description, and the $89.99 price marked with a 33% Off badge, showing the piece presented on a beige upholstered display surface with a tropical plant beside it.",
+            "passed": false,
+            "reason": "The instruction states the price is $89.99 with a 33% Off badge, but the HTML shows $59.99 as the current price and $89.99 as the crossed-out original price. The $89.99 is not marked with the 33% off badge as the active price.",
+            "raw": "REASON: The instruction states the price is $89.99 with a 33% Off badge, but the HTML shows $59.99 a"
+          },
+          {
+            "instruction": "Pastel watercolor washes of pink and purple blend over a soft gray background with metallic foil shimmer accents, using Source Sans Pro for body text and Playfair Display for elegant headings, evoking a dreamy aesthetic theme.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "A social media style review feed displays hashtag handles and like counts in a card-based layout, showing a rating of 4.7 from 234 buyers with star displays, and featuring text testimonials about pattern quality and comfort from verified buyers.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The CHECKERED LANE brand name is rendered as metallic foil quoted text on the hero banner, the tagline 'Checkered Charm in Every Thread' is printed on a branded hangtag, and the copyright '&copy; 2023 CHECKERED LANE. All rights reserved' is woven into the inner label.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "A lookbook-style layout alternates image-text pairs left and right in a two-column grid rhythm, with each pair responsively collapsing into a centered single-column reading flow on screens below 768px width.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "Style feature icons mark key features like Breathable fabric fabric and Decorative edge detail with Hidden back tie, a care guide table lists Material: Premium Fabric, Pattern: Heritage Checkered, Certification: OEKO-TEX Standard 100, Care: Machine wash gentle, and alt text reads \"Heritage checkered checkered piece on light beige upholstered display surface with tropical plant beside, back view showing decorative detail and back tie\".",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The browser tab reads the season-collection page title \"Heritage Check | CHECKERED LANE SS24 Collection\", and the section heading \"How to Style It\" opens the pairing and styling tips area.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "A \"Book Virtual Consultation\" button opens a styling session overlay, a \"Find Your Fit\" quiz button launches a measurement guide, and a \"Subscribe for Styling Tips\" button in the footer offers weekly inspiration emails.",
+            "passed": false,
+            "reason": "The Subscribe for Styling Tips button in the footer has no click handler or functionality to offer weekly inspiration emails (no overlay, form, or action attached).",
+            "raw": "REASON: The Subscribe for Styling Tips button in the footer has no click handler or functionality to"
+          },
+          {
+            "instruction": "The menu bar filters by collection: New Arrivals, Classic, Seasonal, and Gift Sets, and the breadcrumb path follows the pattern type: Home > Collections > Heritage Checkered > SS24 > Heritage Check.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "Hovering over gallery cards gently rotates them 2 degrees with a pink glow halo, and a pattern zoom effect reveals the checkered pattern close-up on scroll, while a checkered-square scroll-to-top button appears at the bottom-right corner.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          },
+          {
+            "instruction": "The page includes an ECharts doughnut chart titled \"Price Breakdown\" showing three segments: Original Price $89.99 (55%), Discount Amount $29.70 (18%), and Final Price $59.99 (27%), with segment colors in pink, purple, and gray respectively, a center text showing \"33% OFF\", and the chart container set to exactly 380px width and 320px height.",
+            "passed": true,
+            "reason": "fully followed",
+            "raw": "REASON: fully followed\nFOLLOWED: yes"
+          }
+        ]
+      },
+      "avg_score": 8.34
+    },
+    "vcif": {
+      "score": 8.0,
+      "type": "background"
+    },
+    "vcif_dual": {
+      "gemini": {
+        "score": 8,
+        "raw": "ISSUES:\n- Image 4 is a close-up shot that fails to include the required wooden frame of the sofa and the wooden planter box.\n\nSCORE: 4"
+      },
+      "claude": {
+        "score": 8,
+        "raw": "ISSUES:\n- Planter box in generated images appears to have vertical slat/wood-panel design differing slightly from source's crate-style box\n- Close-up image (4th) shows minimal background context but is consistent with setting\n- Added rug and flowers not present in source, but consistent across generated images\n\nSCORE: 4"
+      }
+    },
+    "ipq": {
+      "average_score": 6.38
+    },
+    "ipq_dual": {
+      "gemini": {
+        "average_score": 6.25,
+        "per_image_scores": [
+          5,
+          4,
+          10,
+          6
+        ],
+        "raw": [
+          {
+            "image": "img_back_detail.png",
+            "raw": "ISSUES:\n- The clothing appears flat and pasted onto the sofa, lacking natural contact shadows and depth.\n- The top of the outfit stands stiffly upright in an unnatural manner, as if supported by an invisible body, rather than laying naturally on the surface.\n- The wooden planter box on the left has uneven vertical slats and slightly distorted perspective.\n- The texture and pattern of the rug appear artificial and slightly blurry, resembling painted stripes rather than a woven material.\n\nSCORE: 5",
+            "score": 5
+          },
+          {
+            "image": "img_front_view.png",
+            "raw": "ISSUES:\n- Clothing defies gravity, standing rigidly upright on the sofa as if worn by an invisible mannequin.\n- Unnatural floating appearance at the neckline of the top.\n- Lack of realistic fabric draping or physical interaction between the clothes and the sofa surface.\nSCORE: 4",
+            "score": 4
+          },
+          {
+            "image": "img_pattern_closeup.png",
+            "raw": "ISSUES:\n- (none)\n\nSCORE: 10",
+            "score": 10
+          },
+          {
+            "image": "img_side_detail.png",
+            "raw": "ISSUES:\n- Clothing defies gravity, standing upright on the sofa as if on an invisible mannequin rather than draping or laying naturally.\n- The neckline of the top is rigidly circular and floating in mid-air.\n- Shadows cast by the clothing onto the sofa cushion are too faint and inconsistent with the volume of the standing outfit.\n- Minor geometric inconsistencies on the top inner edge of the wooden planter box.\n\nSCORE: 6",
+            "score": 6
+          }
+        ]
+      },
+      "claude": {
+        "average_score": 6.5,
+        "per_image_scores": [
+          7,
+          7,
+          6,
+          6
+        ],
+        "raw": [
+          {
+            "image": "img_back_detail.png",
+            "raw": "ISSUES:\n- Clothing arrangement looks slightly unnatural/floating, top appears open in the middle awkwardly\n- Foreground flowers are heavily blurred and slightly distracting\n- Slight ambiguity in how the outfit is positioned on the sofa (no clear support)\n- Minor softness in gingham pattern edges\n- Composition is a bit off-center with heavy plant on left\n\nSCORE: 7",
+            "score": 7
+          },
+          {
+            "image": "img_front_view.png",
+            "raw": "ISSUES:\n- Outfit appears to float on sofa with no visible support or hanger\n- Lack of natural drape/weight in the clothing\n- Slight unnatural shadow underneath the garment\n- Composition feels slightly staged/artificial\n- Flowers in foreground are soft and lack detail\n\nSCORE: 7",
+            "score": 7
+          },
+          {
+            "image": "img_pattern_closeup.png",
+            "raw": "ISSUES:\n- Very shallow depth of field limits product visibility\n- Composition is ambiguous; unclear what the product is\n- Slight blur on upper fabric area reduces sharpness\n- Background leaves feel somewhat flat and out of context\n- Lack of clear focal point for a product shot\n\nSCORE: 6",
+            "score": 6
+          },
+          {
+            "image": "img_side_detail.png",
+            "raw": "ISSUES:\n- Outfit appears to float without a visible body/mannequin, creating an unnatural presentation\n- Transition between top and shorts looks disconnected\n- Slight lack of shadow grounding beneath the garment\n- Composition feels slightly off-center with heavy left-side plant\nSCORE: 6",
+            "score": 6
+          }
+        ]
+      }
+    }
+  }
+}

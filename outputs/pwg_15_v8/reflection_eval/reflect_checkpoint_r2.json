@@ -1,0 +1,230 @@
+{
+  "10": {
+    "index": 10,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] Editorial lifestyle shot alt text: The brief specifies the alt text should read \"Classic comfort essential in warm gray, editorial view\", but the implementation extends this with additional descriptive content (\"showing white LHHOMME t-shirt styled in classic interior with dark wooden room divider, antique table with brass lamp, and brown upholstered chair\"). While the required phrase is present at the beginning, the alt text goes beyond the exact specified text."
+    ],
+    "img_issues": [
+      "The t-shirt in the generated image features the text 'LHHOMME', whereas the source product photo shows a plain white t-shirt.",
+      "The background layout is swapped compared to the source image; the table and lamp are on the left and the chair is on the right, while the source has the chair on the left and table on the right.",
+      "The t-shirt features the text 'LHHOMME', which is not present in the source product photo.",
+      "The background layout is swapped (table/lamp on left, chair on right) compared to the source image.",
+      "The image is a close-up that excludes the antique-style table with a lamp and the brown upholstered chair, failing the instruction that each image features these background elements.",
+      "The t-shirt displays the text 'LHHOMME', deviating from the plain white t-shirt in the source photo.",
+      "The t-shirt has the text 'LHHOMME' on it, which is a modification of the source product.",
+      "The background layout is swapped compared to the source image."
+    ]
+  },
+  "11": {
+    "index": 11,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] \"Add to Cart - $199.99\" button text: The button displays \"Add to Cart — $199.99\" using an em dash (—) instead of the hyphen (-) specified in the design brief.",
+      "[PARTIAL] Device-silhouette scroll-to-top button: The scroll-to-top button uses a generic upward arrow SVG icon instead of a device-silhouette as explicitly required by the design brief."
+    ],
+    "img_issues": [
+      "The product shape and design do not match the source photo. The source shows a camcorder-style camera with a vertical handgrip, while the generated image shows a boxy, rectangular camera body.",
+      "Hallucinated text and branding ('LUMIERE', 'ProVision 4K') are present on the product, which are not in the source image. The port label 'HD' in the source is changed to 'HDMI'.",
+      "The product shape and design do not match the source photo. The generated camera is a boxy shape, differing significantly from the camcorder form factor in the source.",
+      "Hallucinated text ('LUMIERE', 'ProVision 4K') is added to the product body.",
+      "The product shape is incorrect; it appears as a flat box rather than the camcorder shape seen in the source.",
+      "Hallucinated details such as the 'LUMIERE' logo and 'ProVision 4K' text are present.",
+      "The product body shape is boxy and lacks the vertical grip structure of the source camera.",
+      "Text on the product includes hallucinated elements ('ProVision 4K') and incorrect port labels ('HDMI' instead of 'HD')."
+    ]
+  },
+  "132": {
+    "index": 132,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[PARTIAL] Annotation callout grid offsets: The design brief specifies side annotation callouts should pop out at 200px grid offsets, but the CSS uses only 20px margins (`margin-right: 20px` and `margin-left: 20px`) instead of the required 200px.",
+      "[PARTIAL] Close-up image face visibility: The brief requires each image to feature a real-life model \"showing her face,\" but the close-up image alt text describes the model's face as \"partially visible,\" which does not fully satisfy the requirement of showing her face.",
+      "[PARTIAL] Promotional banner product name: The brief states the free-tailoring promotional banner should announce the text \"next to the Checkered Piece product name typeset as an elegant serif heading,\" but the banner only contains the announcement text and is missing the \"Checkered Piece\" product name as a serif heading.",
+      "[PARTIAL] Fit silhouette morphing transition: The brief specifies that \"a CSS transition morphs the silhouette outline from slim to regular\" when the cursor drifts across fit options. The current implementation only provides individual card hover effects (3px lift and gold glow) but does not include a morphing transition between the slim and regular silhouette outlines."
+    ],
+    "img_issues": [
+      "The suit design has been significantly altered with black and gold piping/trim along the lapels, pockets, and pants, which is not present in the source product photo.",
+      "The pattern appears to be a houndstooth check with stripes, differing from the fine micro-check pattern of the source blazer.",
+      "The suit design includes black and gold piping/trim not found in the source image.",
+      "The pattern and style of the suit (houndstooth with stripes) do not match the source blazer (plain micro-check).",
+      "The suit features added piping/trim along the seams and lapels, inconsistent with the source product.",
+      "The pattern is different from the source image.",
+      "The blazer has two visible buttons, whereas the source product has only one button.",
+      "There are visible brownish artifacts or discoloration on the left shoulder/lapel area of the jacket.",
+      "The fabric texture appears rougher and less professional than the source image.",
+      "The suit design includes prominent piping/trim not present in the source image.",
+      "The pattern and cut differ from the source product."
+    ]
+  },
+  "148": {
+    "index": 148,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[FAIL] Header positioning relative to free-shipping bar: The design brief states \"Sitting atop a free-shipping announcement bar, the full-width header spells 'MODERN STYLES™'\", meaning the header should be positioned above the free-shipping bar. In the generated code, the free-shipping bar (`<div class=\"free-shipping-bar\">`) appears before the header (`<header class=\"site-header\">`) in the HTML document flow, placing the free-shipping bar visually above the header instead of below it.",
+      "[FAIL] Free-shipping bar positioning relative to checkout area: The design brief states \"a green 'Free Shipping Over $50' bar hovers just above the checkout area\", meaning the free-shipping bar should be positioned directly above the checkout/CTA area (where the Add to Cart and Buy Now buttons are located in the spec column). In the generated code, the free-shipping bar is placed at the very top of the page (below the body-positive banner and above the header), far removed from the checkout area where the CTAs reside."
+    ],
+    "img_issues": []
+  },
+  "17": {
+    "index": 17,
+    "html_changed": false,
+    "img_changed": true,
+    "html_issues": [],
+    "img_issues": [
+      "The product does not match the source photo; the cable design is different (black and silver braid vs. dark gray), includes unauthorized branding ('Audio Ascent'), and features a metal ring instead of the plastic clip seen in the source.",
+      "The connectors are USB-C, which do not match the audio connectors in the source photo.",
+      "The wireless charging pad is not sufficiently out-of-focus; the edges and surface details are too sharp.",
+      "Inconsistent product details compared to other generated images (connectors differ from image 3).",
+      "The product does not match the source photo; the cable design is different (black and silver braid vs. dark gray), includes unauthorized branding ('Audio Ascent'), and features a metal ring instead of the plastic clip.",
+      "The connectors are USB-C, which do not match the audio connectors in the source photo.",
+      "Inconsistent product details compared to other generated images (connectors differ from image 3).",
+      "The product does not match the source photo; the cable design is different, includes unauthorized branding, and features a metal ring.",
+      "The connectors appear to be balanced audio plugs, which differ from the USB-C connectors in the previous generated images, violating consistency.",
+      "The cable arrangement is an 'S' shape rather than a coil, which is a minor deviation but acceptable if consistent, though the product identity is the main failure.",
+      "The product does not match the source photo; the cable design is different, includes unauthorized branding, and features a metal ring.",
+      "The wireless charging pad in the top left is partially in focus, with sharp edges visible, violating the 'out-of-focus' requirement.",
+      "The composition is a close-up that cuts off the other end of the cable, making it hard to verify product consistency, but the visible part still mismatches the source."
+    ]
+  },
+  "105": {
+    "index": 105,
+    "html_changed": false,
+    "img_changed": true,
+    "html_issues": [],
+    "img_issues": [
+      "Product mismatch: The generated image displays a green cap with 'ELITEGUARD' branding, which is completely different from the white cap with an 'NY' logo in the source product photo.",
+      "Product mismatch: The generated image shows a close-up of a green cap, which does not match the white cap in the source product photo.",
+      "Product mismatch: The generated image shows a model wearing a green cap, which does not match the white cap in the source product photo.",
+      "Product mismatch: The generated image shows a close-up of green fabric with water droplets, which does not match the material or color of the white cap in the source product photo."
+    ]
+  },
+  "101": {
+    "index": 101,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": []
+  },
+  "117": {
+    "index": 117,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[PARTIAL] \"Add Custom Engraving\" functionality: The button is present with appropriate label text, but clicking it does not open a personalization tool for base initials—no onclick handler, modal, or interactive personalization interface is implemented.",
+      "[PARTIAL] \"Gift Wrap This Item\" functionality: The toggle switch is present and provides visual feedback (toggling an 'active' class), but it does not actually add artisan wrapping paper to the order—there is no cart integration, order summary update, or backend functionality to reflect the addition."
+    ],
+    "img_issues": [
+      "The oval shape in the top-right corner is grey and appears opaque, failing the instruction for a 'semi-transparent white oval shape'.",
+      "The oval style is inconsistent with the white ovals in images 4 and 5.",
+      "The oval shape in the top-right corner is grey and appears opaque, failing the instruction for a 'semi-transparent white oval shape'.",
+      "The oval style is inconsistent with the white ovals in images 4 and 5.",
+      "The oval shape in the top-right corner is grey and appears opaque, failing the instruction for a 'semi-transparent white oval shape'.",
+      "The oval style is inconsistent with the white ovals in images 4 and 5.",
+      "The background and lighting are completely different (bright workshop setting) compared to the source photo (dark studio background) and the other generated images, failing the consistency check.",
+      "The visual style is inconsistent with the rest of the series."
+    ]
+  },
+  "100": {
+    "index": 100,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[PARTIAL] Brass-finished tag recounting the origin story: The brass-styled tag exists (`<div class=\"brass-tag\">Forged in New England · Est. 1978 · One of 240</div>`) but only contains brief provenance metadata rather than actually recounting an origin story narrative as specified in the brief.",
+      "[PARTIAL] \"Book Artisan Consultation\" button opens the craft workshop scheduler: The button is present in the HTML (`<button class=\"btn btn-outline\">Book Artisan Consultation</button>`) but has no `onclick` handler, navigation link, or any functionality to actually open a craft workshop scheduler."
+    ],
+    "img_issues": [
+      "The handle shape is distorted into a tall loop, which does not match the ring handle in the source product photo.",
+      "The viewpoint does not appear to be part of a smooth 180-degree rotation sequence; it shows a static 3/4 angle similar to other images.",
+      "The handle shape is distorted into a tall loop, inconsistent with the source product photo.",
+      "The viewpoint is nearly identical to the first image, failing to show progression in a rotational sequence.",
+      "The handle shape is distorted into a tall loop, inconsistent with the source product photo.",
+      "While slightly more rotated, the sequence still does not clearly demonstrate a smooth turn towards the back (180 degrees).",
+      "The handle shape is distorted into a tall loop, inconsistent with the source product photo.",
+      "The rotation angle reverts to a previous viewpoint, breaking the smooth 180-degree turn requirement.",
+      "The handle shape is distorted into a tall loop, inconsistent with the source product photo.",
+      "The viewpoint is repetitive and does not show the back of the product, failing the 180-degree rotation instruction."
+    ]
+  },
+  "106": {
+    "index": 106,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] Orbit-style viewer with drag functionality: The brief requires the main spotlight-illuminated display card to allow visitors to \"drag\" the sphere through a 180° swing for close inspection. The implementation instead displays a static image in the main product card and uses a separate fullscreen overlay with Previous/Next buttons for rotation, lacking any drag interaction entirely.",
+      "[PARTIAL] Diana W.'s testimonial missing acquisition date: The brief requires each testimonial to be \"stamped with acquisition dates and display locations.\" Diana W.'s endorsement (\"— Diana W., Private Collector, New York\") includes her display location but omits the acquisition date that other reviews include.",
+      "[PARTIAL] Exhibition banner text punctuation: The brief specifies the banner should read \"Gallery Collection - Limited Edition Carved Pieces - Only 50 Made!\" with hyphens, but the code uses em dashes (—) instead.",
+      "[PARTIAL] Diana W.'s endorsement quote punctuation: The brief specifies the quote as \"The carving detail is breathtaking from every angle - a true conversation piece\" with a hyphen, but the code renders it with an em dash (—)."
+    ],
+    "img_issues": [
+      "Hallucinated text 'ArtistryCrafts™' is visible on the bottom of the object.",
+      "The generated object resembles a lidded container with a prominent circular seam around the floral pattern, whereas the source product appears to be a solid carved bead or sphere without such a seam.",
+      "The background is dark and moody with a spotlight effect, which differs significantly from the simple, light grey neutral background of the source photo.",
+      "The material appearance is overly glossy and reddish-brown, differing from the dark, matte appearance of the source product.",
+      "Hallucinated text 'ArtistryCrafts™' is visible on the bottom of the object.",
+      "The generated object resembles a lidded container with a prominent circular seam, unlike the solid source product.",
+      "The background is dark and moody, mismatching the source's light neutral background.",
+      "The material appearance is overly glossy.",
+      "The generated object resembles a lidded container with a prominent seam, unlike the solid source product.",
+      "The background is dark and moody, mismatching the source.",
+      "Inconsistency: The 'ArtistryCrafts™' text present in the other generated images is missing here, creating a lack of continuity in the sequence.",
+      "The material appearance is overly glossy.",
+      "Hallucinated text 'ArtistryCrafts™' is visible on the bottom of the object.",
+      "The generated object resembles a lidded container with a prominent circular seam, unlike the solid source product.",
+      "The background is dark and moody, mismatching the source.",
+      "The material appearance is overly glossy.",
+      "Hallucinated text 'ArtistryCrafts™' is visible on the bottom of the object.",
+      "The generated object resembles a lidded container with a prominent circular seam, unlike the solid source product.",
+      "The background is dark and moody, mismatching the source.",
+      "The material appearance is overly glossy."
+    ]
+  },
+  "25": {
+    "index": 25,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[FAIL] The webpage includes the distinct text 'Golden Delight Egg Pancake Biscuits' in the header: The navigation header displays '🍪 Golden Delight Bakery' as the logo instead of the required 'Golden Delight Egg Pancake Biscuits' text.",
+      "[FAIL] On medium screens, the four VCI rotation frames of the product flow through a grid layout arranged four images per row: The CSS media query at `max-width: 1100px` collapses the orbit grid to 2 images per row on medium screens, rather than maintaining the required 4 images per row layout.",
+      "[PARTIAL] The layout mimics a cookbook recipe card with product photo framed polaroid-style on the left and nutrition sidebar column on the right: The right column of the recipe card contains general product information (description, ingredients callout, selectors, CTAs) rather than a dedicated nutrition sidebar column as specified. Nutritional details are placed in a separate spec table section below instead of being integrated as a sidebar within the recipe card layout."
+    ],
+    "img_issues": [
+      "The image is presented as a 2x5 grid of crackers rather than a seamless sequence of images.",
+      "The cracker is shown standing upright, which deviates from the source product's leaning orientation specified by 'from its current angled view'.",
+      "The texture appears artificial with uniform black dots instead of realistic sesame seeds seen in the source.",
+      "The image is a composite row of crackers, which is not a seamless sequence of separate images.",
+      "The cracker is standing upright, failing to match the source product's leaning angled view.",
+      "The visual quality of the cracker texture is low, appearing repetitive and lacking realistic detail.",
+      "The image is a 2x5 grid, failing the 'seamless sequence' format requirement.",
+      "The product orientation is standing upright, inconsistent with the source's leaning pose.",
+      "The cracker texture looks synthetic and does not match the source's natural appearance.",
+      "The image shows only a single static view of the cracker, completely failing the requirement for a sequence showing a 180-degree rotation.",
+      "The cracker is standing upright, not matching the source's leaning orientation."
+    ]
+  },
+  "21": {
+    "index": 21,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[PARTIAL] Identical solid white circular icon placement: The white circle is placed via CSS `::after` pseudo-elements on `.hero-img-wrap` and `.gallery-item`, not as part of the `<img>` tags themselves. While visually consistent, the brief states the icon is \"consistently placed\" across all images; using pseudo-elements means it is not actually part of the image content and may not render in all contexts (e.g., print, screen readers, or if CSS is disabled).",
+      "[PARTIAL] GuardianGrip molded signature on case spine: The brief requires the \"GuardianGrip\" molded text to be \"presented as a quoted signature\" found on the case spine. In the HTML, it appears as `— Jessica L. | \"GuardianGrip\" molded into case spine` in the testimonial section, which conflates the testimonial signature with the product detail. It should be a distinct visual element representing the molded text on the case spine, not appended to the testimonial attribution.",
+      "[PARTIAL] Protection badge icons beside testimonial: The brief calls for \"protection badge icons\" beside the 4.8-star score and 521-buyer count. The implementation uses text-based circular badges (MIL, DT, W, ECO) rather than actual icon graphics or SVG icons, which is a simplified interpretation.",
+      "[PARTIAL] CSS/SVG exploded-layer breakdown: The brief specifies the five stacked feature cards should be \"rendered in CSS/SVG (not as `<img>` tags)\" as an \"exploded-layer breakdown.\" The implementation uses simple stacked cards with numbers but does not visually represent an exploded/diagrammatic layer breakdown — it is just a vertical list of feature cards without any visual exploded-view diagram or SVG illustration.",
+      "[PARTIAL] Drop-test rating meter benchmarked to MIL-STD-810G: The brief says headline features are \"summarized in a CSS/SVG drop-test rating meter benchmarked to MIL-STD-810G.\" The implementation has a simple progress bar meter but does not clearly benchmark or compare against the MIL-STD-810G standard with labeled thresholds or a gauge-style visualization.",
+      "[PARTIAL] Hexagonal accent patterns bracket a gold-foil GuardianGrip™ logo: The header uses CSS hex shapes and a text logo, but the \"gold-foil\" effect is simulated only with text-shadow and color, not a true foil-like gradient or texture. This is a minor visual fidelity issue.",
+      "[PARTIAL] Carbon-fiber weave underlay: The brief specifies \"a barely-there carbon-fiber weave underlay.\" The implementation uses diagonal repeating linear gradients as a subtle pattern, which approximates but does not convincingly replicate a carbon-fiber weave texture.",
+      "[PARTIAL] Live stock indicator ticking beside price: The brief says \"a live stock indicator ticking beside it.\" The implementation shows a static \"In Stock — 12 units\" with a pulsing green dot, but the stock count does not actually tick or change dynamically.",
+      "[PARTIAL] Cart icon mirrors current item count: The brief requires the cart icon to mirror the current item count. The implementation shows a static \"0\" count with no mechanism to update it when items are added to cart.",
+      "[FAIL] 4.8-star score display: The brief specifies a \"4.8-star score\" should be displayed. The HTML shows `★★★★★` (5 filled stars) in the `.stars` element via CSS `::after`, and the numeric \"4.8\" appears in a separate stat box. There is no visual representation of 4.8 stars (e.g., 4 full + 1 partial star).",
+      "[FAIL] \"GuardianGrip\" quoted signature as a distinct element: The brief says \"Look closely at the case spine and you'll find 'GuardianGrip' molded directly into the material, presented as a quoted signature.\" This should be a distinct visual element (e.g., an embossed/molded text effect on a visual representation of the case spine), not merely text appended to the testimonial signature line."
+    ],
+    "img_issues": [
+      "The white circular icon in the top-right corner appears as a flat solid white circle without the drop shadow or outline present in the other three images, violating the requirement for an 'identical' icon across all images."
+    ]
+  }
+}

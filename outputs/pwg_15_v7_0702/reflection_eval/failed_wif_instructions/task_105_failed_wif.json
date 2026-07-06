@@ -1,0 +1,103 @@
+{
+  "task_id": "105",
+  "best_round": 1,
+  "wif_score": 5.58,
+  "wif_passed": 9,
+  "wif_total": 17,
+  "wif_dual_avg_score": 5.58,
+  "wif_dual_gemini_score": 5.29,
+  "wif_dual_gemini_passed": 9,
+  "wif_dual_claude_score": 5.88,
+  "wif_dual_claude_passed": 10,
+  "failed_count": 8,
+  "failed_instructions": [
+    {
+      "instruction": "The customer review section contains the quoted review \"Absolutely love this headwear piece! It has become my go-to for sunny days and quick errands.\\",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The HTML uses \"Absolutely love this cap! It's become my go-to...\" instead of the exact requested quote \"Absolutely love this headwear piece! It has become my go-to...\"."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The review quote in the HTML is \"Absolutely love this cap! It's become my go-to for sunny days and quick errands.\" but the instruction requires \"Absolutely love this headwear piece! It has become my go-to for sunny days and quick errands.\""
+      }
+    },
+    {
+      "instruction": "A UV-protection demo viewer in the showcase area features a sun position slider that shows how the ELITEGUARD Sun Shield blocks rays at different angles, with a Protection Rating 50+ protection description and the $24.99 price next to an adjustable strap visual.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies the product as \"ELITEGUARD Sun Shield\", but the HTML code uses \"ELITEGUARD Sun Cap\" throughout the page and does not mention \"Sun Shield\"."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "An activity-filtered review section lets users filter testimonials by activity type (Hiking, Running, Beach, Golf), showing a 4.6 rating from 189 buyers with star displays and the quoted review \"Absolutely love this headwear piece! It has become my go-to for sunny days and quick errands.\" from trail runner Megan S.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The quoted review in the HTML uses the word \"cap\" instead of \"headwear piece\" as strictly specified in the instruction."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The review quote in the HTML says \"Absolutely love this cap!\" instead of the required \"Absolutely love this headwear piece!\""
+      }
+    },
+    {
+      "instruction": "A Protection Rating protection level chart visualizes key features like Protection Rating 50+ sun protection and Quick-dry moisture-wicking fabric with Adjustable strap as a bar graph, a sizing guide table lists Material: 100% Fabric, Protection: 50+, Sizes: Adjustable 54-60cm, Care: Hand wash, and alt text reads \"ELITEGUARD sun shield in sage green shown front view with reinforced brim and adjustable strap, UV blocking demo\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt text in the HTML reads \"ELITEGUARD sun cap...\" instead of the requested \"ELITEGUARD sun shield...\". Additionally, the sizing guide table contains slightly different text than specified (e.g., \"100% Performance Fabric\" instead of \"100% Fabric\", and \"UPF 50+\" instead of \"50+\")."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "Alt text says \"sun cap\" instead of required \"sun shield\"; sizing table shows \"100% Performance Fabric\" and \"UPF 50+\" and \"Hand wash cold, line dry\" instead of exact \"100% Fabric\", \"50+\", \"Hand wash\"."
+      }
+    },
+    {
+      "instruction": "A UV index alert banner pulses \"Trail Season Sale - 25% Off All Sun Protection - UV Index 8 Today!\" in sage green, and the product name ELITEGUARD Sun Shield is rendered as a bold performance heading with a reflective stripe underline in the spotlight area.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies the product name as \"ELITEGUARD Sun Shield\", but the HTML renders it as \"ELITEGUARD Sun Cap\"."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "The browser tab displays the activity-Protection Rating page title \"ELITEGUARD Sun Shield | Protection Rating 50+ Trail & Outdoor Sun Protection\", and the section heading \"Why Protection Rating 50+ Matters\" explains the UV blocking benefit in plain language.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The browser tab title in the HTML is \"ELITEGUARD Sun Cap | Protection Rating 50+ Trail & Outdoor Sun Protection Hat\", which does not match the requested title \"ELITEGUARD Sun Shield | Protection Rating 50+ Trail & Outdoor Sun Protection\"."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The title says \"ELITEGUARD Sun Cap\" instead of \"ELITEGUARD Sun Shield\" as required by the instruction."
+      }
+    },
+    {
+      "instruction": "The nav bar filters by activity: Trail, Beach, Golf, and Running, and the breadcrumb trail follows the protection level: Home > Sun Protection > Protection Rating 50+ > ELITEGUARD Sun Shield.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The breadcrumb trail ends with \"ELITEGUARD Sun Cap\" instead of \"ELITEGUARD Sun Shield\" as specified in the instruction."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "Nav bar has Trail, Beach, Golf, Running as required; breadcrumb is Home > Sun Protection > Protection Rating 50+ > ELITEGUARD Sun Cap (instruction says \"Sun Shield\" but HTML uses \"Sun Cap\"). This is a minor mismatch on the final breadcrumb item name."
+      }
+    },
+    {
+      "instruction": "Hovering over color options triggers a UV ray animation showing rays deflecting off the shield brim in real time, and a wind effect sways the headwear image slightly as the user scrolls, while a compass-shaped scroll-to-top button rotates into position at the bottom-right corner.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "Hovering over the color options does not trigger the visibility of the UV ray animation (it remains hidden unless the hero image is hovered, as the JS only changes the animation duration), and the scroll-to-top button rotates continuously rather than rotating into position."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

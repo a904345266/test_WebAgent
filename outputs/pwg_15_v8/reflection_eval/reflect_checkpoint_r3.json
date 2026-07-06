@@ -1,0 +1,185 @@
+{
+  "11": {
+    "index": 11,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": [
+      "The product shape and design do not match the source photo. The source shows a camera with a vertical handgrip and camcorder-style body, while the generated image shows a boxy, rectangular camera body labeled 'LUMIERE'.",
+      "The branding 'LUMIERE' and 'ProVision 4K' are hallucinated and not present on the source product.",
+      "The product shape and design do not match the source photo. The generated camera is a boxy, horizontal design, whereas the source is a vertical camcorder style.",
+      "Hallucinated branding 'LUMIERE' and 'ProVision 4K'.",
+      "The product shape and design do not match the source photo. The close-up shows a boxy side panel with USB/HDMI ports that differs from the source product's side grip layout.",
+      "Hallucinated branding and model details.",
+      "The product shape and design do not match the source photo. The generated camera is a boxy, rectangular design, differing significantly from the source's vertical camcorder shape.",
+      "Hallucinated branding 'LUMIERE' and 'ProVision 4K'."
+    ]
+  },
+  "148": {
+    "index": 148,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] Showcase image alt text format consistency: Style A's alt text does not follow the specified format pattern \"Premium woven piece, Style A front view\" as shown in the brief. Instead, it uses a different descriptive format (\"Real-life male model wearing MODERN STYLES woven jeans, face visible, front-facing pose...\"), while Style B and Style C correctly use the \"Premium woven piece, Style [X] [view]\" format.",
+      "[PARTIAL] Free-shipping announcement bar positioning: The brief states the full-width header should be \"sitting atop a free-shipping announcement bar,\" implying the bar should be positioned directly below the header as a full-width element. In the implementation, the free-shipping bar is placed inside the spec column (right side) rather than as a full-width element directly beneath the header."
+    ],
+    "img_issues": []
+  },
+  "10": {
+    "index": 10,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] Editorial image alt text: The alt text \"Classic comfort essential in warm gray, editorial view\" does not comprehensively describe the surrounding elements (dark wooden room divider, antique-style table with lamp, and brown upholstered chair) as required by the general alt text requirement that every image must include a detailed description of relevant context and surrounding elements.",
+      "[PARTIAL] Countdown banner position: The countdown banner is placed at the very top of the page, but the sticky header and breadcrumb navigation are positioned between it and the product showcase, meaning it is not \"immediately overhead\" of the product showcase as specified in the brief."
+    ],
+    "img_issues": [
+      "The t-shirt in the generated image features the text 'LHHOMME', whereas the source product photo shows a plain white t-shirt without text.",
+      "The background arrangement is mirrored compared to the source image; the table and lamp are on the left and the chair is on the right, while the source has the chair on the left and table on the right.",
+      "The t-shirt features the text 'LHHOMME', which is not present in the source product photo.",
+      "The background arrangement is mirrored compared to the source image (table/lamp on left, chair on right).",
+      "The t-shirt clearly displays the text 'LHHOMME', which contradicts the plain white t-shirt in the source product photo.",
+      "The background elements (table and chair) are not clearly visible to confirm the identical background requirement, though the wooden divider is present.",
+      "The t-shirt features the text 'LHHOMME', mismatching the source product.",
+      "The background is not identical to the other generated images; it includes a large patterned rug on the floor and a wall candle sconce on the left, which are not present in the other images (which show a wooden floor).",
+      "The background arrangement is mirrored compared to the source image."
+    ]
+  },
+  "101": {
+    "index": 101,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": []
+  },
+  "132": {
+    "index": 132,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] Hero area layout structure: The brief specifies \"a centered narrative with a 600px max-width main reading column holding the product narrative, with side annotation callouts popping out at 200px grid offsets forming a two-column relationship on desktop.\" The current implementation uses a side-by-side grid layout (image column + content column) rather than a centered reading column with annotation callouts extending outward from it. The annotations are positioned relative to the image wrapper, not as callouts popping out from a centered narrative column.",
+      "[PARTIAL] Pure CSS/SVG fit silhouette comparison: The brief states the comparison should \"set slim and regular fit outlines side by side to spotlight features.\" The current implementation creates two separate cards, each containing both silhouettes with a hover transition that swaps between them. This does not display the slim and regular outlines side by side simultaneously for direct comparison as specified."
+    ],
+    "img_issues": [
+      "The suit features prominent black and gold piping/trim along the lapels, pockets, and seams, which is not present in the source product photo.",
+      "Inconsistent product design compared to images 2 and 4 which show the correct suit style.",
+      "The suit features visible piping/trim along the side seams and pockets, which contradicts the clean design of the source product photo.",
+      "Inconsistent product design compared to images 2 and 4.",
+      "The suit features prominent black and gold piping/trim, which is not present in the source product photo.",
+      "The background is an office setting, which is inconsistent with the plain grey studio background used in the other generated images (1, 2, 3, 4).",
+      "Inconsistent product design compared to images 2 and 4."
+    ]
+  },
+  "21": {
+    "index": 21,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": []
+  },
+  "17": {
+    "index": 17,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[PARTIAL] Product image alt text: The requirement specifies the alt text should read \"Audio Ascent premium high-fidelity audio device\" but the actual alt text is significantly longer, containing extensive additional description beyond the specified phrase.",
+      "[PARTIAL] Kevin R. testimonial text: The requirement specifies the exact text \"The sound clarity is unreal - best audio device I have owned\" but the HTML uses an em dash (—) instead of a hyphen (-) and adds a period at the end.",
+      "[PARTIAL] Promotional line text: The requirement specifies \"Launch Special - Free Carrying Case with Every Order This Week\" but the HTML adds an emoji (🎁) at the beginning and uses an em dash (—) instead of a hyphen (-)."
+    ],
+    "img_issues": [
+      "Product mismatch: The generated cable has black and silver/white braiding, 'Audio Ascent' branding, and USB-C connectors, which does not match the source product (solid black braiding, no visible text, balanced audio connectors).",
+      "The product design is significantly different from the source photo.",
+      "Product mismatch: The generated cable features black and silver/white braiding, 'Audio Ascent' branding, and USB-C connectors, differing from the source product's solid black design and balanced connectors.",
+      "The image is nearly identical to the first generated image, showing a lack of variety in composition if variety was intended, though the main issue is product fidelity.",
+      "Product mismatch: The cable design (braiding color, connector types) does not match the source photo.",
+      "Inconsistency: The cable tie is a plain black loop and connectors are unbranded, which contradicts the 'Audio Ascent' branding and metal logo tie seen in the other generated images.",
+      "The cable layout (S-shape) is different, which is fine, but the product identity shifts.",
+      "Product mismatch: The close-up shows 'Audio Ascent' branding and black/silver braiding, which does not match the source product.",
+      "The connectors shown (USB-C) are different from the source product's connectors."
+    ]
+  },
+  "117": {
+    "index": 117,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": []
+  },
+  "105": {
+    "index": 105,
+    "html_changed": false,
+    "img_changed": true,
+    "html_issues": [],
+    "img_issues": [
+      "The product depicted is a green hiking cap with 'ELITEGUARD' text, which completely differs from the source product (a white baseball cap with an 'NY' logo).",
+      "While the black square instruction is followed, the fundamental product match is incorrect.",
+      "The image shows a close-up detail of a green cap with a toggle, which does not match the source product.",
+      "Inconsistent with the source product photo.",
+      "The lifestyle image features a model wearing a green hiking cap, not the source white baseball cap.",
+      "The product is completely different from the reference.",
+      "The image shows a white cap detail with a silver reflective strip on the brim, which is not present on the source product.",
+      "Inconsistent with the other generated images (which show a green cap) and the source product (which has no reflective strip)."
+    ]
+  },
+  "100": {
+    "index": 100,
+    "html_changed": false,
+    "img_changed": true,
+    "html_issues": [],
+    "img_issues": [
+      "Product design mismatch: The handle is a ring instead of the vertical loop seen in the source, and the base lacks the specific notched details of the original.",
+      "No rotational progress: The image is a static front view, identical in angle to the source, failing to establish a distinct starting point for a rotation sequence relative to the other generated images which are also front-facing.",
+      "No rotational progress: The viewpoint is almost identical to the first generated image (front view), failing to show the required ~45-degree rotation.",
+      "Product design mismatch: Handle and base details do not match the source.",
+      "Structural distortion: The figure-8 (dual-lobe) shape has merged into a single long oval, losing the characteristic waist of the product.",
+      "Incorrect side view geometry: While attempting a side profile (90 degrees), the width is too broad; a side view of this figure-8 object should appear narrower (roughly the depth of one lobe).",
+      "Sequence break: The viewpoint reverts to a front-facing angle (similar to index 1 and 2) instead of showing the ~135-degree back-angle view.",
+      "Product design mismatch: Handle and base details do not match the source.",
+      "Hallucinated text: The text 'CRICKET HAVEN' is engraved on the central pillar, which is not present in the source product.",
+      "No rotational progress: The viewpoint is still front-facing rather than the required 180-degree back view.",
+      "Product design mismatch: Handle and base details do not match the source."
+    ]
+  },
+  "25": {
+    "index": 25,
+    "html_changed": false,
+    "img_changed": true,
+    "html_issues": [],
+    "img_issues": [
+      "The generated cracker is significantly thicker and puffier than the thin, crispy cracker shown in the source photo.",
+      "The black seeds on the generated cracker are too small and densely packed, whereas the source photo shows larger, sparsely distributed seeds.",
+      "The generated cracker is significantly thicker and puffier than the thin, crispy cracker shown in the source photo.",
+      "The black seeds on the generated cracker are too small and densely packed, whereas the source photo shows larger, sparsely distributed seeds.",
+      "The generated cracker is significantly thicker and puffier than the thin, crispy cracker shown in the source photo.",
+      "The black seeds on the generated cracker are too small and densely packed, whereas the source photo shows larger, sparsely distributed seeds.",
+      "The generated cracker is significantly thicker and puffier than the thin, crispy cracker shown in the source photo.",
+      "The black seeds on the generated cracker are too small and densely packed, whereas the source photo shows larger, sparsely distributed seeds.",
+      "The image is a single static shot, failing the requirement to provide a sequence of images showing the rotation."
+    ]
+  },
+  "106": {
+    "index": 106,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] Callout cards at each rotation stage: The requirement specifies rotation checkpoint markers as callout cards \"at each rotation stage,\" but only 3 out of 4 rotation stages have callout card annotations. The 180° back view rotation stage is missing a callout card."
+    ],
+    "img_issues": [
+      "The product design does not match the source photo; the generated object features a lotus seed pod center with holes, whereas the source object has a solid, smooth central button.",
+      "The generated image includes a watermark 'ArtistryCrafts™' which is not present in the source product photo.",
+      "The petal carving style is smoother and broader in the generated image compared to the sharper, more intricate petals in the source photo.",
+      "The product design does not match the source photo; the central carving is a lotus seed pod instead of the solid button seen in the source.",
+      "The generated image includes a watermark 'ArtistryCrafts™' not found in the source.",
+      "The carving details (petals) differ significantly in style from the source product.",
+      "The product design implies a mismatch with the source; while this is a side view, the overall object shape and carving style (smooth broad leaves) differ from the source's sharper aesthetic.",
+      "The sequence implies the object has a different front/back design than the source (seed pod vs solid button).",
+      "Consistency with the watermark style of other images suggests the same hallucinated branding is applied, even if not clearly visible here.",
+      "The product design does not match the source photo; the visible lotus carving has a seed pod center instead of a solid button.",
+      "The generated image includes the 'ArtistryCrafts™' watermark which is absent in the source.",
+      "The carving style is too smooth compared to the source.",
+      "The product design does not match the source photo; the central feature is a lotus seed pod with holes, differing from the source's solid button.",
+      "The generated image contains the 'ArtistryCrafts™' watermark not present in the source.",
+      "The overall shape is a perfect large sphere, whereas the source objects appear slightly smaller and flatter (bead-like), though the instruction asked for a spherical object, the texture fidelity is low."
+    ]
+  }
+}

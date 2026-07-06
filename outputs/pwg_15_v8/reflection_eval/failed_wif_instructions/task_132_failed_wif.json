@@ -1,0 +1,59 @@
+{
+  "task_id": "132",
+  "best_round": 0,
+  "wif_score": 6.54,
+  "wif_passed": 9,
+  "wif_total": 13,
+  "wif_dual_avg_score": 6.54,
+  "wif_dual_gemini_score": 6.92,
+  "wif_dual_gemini_passed": 9,
+  "wif_dual_claude_score": 6.15,
+  "wif_dual_claude_passed": 8,
+  "failed_count": 4,
+  "failed_instructions": [
+    {
+      "instruction": "Within the hero area sits a product showcase section that pairs a large image of the checkered piece worn by a real-life model (face visible, posing to showcase the suit) with an in-depth write-up covering style, craftsmanship, and pricing (the alt text reads \"Real-life model with face visible wearing the Checkered Piece suit, posing to showcase the tailored fit\" —); the layout is a centered narrative with a 600px max-width main reading column holding the product narrative, with side annotation callouts popping out at 200px grid offsets forming a two-column relationship on desktop, responsively collapsing to a single reading column with inline annotations on mobile.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt text of the hero image does not match the exact text specified in the instruction."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The alt text does not match the instruction exactly (\"Real-life model with face visible wearing the Checkered Piece suit, posing to showcase the tailored fit\"); the HTML uses a much longer expanded alt text. Also, the main reading column is not clearly 600px max-width with side annotation callouts at 200px grid offsets forming a two-column relationship—the callouts are positioned around the image, not around the narrative reading column."
+      }
+    },
+    {
+      "instruction": "In the spotlight region, a free-tailoring promotional banner announces 'New Arrivals - Complimentary Tailoring on All Pieces This Week' next to the Checkered Piece product name typeset as an elegant serif heading.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The promotional banner is placed in a separate section below the hero section, rather than next to the \"Checkered Piece\" product name as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The promo banner and product title exist, but they are in separate sections (banner is below the hero content), not \"next to\" each other in the spotlight region as instructed."
+      }
+    },
+    {
+      "instruction": "Clicking 'Book Free Fitting Appointment' launches a scheduling interface, a 'Free Alterations Included' badge button rests below the size chart, and down in the footer a 'Subscribe for Style Tips' button hands out a complimentary formalwear lookbook PDF.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The 'Free Alterations Included' element is implemented as a `<span>` rather than a button, failing to meet the \"badge button\" requirement."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The 'Free Alterations Included' is rendered as a span (badge), not a button element. The instruction says \"badge button\" - it's styled as a badge but not a button. However, it's ambiguous. More critically, it rests below the CTA buttons in the hero, not \"below the size chart\" - there is no size chart in the page, only a size selector dropdown. The badge is not positioned below any size chart."
+      }
+    },
+    {
+      "instruction": "As the cursor drifts across fit options, a CSS transition morphs the silhouette outline from slim to regular with a subtle 3px card lift and a soft gold glow; scrolling ushers feature callout cards in via an elegant curtain-reveal wiping from center outward; once past the fold, a minimalist arrow scroll-to-top button quietly fades into the bottom-right corner.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The HTML does not include a CSS transition that morphs the silhouette outline from slim to regular on hover; instead, it provides two separate, static SVG cards for the slim and regular fits."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The fit silhouette hover only lifts the card and adds a gold glow but does not morph the silhouette outline from slim to regular as specified."
+      }
+    }
+  ]
+}

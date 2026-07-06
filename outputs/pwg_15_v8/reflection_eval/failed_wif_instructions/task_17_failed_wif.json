@@ -1,0 +1,70 @@
+{
+  "task_id": "17",
+  "best_round": 0,
+  "wif_score": 7.67,
+  "wif_passed": 10,
+  "wif_total": 15,
+  "wif_dual_avg_score": 7.67,
+  "wif_dual_gemini_score": 6.67,
+  "wif_dual_gemini_passed": 10,
+  "wif_dual_claude_score": 8.67,
+  "wif_dual_claude_passed": 13,
+  "failed_count": 5,
+  "failed_instructions": [
+    {
+      "instruction": "Within the display region, users can click and drag to rotate the Audio Ascent device across a front-to-back 180° arc ; the device rests on a dark gray brushed metal desktop with a minimalist black wireless charging pad softly blurred off to the left, and the surrounding panel combines a high-fidelity sound blurb with the $129.99 price flanked by USB-C and 3.5mm compatibility icons, capped by the Audio Ascent name set in bold tech-style type with a glowing red underline.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies that the device should rotate across a \"front-to-back\" 180° arc, but the implementation uses `rotateY` (side-to-side rotation) instead of `rotateX`. Additionally, the price is not \"flanked\" by the USB-C and 3.5mm icons; both icons are grouped together on the right side of the price rather than being placed on either side of it."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "The audiophile review section reports an aggregate 4.9 score from 456 verified buyers, broken out into frequency-band sub-scores (Bass 4.9, Mids 4.8, Highs 5.0) with star indicators; a detailed testimonial from Kevin R. reads \"The sound clarity is unreal - best audio device I have owned\" and mentions his preferred EQ profile settings.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The frequency-band sub-scores use progress bars instead of the requested star indicators."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "Tech callout boxes highlight key features like Universal Compatibility and High-fidelity sound with Noise isolation; a CSS/SVG-rendered frequency response graph (no <img> tag) visualizes the spec table data (Driver: 40mm, Frequency: 20Hz-20kHz, Impedance: 32ohm, Cable: 1.2m); the product image alt text reads \"Audio Ascent premium high-fidelity audio device\" .",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The product image alt text contains a long appended description instead of exactly matching the requested text \"Audio Ascent premium high-fidelity audio device\"."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The alt text on the main product image is extended beyond \"Audio Ascent premium high-fidelity audio device\" with additional descriptive text after an em-dash, not exactly matching the required alt text."
+      }
+    },
+    {
+      "instruction": "Clicking \"Compare Models Side by Side\" pulls up a detailed spec comparison overlay; \"View Sound Demo Specs\" opens a full-screen 180° rotation viewer of the product; and the footer's \"Subscribe for Audio Tips\" button grants a free EQ preset guide download.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction is not fully followed because the 180° rotation functionality in the \"View Sound Demo Specs\" overlay does not work (the JavaScript for rotation only targets the main page's viewer, not the overlay). Additionally, the \"Subscribe for Audio Tips\" button only triggers an alert saying the guide is \"on its way\" rather than providing an actual download."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "Hovering over the spec icons sets off a CSS/SVG-driven EQ bar animation wrapped in a subtle red glow; independently, an audio-wave-silhouette scroll-to-top button lifts into view at the bottom-right whenever the user scrolls downward.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The scroll-to-top button fades into view using an opacity transition rather than \"lifting\" (translating upwards) into view as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The spec icons have EQ bar animation on hover with red glow (box-shadow). The scroll-to-top button has an audio-wave-silhouette SVG and appears on scroll. However, the instruction says the button should lift into view \"whenever the user scrolls downward\" - the implementation shows it based on scrollY > 400, which is a threshold check rather than direction-based, but this is a reasonable interpretation. All core requirements appear met."
+      }
+    }
+  ]
+}

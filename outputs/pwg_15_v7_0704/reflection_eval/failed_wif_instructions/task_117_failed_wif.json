@@ -1,0 +1,48 @@
+{
+  "task_id": "117",
+  "best_round": 3,
+  "wif_score": 8.53,
+  "wif_passed": 14,
+  "wif_total": 17,
+  "wif_dual_avg_score": 8.53,
+  "wif_dual_gemini_score": 8.24,
+  "wif_dual_gemini_passed": 14,
+  "wif_dual_claude_score": 8.82,
+  "wif_dual_claude_passed": 15,
+  "failed_count": 3,
+  "failed_instructions": [
+    {
+      "instruction": "A macro-texture viewer in the display area lets users zoom 10x into the Crackle Glaze Desktop Piece surface to see the crackled ceramic pattern, with a handcrafted artisan description and the $34.99 price labeled as a Unique Piece with maker marks visible.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The HTML includes a UI element labeled \"10x Zoom\" for the macro-texture viewer, but it lacks the actual functionality (via CSS or JavaScript) to let users zoom into the image surface as requested."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The macro-texture viewer is only a static decorative circle labeled \"Macro Texture View\" with a \"🔍 10x Zoom\" pseudo-element; it does not actually provide 10x zoom functionality into the surface. Also, there's no distinct handcrafted artisan description text beyond a tagline. The zoom interaction is not functional."
+      }
+    },
+    {
+      "instruction": "A process timeline highlights key features like Handcrafted crackle glaze finish and Stable weighted base with Multi-compartment design as numbered making steps, a material origin card lists Material: Ceramic, Dimensions: 10x10x12cm, Weight: 600g, Compartments: 3, and alt text reads \"Crackle glaze desktop piece showing green and white crackled surface texture with three compartments, macro view\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specified the dimensions as \"10x10x12cm\" (using the letter 'x'), but the HTML code used \"10×10×12cm\" (using the multiplication sign '×')."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "A kiln-firing story banner reads \"Artisan Market Days - Buy 2 Get 1 Free on All Ceramics This Weekend\" and the product name Crackle Glaze Desktop Piece is set as an elegant serif heading with a decorative underline in the display area.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The banner text includes extra emojis (\"🔥\") and uses an em dash (\"—\") instead of the exact requested text \"Artisan Market Days - Buy 2 Get 1 Free on All Ceramics This Weekend\"."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "task_id": "17",
+  "best_round": 1,
+  "wif_score": 7.06,
+  "wif_passed": 11,
+  "wif_total": 17,
+  "wif_dual_avg_score": 7.06,
+  "wif_dual_gemini_score": 6.47,
+  "wif_dual_gemini_passed": 11,
+  "wif_dual_claude_score": 7.65,
+  "wif_dual_claude_passed": 13,
+  "failed_count": 6,
+  "failed_instructions": [
+    {
+      "instruction": "The webpage uses a primary color palette of red and white, with headings in a sans-serif font and body text in the font family sans.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The webpage does not fully follow the instruction because its primary color palette is predominantly black and dark gray (rather than red and white), and the body text does not explicitly use the font family \"sans\" (it uses 'Helvetica Neue', Arial, sans-serif)."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The palette uses red and white but on a black background as the dominant color, which contradicts a red and white primary palette."
+      }
+    },
+    {
+      "instruction": "The Audio Ascent brand name is laser-etched as quoted text on the aluminum housing, the tagline 'Sound That Elevates' is printed on the packaging sleeve, and the copyright '&copy; 2023 Audio Ascent. All rights reserved' appears in the user manual.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The tagline 'Sound That Elevates' is included in the HTML, but there is no mention or depiction of it being printed on the \"packaging sleeve\" as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The brand name 'Audio Ascent' on the aluminum housing is mentioned with single quotes in the caption text, not as quoted text with double quotes as shown for the tagline. However, the instruction says \"quoted text\" which single quotes could satisfy. The tagline \"Sound That Elevates\" appears in the hero (not explicitly labeled as packaging sleeve, but shown quoted). The copyright appears in the user manual. All three elements are present."
+      }
+    },
+    {
+      "instruction": "Tech callout boxes highlight key features like Universal Compatibility and High-fidelity sound with Noise isolation, a frequency response graph visualizes the spec table data (Driver: 40mm, Frequency: 20Hz-20kHz, Impedance: 32ohm, Cable: 1.2m), and alt text reads \"Audio Ascent device on dark gray brushed metal desktop with wireless charging pad at 90-degree angle\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt text for the image contains extra text (\"..., showing side profile of braided cable with metallic connectors\") and does not exactly match the requested string."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The alt text for the main image does not match the required \"Audio Ascent device on dark gray brushed metal desktop with wireless charging pad at 90-degree angle\" - it's on a thumbnail instead, and the main image alt describes a 0-degree angle."
+      }
+    },
+    {
+      "instruction": "A product-drop countdown widget counts down with the promotional text \"Launch Special - Free Carrying Case with Every Order This Week\", and the product name Audio Ascent is rendered as a bold tech-style headline with a glowing red underline in the display area.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The promotional text in the HTML includes an extra lightning bolt emoji and uses an em-dash instead of a hyphen, failing to exactly match the requested text \"Launch Special - Free Carrying Case with Every Order This Week\"."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The promo text uses an em dash (\"Launch Special — Free Carrying Case...\") instead of the hyphen specified (\"Launch Special - Free...\"), but the content matches. The Audio Ascent headline is bold and has a red underline with glow (box-shadow). This appears to fully follow."
+      }
+    },
+    {
+      "instruction": "A \"Compare Models Side by Side\" button opens a detailed spec comparison overlay, a \"View Sound Demo Specs\" button opens a frequency response visualization panel, and a \"Subscribe for Audio Tips\" button in the footer offers a free EQ preset guide download.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The button text is \"Compare with Other Models\" instead of \"Compare Models Side by Side\", and it only triggers an alert rather than opening an actual detailed spec comparison overlay."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The \"Compare Models Side by Side\" button is labeled \"Compare with Other Models\" instead, and both it and \"View Sound Demo Specs\" only trigger alerts rather than opening actual overlays/panels. The subscribe button doesn't provide an actual EQ preset guide download."
+      }
+    },
+    {
+      "instruction": "Hovering over spec icons triggers an EQ bar animation that visualizes the frequency response curve in real time, and a waveform pulse effect ripples across the product image border on scroll, with an audio-wave-shaped scroll-to-top button emerging at the bottom-right corner.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The scroll-to-top button is shaped like a headphone rather than an audio wave as requested in the instruction."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The scroll-to-top button uses a headphone icon shape (two ear cups with headband), not an audio-wave shape as specified. Other requirements (EQ bars on spec icon hover, waveform pulse on scroll) are implemented."
+      }
+    }
+  ]
+}

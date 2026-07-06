@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feature Importance</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #chart {
+      width: 350px;
+      height: 300px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    const chart = echarts.init(document.getElementById('chart'), null, { renderer: 'canvas' });
+
+    const option = {
+      backgroundColor: '#1A2332',
+      title: {
+        text: 'Feature Importance',
+        left: 'center',
+        top: 14,
+        textStyle: {
+          fontFamily: '"Playfair Display", Georgia, serif',
+          fontSize: 18,
+          fontWeight: 600,
+          color: '#FFFFFF',
+          letterSpacing: 0.5
+        }
+      },
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: 'rgba(26,35,50,0.95)',
+        borderColor: '#4A7590',
+        borderWidth: 1,
+        textStyle: {
+          color: '#E6EDF3',
+          fontFamily: 'Inter, Arial, sans-serif',
+          fontSize: 12
+        },
+        formatter: function(p) {
+          return '<b style="color:#FFFFFF">' + p.name + '</b><br/>' + p.value + '%';
+        }
+      },
+      legend: {
+        orient: 'horizontal',
+        bottom: 8,
+        left: 'center',
+        itemWidth: 10,
+        itemHeight: 10,
+        itemGap: 10,
+        textStyle: {
+          color: '#B8C6D4',
+          fontSize: 10,
+          fontFamily: 'Inter, Arial, sans-serif'
+        },
+        data: [
+          { name: '4K Video Recording' },
+          { name: 'Studio-Grade Audio' },
+          { name: 'Battery Life' },
+          { name: 'Display Quality' },
+          { name: 'Connectivity' }
+        ]
+      },
+      series: [{
+        name: 'Feature Importance',
+        type: 'pie',
+        radius: ['32%', '62%'],
+        center: ['50%', '52%'],
+        avoidLabelOverlap: true,
+        startAngle: 90,
+        padAngle: 1,
+        itemStyle: {
+          borderColor: '#1A2332',
+          borderWidth: 2,
+          borderRadius: 3
+        },
+        label: {
+          show: true,
+          position: 'outside',
+          color: '#E6EDF3',
+          fontSize: 11,
+          fontFamily: 'Inter, Arial, sans-serif',
+          formatter: '{b}\n{d}%',
+          lineHeight: 14
+        },
+        labelLine: {
+          show: true,
+          length: 8,
+          length2: 10,
+          lineStyle: {
+            color: '#4A7590',
+            width: 1
+          }
+        },
+        emphasis: {
+          scale: true,
+          scaleSize: 8,
+          itemStyle: {
+            shadowBlur: 18,
+            shadowColor: 'rgba(184,198,212,0.45)',
+            shadowOffsetX: 0,
+            shadowOffsetY: 0
+          },
+          label: {
+            fontSize: 12,
+            fontWeight: 'bold',
+            color: '#FFFFFF'
+          }
+        },
+        animationType: 'scale',
+        animationEasing: 'elasticOut',
+        animationDelay: function (idx) {
+          return idx * 80;
+        },
+        data: [
+          { value: 35, name: '4K Video Recording', itemStyle: { color: '#B8C6D4' } },
+          { value: 25, name: 'Studio-Grade Audio', itemStyle: { color: '#8FA8BF' } },
+          { value: 20, name: 'Battery Life', itemStyle: { color: '#6B8FA8' } },
+          { value: 12, name: 'Display Quality', itemStyle: { color: '#4A7590' } },
+          { value: 8, name: 'Connectivity', itemStyle: { color: '#2D5C7A' } }
+        ]
+      }]
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', function () {
+      chart.resize();
+    });
+  </script>
+</body>
+</html>

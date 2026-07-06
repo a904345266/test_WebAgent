@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LHHOMME Classic Comfort Essential | Premium Fabric Essential Piece in 4 Colors</title>
+<meta name="description" content="LHHOMME Classic Comfort Essential - Premium breathable fabric t-shirt available in Midnight Black, Sky Blue, Golden Mustard, and Crimson Red.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700;900&family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://lhhomme.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Men", "item": "https://lhhomme.com/men" },
+    { "@type": "ListItem", "position": 3, "name": "Essential Pieces", "item": "https://lhhomme.com/men/essential" },
+    { "@type": "ListItem", "position": 4, "name": "LHHOMME Classic Comfort Essential", "item": "https://lhhomme.com/men/essential/classic-comfort" }
+  ]
+}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans', sans-serif;
+    color: #2b2b2b;
+    background: #fafafa;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4, h5 { font-family: 'Roboto Slab', serif; font-weight: 700; }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 40px;
+    max-width: 1400px; margin: 0 auto;
+  }
+  .logo {
+    font-family: 'Roboto Slab', serif;
+    font-weight: 900; font-size: 26px; letter-spacing: 4px;
+    color: #1a1a1a;
+  }
+  .logo span { color: #d4a017; }
+  .main-nav { display: flex; gap: 32px; }
+  .main-nav > li { position: relative; list-style: none; }
+  .main-nav a.nav-link {
+    font-weight: 500; font-size: 15px; padding: 8px 4px;
+    transition: color .2s;
+  }
+  .main-nav a.nav-link:hover { color: #c0392b; }
+  .mega-menu {
+    position: absolute; top: 100%; left: -100px;
+    width: 680px; background: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    padding: 28px 32px; display: none;
+    grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .main-nav > li:hover .mega-menu { display: grid; }
+  .mega-col h5 { font-size: 13px; text-transform: uppercase; margin-bottom: 12px; color: #666; letter-spacing: 1px; }
+  .mega-col ul { list-style: none; }
+  .mega-col li { padding: 6px 0; font-size: 14px; }
+  .mega-col li a:hover { color: #c0392b; }
+  .color-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+  .search-bar {
+    display: flex; align-items: center;
+    border: 1px solid #ddd; border-radius: 30px;
+    padding: 8px 16px; width: 240px;
+  }
+  .search-bar input { border: none; outline: none; flex: 1; font-size: 14px; }
+  .search-bar svg { width: 16px; height: 16px; fill: #888; }
+
+  .breadcrumb {
+    background: #f4f4f4; padding: 12px 40px;
+    font-size: 13px; color: #777;
+  }
+  .breadcrumb a:hover { color: #c0392b; }
+  .breadcrumb .sep { margin: 0 8px; }
+
+  /* Marquee */
+  .marquee {
+    background: #1a1a1a; color: #f5d76e;
+    overflow: hidden; white-space: nowrap;
+    padding: 14px 0; font-family: 'Roboto Slab', serif;
+    font-weight: 700; letter-spacing: 3px; font-size: 18px;
+  }
+  .marquee-track {
+    display: inline-block; animation: scroll 22s linear infinite;
+  }
+  .marquee-track span { margin: 0 40px; }
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 60% 40%;
+    max-width: 1400px; margin: 0 auto;
+    gap: 40px; padding: 40px;
+  }
+  .gallery-col { position: sticky; top: 120px; align-self: start; }
+  .main-image-wrap {
+    background: #ececec; border-radius: 12px;
+    overflow: hidden; position: relative;
+    aspect-ratio: 3/4;
+  }
+  .main-image-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .main-image-wrap img.rotating {
+    animation: spinRotate 0.8s ease-in-out;
+  }
+  @keyframes spinRotate {
+    0% { transform: perspective(800px) rotateY(0deg); }
+    50% { transform: perspective(800px) rotateY(180deg); opacity: 0.3; }
+    100% { transform: perspective(800px) rotateY(360deg); opacity: 1; }
+  }
+  .spin-badge {
+    position: absolute; top: 16px; left: 16px;
+    background: rgba(0,0,0,0.7); color: #fff;
+    padding: 6px 12px; border-radius: 20px;
+    font-size: 12px; letter-spacing: 1px;
+  }
+  .spin-instructions {
+    position: absolute; bottom: 16px; left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.6); color: #fff;
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 11px; letter-spacing: 0.5px;
+    pointer-events: none;
+  }
+  .thumbnails {
+    display: flex; gap: 12px; margin-top: 16px;
+  }
+  .thumb {
+    flex: 1; aspect-ratio: 1; border-radius: 8px;
+    overflow: hidden; cursor: pointer;
+    border: 2px solid transparent;
+    opacity: 0; transform: translateY(10px);
+    transition: opacity .8s ease, transform .8s ease, border-color .2s;
+  }
+  .thumb.visible { opacity: 1; transform: translateY(0); }
+  .thumb.active { border-color: #1a1a1a; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+  .details-col { padding: 10px 0; display: flex; flex-direction: column; }
+  .product-title {
+    font-size: 38px; line-height: 1.15; margin-bottom: 16px;
+  }
+  .fabric-panel {
+    background: #f7f4ee; border-left: 4px solid #d4a017;
+    padding: 18px 22px; margin-bottom: 28px; border-radius: 4px;
+  }
+  .fabric-panel h4 { font-size: 15px; margin-bottom: 6px; color: #1a1a1a; }
+  .fabric-panel p { font-size: 14px; color: #555; }
+  .section-label {
+    font-size: 13px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 12px; color: #444;
+  }
+  .sizes { display: flex; gap: 10px; margin-bottom: 28px; }
+  .size-btn {
+    width: 48px; height: 48px; border: 1px solid #ccc;
+    background: #fff; border-radius: 6px; cursor: pointer;
+    font-weight: 600; transition: all .2s;
+  }
+  .size-btn:hover, .size-btn.active {
+    background: #1a1a1a; color: #fff; border-color: #1a1a1a;
+  }
+  .color-question {
+    font-family: 'Roboto Slab', serif; font-size: 22px;
+    margin-bottom: 16px; font-weight: 600;
+  }
+  .swatches { display: flex; gap: 14px; margin-bottom: 28px; }
+  .swatch {
+    width: 56px; height: 56px; border-radius: 50%;
+    cursor: pointer; border: 3px solid #fff;
+    box-shadow: 0 0 0 1px #ccc;
+    transition: transform .2s, box-shadow .2s;
+    position: relative;
+  }
+  .swatch:hover { transform: scale(1.08); }
+  .swatch.active { box-shadow: 0 0 0 2px #1a1a1a; }
+  .swatch[data-color="midnight"] { background: #1a1a1a; }
+  .swatch[data-color="sky"] { background: #7ec0ee; }
+  .swatch[data-color="mustard"] { background: #d4a017; }
+  .swatch[data-color="crimson"] { background: #b01e2b; }
+  .swatch-label {
+    position: absolute; bottom: -22px; left: 50%;
+    transform: translateX(-50%); font-size: 11px;
+    white-space: nowrap; color: #555;
+    opacity: 0; transition: opacity .2s;
+  }
+  .swatch:hover .swatch-label { opacity: 1; }
+
+  .action-row { display: flex; gap: 14px; align-items: stretch; }
+  .add-cart {
+    flex: 1; padding: 18px 24px;
+    background: #1a1a1a; color: #fff;
+    border: none; border-radius: 8px;
+    font-family: 'Roboto Slab', serif; font-size: 16px;
+    font-weight: 600; letter-spacing: 1px; cursor: pointer;
+    transition: background .3s, transform .1s;
+  }
+  .add-cart:hover { transform: translateY(-2px); }
+  .add-cart.midnight { background: #1a1a1a; }
+  .add-cart.sky { background: #4a8ec0; }
+  .add-cart.mustard { background: #b8860b; }
+  .add-cart.crimson { background: #8b1520; }
+  .wishlist-btn {
+    width: 56px; height: 56px; border-radius: 8px;
+    border: 1px solid #ccc; background: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .2s;
+  }
+  .wishlist-btn:hover { border-color: #c0392b; }
+  .wishlist-btn svg { width: 24px; height: 24px; fill: none; stroke: #c0392b; stroke-width: 2; }
+  .wishlist-btn.active svg { fill: #c0392b; }
+
+  .price-bottom {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid #eee;
+  }
+  .price {
+    font-size: 28px; font-weight: 700; color: #c0392b;
+    font-family: 'Roboto Slab', serif;
+  }
+  .price .old { text-decoration: line-through; color: #999; font-size: 18px; margin-left: 10px; font-weight: 400; }
+
+  /* Streetwear color blocking */
+  .color-block {
+    display: grid; grid-template-columns: 1fr 1fr;
+    margin: 60px 0;
+  }
+  .block {
+    padding: 80px 60px; min-height: 320px;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+  }
+  .block-gray { background: #b8b0a8; color: #1a1a1a; }
+  .block-yellow { background: #f2c94c; color: #1a1a1a; }
+  .block h2 { font-size: 42px; margin-bottom: 16px; }
+  .block p { font-size: 16px; max-width: 400px; }
+  .crimson-strip {
+    height: 14px; background: #c0392b;
+    display: flex;
+  }
+  .crimson-strip div { flex: 1; border-right: 2px solid rgba(0,0,0,0.1); }
+  .crimson-strip div:last-child { border-right: none; }
+
+  /* Features */
+  .features {
+    max-width: 1400px; margin: 80px auto;
+    padding: 0 40px;
+  }
+  .features h2 {
+    text-align: center; font-size: 36px; margin-bottom: 50px;
+  }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    gap: 24px;
+  }
+  .feature-tile {
+    background: #fff; border-radius: 12px;
+    padding: 28px 20px; text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .feature-tile:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.1);
+  }
+  .feature-icon {
+    width: 56px; height: 56px; margin: 0 auto 16px;
+    background: #f2c94c; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #1a1a1a;
+  }
+  .feature-icon svg { width: 28px; height: 28px; fill: currentColor; }
+  .feature-tile h4 { font-size: 15px; margin-bottom: 6px; }
+  .feature-tile p { font-size: 13px; color: #666; }
+
+  /* Care guide */
+  .care-section {
+    max-width: 1000px; margin: 80px auto;
+    padding: 0 40px;
+  }
+  .care-section h2 {
+    text-align: center; font-size: 32px; margin-bottom: 30px;
+  }
+  .care-table {
+    width: 100%; border-collapse: collapse;
+    background: #fff; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  }
+  .care-table th, .care-table td {
+    padding: 18px 24px; text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+  .care-table th {
+    background: #1a1a1a; color: #fff;
+    font-family: 'Roboto Slab', serif; font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .care-table tr:last-child td { border-bottom: none; }
+  .care-table td:first-child { font-weight: 600; color: #333; }
+
+  /* Chart */
+  .chart-section {
+    max-width: 1400px; margin: 80px auto; padding: 0 40px;
+  }
+  .chart-section h2 {
+    text-align: center; font-size: 32px; margin-bottom: 30px;
+  }
+  .chart-container {
+    width: 100%; height: 320px;
+    border-radius: 12px; background: #fff;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  }
+
+  /* Countdown */
+  .countdown {
+    background: linear-gradient(135deg, #c0392b, #8b1520);
+    color: #fff; padding: 50px 40px;
+    text-align: center; margin: 60px 0;
+  }
+  .countdown h2 {
+    font-size: 34px; margin-bottom: 24px; letter-spacing: 1px;
+  }
+  .timer {
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+  }
+  .timer-unit {
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px; padding: 18px 24px;
+    min-width: 100px; backdrop-filter: blur(6px);
+  }
+  .timer-unit .num {
+    font-family: 'Roboto Slab', serif; font-size: 42px;
+    font-weight: 700; line-height: 1;
+  }
+  .timer-unit .label {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    margin-top: 6px; opacity: 0.85;
+  }
+
+  /* Reviews */
+  .reviews {
+    max-width: 1000px; margin: 80px auto; padding: 0 40px;
+  }
+  .reviews h2 {
+    text-align: center; font-size: 32px; margin-bottom: 12px;
+  }
+  .rating-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #f7f4ee; padding: 8px 18px; border-radius: 30px;
+    margin: 0 auto 30px; font-weight: 600;
+  }
+  .rating-badge .score {
+    font-family: 'Roboto Slab', serif; font-size: 22px;
+    color: #c0392b;
+  }
+  .stars { color: #f2c94c; letter-spacing: 2px; font-size: 18px; }
+  .review-carousel {
+    position: relative; overflow: hidden;
+  }
+  .review-track {
+    display: flex; transition: transform .6s ease;
+  }
+  .review-card {
+    flex: 0 0 100%; padding: 40px;
+    background: #fff; border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  .review-card .quote {
+    font-family: 'Roboto Slab', serif; font-size: 24px;
+    font-style: italic; margin: 16px 0; color: #1a1a1a;
+  }
+  .review-card .author { font-weight: 600; color: #555; }
+  .review-card .stars { font-size: 22px; margin-bottom: 10px; }
+  .pagination {
+    display: flex; gap: 10px; justify-content: center;
+    margin-top: 24px;
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #ccc; cursor: pointer; transition: all .2s;
+  }
+  .dot.active { background: #c0392b; transform: scale(1.3); }
+
+  /* Footer */
+  footer {
+    background: #1a1a1a; color: #ddd;
+    padding: 60px 40px 30px; margin-top: 80px;
+  }
+  .footer-grid {
+    max-width: 1400px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+  .footer-grid h5 {
+    color: #fff; margin-bottom: 16px;
+    font-size: 14px; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .footer-grid ul { list-style: none; }
+  .footer-grid li { padding: 6px 0; font-size: 14px; }
+  .footer-grid a:hover { color: #f2c94c; }
+  .newsletter {
+    max-width: 1400px; margin: 40px auto;
+    background: #2a2a2a; padding: 30px;
+    border-radius: 12px; display: flex;
+    align-items: center; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap;
+  }
+  .newsletter h3 {
+    font-size: 22px; color: #fff;
+  }
+  .newsletter-form { display: flex; gap: 10px; flex: 1; min-width: 300px; }
+  .newsletter-form input {
+    flex: 1; padding: 14px 18px; border-radius: 6px;
+    border: none; background: #fff; font-size: 14px; outline: none;
+  }
+  .newsletter-form button {
+    padding: 14px 24px; background: #f2c94c; color: #1a1a1a;
+    border: none; border-radius: 6px; font-weight: 700;
+    cursor: pointer; letter-spacing: 1px;
+    transition: background .2s;
+  }
+  .newsletter-form button:hover { background: #d4a017; }
+  .sustainability {
+    max-width: 1400px; margin: 40px auto 0;
+    padding: 30px; background: #222; border-radius: 12px;
+    border-left: 4px solid #4caf50;
+  }
+  .sustainability h5 { color: #4caf50; margin-bottom: 10px; }
+  .sustainability p { font-size: 14px; color: #bbb; }
+  .copyright {
+    max-width: 1400px; margin: 30px auto 0;
+    padding-top: 20px; border-top: 1px solid #333;
+    text-align: center; font-size: 13px; color: #888;
+  }
+
+  /* Scroll to top */
+  .scroll-top {
+    position: fixed; bottom: 30px; right: 30px;
+    width: 50px; height: 50px; border-radius: 50%;
+    background: #c0392b; color: #fff; border: none;
+    cursor: pointer; font-size: 20px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    opacity: 0; visibility: hidden;
+    transition: opacity .3s, visibility .3s, transform .2s;
+    z-index: 99;
+  }
+  .scroll-top.visible { opacity: 1; visibility: visible; }
+  .scroll-top:hover { transform: translateY(-4px); }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .features-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 20px; }
+    .gallery-col { position: static; }
+    .header-inner { padding: 14px 20px; flex-wrap: wrap; gap: 12px; }
+    .main-nav { gap: 16px; }
+    .search-bar { width: 100%; order: 3; }
+    .color-block { grid-template-columns: 1fr; }
+    .block { padding: 50px 30px; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+    .product-title { font-size: 28px; }
+    .mega-menu { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">LHH<span>O</span>MME</div>
+    <ul class="main-nav">
+      <li><a href="#" class="nav-link">Home</a></li>
+      <li>
+        <a href="#" class="nav-link">Men</a>
+        <div class="mega-menu">
+          <div class="mega-col">
+            <h5>Essential — Midnight</h5>
+            <ul>
+              <li><a href="#"><span class="color-dot" style="background:#1a1a1a"></span>Midnight Black Tee</a></li>
+              <li><a href="#"><span class="color-dot" style="background:#1a1a1a"></span>Midnight Hoodie</a></li>
+            </ul>
+          </div>
+          <div class="mega-col">
+            <h5>Essential — Sky</h5>
+            <ul>
+              <li><a href="#"><span class="color-dot" style="background:#7ec0ee"></span>Sky Blue Tee</a></li>
+              <li><a href="#"><span class="color-dot" style="background:#7ec0ee"></span>Sky Blue Crewneck</a></li>
+            </ul>
+          </div>
+          <div class="mega-col">
+            <h5>Essential — Mustard</h5>
+            <ul>
+              <li><a href="#"><span class="color-dot" style="background:#d4a017"></span>Golden Mustard Tee</a></li>
+              <li><a href="#"><span class="color-dot" style="background:#d4a017"></span>Mustard Sweatshirt</a></li>
+            </ul>
+          </div>
+          <div class="mega-col">
+            <h5>Essential — Crimson</h5>
+            <ul>
+              <li><a href="#"><span class="color-dot" style="background:#b01e2b"></span>Crimson Red Tee</a></li>
+              <li><a href="#"><span class="color-dot" style="background:#b01e2b"></span>Crimson Bomber</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li><a href="#" class="nav-link">Women</a></li>
+      <li><a href="#" class="nav-link">About</a></li>
+    </ul>
+    <div class="search-bar">
+      <input type="text" placeholder="Search essentials...">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+    </div>
+  </div>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="#">Home</a><span class="sep">›</span>
+    <a href="#">Men</a><span class="sep">›</span>
+    <a href="#">Essential Pieces</a><span class="sep">›</span>
+    <span>LHHOMME Classic Comfort Essential</span>
+  </nav>
+</header>
+
+<!-- Marquee -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>LHHOMME Classic Comfort Essential</span>
+    <span>★</span>
+    <span>LHHOMME Classic Comfort Essential</span>
+    <span>★</span>
+    <span>LHHOMME Classic Comfort Essential</span>
+    <span>★</span>
+    <span>LHHOMME Classic Comfort Essential</span>
+    <span>★</span>
+    <span>LHHOMME Classic Comfort Essential</span>
+    <span>★</span>
+    <span>LHHOMME Classic Comfort Essential</span>
+    <span>★</span>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="gallery-col">
+    <div class="main-image-wrap" id="spinViewer">
+      <div class="spin-badge">360° SPIN VIEW</div>
+      <div class="spin-instructions">Drag to rotate • Click color tabs to switch</div>
+      <img id="mainImage" src="source_images/10.jpg" alt="LHHOMME Classic Comfort Essential white crew-neck t-shirt displayed on a male model wearing a silver chain necklace and blue jeans, photographed against a dark wooden room divider backdrop with an antique side table holding a warm-glow lamp and a brown upholstered armchair, front-facing full-body angle showcasing the soft cotton fabric texture, relaxed fit silhouette, and subtle embroidered LHHOMME logo on the chest.">
+    </div>
+    <div class="thumbnails">
+      <div class="thumb active" data-color="midnight">
+        <img src="assets/essential_midnight_black.png" style="width:100%;height:600px;object-fit:cover;" alt="Front view of LHHOMME essential in Midnight Black on model standing pose, a deep jet-black premium cotton crew-neck t-shirt worn by a male model against a dark wooden room divider backdrop with an antique-style table holding a warm-glow lamp and a brown upholstered chair visible in the scene, showcasing the rich saturated black dye, smooth matte fabric texture, reinforced ribbed neckline, short sleeves with clean hem stitching, and subtle embroidered LHHOMME monogram on the left chest, regular relaxed fit silhouette.">
+      </div>
+      <div class="thumb" data-color="sky">
+        <img src="assets/essential_sky_blue.png" style="width:100%;height:600px;object-fit:cover;" alt="Front view of LHHOMME essential in Sky Blue on model standing pose, a soft pastel cerulean-blue premium cotton crew-neck t-shirt worn by the same male model against the identical dark wooden room divider backdrop with an antique-style table holding a warm-glow lamp and a brown upholstered chair, showcasing the airy breathable weave texture, crisp short sleeves, tailored yet relaxed fit, ribbed collar detail, and the embroidered LHHOMME chest logo in tonal navy thread, evoking a fresh daytime summer aesthetic.">
+      </div>
+      <div class="thumb" data-color="mustard">
+        <img src="assets/essential_golden_mustard.png" style="width:100%;height:600px;object-fit:cover;" alt="Front view of LHHOMME essential in Golden Mustard on model standing pose, a warm amber-toned premium cotton crew-neck t-shirt worn by the same male model against the identical dark wooden room divider backdrop with an antique-style table holding a warm-glow lamp and a brown upholstered chair, revealing the rich golden-yellow pigment, soft brushed fabric surface, structured shoulder seams, short sleeves with double-needle stitching, and the embroidered LHHOMME monogram on the chest in dark contrast thread, offering a vintage streetwear feel.">
+      </div>
+      <div class="thumb" data-color="crimson">
+        <img src="assets/essential_crimson_red.png" style="width:100%;height:600px;object-fit:cover;" alt="Front view of LHHOMME essential in Crimson Red on model standing pose, a deep ruby-red premium cotton crew-neck t-shirt worn by the same male model against the identical dark wooden room divider backdrop with an antique-style table holding a warm-glow lamp and a brown upholstered chair, highlighting the bold saturated red dye, smooth cotton texture, reinforced ribbed neckline, short sleeves with precise hem stitching, and the embroidered LHHOMME chest logo in black thread, presenting a confident statement piece with a relaxed modern fit.">
+      </div>
+    </div>
+  </div>
+
+  <div class="details-col">
+    <h1 class="product-title">LHHOMME Classic Comfort Essential</h1>
+
+    <div class="fabric-panel">
+      <h4>Breathable Premium Fabric</h4>
+      <p>Crafted from a 100% combed cotton blend with 180gsm weight, this essential tee delivers all-day breathability, soft hand-feel, and lasting shape retention — engineered for both comfort and streetwear silhouette.</p>
+    </div>
+
+    <div class="section-label">Select Size</div>
+    <div class="sizes">
+      <button class="size-btn">XS</button>
+      <button class="size-btn">S</button>
+      <button class="size-btn active">M</button>
+      <button class="size-btn">L</button>
+      <button class="size-btn">XL</button>
+      <button class="size-btn">XXL</button>
+    </div>
+
+    <div class="color-question">Which Color Matches Your Vibe?</div>
+    <div class="swatches">
+      <div class="swatch active" data-color="midnight"><span class="swatch-label">Midnight Black</span></div>
+      <div class="swatch" data-color="sky"><span class="swatch-label">Sky Blue</span></div>
+      <div class="swatch" data-color="mustard"><span class="swatch-label">Golden Mustard</span></div>
+      <div class="swatch" data-color="crimson"><span class="swatch-label">Crimson Red</span></div>
+    </div>
+
+    <div class="action-row">
+      <button id="addCartBtn" class="add-cart midnight">ADD TO CART</button>
+      <button class="wishlist-btn" id="wishlistBtn" aria-label="Add to wishlist">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg>
+      </button>
+    </div>
+
+    <div style="margin-top:30px; padding:20px; background:#f7f4ee; border-radius:8px; font-size:13px; color:#555;">
+      <strong style="color:#1a1a1a;">Brand Details:</strong> 'LHHOMME' embroidered as quoted logo on chest · Tagline 'Classic Comfort, Modern Style' on woven neck tag · Copyright '© 2023 LHHOMME Collection' on care label.
+    </div>
+
+    <div class="price-bottom">
+      <div class="price">$29.99 <span class="old">$45.00</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Streetwear Color Blocking -->
+<section class="color-block">
+  <div class="block block-gray">
+    <h2>Quiet Confidence.</h2>
+    <p>Warm gray tones meet structured silhouettes — the foundation of a modern essential wardrobe built for everyday ease.</p>
+  </div>
+  <div class="block block-yellow">
+    <h2>Bold Energy.</h2>
+    <p>Golden yellow accents inject vitality into every outfit, a streetwear signature that refuses to fade into the background.</p>
+  </div>
+</section>
+<div class="crimson-strip">
+  <div></div><div></div><div></div><div></div><div></div>
+</div>
+
+<!-- Features -->
+<section class="features">
+  <h2>Engineered for Everyday</h2>
+  <div class="features-grid">
+    <div class="feature-tile">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"/></svg></div>
+      <h4>Premium Fabric Blend</h4>
+      <p>Combed cotton with reinforced weave</p>
+    </div>
+    <div class="feature-tile">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg></div>
+      <h4>Seamless Comfort</h4>
+      <p>Flatlock stitching for zero irritation</p>
+    </div>
+    <div class="feature-tile">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/></svg></div>
+      <h4>Breathable Design</h4>
+      <p>Micro-vented weave for airflow</p>
+    </div>
+    <div class="feature-tile">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2v6m0 0l-3-3m3 3l3-3M4 12h16M6 20h12a2 2 0 0 0 2-2v-6H4v6a2 2 0 0 0 2 2z"/></svg></div>
+      <h4>Easy Care</h4>
+      <p>Machine wash, low tumble dry</p>
+    </div>
+    <div class="feature-tile">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>
+      <h4>Versatile Styling</h4>
+      <p>Layer or wear solo, day to night</p>
+    </div>
+    <div class="feature-tile">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8 6 6 10 6 14a6 6 0 0 0 12 0c0-4-2-8-6-12z"/></svg></div>
+      <h4>Sustainable Sourcing</h4>
+      <p>Ethically sourced organic cotton</p>
+    </div>
+  </div>
+</section>
+
+<!-- Care Guide -->
+<section class="care-section">
+  <h2>Care Guide Matrix</h2>
+  <table class="care-table">
+    <thead>
+      <tr><th>Specification</th><th>Details</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Material</td><td>Premium Fabric — 100% Combed Cotton</td></tr>
+      <tr><td>Weight</td><td>180gsm — Mid-weight, year-round wear</td></tr>
+      <tr><td>Variants</td><td>4 color options — Midnight Black, Sky Blue, Golden Mustard, Crimson Red</td></tr>
+      <tr><td>Fit</td><td>Relaxed modern silhouette with ribbed crew neck</td></tr>
+      <tr><td>Care</td><td>Machine wash cold, tumble dry low, warm iron if needed</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- Chart -->
+<section class="chart-section">
+  <h2>Color Variant Sales This Month</h2>
+  <div id="salesChart" class="chart-container"></div>
+</section>
+
+<!-- Countdown -->
+<section class="countdown">
+  <h2>48 Hours Left — Summer Collection Sale 20% Off</h2>
+  <div class="timer" id="timer">
+    <div class="timer-unit"><div class="num" id="days">02</div><div class="label">Days</div></div>
+    <div class="timer-unit"><div class="num" id="hours">00</div><div class="label">Hours</div></div>
+    <div class="timer-unit"><div class="num" id="minutes">00</div><div class="label">Minutes</div></div>
+    <div class="timer-unit"><div class="num" id="seconds">00</div><div class="label">Seconds</div></div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="reviews">
+  <h2>What Our Customers Say</h2>
+  <div style="text-align:center;">
+    <div class="rating-badge">
+      <span class="score">4.8</span>
+      <span class="stars">★★★★★</span>
+      <span style="color:#666; font-size:13px;">Based on 1,284 reviews</span>
+    </div>
+  </div>
+  <div class="review-carousel">
+    <div class="review-track" id="reviewTrack">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Softest essential I own."</p>
+        <p class="author">— Marcus T.</p>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"The fit is perfect — not too boxy, not too tight. I bought all four colors."</p>
+        <p class="author">— Daniel R.</p>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Fabric quality is unreal for the price. Washes beautifully, no shrinkage."</p>
+        <p class="author">— Elena M.</p>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"My go-to daily tee. The crimson red is absolutely stunning in person."</p>
+        <p class="author">— Jordan K.</p>
+      </div>
+    </div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="logo" style="color:#fff; margin-bottom:16px;">LHH<span>O</span>MME</div>
+      <p style="font-size:14px; color:#aaa; max-width:320px;">Classic Comfort, Modern Style. Crafting essential wardrobe pieces with premium fabric and timeless design since 2023.</p>
+    </div>
+    <div>
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#">Men</a></li>
+        <li><a href="#">Women</a></li>
+        <li><a href="#">Essentials</a></li>
+        <li><a href="#">New Arrivals</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Size Guide</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Brand</h5>
+      <ul>
+        <li><a href="#">About LHHOMME</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Journal</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="newsletter">
+    <h3>Join LHHOMME Club for 10% Off</h3>
+    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Welcome to the club!');">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit">SUBSCRIBE</button>
+    </form>
+  </div>
+
+  <div class="sustainability">
+    <h5>Our Sustainability Commitment</h5>
+    <p>Every LHHOMME essential is crafted from eco-friendly fabric sourced from certified organic cotton farms. Our ethical manufacturing partners ensure fair wages, safe working conditions, and minimal environmental impact through water-conserving dye processes and recycled packaging. Classic comfort, conscious creation.</p>
+  </div>
+
+  <div class="copyright">© 2023 LHHOMME Collection. All rights reserved. Classic Comfort, Modern Style.</div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+
+<script>
+  // ECharts bar chart
+  const chartDom = document.getElementById('salesChart');
+  const salesChart = echarts.init(chartDom);
+  const salesOption = {
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' }
+    },
+    grid: {
+      left: '3%',
+      right: '4%',
+      bottom: '3%',
+      top: '10%',
+      containLabel: true
+    },
+    xAxis: {
+      type: 'category',
+      data: ['Midnight Black', 'Sky Blue', 'Golden Mustard', 'Crimson Red'],
+      axisLabel: {
+        fontFamily: 'Noto Sans',
+        fontSize: 12,
+        color: '#555'
+      },
+      axisLine: { lineStyle: { color: '#ddd' } }
+    },
+    yAxis: {
+      type: 'value',
+      name: 'Units Sold',
+      nameTextStyle: { fontFamily: 'Noto Sans', fontSize: 12, color: '#888' },
+      axisLabel: {
+        fontFamily: 'Noto Sans',
+        fontSize: 12,
+        color: '#555'
+      },
+      splitLine: { lineStyle: { color: '#f0f0f0' } }
+    },
+    series: [{
+      name: 'Units Sold',
+      type: 'bar',
+      barWidth: '50%',
+      data: [
+        { value: 320, itemStyle: { color: '#1a1a1a' } },
+        { value: 275, itemStyle: { color: '#7ec0ee' } },
+        { value: 180, itemStyle: { color: '#d4a017' } },
+        { value: 245, itemStyle: { color: '#b01e2b' } }
+      ],
+      label: {
+        show: true,
+        position: 'top',
+        fontFamily: 'Roboto Slab',
+        fontSize: 14,
+        fontWeight: 600,
+        color: '#333'
+      },
+      itemStyle: {
+        borderRadius: [6, 6, 0, 0]
+      }
+    }]
+  };
+  salesChart.setOption(salesOption);
+  window.addEventListener('resize', () => salesChart.resize());
+
+  // Color swatch interaction with 360 spin rotation
+  const swatches = document.querySelectorAll('.swatch');
+  const thumbs = document.querySelectorAll('.thumb');
+  const addCartBtn = document.getElementById('addCartBtn');
+  const mainImage = document.getElementById('mainImage');
+  const spinViewer = document.getElementById('spinViewer');
+
+  function setColor(color) {
+    swatches.forEach(s => s.classList.toggle('active', s.dataset.color === color));
+    thumbs.forEach(t => t.classList.toggle('active', t.dataset.color === color));
+    addCartBtn.className = 'add-cart ' + color;
+    // 360 spin rotation animation
+    mainImage.classList.remove('rotating');
+    void mainImage.offsetWidth; // force reflow
+    mainImage.classList.add('rotating');
+    mainImage.addEventListener('animationend', function handler() {
+      mainImage.classList.remove('rotating');
+      mainImage.removeEventListener('animationend', handler);
+    });
+  }
+
+  swatches.forEach(s => {
+    s.addEventListener('mouseenter', () => setColor(s.dataset.color));
+    s.addEventListener('click', () => setColor(s.dataset.color));
+  });
+
+  thumbs.forEach(t => {
+    t.addEventListener('click', () => setColor(t.dataset.color));
+  });
+
+  // Drag-to-rotate 360 spin viewer
+  let isDragging = false;
+  let startX = 0;
+  let currentRotation = 0;
+
+  spinViewer.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    startX = e.clientX;
+    spinViewer.style.cursor = 'grabbing';
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const deltaX = e.clientX - startX;
+    currentRotation += deltaX * 0.5;
+    startX = e.clientX;
+    mainImage.style.transform = `perspective(800px) rotateY(${currentRotation}deg)`;
+  });
+
+  document.addEventListener('mouseup', () => {
+    if (isDragging) {
+      isDragging = false;
+      spinViewer.style.cursor = 'grab';
+      // Smoothly return to 0 rotation
+      mainImage.style.transition = 'transform 0.6s ease';
+      mainImage.style.transform = 'perspective(800px) rotateY(0deg)';
+      setTimeout(() => {
+        mainImage.style.transition = 'opacity .6s ease, transform .6s ease';
+        currentRotation = 0;
+      }, 600);
+    }
+  });
+
+  spinViewer.style.cursor = 'grab';
+
+  // Size picker
+  document.querySelectorAll('.size-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.size-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+
+  // Wishlist
+  document.getElementById('wishlistBtn').addEventListener('click', function() {
+    this.classList.toggle('active');
+  });
+
+  // Lazy-load fade-in for thumbnails
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  thumbs.forEach(t => observer.observe(t));
+
+  // Countdown timer (48 hours from now)
+  const endTime = new Date().getTime() + 48 * 60 * 60 * 1000;
+  function updateTimer() {
+    const now = new Date().getTime();
+    const diff = endTime - now;
+    if (diff <= 0) return;
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById('days').textContent = String(d).padStart(2, '0');
+    document.getElementById('hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+  // Review carousel
+  const track = document.getElementById('reviewTrack');
+  const cards = track.children;
+  const pagination = document.getElementById('pagination');
+  let currentReview = 0;
+  for (let i = 0; i < cards.length; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goToReview(i));
+    pagination.appendChild(dot);
+  }
+  function goToReview(i) {
+    currentReview = i;
+    track.style.transform = `translateX(-${i * 100}%)`;
+    document.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+  }
+  setInterval(() => {
+    goToReview((currentReview + 1) % cards.length);
+  }, 5000);
+
+  // Scroll to top
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollBtn.classList.toggle('visible', window.scrollY > 300);
+  });
+  scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+
+</body>
+</html>

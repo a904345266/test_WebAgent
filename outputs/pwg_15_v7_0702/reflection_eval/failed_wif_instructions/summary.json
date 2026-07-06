@@ -1,0 +1,105 @@
+{
+  "source_file": "/Users/fuje/benchmark_v4_test/MM-WebAgent-main/outputs/pwg_15_v7/reflection_eval/reflection_result.json",
+  "timestamp": "2026-07-03T10:08:29.567737",
+  "extracted_at": "2026-07-03T19:45:25.852830",
+  "total_tasks": 12,
+  "tasks": [
+    {
+      "task_id": "10",
+      "best_round": 1,
+      "wif_passed": 12,
+      "wif_total": 17,
+      "failed_count": 5,
+      "file": "task_10_failed_wif.json"
+    },
+    {
+      "task_id": "11",
+      "best_round": 2,
+      "wif_passed": 13,
+      "wif_total": 16,
+      "failed_count": 3,
+      "file": "task_11_failed_wif.json"
+    },
+    {
+      "task_id": "17",
+      "best_round": 1,
+      "wif_passed": 11,
+      "wif_total": 17,
+      "failed_count": 6,
+      "file": "task_17_failed_wif.json"
+    },
+    {
+      "task_id": "21",
+      "best_round": 3,
+      "wif_passed": 10,
+      "wif_total": 17,
+      "failed_count": 7,
+      "file": "task_21_failed_wif.json"
+    },
+    {
+      "task_id": "25",
+      "best_round": 2,
+      "wif_passed": 10,
+      "wif_total": 17,
+      "failed_count": 7,
+      "file": "task_25_failed_wif.json"
+    },
+    {
+      "task_id": "100",
+      "best_round": 0,
+      "wif_passed": 14,
+      "wif_total": 18,
+      "failed_count": 4,
+      "file": "task_100_failed_wif.json"
+    },
+    {
+      "task_id": "101",
+      "best_round": 1,
+      "wif_passed": 11,
+      "wif_total": 15,
+      "failed_count": 4,
+      "file": "task_101_failed_wif.json"
+    },
+    {
+      "task_id": "105",
+      "best_round": 1,
+      "wif_passed": 9,
+      "wif_total": 17,
+      "failed_count": 8,
+      "file": "task_105_failed_wif.json"
+    },
+    {
+      "task_id": "106",
+      "best_round": 2,
+      "wif_passed": 15,
+      "wif_total": 17,
+      "failed_count": 2,
+      "file": "task_106_failed_wif.json"
+    },
+    {
+      "task_id": "117",
+      "best_round": 3,
+      "wif_passed": 13,
+      "wif_total": 17,
+      "failed_count": 4,
+      "file": "task_117_failed_wif.json"
+    },
+    {
+      "task_id": "132",
+      "best_round": 2,
+      "wif_passed": 14,
+      "wif_total": 17,
+      "failed_count": 3,
+      "file": "task_132_failed_wif.json"
+    },
+    {
+      "task_id": "148",
+      "best_round": 2,
+      "wif_passed": 11,
+      "wif_total": 16,
+      "failed_count": 5,
+      "file": "task_148_failed_wif.json"
+    }
+  ],
+  "total_failed_instructions": 58
+}

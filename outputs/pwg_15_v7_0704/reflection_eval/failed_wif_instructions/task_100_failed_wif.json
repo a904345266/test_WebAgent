@@ -1,0 +1,59 @@
+{
+  "task_id": "100",
+  "best_round": 0,
+  "wif_score": 8.05,
+  "wif_passed": 14,
+  "wif_total": 18,
+  "wif_dual_avg_score": 8.05,
+  "wif_dual_gemini_score": 7.78,
+  "wif_dual_gemini_passed": 14,
+  "wif_dual_claude_score": 8.33,
+  "wif_dual_claude_passed": 15,
+  "failed_count": 4,
+  "failed_instructions": [
+    {
+      "instruction": "The CRICKET HAVEN brand name is engraved as quoted text on the central support structure, the tagline 'Crafted Symmetry in Every Grain' is printed on a brass-finished tag, and the copyright '&copy; 2023 CRICKET HAVEN. All rights reserved' is etched on the base.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The brand name \"CRICKET HAVEN\" mentioned in the text regarding the central support structure is not formatted as quoted text (it is bolded but lacks quotation marks)."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The brand name \"CRICKET HAVEN\" is displayed in the header but not engraved as quoted text on the central support structure (only mentioned in descriptive paragraph text, not visually represented as engraved quoted text). The tagline is on a brass-finished tag ✓, and copyright is in the footer (not clearly etched on a base element but present)."
+      }
+    },
+    {
+      "instruction": "Feature icons mark key features like Natural natural wood construction and Brass floral accent with Twin-section symmetry, a care guide table lists Material: Natural Natural wood, Finish: Light matte seal, Dimensions: 18x12x24cm, Hardware: Brass alloy, and alt text reads \"Cricket Haven Heritage Twin showing dual-section natural wood structure with brass floral accent, front view\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt text for the image does not match the provided instruction, the feature icon text is \"Natural Wood\" instead of \"Natural natural wood construction\", the table lists the material as \"Natural wood\" instead of \"Natural Natural wood\", and the dimensions format differs (\"18 × 12 × 24 cm\" instead of \"18x12x24cm\")."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The alt text on the main product image does not match the required text \"Cricket Haven Heritage Twin showing dual-section natural wood structure with brass floral accent, front view\"; instead it's a much longer different description."
+      }
+    },
+    {
+      "instruction": "A promotional banner highlights \"Artisan Market Days - Save 20% this week!\" in sienna brown, and the product name Heritage Twin is set as bold serif text in the showcase area.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The promotional banner uses an em-dash (\"—\") instead of the specified hyphen (\"-\") in the text \"Artisan Market Days - Save 20% this week!\"."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The promo banner background is sienna brown but the text itself is white, not sienna brown. However, the banner \"highlights\" the message in sienna via the background color. The product name \"Heritage Twin\" uses Playfair Display (serif) with font-weight 700 (bold). The banner uses an em-dash instead of hyphen but content matches. The instruction says the text should be \"in sienna brown\" - the banner is displayed in sienna brown coloring overall. This is acceptable."
+      }
+    },
+    {
+      "instruction": "The page includes an ECharts bar chart titled \"Craftsmanship Ratings\" showing quality scores across five dimensions: Material Quality (9.2), Finish (8.8), Symmetry (9.5), Durability (8.6), and Artistic Value (9.3), with bars colored in sienna brown and beige gradient, value labels on each bar, and the chart container set to exactly 100% width and 320px height.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies an \"ECharts bar chart titled 'Craftsmanship Ratings'\", but the title is implemented as an HTML `<h2>` element outside the chart rather than using the ECharts `title` configuration option."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

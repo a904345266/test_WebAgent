@@ -1,0 +1,59 @@
+{
+  "task_id": "21",
+  "best_round": 3,
+  "wif_score": 7.67,
+  "wif_passed": 11,
+  "wif_total": 15,
+  "wif_dual_avg_score": 7.67,
+  "wif_dual_gemini_score": 7.33,
+  "wif_dual_gemini_passed": 11,
+  "wif_dual_claude_score": 8.0,
+  "wif_dual_claude_passed": 12,
+  "failed_count": 4,
+  "failed_instructions": [
+    {
+      "instruction": "Navy blue and gold dominate the color scheme, with Futura reserved for headings and Lato carrying the body text.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "Futura is not reserved exclusively for headings, as it is also applied to various other elements such as the logo, buttons, prices, badges, and table headers."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "Navy blue and gold dominate the color scheme, Futura is used for headings, and Lato is used for body text as specified."
+      }
+    },
+    {
+      "instruction": "Matte tactical navy surfaces, gold trim, and a barely-there carbon-fiber weave underlay together deliver the premium tech-accessory feel.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The exact text \"Matte tactical navy surfaces, gold trim, and a barely-there carbon-fiber weave underlay together deliver the premium tech-accessory feel.\" is missing from the HTML code."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The HTML uses matte navy colors (--navy: #1a2744), gold trim (--gold: #c9a84c) throughout the design, and mentions carbon-fiber weave underlay in the layer descriptions and image alt text. These elements combine to deliver a premium tech-accessory feel as described."
+      }
+    },
+    {
+      "instruction": "Drop-test outcomes are laid out as a CSS-styled vertical timeline of impact moments (0:15 – 4ft drop, 0:32 – 6ft drop, 0:48 – staircase), implemented purely with CSS/HTML (no <img> tags). Beside it, a 4.8-star score, protection badge icons, and a 521-buyer count back up Jessica L.'s testimonial: \"This case is an absolute lifesaver!\"",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The testimonial, 4.8-star score, and badges are placed in a separate section below the drop-test timeline, rather than beside it (horizontally adjacent) as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The gallery uses <img> tags, but the instruction restricts \"no <img> tags\" specifically to the drop-test timeline implementation, which is CSS/HTML only. The timeline has the three required moments (0:15 4ft, 0:32 6ft, 0:48 staircase), 4.8 stars, 521 buyers, badge icons, and Jessica L.'s testimonial with the required quote."
+      }
+    },
+    {
+      "instruction": "Headline features—including military-grade drop protection and the 360-degree rotating stand with Apple Pencil dock—are summarized in a CSS/SVG drop-test rating meter benchmarked to MIL-STD-810G; a compatibility matrix table captures Material: TPU® + PC, Fit: iPad Pro 11in, Weight: 280g, Dimensions: 25×18×1.5cm, Drop rating: MIL-STD-810G. The alt text of the product <img> tag reads \"GuardianGrip protective case\" .",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The HTML does not include the \"360-degree rotating stand\" feature as requested, and the compatibility matrix table uses slightly different values (e.g., \"TPU® + Polycarbonate\" instead of \"TPU® + PC\", and \"iPad Pro 11\"\" instead of \"iPad Pro 11in\")."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "task_id": "11",
+  "best_round": 2,
+  "wif_score": 7.33,
+  "wif_passed": 9,
+  "wif_total": 15,
+  "wif_dual_avg_score": 7.33,
+  "wif_dual_gemini_score": 6.0,
+  "wif_dual_gemini_passed": 9,
+  "wif_dual_claude_score": 8.67,
+  "wif_dual_claude_passed": 13,
+  "failed_count": 6,
+  "failed_instructions": [
+    {
+      "instruction": "The showcase area follows a dashboard-inspired CSS grid that combines a generous product viewer panel with a slim spec sidebar and a strip of feature cards along the bottom edge — everything folding down into a single vertical column on mobile. Inside the viewer, users can drag horizontally to orbit the LUMIÈRE ProVision 4K Device through a 180° sweep , positioned on a woven sisal rug with a softly out-of-focus olive green sofa filling the backdrop; beside it sit a professional 4K ultra HD recording write-up and CSS-styled port icons for USB-C and HDMI.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies that the device in the viewer is positioned on a woven sisal rug with an olive green sofa in the backdrop, but this description is missing from the viewer image's `alt` text (it only says \"LUMIÈRE ProVision 4K device, product view\")."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The showcase grid, drag-to-orbit viewer, 4K write-up, and USB-C/HDMI port icons are present. However, the image source is \"source_images/11.jpg\" which cannot be verified to show the device on a woven sisal rug with olive green sofa backdrop as described. Also, the port icons include an extra \"4K OUT\" beyond USB-C and HDMI, which doesn't violate the instruction. The main concern is the actual image content matching the described scene cannot be confirmed, but structurally the instruction is followed."
+      }
+    },
+    {
+      "instruction": "Laser-etched onto the device's top panel, the LUMIÈRE™ wordmark appears rendered as a quoted string.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt text describing the laser-etched wordmark on the device's top panel does not render it as a quoted string (it simply says \"LUMIÈRE wordmark\" without quotes). The quotes were only applied to the website logo in the header, which does not fulfill the physical description requirement."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The LUMIÈRE™ wordmark appears as \"LUMIÈRE™\" (quoted string) in the header logo div."
+      }
+    },
+    {
+      "instruction": "Tech callout boxes surface key features such as 4K Ultra HD recording and Studio-grade microphone with Optical image stabilization; the spec table records Sensor: 1/2.3\" CMOS, Resolution: 3840×2160 (), Storage: SDXC 128GB, Battery: 1500mAh; the alt text of the <img> tag reads \"LUMIÈRE ProVision 4K device, product view\" .",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The spec table in the HTML records the resolution as \"3840 × 2160\" instead of the exact requested string \"3840×2160 ()\", missing the empty parentheses."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "Resolution in spec table shows \"3840 × 2160\" without the parenthetical/unit that instruction hints at with \"()\", but the instruction's \"()\" appears to be an empty placeholder, so this is arguably acceptable. All callouts, spec entries, and alt text are present as specified."
+      }
+    },
+    {
+      "instruction": "A launch-event countdown timer ticks down beside the promotional line \"Launch Special - Free Carrying Case with Every ProVision Order This Week\"; meanwhile the display area foregrounds the LUMIÈRE ProVision 4K Device name in bold tech-style type finished with a glowing blue underline.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The countdown timer is positioned below the promotional line (due to `flex-direction: column`) rather than beside it, and the device name uses a classic serif font ('Playfair Display') instead of a bold tech-style type."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "Set the browser tab to read \"LUMIÈRE ProVision 4K | Ultra HD Device with Studio Microphone\"; further down the page, place \"Technical Specifications\" as the section heading that introduces both the spec table and a CSS/SVG-rendered sensor schematic panel, and feature the tagline 'Capture Every Detail in 4K' prominently as a promotional banner sitting above the spec section.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The tagline 'Capture Every Detail in 4K' is placed in the hero section at the top of the page, rather than as a promotional banner sitting directly above the Technical Specifications section as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "Checkout kicks off through a dark-navy \"Add to Cart - $199.99\" button; \"Compare with Other Models\" opens a side-by-side spec comparison sheet; \"View 4K Rotation\" launches a full-screen high-resolution rotating viewer that spins the device through 180°; and tucked in the footer, \"Subscribe for Firmware Updates\" grants a free color calibration guide download.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The \"View 4K Rotation\" button opens a standard, constrained modal rather than a full-screen viewer, and it only contains a static placeholder instead of an actual rotating viewer that spins the device."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The \"View 4K Rotation\" opens a modal but it is not full-screen and does not actually launch a rotating viewer that spins the device through 180°; it only shows a static placeholder with an emoji and text."
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "task_id": "10",
+  "best_round": 3,
+  "wif_score": 8.75,
+  "wif_passed": 13,
+  "wif_total": 16,
+  "wif_dual_avg_score": 8.75,
+  "wif_dual_gemini_score": 8.12,
+  "wif_dual_gemini_passed": 13,
+  "wif_dual_claude_score": 9.38,
+  "wif_dual_claude_passed": 15,
+  "failed_count": 3,
+  "failed_instructions": [
+    {
+      "instruction": "Palette pulls together warm gray, white, golden yellow, and crimson red. All heading levels use 'Roboto Slab', while body copy runs in 'Noto Sans'.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies that all heading levels should use 'Roboto Slab', but the CSS rule only applies the font to `h1, h2, h3, h4, h5`, omitting `h6`."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "Editorial-style color blocking splits the layout into warm gray and golden yellow zones with crimson accent stripes cutting through, framing the polished classic-interior product photography, with the editorial lifestyle shot alt text reading \"Classic comfort essential in warm gray, editorial view\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt text for the editorial lifestyle shot contains additional descriptive text appended to the requested string, rather than matching it exactly."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The editorial image alt text includes extra descriptive text beyond the required \"Classic comfort essential in warm gray, editorial view\" — it appends \", featuring a dark wooden room divider...\" making it not exactly match the specified alt text."
+      }
+    },
+    {
+      "instruction": "Six feature icon tiles call out things like Premium fabric blend and Seamless comfort; beneath them, a care-guide matrix table lists Material: Premium Fabric, Weight: 180gsm, Wash: 30°C machine wash, Dimensions: 70×50cm, and 4 color variants, with the main product image tagged by alt text that reads 'LHHOMME essential on model'.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specified that the main product image should have alt text that reads exactly 'LHHOMME essential on model', but the provided HTML includes a much longer, appended description in the alt attribute."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The main product image alt text starts with \"LHHOMME essential on model\" but includes extensive additional descriptive text. The instruction says the alt text \"reads 'LHHOMME essential on model'\" which could be interpreted as the alt text should be exactly that phrase. However, it contains the required phrase at the start. All other requirements (6 feature tiles, care matrix with all specified rows, 4 color variants) are met."
+      }
+    }
+  ]
+}

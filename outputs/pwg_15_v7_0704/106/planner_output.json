@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, single-file HTML page for the ArtistryCrafts Gallery Collection showcasing the 'Intricately Carved Sphere'. The page title in the browser tab must read 'Intricately Carved Sphere | ArtistryCrafts Gallery Collection - Edition 23/50'. Use gray and amber as the primary color palette, Roboto for body text, and Playfair Display for headings.\n\n**Header Section:**\n- Logo text 'ArtistryCrafts' in Playfair Display\n- Navigation menu with links: Home, Shop All, Collections (dropdown: Sculptures, Relief Art, Carved Vessels, Artist Series), About Us\n- Breadcrumb trail: Home > Collections > Sculptures > ArtistryCrafts Series > Intricately Carved Sphere\n\n**Exhibition Banner:**\n- Full-width banner reading 'Gallery Collection - Limited Edition Carved Pieces - Only 50 Made!' in amber text on dark gray background\n\n**Main Product Area (Centerpiece):**\n- Product name 'Intricately Carved Sphere' as an elegant gallery-label display heading in Playfair Display\n- Price displayed prominently as quoted text '$59.99'\n- Description: 'Hand-carved premium stone sphere with intricate floral patterns. Display stand included.'\n- Tagline 'Sculpted Beauty in Every Dimension' printed on a display card element\n- Note: 'ArtistryCrafts brand name incised on sphere base'\n- Copyright '&copy; 2023 ArtistryCrafts. All rights reserved' on certificate of authenticity element\n- Buttons: 'View in 360 Degrees' (activates full-screen rotation viewer), 'Add Display Stand (+$12)' toggle button, 'Add to Cart', 'Buy Now'\n- Color/size selectors\n\n**360-Degree Viewer Section:**\n- Section heading 'Viewing Guide: Rotate to Explore'\n- Interactive orbit viewer area with drag-rotate functionality for the sphere\n- View markers at rotation checkpoints indicating: 'Hand-carved premium material', '360-degree artistic design', 'Polished smooth finish'\n- The main product image (source_images/106.jpg) displayed here with hover effect that smoothly rotates it 45 degrees using CSS 3D transform\n\n**Product Gallery Section (Grid Layout):**\n- Gallery-wall arrangement positioning product photos as if hung on a museum wall\n- Responsive three-column grid that reduces to single-column on mobile\n- Spotlight cards illuminating on hover with warm amber spotlight gradients creating museum exhibition atmosphere\n- White backgrounds for gallery items\n- Light refraction effect that shifts spotlight gradient as user scrolls\n- 4 additional product showcase images in a continuous rotation sequence (0°, 45°, 90°, 135°, 180°):\n  - Image 1: assets/sphere_45deg.png (45-degree rotation view)\n  - Image 2: assets/sphere_90deg.png (90-degree side rotation view)\n  - Image 3: assets/sphere_135deg.png (135-degree rotation view)\n  - Image 4: assets/sphere_180deg.png (180-degree back rotation view)\n- Each image has exceptionally detailed alt text describing appearance, texture, color, angle, and context\n- Alt text example: 'Intricately carved spherical sculpture showing detailed floral patterns in gray and amber stone, 360-degree view from 0 degrees'\n\n**Artistic Spec Card:**\n- Material: Natural stone\n- Diameter: 8cm\n- Weight: 750g\n- Finish: Hand-polished\n\n**Review Section:**\n- 4.9 rating from 78 collectors with star ratings\n- Testimonials from gallery owners and private collectors with acquisition dates and display locations\n- Quote: 'The carving detail is breathtaking from every angle - a true conversation piece' from Diana W.\n\n**Data Visualization Section:**\n- ECharts funnel chart titled 'Customer Purchase Journey' (path: assets/chart_funnel.html, width: 360px, height: 300px)\n- Five stages: Page Views (100%), Product Interest (68%), Added to Cart (42%), Checkout (25%), Purchased (15%)\n- Alternating shades of gray and amber for funnel segments\n- Percentage labels on each segment\n\n**Collector-Club Footer:**\n- Upcoming exhibition dates with city venues\n- Membership application form\n- Care guide links\n- Newsletter signup with 'Subscribe for Collection Previews' button for VIP gallery access\n- Copyright notice\n\n**Scroll-to-Top Button:**\n- Gemstone-shaped button at bottom-right corner that glows into view on scroll\n\nAll 5 img tags must have exceptionally clear, detailed, descriptive alt attributes covering product appearance, texture, color, angle, and context. No other img tags permitted."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/sphere_45deg.png",
+            "context": {
+                "section": "product_gallery",
+                "role": "product_showcase",
+                "page_style": "museum_exhibition_gray_amber"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "muted_gray_with_amber_accents",
+                "composition": "centered_object_neutral_background",
+                "lighting": "studio_lighting_with_warm_amber_spotlight"
+            },
+            "prompt": "A single intricately carved spherical stone sculpture rotated 45 degrees from the front view, showing the transition angle of detailed floral petal patterns carved into dark reddish-brown natural stone. The sphere sits on a small dark slate display pedestal against a clean white museum gallery background with a subtle warm amber spotlight gradient from above. The carving shows a central circular medallion surrounded by radiating flower petals with deep relief detail. The stone has a hand-polished smooth finish with subtle light reflections. The ArtistryCrafts brand mark is subtly visible on the base. Photorealistic product photography style, museum exhibition quality, neutral gray-blue ambient tones with amber accent lighting.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/sphere_90deg.png",
+            "context": {
+                "section": "product_gallery",
+                "role": "product_showcase",
+                "page_style": "museum_exhibition_gray_amber"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "muted_gray_with_amber_accents",
+                "composition": "centered_object_neutral_background",
+                "lighting": "studio_lighting_with_warm_amber_spotlight"
+            },
+            "prompt": "A single intricately carved spherical stone sculpture at exactly 90 degrees side rotation view, showing the profile of detailed floral petal patterns carved into dark reddish-brown natural stone. The sphere sits on a small dark slate display pedestal against a clean white museum gallery background with a subtle warm amber spotlight gradient from above. The side view reveals the depth and dimensionality of the relief carvings, showing how the floral motifs wrap around the entire sphere. The stone has a hand-polished smooth finish with subtle light reflections catching the carved edges. Photorealistic product photography style, museum exhibition quality, neutral gray-blue ambient tones with amber accent lighting.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/sphere_135deg.png",
+            "context": {
+                "section": "product_gallery",
+                "role": "product_showcase",
+                "page_style": "museum_exhibition_gray_amber"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "muted_gray_with_amber_accents",
+                "composition": "centered_object_neutral_background",
+                "lighting": "studio_lighting_with_warm_amber_spotlight"
+            },
+            "prompt": "A single intricately carved spherical stone sculpture rotated 135 degrees from the front view, approaching the back side, showing detailed floral petal patterns carved into dark reddish-brown natural stone. The sphere sits on a small dark slate display pedestal against a clean white museum gallery background with a subtle warm amber spotlight gradient from above. This angle reveals the reverse side of the floral carvings with the same intricate detail as the front, showing consistent craftsmanship all around. The stone has a hand-polished smooth finish with subtle light reflections. Photorealistic product photography style, museum exhibition quality, neutral gray-blue ambient tones with amber accent lighting.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/sphere_180deg.png",
+            "context": {
+                "section": "product_gallery",
+                "role": "product_showcase",
+                "page_style": "museum_exhibition_gray_amber"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "muted_gray_with_amber_accents",
+                "composition": "centered_object_neutral_background",
+                "lighting": "studio_lighting_with_warm_amber_spotlight"
+            },
+            "prompt": "A single intricately carved spherical stone sculpture at exactly 180 degrees showing the direct back view, revealing detailed floral petal patterns carved into dark reddish-brown natural stone. The sphere sits on a small dark slate display pedestal against a clean white museum gallery background with a subtle warm amber spotlight gradient from above. The back view shows a mirror-similar floral medallion design with radiating petals, demonstrating the 360-degree artistic craftsmanship. The ArtistryCrafts brand name is incised as a small mark on the sphere base. The stone has a hand-polished smooth finish with subtle light reflections. Photorealistic product photography style, museum exhibition quality, neutral gray-blue ambient tones with amber accent lighting.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_funnel.html",
+            "context": {
+                "section": "data_visualization",
+                "role": "analytical",
+                "page_style": "museum_exhibition_gray_amber"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean_presentation_oriented",
+                "chart_type": "funnel_chart",
+                "color_palette": "alternating_gray_and_amber",
+                "visual_emphasis": "conversion_rate_drop_off_stages"
+            },
+            "prompt": "Create an ECharts funnel chart titled 'Customer Purchase Journey' with exactly 360px width and 300px height. The chart shows five stages of the customer purchase funnel: Page Views (100%), Product Interest (68%), Added to Cart (42%), Checkout (25%), and Purchased (15%). Each funnel segment should be colored in alternating shades of gray (#808080, #A9A9A9) and amber (#FFBF00, #D4A017) - odd stages in gray shades, even stages in amber shades. Percentage labels should be displayed on each segment. The chart should have a clean, minimal design matching the museum exhibition aesthetic with Playfair Display font for the title and Roboto for labels. Include subtle shadows between segments for depth. The funnel should be oriented vertically with the widest segment (Page Views) at the top.",
+            "source_data": "| Stage | Conversion Rate |\n|-------|----------------|\n| Page Views | 100% |\n| Product Interest | 68% |\n| Added to Cart | 42% |\n| Checkout | 25% |\n| Purchased | 15% |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/106.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. A continuous sequence of images showing a single intricately carved, spherical object uniformly rotating 180 degrees from its current front view to a direct back view against a simple, neutral background. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. The primary color palette of the webpage is gray and amber with fonts Roboto for body text and Playfair Display for headings. The header region contains the logo ArtistryCrafts and a navigation menu with links to Home Shop All Collections and About Us. The product gallery section uses a grid layout to display images and descriptions in a structured manner. The main product area prominently features the quoted text \"$59.99\" for the product price. A 360-degree orbit viewer lets users drag-rotate the Intricately Carved Sphere by ArtistryCrafts to examine floral patterns from every angle, with a hand-carved premium stone description and the $59.99 price noting a display stand is included. Gallery-white backgrounds with warm amber spotlight gradients create a museum exhibition atmosphere, using Roboto for clean body text and Playfair Display for elegant gallery-art headings. A collector-club footer lists upcoming exhibition dates with city venues, a membership application form, care guide links, and a newsletter signup for new collection preview invitations. An art collector review section presents testimonials from gallery owners and private collectors with their acquisition dates and display locations, showing a 4.9 rating from 78 collectors with star ratings and quotes like \"The carving detail is breathtaking from every angle - a true conversation piece\" from Diana W. The ArtistryCrafts brand name is incised as a quoted text mark on the sphere base, the tagline 'Sculpted Beauty in Every Dimension' is printed on the display card, and the copyright '&copy; 2023 ArtistryCrafts. All rights reserved' appears on the certificate of authenticity. A gallery-wall arrangement positions product photos as if hung on a museum wall, with spotlight cards illuminating on hover in a responsive three-column grid that reduces to a single-column viewing path on mobile. Three-sixty-degree view markers indicate key features like Hand-carved premium material and 360-degree artistic design with Polished smooth finish at each rotation checkpoint, an artistic spec card lists Material: Natural stone, Diameter: 8cm, Weight: 750g, Finish: Hand-polished, and alt text reads \"Intricately carved spherical sculpture showing detailed floral patterns in gray and amber stone, 360-degree view from 0 degrees\". An exhibition announcement banner reads \"Gallery Collection - Limited Edition Carved Pieces - Only 50 Made!\" and the product name Intricately Carved Sphere is typeset as an elegant gallery-label display heading in the centerpiece area. The browser tab shows the exhibition-edition page title \"Intricately Carved Sphere | ArtistryCrafts Gallery Collection - Edition 23/50\", and the section heading \"Viewing Guide: Rotate to Explore\" instructs visitors on using the 360-degree viewer. A \"View in 360 Degrees\" button activates the full-screen rotation viewer, an \"Add Display Stand (+$12)\" toggle button offers the matching pedestal, and a \"Subscribe for Collection Previews\" button in the footer offers VIP gallery access to new releases. The menu links to collection galleries: Sculptures, Relief Art, Carved Vessels, and Artist Series, and the breadcrumb trail follows the artist series: Home > Collections > Sculptures > ArtistryCrafts Series > Intricately Carved Sphere. Hovering over the sphere image smoothly rotates it 45 degrees with a CSS 3D transform, and a light refraction effect shifts the spotlight gradient as the user scrolls through the gallery, while a gemstone-shaped scroll-to-top button glows into view at the bottom-right corner. The page includes an ECharts funnel chart titled \"Customer Purchase Journey\" showing five stages with conversion rates: Page Views (100%), Product Interest (68%), Added to Cart (42%), Checkout (25%), and Purchased (15%), with each funnel segment colored in alternating shades of gray and amber, percentage labels on each segment, and the chart container set to exactly 360px width and 300px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

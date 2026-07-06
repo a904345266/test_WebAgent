@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMIÈRE ProVision 4K | Ultra HD Device with Studio Microphone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #1A2332;
+    color: #B8C6D4;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, .logo { font-family: 'Playfair Display', serif; }
+
+  /* Film grain overlay */
+  .grain {
+    position: relative;
+  }
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.72  0 0 0 0 0.78  0 0 0 0 0.83  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    z-index: 1;
+  }
+  .grain > * { position: relative; z-index: 2; }
+
+  /* Header */
+  header {
+    background: #1A2332;
+    border-bottom: 1px solid rgba(184,198,212,0.15);
+    padding: 18px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #B8C6D4;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  nav a {
+    color: #B8C6D4;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  nav a:hover { color: #fff; }
+  @media (min-width: 768px) {
+    .nav-wrap { flex-direction: row; justify-content: space-between; }
+    nav ul { flex-direction: row; gap: 28px; }
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    padding: 14px 24px;
+    background: #1A2332;
+    font-size: 13px;
+    color: #B8C6D4;
+    letter-spacing: 0.5px;
+  }
+  .breadcrumb span { opacity: 0.7; }
+  .breadcrumb a { color: #B8C6D4; text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  /* Hero */
+  .hero {
+    background: #1A2332;
+    padding: 60px 24px 80px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #E6ECF2;
+    margin-bottom: 16px;
+    display: inline-block;
+    position: relative;
+    padding-bottom: 14px;
+  }
+  .hero h1::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 80%;
+    height: 3px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, #4A90E2, #6FB1FF, #4A90E2, transparent);
+    box-shadow: 0 0 12px #4A90E2, 0 0 24px #4A90E2;
+    animation: glow 2.5s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    0% { box-shadow: 0 0 8px #4A90E2, 0 0 16px #4A90E2; opacity: 0.75; }
+    100% { box-shadow: 0 0 20px #6FB1FF, 0 0 40px #4A90E2; opacity: 1; }
+  }
+  .promo-banner {
+    margin-top: 36px;
+    font-size: clamp(22px, 3.5vw, 34px);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .launch-special {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    font-size: 15px;
+    color: #B8C6D4;
+  }
+  .countdown {
+    display: flex;
+    gap: 10px;
+    font-family: 'Montserrat', monospace;
+  }
+  .countdown .unit {
+    background: rgba(184,198,212,0.08);
+    border: 1px solid rgba(184,198,212,0.2);
+    padding: 8px 12px;
+    border-radius: 6px;
+    min-width: 54px;
+    text-align: center;
+  }
+  .countdown .num {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    color: #E6ECF2;
+  }
+  .countdown .lbl {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* Product showcase grid */
+  .showcase {
+    background: #1A2332;
+    padding: 40px 24px 20px;
+  }
+  .showcase-grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "viewer"
+      "sidebar"
+      "features";
+    gap: 24px;
+  }
+  @media (min-width: 768px) {
+    .showcase-grid {
+      grid-template-columns: 1fr 320px;
+      grid-template-areas:
+        "viewer sidebar"
+        "features features";
+    }
+  }
+  .viewer {
+    grid-area: viewer;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(184,198,212,0.15);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .viewer-img-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    cursor: ew-resize;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #0f1622;
+  }
+  .viewer-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .orbit-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(26,35,50,0.85);
+    color: #B8C6D4;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .writeup {
+    margin-top: 22px;
+  }
+  .writeup h3 {
+    color: #E6ECF2;
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .writeup p {
+    font-size: 14px;
+    opacity: 0.85;
+  }
+  .port-icons {
+    display: flex;
+    gap: 18px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .port-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid rgba(184,198,212,0.25);
+    border-radius: 6px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .port-icon:hover {
+    border-color: #4A90E2;
+    background: rgba(74,144,226,0.08);
+  }
+  .port-icon .rec-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8B2A2A;
+    opacity: 0.4;
+    transition: opacity 0.25s;
+  }
+  .port-icon:hover .rec-dot {
+    background: #E63946;
+    opacity: 1;
+    animation: pulse 1s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(230,57,70,0.7); }
+    50% { box-shadow: 0 0 0 8px rgba(230,57,70,0); }
+  }
+
+  /* Sidebar */
+  .sidebar {
+    grid-area: sidebar;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(184,198,212,0.15);
+    border-radius: 10px;
+    padding: 24px;
+    align-self: start;
+  }
+  .price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #E6ECF2;
+    margin-bottom: 18px;
+  }
+  .selector-group {
+    margin-bottom: 16px;
+  }
+  .selector-group label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.75;
+  }
+  .swatches {
+    display: flex;
+    gap: 8px;
+  }
+  .swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .swatch:hover, .swatch.active { border-color: #4A90E2; }
+  .size-opts {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .size-opt {
+    padding: 6px 12px;
+    border: 1px solid rgba(184,198,212,0.25);
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .size-opt:hover, .size-opt.active {
+    border-color: #4A90E2;
+    background: rgba(74,144,226,0.1);
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    margin-bottom: 10px;
+  }
+  .btn-primary {
+    background: #0f1622;
+    color: #E6ECF2;
+    border: 1px solid #B8C6D4;
+  }
+  .btn-primary:hover {
+    background: #2a3a55;
+    box-shadow: 0 0 14px rgba(74,144,226,0.4);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: #B8C6D4;
+    border: 1px solid rgba(184,198,212,0.3);
+  }
+  .btn-secondary:hover {
+    background: rgba(184,198,212,0.08);
+    color: #E6ECF2;
+  }
+
+  /* Feature cards strip */
+  .features {
+    grid-area: features;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 768px) {
+    .features { grid-template-columns: repeat(3, 1fr); }
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(184,198,212,0.15);
+    border-radius: 10px;
+    padding: 22px;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    border-color: #4A90E2;
+  }
+  .feature-card .icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+  .feature-card h4 {
+    color: #E6ECF2;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  .feature-card p {
+    font-size: 13px;
+    opacity: 0.8;
+  }
+
+  /* Additional images */
+  .gallery {
+    background: #1A2332;
+    padding: 60px 24px;
+  }
+  .gallery h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #E6ECF2;
+    margin-bottom: 32px;
+  }
+  .gallery-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 768px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .gallery-item {
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid rgba(184,198,212,0.15);
+    background: #0f1622;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+  }
+  .gallery-item:hover img { transform: scale(1.04); }
+
+  /* Tech callouts */
+  .callouts {
+    background: #1A2332;
+    padding: 60px 24px;
+  }
+  .callouts h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #E6ECF2;
+    margin-bottom: 32px;
+  }
+  .callout-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 768px) {
+    .callout-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .callout {
+    background: #0f1622;
+    border: 1px solid rgba(184,198,212,0.2);
+    border-radius: 10px;
+    padding: 28px;
+    text-align: center;
+  }
+  .callout .icon {
+    font-size: 40px;
+    color: #6FB1FF;
+    margin-bottom: 12px;
+  }
+  .callout h3 {
+    color: #E6ECF2;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .callout p {
+    font-size: 14px;
+    opacity: 0.85;
+  }
+
+  /* Specs */
+  .specs {
+    background: #1A2332;
+    padding: 60px 24px;
+  }
+  .specs h2 {
+    text-align: center;
+    font-size: 36px;
+    color: #E6ECF2;
+    margin-bottom: 32px;
+  }
+  .specs-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @media (min-width: 768px) {
+    .specs-wrap { grid-template-columns: 1fr 1fr; }
+  }
+  .spec-table {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(184,198,212,0.15);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .spec-table table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .spec-table th, .spec-table td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid rgba(184,198,212,0.1);
+    font-size: 14px;
+  }
+  .spec-table th {
+    font-weight: 600;
+    color: #E6ECF2;
+    width: 40%;
+  }
+  .spec-table tr:last-child td, .spec-table tr:last-child th { border-bottom: none; }
+  .schematic {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(184,198,212,0.15);
+    border-radius: 10px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .schematic svg { width: 100%; max-width: 320px; height: auto; }
+
+  /* Chart */
+  .chart-section {
+    background: #1A2332;
+    padding: 60px 24px;
+    text-align: center;
+  }
+  .chart-section h2 {
+    font-size: 32px;
+    color: #E6ECF2;
+    margin-bottom: 24px;
+  }
+  .chart-container {
+    width: 350px;
+    height: 300px;
+    margin: 0 auto;
+    background: #0f1622;
+    border: 1px solid rgba(184,198,212,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  /* Testimonials */
+  .feedback {
+    background: #1A2332;
+    padding: 60px 24px;
+  }
+  .feedback h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #E6ECF2;
+    margin-bottom: 32px;
+  }
+  .feedback-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 768px) {
+    .feedback-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .testimonial {
+    background: #0f1622;
+    border: 1px solid rgba(184,198,212,0.15);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .stars {
+    color: #F4C430;
+    font-size: 16px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+  .testimonial p {
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: 14px;
+    opacity: 0.9;
+  }
+  .testimonial .meta {
+    font-size: 12px;
+    opacity: 0.7;
+    letter-spacing: 0.5px;
+  }
+  .testimonial .author {
+    color: #E6ECF2;
+    font-weight: 600;
+  }
+
+  /* Footer */
+  footer {
+    background: #0f1622;
+    padding: 50px 24px 20px;
+    border-top: 1px solid rgba(184,198,212,0.15);
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  @media (min-width: 768px) {
+    .footer-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .footer-col h4 {
+    color: #E6ECF2;
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+  .footer-col p, .footer-col a {
+    font-size: 13px;
+    color: #B8C6D4;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    opacity: 0.85;
+  }
+  .footer-col a:hover { color: #fff; }
+  .sub-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .sub-form input {
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(184,198,212,0.25);
+    border-radius: 4px;
+    color: #E6ECF2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+  }
+  .sub-form input::placeholder { color: rgba(184,198,212,0.5); }
+  .sub-form button {
+    padding: 10px;
+    background: #4A90E2;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .sub-form button:hover { background: #6FB1FF; }
+  .sub-note {
+    font-size: 11px;
+    opacity: 0.7;
+    margin-top: 6px;
+  }
+  .copyright {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(184,198,212,0.1);
+    font-size: 12px;
+    opacity: 0.7;
+    letter-spacing: 0.5px;
+  }
+
+  /* Floating buttons */
+  .chat-bubble {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #4A90E2;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(74,144,226,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    z-index: 99;
+    transition: transform 0.2s;
+  }
+  .chat-bubble:hover { transform: scale(1.08); }
+
+  .scroll-top {
+    position: fixed;
+    bottom: 92px;
+    right: 28px;
+    width: 48px;
+    height: 48px;
+    background: rgba(15,22,34,0.9);
+    border: 1px solid rgba(184,198,212,0.3);
+    border-radius: 50%;
+    color: #B8C6D4;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.2s;
+    z-index: 99;
+  }
+  .scroll-top.visible { opacity: 1; pointer-events: auto; }
+  .scroll-top:hover { transform: translateY(-3px); color: #E6ECF2; }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,14,22,0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: #1A2332;
+    border: 1px solid rgba(184,198,212,0.2);
+    border-radius: 10px;
+    padding: 28px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+  }
+  .modal h3 {
+    color: #E6ECF2;
+    margin-bottom: 16px;
+  }
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: #B8C6D4;
+    font-size: 24px;
+    cursor: pointer;
+  }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  .compare-table th, .compare-table td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(184,198,212,0.1);
+    text-align: left;
+    font-size: 13px;
+  }
+  .compare-table th { color: #E6ECF2; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">"LUMIÈRE™"</div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Cameras</a></li>
+        <li><a href="#">Lenses</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <a href="#">Home</a> &gt; <a href="#">Cameras</a> &gt; <a href="#">ProVision Series</a> &gt; <span>LUMIÈRE ProVision 4K</span>
+</div>
+
+<section class="hero grain">
+  <h1>LUMIÈRE ProVision 4K Device</h1>
+  <div class="promo-banner">Capture Every Detail in 4K</div>
+  <div class="launch-special">
+    <div>Launch Special — Free Carrying Case with Every ProVision Order This Week</div>
+    <div class="countdown" id="countdown">
+      <div class="unit"><span class="num" id="cd-d">00</span><span class="lbl">Days</span></div>
+      <div class="unit"><span class="num" id="cd-h">00</span><span class="lbl">Hours</span></div>
+      <div class="unit"><span class="num" id="cd-m">00</span><span class="lbl">Min</span></div>
+      <div class="unit"><span class="num" id="cd-s">00</span><span class="lbl">Sec</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="showcase">
+  <div class="showcase-grid">
+    <div class="viewer">
+      <div class="viewer-img-wrap" id="orbitWrap">
+        <img src="source_images/11.jpg" alt="LUMIÈRE ProVision 4K device, product view" id="orbitImg">
+        <div class="orbit-hint">← Drag to orbit 180° →</div>
+      </div>
+      <div class="writeup">
+        <h3>Professional 4K Ultra HD Recording</h3>
+        <p>The LUMIÈRE ProVision 4K captures every frame in breathtaking 3840×2160 resolution with a 1/2.3" CMOS sensor engineered for cinematic clarity. Paired with a studio-grade external shotgun microphone, it delivers broadcast-quality audio straight from the field. Whether documenting life's defining moments or producing professional content, the ProVision 4K renders detail with unmatched precision.</p>
+      </div>
+      <div class="port-icons">
+        <div class="port-icon"><span class="rec-dot"></span> USB-C</div>
+        <div class="port-icon"><span class="rec-dot"></span> HDMI</div>
+        <div class="port-icon"><span class="rec-dot"></span> 4K OUT</div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="price">$199.99</div>
+      <div class="selector-group">
+        <label>Color</label>
+        <div class="swatches">
+          <div class="swatch active" style="background:#1A1A1A" title="Matte Black"></div>
+          <div class="swatch" style="background:#B8C6D4" title="Silver"></div>
+          <div class="swatch" style="background:#4A3B2A" title="Bronze"></div>
+        </div>
+      </div>
+      <div class="selector-group">
+        <label>Size</label>
+        <div class="size-opts">
+          <div class="size-opt active">Standard</div>
+          <div class="size-opt">Pro</div>
+          <div class="size-opt">Studio</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="alert('Added to cart: LUMIÈRE ProVision 4K - $199.99')">Add to Cart - $199.99</button>
+      <button class="btn btn-secondary" onclick="document.getElementById('compareModal').classList.add('active')">Compare with Other Models</button>
+      <button class="btn btn-secondary" onclick="document.getElementById('rotateModal').classList.add('active')">View 4K Rotation</button>
+    </aside>
+
+    <div class="features">
+      <div class="feature-card">
+        <div class="icon">🎬</div>
+        <h4>4K Ultra HD Recording</h4>
+        <p>Capture cinematic detail at 3840×2160 resolution.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🎙️</div>
+        <h4>Studio-grade Microphone</h4>
+        <p>External shotgun mic for broadcast-quality audio.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📷</div>
+        <h4>Optical Image Stabilization</h4>
+        <p>Smooth, shake-free footage in any condition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2>Product Gallery</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="assets/provision_angle_view.png" alt="LUMIÈRE ProVision 4K device shown from a three-quarter rear angle, revealing the matte black body with laser-etched LUMIÈRE wordmark on the top panel, the external shotgun microphone with black foam windscreen mounted on the hot shoe, coiled cable running to the camera body, and the large lens assembly, all positioned on a woven coarse sisal rug in natural beige with a tufted vibrant olive green sofa softly blurred in the background">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/provision_top_view.png" alt="Top-down view of the LUMIÈRE ProVision 4K device showing the laser-etched LUMIÈRE wordmark on the top panel, the shotgun microphone mounting bracket, control buttons, and the lens barrel extending forward, resting on a woven coarse sisal rug in natural beige with out-of-focus olive green sofa visible at the edge of the frame">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/provision_port_detail.png" alt="Close-up detail view of the LUMIÈRE ProVision 4K device side panel showing the USB and HDMI port covers with embossed labels, the matte black textured body surface, and the coiled microphone cable connection point, positioned on a woven coarse sisal rug with the olive green sofa blurred in the background">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/provision_lifestyle.png" alt="Lifestyle shot of the LUMIÈRE ProVision 4K device with its external shotgun microphone, captured from a low angle showing the full camera body and lens profile, the 4K ULTRA HD marking visible on the body, sitting on a woven coarse sisal rug in natural beige with a tufted vibrant olive green sofa filling the background in soft focus">
+    </div>
+  </div>
+</section>
+
+<section class="callouts grain">
+  <h2>Engineered for Excellence</h2>
+  <div class="callout-grid">
+    <div class="callout">
+      <div class="icon">◉</div>
+      <h3>4K Ultra HD Recording</h3>
+      <p>True 3840×2160 resolution with advanced CMOS sensor delivers razor-sharp imagery frame after frame.</p>
+    </div>
+    <div class="callout">
+      <div class="icon">♪</div>
+      <h3>Studio-grade Microphone</h3>
+      <p>Detachable shotgun mic captures directional audio with low self-noise and exceptional clarity.</p>
+    </div>
+    <div class="callout">
+      <div class="icon">◈</div>
+      <h3>Optical Image Stabilization</h3>
+      <p>Multi-axis OIS compensates for hand shake, producing smooth handheld footage in any environment.</p>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <h2>Technical Specifications</h2>
+  <div class="specs-wrap">
+    <div class="spec-table">
+      <table>
+        <tr><th>Sensor</th><td>1/2.3" CMOS</td></tr>
+        <tr><th>Resolution</th><td>3840 × 2160</td></tr>
+        <tr><th>Storage</th><td>SDXC 128GB</td></tr>
+        <tr><th>Battery</th><td>1500mAh</td></tr>
+        <tr><th>Microphone</th><td>External Shotgun (Stereo)</td></tr>
+        <tr><th>Connectivity</th><td>USB-C, HDMI</td></tr>
+      </table>
+    </div>
+    <div class="schematic">
+      <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="40" width="180" height="120" rx="8" fill="none" stroke="#B8C6D4" stroke-width="1.5"/>
+        <rect x="40" y="60" width="80" height="60" fill="none" stroke="#6FB1FF" stroke-width="1.5"/>
+        <text x="80" y="95" text-anchor="middle" fill="#6FB1FF" font-size="10" font-family="Montserrat">CMOS SENSOR</text>
+        <text x="140" y="30" fill="#B8C6D4" font-size="10" font-family="Montserrat">1/2.3" • 3840×2160</text>
+        <circle cx="240" cy="100" r="30" fill="none" stroke="#B8C6D4" stroke-width="1.5"/>
+        <circle cx="240" cy="100" r="18" fill="none" stroke="#6FB1FF" stroke-width="1"/>
+        <text x="240" y="150" text-anchor="middle" fill="#B8C6D4" font-size="10" font-family="Montserrat">LENS</text>
+        <line x1="200" y1="100" x2="210" y2="100" stroke="#B8C6D4" stroke-width="1.5"/>
+        <text x="30" y="180" fill="#B8C6D4" font-size="9" font-family="Montserrat" opacity="0.7">SENSOR SCHEMATIC</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="chart-section">
+  <h2>Feature Importance</h2>
+  <div class="chart-container" id="featureChart"></div>
+</section>
+
+<section class="feedback">
+  <h2>Customer Feedback</h2>
+  <div class="feedback-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"The 4K clarity is absolutely stunning. I've been shooting travel vlogs and the footage looks like it came from a cinema camera. The shotgun mic is a game-changer for outdoor recording."</p>
+      <div class="meta"><span class="author">Jessica L.</span> — Posted March 15, 2023</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★☆</div>
+      <p>"Solid build quality and the image stabilization really works. Battery life could be a bit longer for extended shoots, but overall an excellent value at this price point."</p>
+      <div class="meta"><span class="author">Samuel T.</span> — Posted April 2, 2023</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"I upgraded from a competitor's model and the difference is night and day. The audio quality alone is worth the upgrade. Highly recommend for content creators."</p>
+      <div class="meta"><span class="author">Emily R.</span> — Posted April 18, 2023</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Warranty Registration</h4>
+      <p>Register your ProVision 4K within 30 days to activate the 2-year limited warranty and priority support.</p>
+      <a href="#">Register Now →</a>
+      <a href="#">Warranty Terms</a>
+    </div>
+    <div class="footer-col">
+      <h4>Firmware Download Links</h4>
+      <a href="#">ProVision 4K — Firmware v2.4.1</a>
+      <a href="#">ProVision 4K — Firmware v2.3.0 (Legacy)</a>
+      <a href="#">Release Notes & Changelog</a>
+      <a href="#">Driver Package (Windows/macOS)</a>
+    </div>
+    <div class="footer-col">
+      <h4>Driver Update Subscription</h4>
+      <p>Subscribe for firmware updates and receive a <strong>free color calibration guide</strong>.</p>
+      <form class="sub-form" onsubmit="event.preventDefault(); alert('Subscribed! Check your email for the free color calibration guide.');">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe for Firmware Updates</button>
+      </form>
+      <div class="sub-note">Free color calibration guide included upon subscription.</div>
+    </div>
+  </div>
+  <div class="copyright">&copy; 2023 LUMIÈRE Optics. All rights reserved.</div>
+</footer>
+
+<button class="chat-bubble" onclick="alert('Live chat connecting...')" title="Live Chat">💬</button>
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Scroll to top">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+    <circle cx="12" cy="13" r="4" fill="#0f1622"/>
+    <circle cx="12" cy="13" r="2" fill="currentColor"/>
+  </svg>
+</button>
+
+<div class="modal-overlay" id="compareModal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('compareModal').classList.remove('active')">×</button>
+    <h3>Compare with Other Models</h3>
+    <table class="compare-table">
+      <tr><th>Feature</th><th>ProVision 4K</th><th>ProVision HD</th><th>ProVision Lite</th></tr>
+      <tr><td>Resolution</td><td>3840×2160</td><td>1920×1080</td><td>1920×1080</td></tr>
+      <tr><td>Sensor</td><td>1/2.3" CMOS</td><td>1/2.5" CMOS</td><td>1/3" CMOS</td></tr>
+      <tr><td>Microphone</td><td>Studio Shotgun</td><td>Stereo</td><td>Built-in</td></tr>
+      <tr><td>Stabilization</td><td>Optical</td><td>Electronic</td><td>Digital</td></tr>
+      <tr><td>Battery</td><td>1500mAh</td><td>1200mAh</td><td>900mAh</td></tr>
+      <tr><td>Price</td><td>$199.99</td><td>$149.99</td><td>$99.99</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" id="rotateModal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('rotateModal').classList.remove('active')">×</button>
+    <h3>4K Rotation Viewer</h3>
+    <p style="margin-bottom:16px; opacity:0.85;">Full-screen high-resolution rotating viewer. Drag horizontally to rotate the device 180°.</p>
+    <div style="background:#0f1622; border-radius:8px; padding:40px; text-align:center;">
+      <div style="width:100%; max-width:400px; height:250px; margin:0 auto; border-radius:6px; background:linear-gradient(135deg, #1A2332 0%, #0f1622 50%, #1A2332 100%); display:flex; align-items:center; justify-content:center; border:1px solid rgba(184,198,212,0.15);">
+        <div style="text-align:center;">
+          <div style="font-size:48px; margin-bottom:12px;">🎥</div>
+          <div style="color:#B8C6D4; font-size:14px; letter-spacing:1px;">Drag to rotate 180°</div>
+          <div style="color:#6FB1FF; font-size:12px; margin-top:8px;">LUMIÈRE ProVision 4K</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Countdown timer
+  (function() {
+    const end = new Date();
+    end.setDate(end.getDate() + 7);
+    const dEl = document.getElementById('cd-d');
+    const hEl = document.getElementById('cd-h');
+    const mEl = document.getElementById('cd-m');
+    const sEl = document.getElementById('cd-s');
+    function pad(n){ return n < 10 ? '0' + n : n; }
+    function tick() {
+      const now = new Date();
+      let diff = Math.max(0, Math.floor((end - now) / 1000));
+      const d = Math.floor(diff / 86400); diff -= d * 86400;
+      const h = Math.floor(diff / 3600); diff -= h * 3600;
+      const m = Math.floor(diff / 60);
+      const s = diff % 60;
+      dEl.textContent = pad(d);
+      hEl.textContent = pad(h);
+      mEl.textContent = pad(m);
+      sEl.textContent = pad(s);
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  // Scroll-to-top visibility
+  const stBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) stBtn.classList.add('visible');
+    else stBtn.classList.remove('visible');
+  });
+
+  // Drag-to-orbit simulation
+  (function() {
+    const wrap = document.getElementById('orbitWrap');
+    const img = document.getElementById('orbitImg');
+    let dragging = false, startX = 0, currentRotate = 0;
+    wrap.addEventListener('mousedown', e => { dragging = true; startX = e.clientX; e.preventDefault(); });
+    wrap.addEventListener('touchstart', e => { dragging = true; startX = e.touches[0].clientX; });
+    window.addEventListener('mousemove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      currentRotate = Math.max(-90, Math.min(90, dx * 0.3));
+      img.style.transform = `perspective(1000px) rotateY(${currentRotate}deg) scale(${1 - Math.abs(currentRotate)/600})`;
+    });
+    window.addEventListener('touchmove', e => {
+      if (!dragging) return;
+      const dx = e.touches[0].clientX - startX;
+      currentRotate = Math.max(-90, Math.min(90, dx * 0.3));
+      img.style.transform = `perspective(1000px) rotateY(${currentRotate}deg) scale(${1 - Math.abs(currentRotate)/600})`;
+    });
+    window.addEventListener('mouseup', () => { dragging = false; });
+    window.addEventListener('touchend', () => { dragging = false; });
+  })();
+
+  // Swatch & size selector
+  document.querySelectorAll('.swatch').forEach(s => {
+    s.addEventListener('click', () => {
+      document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
+      s.classList.add('active');
+    });
+  });
+  document.querySelectorAll('.size-opt').forEach(s => {
+    s.addEventListener('click', () => {
+      document.querySelectorAll('.size-opt').forEach(x => x.classList.remove('active'));
+      s.classList.add('active');
+    });
+  });
+
+  // Close modals on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.addEventListener('click', e => {
+      if (e.target === m) m.classList.remove('active');
+    });
+  });
+
+  // ECharts Feature Importance Pie Chart
+  (function() {
+    var chartDom = document.getElementById('featureChart');
+    var myChart = echarts.init(chartDom);
+    var option = {
+      backgroundColor: '#0f1622',
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: '#1A2332',
+        borderColor: 'rgba(184,198,212,0.3)',
+        textStyle: { color: '#B8C6D4', fontFamily: 'Montserrat' }
+      },
+      legend: {
+        orient: 'vertical',
+        right: 10,
+        top: 'center',
+        textStyle: { color: '#B8C6D4', fontSize: 11, fontFamily: 'Montserrat' },
+        itemWidth: 12,
+        itemHeight: 12,
+        itemGap: 10
+      },
+      series: [{
+        name: 'Feature Importance',
+        type: 'pie',
+        radius: ['35%', '65%'],
+        center: ['35%', '50%'],
+        avoidLabelOverlap: false,
+        label: {
+          show: false,
+          position: 'center'
+        },
+        emphasis: {
+          label: {
+            show: true,
+            fontSize: 14,
+            fontWeight: 'bold',
+            color: '#E6ECF2',
+            fontFamily: 'Montserrat'
+          }
+        },
+        labelLine: { show: false },
+        data: [
+          { value: 35, name: '4K Video Recording', itemStyle: { color: '#B8C6D4' } },
+          { value: 25, name: 'Studio-Grade Audio', itemStyle: { color: '#8FA8C0' } },
+          { value: 20, name: 'Battery Life', itemStyle: { color: '#6B8DAD' } },
+          { value: 12, name: 'Display Quality', itemStyle: { color: '#4A7399' } },
+          { value: 8, name: 'Connectivity', itemStyle: { color: '#3A5F85' } }
+        ]
+      }]
+    };
+    myChart.setOption(option);
+    window.addEventListener('resize', function() { myChart.resize(); });
+  })();
+</script>
+
+</body>
+</html>

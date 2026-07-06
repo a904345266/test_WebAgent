@@ -1,0 +1,37 @@
+{
+  "task_id": "25",
+  "best_round": 2,
+  "wif_score": 8.82,
+  "wif_passed": 15,
+  "wif_total": 17,
+  "wif_dual_avg_score": 8.82,
+  "wif_dual_gemini_score": 8.82,
+  "wif_dual_gemini_passed": 15,
+  "wif_dual_claude_score": 8.82,
+  "wif_dual_claude_passed": 15,
+  "failed_count": 2,
+  "failed_instructions": [
+    {
+      "instruction": "The webpage primarily uses yellow black and white colors with 'Lato' font for body text and 'Playfair Display' for headings.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The webpage uses dark brown (#3E2723 and #5D4037) instead of black for its primary dark text and backgrounds, deviating from the requested yellow, black, and white color scheme. However, it correctly implements the requested 'Lato' and 'Playfair Display' fonts."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The page uses yellow (#D4A017), white/cream (#FFF8E7), but the primary text color is brown (#3E2723) rather than black, and brown tones dominate instead of black. Fonts are correctly applied."
+      }
+    },
+    {
+      "instruction": "An \"Add to Cart - $12.99\" button in golden yellow initiates checkout, a \"Start Subscription Box - Save 15%\" button sets up recurring treat deliveries, a \"Try All 6 Flavors - Sampler Pack $18\" button promotes the variety pack, and a \"Subscribe for New Flavor Alerts\" button in the footer offers tasting event invitations.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The footer button text is \"Subscribe for New Flavor Alert\" instead of the requested \"Subscribe for New Flavor Alerts\" (missing the 's' at the end)."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "Footer subscribe button text is \"Subscribe for New Flavor Alert\" (singular) instead of \"Subscribe for New Flavor Alerts\" (plural) as specified."
+      }
+    }
+  ]
+}

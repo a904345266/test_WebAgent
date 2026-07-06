@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Regional Stock Distribution</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+html, body {
+margin: 0;
+padding: 0;
+background: transparent;
+font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+#chart {
+width: 100%;
+height: 340px;
+}
+</style>
+</head>
+<body>
+<div id="chart"></div>
+<script>
+var chartDom = document.getElementById('chart');
+var myChart = echarts.init(chartDom, null, { renderer: 'canvas' });
+
+var option = {
+backgroundColor: 'transparent',
+title: {
+text: 'Regional Stock Distribution',
+left: 'center',
+top: 10,
+textStyle: {
+color: '#1a2744',
+fontSize: 16,
+fontWeight: '600',
+fontFamily: 'Segoe UI, Roboto, Helvetica, Arial, sans-serif'
+}
+},
+tooltip: {
+trigger: 'axis',
+axisPointer: { type: 'shadow' },
+backgroundColor: 'rgba(255, 255, 255, 0.95)',
+borderColor: '#c9a84c',
+borderWidth: 1,
+textStyle: { color: '#1a2744' }
+},
+legend: {
+data: ['In Stock', 'Pre-Order'],
+top: 35,
+textStyle: { color: '#1a2744', fontSize: 12 }
+},
+grid: {
+left: '5%',
+right: '5%',
+bottom: '10%',
+top: '25%',
+containLabel: true
+},
+xAxis: {
+type: 'category',
+data: ['North', 'South', 'East', 'West'],
+axisLine: { lineStyle: { color: '#1a2744' } },
+axisTick: { show: false },
+axisLabel: { color: '#1a2744', fontWeight: '600', fontSize: 13 }
+},
+yAxis: {
+type: 'value',
+axisLine: { show: false },
+axisTick: { show: false },
+axisLabel: { color: '#1a2744', fontSize: 12 },
+splitLine: { lineStyle: { color: 'rgba(26, 39, 68, 0.15)', type: 'dashed' } }
+},
+series: [
+{
+name: 'In Stock',
+type: 'bar',
+stack: 'total',
+data: [45, 38, 52, 41],
+itemStyle: { color: '#1a2744' },
+label: {
+show: true,
+position: 'inside',
+color: '#ffffff',
+fontWeight: 'bold',
+fontSize: 13
+},
+barWidth: '40%'
+},
+{
+name: 'Pre-Order',
+type: 'bar',
+stack: 'total',
+data: [12, 8, 15, 6],
+itemStyle: { color: '#c9a84c' },
+label: {
+show: true,
+position: 'inside',
+color: '#1a2744',
+fontWeight: 'bold',
+fontSize: 13
+},
+barWidth: '40%'
+}
+]
+};
+
+myChart.setOption(option);
+
+window.addEventListener('resize', function() {
+myChart.resize();
+});
+</script>
+</body>
+</html>

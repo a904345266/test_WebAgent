@@ -1,0 +1,59 @@
+{
+  "task_id": "117",
+  "best_round": 3,
+  "wif_score": 8.23,
+  "wif_passed": 13,
+  "wif_total": 17,
+  "wif_dual_avg_score": 8.23,
+  "wif_dual_gemini_score": 7.65,
+  "wif_dual_gemini_passed": 13,
+  "wif_dual_claude_score": 8.82,
+  "wif_dual_claude_passed": 15,
+  "failed_count": 4,
+  "failed_instructions": [
+    {
+      "instruction": "A handcrafted header with a subtle ceramic glaze texture background features the 'Studio Mira' brand name in a hand-drawn style logo and a simple navigation bar with links to Home, Collections, About the Artisan, and Cart.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies a \"hand-drawn style logo,\" but the HTML uses 'Playfair Display', which is a standard serif font, rather than a hand-drawn, script, or handwriting font."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "The Crackle Glaze Desktop Piece product name is glazed as a signature quoted text on the base, the tagline 'Handcrafted Art for Your Workspace' is written on a kiln-fired tag, and the copyright '&copy; 2023 All rights reserved' is etched on the underside.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The tagline in the HTML is 'Handcrafted Art for Your Desk' instead of the requested 'Handcrafted Art for Your Workspace'."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The tagline in the HTML says \"Handcrafted Art for Your Desk\" instead of the required \"Handcrafted Art for Your Workspace\", and it's not styled as a kiln-fired tag explicitly. Also, the product name signature says \"Crackle Glaze Desktop Piece\" which is correct, but the tagline text doesn't match."
+      }
+    },
+    {
+      "instruction": "The browser tab carries the artisan-technique page title \"Crackle Glaze Tabletop Piece | Hand-Thrown Ceramic Tabletop Art by Studio Mira\", and the section heading \"The Crackle Glaze Process\" names the five-step firing technique.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The browser tab title in the HTML is \"Crackle Glaze Desktop Piece | Hand-Thrown Ceramic Desk Art by Studio Mira\", which does not match the requested title \"Crackle Glaze Tabletop Piece | Hand-Thrown Ceramic Tabletop Art by Studio Mira\" (using \"Desktop/Desk\" instead of \"Tabletop\")."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The title says \"Desktop Piece\" and \"Desk Art\" instead of the required \"Tabletop Piece\" and \"Tabletop Art\"."
+      }
+    },
+    {
+      "instruction": "The page includes an ECharts area chart titled \"Artisan Community Growth\" showing monthly member count from January to June at 120, 185, 240, 310, 420, and 580, with the area filled in green at 40% opacity, a smooth curve, and the chart container set to exactly 100% width and 260px height.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies an \"ECharts area chart titled 'Artisan Community Growth'\", but the title is implemented as an HTML `<h2>` heading outside the chart rather than using the ECharts `title` configuration property within the chart options."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

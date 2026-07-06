@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blind Taste-Test Results</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: 'Playfair Display', Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 400px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    const chart = echarts.init(document.getElementById('chart'), null, { renderer: 'canvas' });
+
+    const option = {
+      backgroundColor: '#FFF8E7',
+      title: {
+        text: 'Blind Taste-Test Results from 412 Treat Lovers',
+        left: 'center',
+        top: 14,
+        textStyle: {
+          fontFamily: 'Playfair Display, Georgia, serif',
+          fontSize: 18,
+          fontWeight: 600,
+          color: '#3E2723'
+        }
+      },
+      radar: {
+        center: ['50%', '58%'],
+        radius: '62%',
+        startAngle: 90,
+        shape: 'polygon',
+        splitNumber: 5,
+        axisName: {
+          color: '#3E2723',
+          fontFamily: 'Playfair Display, Georgia, serif',
+          fontSize: 13,
+          fontWeight: 600,
+          padding: [3, 5],
+          rich: {
+            name: {
+              color: '#3E2723',
+              fontFamily: 'Playfair Display, Georgia, serif',
+              fontSize: 13,
+              fontWeight: 600,
+              align: 'center'
+            },
+            star: {
+              color: '#D4A017',
+              fontSize: 13,
+              fontWeight: 700,
+              padding: [0, 2, 0, 2]
+            },
+            value: {
+              color: '#3E2723',
+              fontFamily: 'Playfair Display, Georgia, serif',
+              fontSize: 12,
+              fontWeight: 500,
+              align: 'center'
+            },
+            badge: {
+              backgroundColor: '#D4A017',
+              color: '#FFF8E7',
+              borderRadius: 8,
+              padding: [2, 6],
+              fontSize: 11,
+              fontWeight: 600,
+              align: 'center'
+            }
+          },
+          formatter: function (name) {
+            const map = {
+              'Crispiness': 4.8,
+              'Sweetness': 4.6,
+              'Egg Flavor': 4.9,
+              'Texture': 4.7
+            };
+            const v = map[name] || '';
+            return '{name|' + name + '}\n{badge|★ ' + v + '/5}';
+          }
+        },
+        indicator: [
+          { name: 'Crispiness', max: 5 },
+          { name: 'Sweetness', max: 5 },
+          { name: 'Egg Flavor', max: 5 },
+          { name: 'Texture', max: 5 }
+        ],
+        axisLine: {
+          lineStyle: { color: 'rgba(62, 39, 35, 0.35)' }
+        },
+        splitLine: {
+          lineStyle: { color: 'rgba(62, 39, 35, 0.2)' }
+        },
+        splitArea: {
+          show: true,
+          areaStyle: {
+            color: [
+              'rgba(212, 160, 23, 0.04)',
+              'rgba(212, 160, 23, 0.08)',
+              'rgba(212, 160, 23, 0.04)',
+              'rgba(212, 160, 23, 0.08)',
+              'rgba(212, 160, 23, 0.04)'
+            ]
+          }
+        }
+      },
+      series: [
+        {
+          type: 'radar',
+          symbol: 'circle',
+          symbolSize: 8,
+          data: [
+            {
+              value: [4.8, 4.6, 4.9, 4.7],
+              name: 'Flavor Rating',
+              lineStyle: {
+                color: '#3E2723',
+                width: 2.5
+              },
+              areaStyle: {
+                color: 'rgba(212, 160, 23, 0.3)'
+              },
+              itemStyle: {
+                color: '#D4A017',
+                borderColor: '#3E2723',
+                borderWidth: 2
+              }
+            }
+          ],
+          animationDuration: 1500,
+          animationEasing: 'cubicOut'
+        }
+      ]
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', function () {
+      chart.resize();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "task_id": "148",
+  "best_round": 3,
+  "wif_score": 6.79,
+  "wif_passed": 10,
+  "wif_total": 14,
+  "wif_dual_avg_score": 6.79,
+  "wif_dual_gemini_score": 7.14,
+  "wif_dual_gemini_passed": 10,
+  "wif_dual_claude_score": 6.43,
+  "wif_dual_claude_passed": 9,
+  "failed_count": 4,
+  "failed_instructions": [
+    {
+      "instruction": "Sewn into the garment's interior, a woven label carries 'MODERN STYLES™' as the brand name.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The HTML code does not include the specified text or any element describing a woven label sewn into the garment's interior carrying 'MODERN STYLES™' as the brand name."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The instruction describes a woven interior label with the brand name; the HTML displays \"MODERN STYLES™\" as brand name in the header but doesn't depict/represent an interior sewn woven label element specifically."
+      }
+    },
+    {
+      "instruction": "Key specs render through a CSS/SVG stretch-test visualization (rendered as animated progress bars comparing comfort vs rigidity levels), alongside a detail spec table calling out Material: 98% Fabric 2% Fiber (OEKO-TEX® Standard 100 certified), Cut: Standard, Length: 32in (81×2cm inseam), with alt text on showcase images that reads 'Real-life male model wearing MODERN STYLES woven jeans, face visible, posing to highlight the fit' ).",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt text on the showcase images does not exactly match the requested string 'Real-life male model wearing MODERN STYLES woven jeans, face visible, posing to highlight the fit'."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The showcase image alt texts are much more elaborate than the specified alt text 'Real-life male model wearing MODERN STYLES woven jeans, face visible, posing to highlight the fit'. While they contain similar concepts, they don't match the exact required alt text."
+      }
+    },
+    {
+      "instruction": "Across the top of the page runs a body-positive banner announcing 'Comfort for Every Body - Buy 2 Get 1 Free Collection Event'; directly above the price block, the Premium Woven Piece name is typeset as a 48px weight callout accompanied by the tagline 'Woven for the Modern Wardrobe'.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies that the 48px 'Premium Woven Piece' name and its accompanying tagline should be placed *directly above the price block*. However, in the provided HTML, the 48px title and tagline are placed in a separate hero section at the top of the page, while the title directly above the price block is only 22px and lacks the tagline."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The banner is present and the product name/tagline are present, but the hero title is styled at 48px normal weight (font-weight: 400), not a \"48px weight callout\" (which implies bold/heavy weight). Also the hero section is separated from the price block by other content, not \"directly above\" it."
+      }
+    },
+    {
+      "instruction": "Tapping the 'Find Your Perfect Style' quiz button launches an interactive proportion guide, and a green 'Free Shipping Over $50' bar hovers just above the checkout area.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The green 'Free Shipping Over $50' bar is placed at the top of the page directly below the header, rather than hovering just above the checkout area (Add to Cart / Buy Now buttons) as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The quiz button opens an interactive proportion guide modal as required. However, the green 'Free Shipping Over $50' bar is placed directly below the header at the top of the page, not hovering just above the checkout area."
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "task_id": "106",
+  "best_round": 2,
+  "wif_score": 8.82,
+  "wif_passed": 15,
+  "wif_total": 17,
+  "wif_dual_avg_score": 8.82,
+  "wif_dual_gemini_score": 8.82,
+  "wif_dual_gemini_passed": 15,
+  "wif_dual_claude_score": 8.82,
+  "wif_dual_claude_passed": 15,
+  "failed_count": 2,
+  "failed_instructions": [
+    {
+      "instruction": "The product gallery section uses a grid layout to display images and descriptions in a structured manner.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The product gallery section uses a grid layout but displays text icons instead of images alongside the descriptions."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "A gallery-wall arrangement positions product photos as if hung on a museum wall, with spotlight cards illuminating on hover in a responsive three-column grid that reduces to a single-column viewing path on mobile.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The gallery wall arrangement contains text cards with icons instead of positioning product photos as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

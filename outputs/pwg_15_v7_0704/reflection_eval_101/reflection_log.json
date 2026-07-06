@@ -1,0 +1,84 @@
+[
+  {
+    "index": 101,
+    "round": 0,
+    "composite_score": 0.5738000000000001,
+    "wca": 3.0,
+    "wdq": 5.9,
+    "wif_score": 5.67,
+    "wif_passed": 8,
+    "wif_total": 15,
+    "vcif": 8.0,
+    "ipq": 6.12,
+    "html_issues_count": 0,
+    "img_issues_count": 0,
+    "html_changed": false,
+    "img_changed": false,
+    "frozen_images": [
+      "img_pattern_closeup.png"
+    ]
+  },
+  {
+    "index": 101,
+    "round": 1,
+    "composite_score": 0.655,
+    "wca": 4.0,
+    "wdq": 5.7,
+    "wif_score": 8.67,
+    "wif_passed": 13,
+    "wif_total": 15,
+    "vcif": 8.0,
+    "ipq": 6.38,
+    "html_issues_count": 5,
+    "img_issues_count": 4,
+    "html_changed": true,
+    "img_changed": true,
+    "frozen_images": [
+      "img_front_view.png",
+      "img_pattern_closeup.png",
+      "img_side_detail.png"
+    ]
+  },
+  {
+    "index": 101,
+    "round": 2,
+    "composite_score": 0.6724,
+    "wca": 4.5,
+    "wdq": 6.4,
+    "wif_score": 8.34,
+    "wif_passed": 12,
+    "wif_total": 15,
+    "vcif": 8.0,
+    "ipq": 6.38,
+    "html_issues_count": 1,
+    "img_issues_count": 4,
+    "html_changed": true,
+    "img_changed": false,
+    "frozen_images": [
+      "img_front_view.png",
+      "img_pattern_closeup.png",
+      "img_side_detail.png"
+    ]
+  },
+  {
+    "index": 101,
+    "round": 3,
+    "composite_score": 0.6792,
+    "wca": 3.5,
+    "wdq": 7.0,
+    "wif_score": 8.34,
+    "wif_passed": 12,
+    "wif_total": 15,
+    "vcif": 9.0,
+    "ipq": 6.12,
+    "html_issues_count": 0,
+    "img_issues_count": 4,
+    "html_changed": false,
+    "img_changed": true,
+    "frozen_images": [
+      "img_front_view.png",
+      "img_pattern_closeup.png",
+      "img_side_detail.png"
+    ]
+  }
+]

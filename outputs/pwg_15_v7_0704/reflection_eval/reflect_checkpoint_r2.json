@@ -1,0 +1,172 @@
+{
+  "10": {
+    "index": 10,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": [
+      "The model featured is different from the other generated images (different ethnicity and facial features).",
+      "The background layout is inconsistent with the other generated images; the table and lamp are on the left and the chair is on the right, whereas in the other images the chair is on the left and the table/lamp are on the right."
+    ]
+  },
+  "11": {
+    "index": 11,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] ECharts pie chart implementation: The chart is referenced via an iframe pointing to an external file (`assets/chart_feature_importance.html`) instead of being implemented directly within the single HTML file using the ECharts library. This violates the \"complete, single-file HTML page\" requirement and makes it impossible to verify that the chart contains the five required segments (4K Video Recording 35%, Studio-Grade Audio 25%, Battery Life 20%, Display Quality 12%, Connectivity 8%) with segment colors using shades of light grey blue and dark navy."
+    ],
+    "img_issues": []
+  },
+  "132": {
+    "index": 132,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[FAIL] Each image features a real-life model: The material chart image (`chart_material.png`) has alt text describing a \"flat lay\" rather than featuring a real-life model wearing the suit, violating the requirement that all five `<img>` tags show a model.",
+      "[FAIL] Centered narrow column at 600px max-width: The main product narrative column (`.fit-section`) uses `max-width:1000px` instead of the required 600px.",
+      "[FAIL] Fit silhouette comparison chart highlighting \"Tailored precision cut\" and \"Premium fabric blend\": The callout annotations for the slim/regular silhouette comparison do not include these specific feature highlights as required.",
+      "[PARTIAL] Material composition pie chart: The implementation uses an `<img>` tag with flat-lay alt text rather than an actual pie chart visualization showing 70% Fabric blend and 30% Composite fiber.",
+      "[PARTIAL] \"Book Free Fitting Appointment\" opens a scheduling interface: The button element is present but does not open or link to any scheduling interface or modal.",
+      "[FAIL] \"Free Alterations Included\" badge sits below the size chart: No size chart exists in the page; the badge is placed in the tailoring section rather than directly below a size chart as specified."
+    ],
+    "img_issues": [
+      "The blazer pattern is a multi-colored plaid (grey/blue/yellow), which significantly differs from the black and white check pattern of the source product photo.",
+      "Inconsistent product appearance compared to other generated images which show the correct black and white pattern.",
+      "The blazer pattern is a multi-colored plaid, which does not match the black and white check pattern of the source product photo.",
+      "The blazer appears to have a two-button closure, whereas the source product features a single-button closure.",
+      "Inconsistent product appearance compared to other generated images."
+    ]
+  },
+  "17": {
+    "index": 17,
+    "html_changed": false,
+    "img_changed": true,
+    "html_issues": [],
+    "img_issues": [
+      "The product connectors appear to be USB-C style, whereas the source product has 2-pin connectors.",
+      "The cable texture is braided and black, which differs from the twisted, dark gray appearance of the source product.",
+      "The product appearance (color, texture, connector type) is inconsistent with the other generated images (e.g., Image 3 is silver and twisted, Image 2 is dark gray and braided).",
+      "The cable texture is braided, while the source product features a twisted/rope-like texture.",
+      "The product appearance is inconsistent with Image 3, which shows a silver twisted cable, and Image 1, which shows a black cable with different connectors.",
+      "Text labels ('AA-17', 'AUDIY ACERT') are present on the product, which are not in the source image (minor issue, but adds to inconsistency if not present in all).",
+      "The cable color is a light silver/gray, which is significantly lighter than the dark gray/black source product.",
+      "The cable texture is twisted, which matches the source but is inconsistent with the braided texture seen in Images 1, 2, and 4.",
+      "The product appearance varies too much from the other generated images.",
+      "The cable texture is braided, differing from the twisted texture of the source product.",
+      "The cable color is a medium gray, lighter than the source product.",
+      "The product appearance is inconsistent with Image 3 (which is twisted and silver) and Image 1 (which is black with different connectors)."
+    ]
+  },
+  "148": {
+    "index": 148,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] Each image features a real-life model, showing his face: 3 out of 5 image alt texts (hero_model.png, model_front.png, model_side.png) do not describe the model's face being visible, which is required by the design brief stating \"Each image features a real-life model, showing his face and wearing these jeans, posing in different positions to showcase it.\" Only the source product image (source_images/148.jpg) and model_back.png explicitly mention the model's face in their alt attributes."
+    ],
+    "img_issues": []
+  },
+  "117": {
+    "index": 117,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": []
+  },
+  "100": {
+    "index": 100,
+    "html_changed": false,
+    "img_changed": true,
+    "html_issues": [],
+    "img_issues": [
+      "The product structure is inconsistent with the source photo; the top is open showing the interior, whereas the source has a solid wooden lid.",
+      "The handle ring is lying flat against the wood, while in the source photo it stands vertically.",
+      "Inconsistent with Image 3 which shows a closed lid.",
+      "The product structure is inconsistent with the source photo; the top is open, missing the solid lid.",
+      "The handle ring orientation is incorrect (flat instead of vertical).",
+      "Inconsistent with Image 3 regarding the presence of the lid.",
+      "The handle ring is lying flat on the lid, whereas in the source photo it is standing upright.",
+      "Inconsistent with Images 1 and 2 which show an open top (though Image 3 is closer to the source structure).",
+      "The image is a close-up detail shot of the handle, failing the instruction to provide a uniform rotational view of the entire product.",
+      "The handle ring orientation does not match the source photo (flat/hanging vs vertical)."
+    ]
+  },
+  "21": {
+    "index": 21,
+    "html_changed": false,
+    "img_changed": true,
+    "html_issues": [],
+    "img_issues": [
+      "Color mismatch: The product case is light blue/pastel blue, whereas the source product photo shows a vibrant medium blue case.",
+      "Icon visibility: The solid white circular icon in the top-right corner is extremely faint and barely visible against the white background, making it indistinct.",
+      "Color mismatch: The product case is light blue/pastel blue, differing from the source product photo's vibrant medium blue.",
+      "Icon visibility: The solid white circular icon in the top-right corner is extremely faint and barely visible against the white background.",
+      "Color mismatch: The product case is light blue/pastel blue, differing from the source product photo's vibrant medium blue.",
+      "Icon visibility: The solid white circular icon in the top-right corner is extremely faint and barely visible against the white background.",
+      "Product design mismatch: The case features a circular ring stand (MagSafe style), whereas the source product photo shows a rectangular kickstand flap.",
+      "Color mismatch: The product case is navy blue, differing significantly from the source product photo's vibrant medium blue.",
+      "Instruction compliance failure: The icon in the top-right corner is a black-outlined circle, not a solid white circular icon as instructed.",
+      "Color mismatch: The product case is light blue/pastel blue, differing from the source product photo's vibrant medium blue."
+    ]
+  },
+  "105": {
+    "index": 105,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[PARTIAL] ECharts gauge chart implementation: The design brief requires an ECharts gauge chart with specific color ranges (sage green for 0-60, dark gray for 60-90, dark green for 90-100), a needle pointing to 92, and value 92 out of 100. However, the implementation uses an `<iframe>` pointing to an external file (`assets/chart_uv_gauge.html`) rather than directly embedding ECharts in the HTML. The actual chart rendering, color specifications, and needle positioning cannot be verified from the provided HTML code, and no ECharts library is loaded or initialized in the page."
+    ],
+    "img_issues": [
+      "The logo on the cap is dark blue, whereas the source product photo shows a white logo.",
+      "The cap features a plastic snapback strap, which is inconsistent with the metal buckle strap shown in the other generated images."
+    ]
+  },
+  "106": {
+    "index": 106,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] \"View in 360 Degrees\" button activates the full-screen rotation viewer: The button only scrolls to the viewer section on the page (`scrollIntoView`) instead of activating a full-screen rotation viewer mode (such as a full-viewport modal overlay)."
+    ],
+    "img_issues": [
+      "The object's color and material (brown wood) do not match the source product, which is a dark reddish-purple, glossy material.",
+      "The carving details, particularly the center of the floral pattern, differ from the source (textured wood grain vs. smooth dark dome).",
+      "A branded stand with the text 'ARTISTRYCRAFTS' has been added, which is not present in the source photo and complicates the 'simple, neutral background' requirement.",
+      "The object is oval or egg-shaped, violating the instruction for a 'spherical object' and the shape seen in the source photo.",
+      "The color and material (brown wood) do not match the source product (dark reddish-purple).",
+      "The object's color and material (brown wood) do not match the source product (dark reddish-purple).",
+      "The carving pattern and lighting do not fully align with the source product's specific glossy aesthetic.",
+      "The object's color and material (brown wood) do not match the source product.",
+      "There is a faint text artifact or watermark (appearing to read 'SYNERGIES' or similar) on the lower surface of the sphere.",
+      "The view appears almost identical to the front view (Image 1), which may not effectively show a 180-degree rotation to a distinct back view unless the object is perfectly symmetric, but the color mismatch remains the primary issue."
+    ]
+  },
+  "25": {
+    "index": 25,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[FAIL] Specific alt text requirement: The brief requires an image with alt text reading \"Golden Delight egg pancake biscuits packaging showing golden crispy texture with individually wrapped pieces, cross-section view\" but none of the five `<img>` tags contain this alt text. The existing alt texts describe the rotation sequence and a stack of biscuits on a plate, but none mention packaging, individually wrapped pieces, or cross-section view.",
+      "[PARTIAL] Header text requirement: The brief states \"The webpage includes the distinct text 'Golden Delight Egg Pancake Biscuits' in the header.\" However, the `<header>` element (navbar) only contains \"Golden Delight\" as the logo text. The full phrase \"Golden Delight Egg Pancake Biscuits\" appears in the hero section's `<h1>` below the header, not within the header itself."
+    ],
+    "img_issues": [
+      "The image shows a stack of crackers instead of a single product, violating the instruction to show the 'single product (cracker)'.",
+      "The image does not follow the rotation sequence; it reverts to a composition similar to the source photo rather than showing the opposing angled view of the single rotating cracker."
+    ]
+  },
+  "101": {
+    "index": 101,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[FAIL] ECharts doughnut chart: The page uses an `<iframe>` referencing an external file (`assets/chart_price.html`) instead of implementing an actual ECharts doughnut chart within the page. The requirement specifies an ECharts doughnut chart with three specific segments (Original Price $89.99 at 55%, Discount Amount $29.70 at 18%, Final Price $59.99 at 27%), segment colors in pink/purple/gray, center text showing \"33% OFF\", and a 380px × 320px container — none of which are rendered via ECharts in the HTML."
+    ],
+    "img_issues": [
+      "The natural wooden planter box is not visible in the frame.",
+      "The large tropical plant is not clearly presented; only blurred leaves are visible in the background, failing the requirement for the plant to be positioned immediately to the left in the described manner.",
+      "The product (checkered top) appears distorted and unnatural; it looks like an open vest or split garment rather than the solid top shown in the source photo.",
+      "The structure of the top does not match the source product, appearing to have a large unnatural gap or split down the center."
+    ]
+  }
+}

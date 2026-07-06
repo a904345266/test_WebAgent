@@ -1,0 +1,77 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete HTML product showcase page for MODERN STYLES™ Premium Woven Piece jeans. The page uses a white canvas with coral accent highlights and subtle gray fabric-texture overlays. Typography: Source Sans Pro for body copy, Didot Decor for headlines.\n\n**Structure:**\n1. **Browser tab title**: 'Premium Woven Piece [MS-DN-048] | MODERN STYLES Heritage Collection'\n2. **Body-positive banner** at very top: 'Comfort for Every Body - Buy 2 Get 1 Free Collection Event' in coral text on light gray background.\n3. **Free shipping bar**: Green bar reading 'Free Shipping Over $50' hovering above checkout area.\n4. **Header**: Full-width header with 'MODERN STYLES™' in coral type (Didot Decor), horizontal navigation bar with Style A, Style B, Style C tabs, and minimal cart counter badge.\n5. **Breadcrumbs**: Home > Collection > Fabric piece > Style A > MS-DN-048\n6. **Hero section**: Premium Woven Piece name as 48px Didot Decor callout with tagline 'Woven for the Modern Wardrobe' in coral.\n7. **Section header**: '12oz Stretch Material Breakdown — machine wash at 30°C'\n8. **Main CSS Grid layout**: Two-column grid. Left column (65%) holds the showcase comparison viewer. Right column (35%, offset/floating) holds the spec column. Both collapse to single stacked column at tablet/mobile breakpoints.\n9. **Showcase comparison viewer** (left): Side-by-side three panels for Style A, Style B, Style C variants. Each panel shows a real-life male model with face visible wearing the jeans in a distinct pose. Each panel includes: stretch-fabric comfort blurb, $79.99 price, 'In Stock' green indicator. Images use these img tags:\n   - `<img src='source_images/148.jpg' alt='Real-life male model wearing MODERN STYLES woven jeans, face visible, front-facing pose highlighting the relaxed tapered fit, medium blue denim with elastic drawstring waistband, cuffed ankles, subtle fade wash texture, small white woven label on right thigh, studio lighting on white background' width='100%' height='auto'>` (Style A)\n   - `<img src='assets/showcase_style_b.png' alt='Premium woven piece, Style B side view - real-life male model with face visible wearing MODERN STYLES medium blue denim jeans with elastic waistband and cream drawstring, three-quarter turn pose showing the tapered leg silhouette and cuffed hem detail, natural fabric drape visible, studio lighting' width='100%' height='auto'>` (Style B)\n   - `<img src='assets/showcase_style_c.png' alt='Premium woven piece, Style C back three-quarter view - real-life male model with face partially visible wearing MODERN STYLES woven jeans in medium blue denim, dynamic walking pose showcasing the elastic waistband fit and tapered ankle cuff, fabric texture and stretch visible, soft studio lighting' width='100%' height='auto'>` (Style C)\n10. **Spec column** (right, 35%): Contains CSS/SVG stretch-test visualization with animated progress bars comparing comfort vs rigidity levels. Detail spec table: Material: 98% Fabric 2% Fiber (OEKO-TEX® Standard 100 certified), Cut: Standard, Length: 32in (81×2cm inseam). Product title, $79.99 price, color/size selectors, 'Add to Cart' and 'Buy Now' CTAs in coral.\n11. **'Find Your Perfect Style' quiz button**: Interactive proportion guide launcher.\n12. **Review section**: 4.6 average from 198 shoppers. Horizontal-bar distribution (5-star: 82%, 4-star: 12%, 3-star: 4%, 2-star: 1%, 1-star: 1%) with star icon anchoring each row. Testimonials including David K. 'Perfect stretch'.\n13. **ECharts trend-line panel**: Title '6-Month Revenue Trend', plotted data markers Jan–Jun at $4,200, $5,100, $4,800, $6,300, $7,200, $8,100. Container 100% wide × 280px tall. Reference: `<div id='revenue-chart' style='width:100%;height:280px;'></div>` loading `assets/chart_revenue.html`.\n14. **Additional lifestyle image**: `<img src='assets/showcase_lifestyle.png' alt='Real-life male model wearing MODERN STYLES woven jeans, face visible, casual urban lifestyle pose leaning against wall, medium blue denim with elastic drawstring waistband, full body shot showing tapered fit and cuffed ankles, natural daylight, street-style context' width='100%' height='400px'>`\n15. **Footer**: Brand info, quick links, subscription-update form. Copyright: '&copy; 2023 MODERN STYLES. All rights reserved.'\n16. **Interactions**: Hover on showcase cards floats up 3px with soft coral glow CSS overlay illuminating fabric-texture zones. Parallax fabric-texture backdrop at half scroll speed. Woven-motif return-to-top tab slides in from lower-right on scroll.\n\nNo other img tags permitted. Total exactly 5 img tags."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_style_b.png",
+            "context": {
+                "section": "showcase comparison viewer - Style B panel",
+                "role": "product showcase",
+                "page_style": "modern minimal boutique with coral accents on white canvas"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "muted blue denim with coral accents",
+                "composition": "centered object, three-quarter view, full body",
+                "lighting": "soft studio lighting"
+            },
+            "prompt": "Photorealistic full-body shot of a real-life male model with face clearly visible, wearing medium blue denim jeans with elastic drawstring waistband (cream/beige drawstring), tapered legs, and cuffed ankles. The model is in a three-quarter side pose, showing the silhouette and fabric drape of the jeans. Small white woven label visible on right thigh area. The jeans have a subtle fade wash texture. Clean white background with subtle gray fabric-texture overlay. Soft coral accent lighting on one side. Studio photography style, high detail on fabric texture and stitching.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/showcase_style_c.png",
+            "context": {
+                "section": "showcase comparison viewer - Style C panel",
+                "role": "product showcase",
+                "page_style": "modern minimal boutique with coral accents on white canvas"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "muted blue denim with coral accents",
+                "composition": "dynamic pose, three-quarter back view, full body",
+                "lighting": "soft studio lighting"
+            },
+            "prompt": "Photorealistic full-body shot of a real-life male model with face partially visible (three-quarter angle), wearing medium blue denim jeans with elastic drawstring waistband (cream/beige drawstring), tapered legs, and cuffed ankles. The model is in a dynamic walking or stepping pose, showcasing the stretch and fit of the jeans. Fabric texture and stretch visible at the knees and thighs. Small white woven label on right thigh. Clean white background with subtle gray fabric-texture overlay. Soft coral accent glow. Studio photography, high detail on denim weave and stitching.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/showcase_lifestyle.png",
+            "context": {
+                "section": "lifestyle showcase section",
+                "role": "lifestyle illustration",
+                "page_style": "modern minimal boutique with coral accents on white canvas"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "natural daylight tones with blue denim",
+                "composition": "full body, environmental context, centered subject",
+                "lighting": "natural daylight"
+            },
+            "prompt": "Photorealistic lifestyle shot of a real-life male model with face clearly visible, wearing medium blue denim jeans with elastic drawstring waistband (cream/beige drawstring), tapered legs, and cuffed ankles. The model is in a casual urban setting, leaning against a light-colored wall in a relaxed pose. Full body shot showing the complete fit of the jeans. Natural daylight lighting. The jeans show subtle fade wash texture and the small white woven label on the right thigh. Street-style context with minimal background distractions. Warm, approachable mood.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_revenue.html",
+            "context": {
+                "section": "revenue trend panel below product title",
+                "role": "analytical",
+                "page_style": "modern minimal boutique with coral accents on white canvas"
+            },
+            "compiled_attributes": {
+                "chart_type": "line chart",
+                "chart_style": "clean, presentation-oriented",
+                "color_palette": "coral (#FF6B6B) for line and markers, light gray grid, white background",
+                "visual_emphasis": "upward revenue trend with data point markers"
+            },
+            "prompt": "ECharts line chart titled '6-Month Revenue Trend'. X-axis: Jan, Feb, Mar, Apr, May, Jun. Y-axis: revenue in dollars ($0 to $9,000). Data points: Jan=$4,200, Feb=$5,100, Mar=$4,800, Apr=$6,300, May=$7,200, Jun=$8,100. Line color: coral (#FF6B6B), 3px width. Data markers: filled circles in coral with white border, 8px radius. Grid lines: light gray (#E0E0E0), dashed. Background: white. Font: Source Sans Pro. Tooltip shows month and revenue value. Smooth curve interpolation. Container size: 100% width × 280px height. Include animation on load with line drawing effect.",
+            "source_data": "| Month | Revenue |\n|-------|---------|\n| Jan   | $4,200  |\n| Feb   | $5,100  |\n| Mar   | $4,800  |\n| Apr   | $6,300  |\n| May   | $7,200  |\n| Jun   | $8,100  |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/148.jpg]\n\nYou are provided a product image. Generate a complete HTML product showcase page. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Each image features a real-life model, showing his face and wearing these jeans, posing in different positions to showcase it. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. Coral accent highlights layer onto a white canvas softened by subtle gray fabric-texture overlays; Source Sans Pro keeps body copy readable, and Didot Decor lends the headline lettering an upscale boutique tone. The footer gathers brand info next to quick links and a subscription-update form, signing off with the copyright '&copy; 2023 MODERN STYLES. All rights reserved.' Sewn into the garment's interior, a woven label carries 'MODERN STYLES™' as the brand name. The showcase area presents a side-by-side comparison viewer holding three parallel setups for Style A, Style B, and Style C variants of the Premium Woven Piece; every panel casts a real-life male model with face visible, wearing the jeans in a distinct pose, and pairs the visual with a stretch-fabric comfort blurb, the $79.99 price, and an In Stock availability indicator, with each variant image carrying alt text such as \"Premium woven piece, Style A front view\". Sitting atop a free-shipping announcement bar, the full-width header spells 'MODERN STYLES™' as the quoted brand name in coral type, rounded out by a horizontal navigation bar and a minimal cart counter badge. Aggregated buyer feedback yields a 4.6 average from 198 shoppers, illustrated by a horizontal-bar distribution (5-star: 82%, 4-star: 12%, 3-star: 4%, 2-star: 1%, 1-star: 1%) with a star icon anchoring each row; the panel then unfolds into testimonials, among them David K. commenting 'Perfect stretch'. A CSS grid drives the layout: the showcase comparison viewer takes the left, and an offset spec column floats to the right at 35% width—both then collapse into a single stacked column at tablet and mobile breakpoints. Key specs render through a CSS/SVG stretch-test visualization (rendered as animated progress bars comparing comfort vs rigidity levels), alongside a detail spec table calling out Material: 98% Fabric 2% Fiber (OEKO-TEX® Standard 100 certified), Cut: Standard, Length: 32in (81×2cm inseam), with alt text on showcase images that reads 'Real-life male model wearing MODERN STYLES woven jeans, face visible, posing to highlight the fit' ). Across the top of the page runs a body-positive banner announcing 'Comfort for Every Body - Buy 2 Get 1 Free Collection Event'; directly above the price block, the Premium Woven Piece name is typeset as a 48px weight callout accompanied by the tagline 'Woven for the Modern Wardrobe'. Fill the browser tab with the catalog-formatted title 'Premium Woven Piece [MS-DN-048] | MODERN STYLES Heritage Collection'; this then flows into a section header worded '12oz Stretch Material Breakdown — machine wash at 30°C' that opens the composition and material weight discussion. Tapping the 'Find Your Perfect Style' quiz button launches an interactive proportion guide, and a green 'Free Shipping Over $50' bar hovers just above the checkout area. Each of the Style A, Style B, and Style C variants gets its own dedicated tab within the primary navigation's style-guide system, and breadcrumbs embed style codes as Home > Collection > Fabric piece > Style A > MS-DN-048. On cursor hover, showcase cards float up by 3px trailing a soft coral glow whose CSS overlay illuminates the fabric-texture variation zones; a parallax effect drags the fabric-texture backdrop at half the scroll speed, and once the reader moves down the page, a woven-motif return-to-top tab slides into view from the lower-right corner. Include an ECharts trend-line panel under the title '6-Month Revenue Trend' with plotted data markers spanning Jan–Jun at $4,200, $5,100, $4,800, $6,300, $7,200, and $8,100, all housed in a container measuring 100% wide by 280px tall. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

@@ -1,0 +1,109 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for the GuardianGrip™ Elite Protective Case with the following structure and specifications:\n\n**Page Setup:**\n- Browser tab title: 'GuardianGrip Elite Protective Case | MIL-STD-810G Certified Protection'\n- Primary color palette: navy blue (#1a2744) and gold (#c9a84c)\n- Fonts: Futura for headings, Lato for body text\n- Include a shield-shaped scroll-to-top button at bottom-right corner\n\n**Header/Nav Bar:**\n- Industrial header with hexagonal pattern accents in navy blue\n- GuardianGrip logo in gold foil on navy background\n- Horizontal nav bar with device-model selector dropdown (iPad Pro, iPad Air, Galaxy Tab, Surface)\n- Stock-availability indicator badge (green dot + 'In Stock')\n- Cart icon with item count badge\n- Breadcrumb trail: Home > Protective Cases > MIL-STD Certified > GuardianGrip Elite\n\n**Hero Section:**\n- Bold tactical-style heading: 'GuardianGrip Elite Protective Case'\n- Tagline: 'Military-Grade Protection, Civilian Elegance'\n- Price: $49.99 prominently displayed\n- Stock availability status indicator\n- Two CTA buttons: 'Check My Device Compatibility' (opens dropdown) and 'Buy Case + Protector Bundle - Save 20%'\n- Source product image (path: assets/source_product.png, width: 100%, max-width: 600px, height: auto) showing the blue protective tablet case with kickstand deployed on white reflective background, with a solid white circular icon in the top-right corner\n- Alt text: 'GuardianGrip Elite Protective Case in matte navy blue with gold accents, shown at 90-degree angle with rotating kickstand deployed on white reflective studio background, featuring reinforced corner bumpers, diamond cross-hatch texture on back panel, white interior trim, and a solid white circular brand icon in the top-right corner'\n\n**Bundle Savings Banner:**\n- Promotional banner: 'Back-to-School Deal - Save 20% When You Bundle Case + Screen Protector'\n- Navy blue background with gold text accents\n\n**360-Degree Showcase Section:**\n- Section heading: '360-Degree Showcase'\n- Responsive grid layout: 2-column on larger screens, single-column stack below 768px\n- Image 1 (path: assets/exploded_view.png, width: 100%, height: auto): Exploded-view diagram showing 5 protective layers (outer shell, shock absorber, stand hinge, pencil dock, inner lining) with layer callouts, military-grade protection description, $49.99 price, stock status, solid white circular icon top-right\n- Alt text: 'GuardianGrip protective case exploded-view diagram peeling apart into five protective layers labeled outer shell, shock absorber, stand hinge, pencil dock, and inner lining, with military-grade protection description and $49.99 price next to stock availability status, navy blue and gold color scheme, solid white circular icon in top-right corner'\n- Image 2 (path: assets/drop_test.png, width: 100%, height: auto): Drop-test timeline infographic with impact markers (0:15 - 4ft drop, 0:32 - 6ft drop, 0:48 - staircase), solid white circular icon top-right\n- Alt text: 'Drop-test results timeline infographic for GuardianGrip Elite case showing three impact markers at 0:15 for 4-foot drop, 0:32 for 6-foot drop, and 0:48 for staircase drop test, with navy blue and gold tactical styling, MIL-STD-810G certification badge, and solid white circular icon in top-right corner'\n- Image 3 (path: assets/showcase_angle.png, width: 100%, height: auto): Case shown at different stand angles demonstrating 360-degree rotation, solid white circular icon top-right\n- Alt text: 'GuardianGrip Elite Protective Case shown at multiple stand angles demonstrating 360-degree rotating capability, matte navy blue with gold accents and carbon-fiber texture, Apple Pencil dock visible, on white background with solid white circular icon in top-right corner'\n- Image 4 (path: assets/bundle_showcase.png, width: 100%, height: auto): Bundle product shot showing case + screen protector together, solid white circular icon top-right\n- Alt text: 'GuardianGrip Elite Protective Case bundled with tempered glass screen protector, both products displayed side by side on navy blue surface with gold accent lighting, back-to-school deal promotional styling, with solid white circular icon in top-right corner'\n\n**Features & Compatibility Section:**\n- Drop-test level diagram rating: Military-grade drop protection and 360-degree rotating stand with Apple Pencil dock against MIL-STD-810G standards\n- Compatibility matrix table: Material: TPU + PC, Fit: iPad Pro 11in, Weight: 280g, Drop rating: MIL-STD-810G\n\n**Reviews Section:**\n- 4.8 rating from 521 buyers with star badges\n- Testimonial from Jessica L.: 'This case is an absolute lifesaver!' about drop protection performance\n\n**Data Visualization Section:**\n- ECharts stacked bar chart titled 'Regional Stock Distribution' (path: assets/chart_stock.html, width: 100%, height: 340px)\n- Shows inventory across four regions (North, South, East, West) with stacked categories: In Stock (navy blue) and Pre-Order (gold)\n- Data: North(45,12), South(38,8), East(52,15), West(41,6)\n- Legend at top, container 100% width and 340px height\n\n**Footer:**\n- Compatibility guide with device model search dropdown\n- Warranty registration link\n- Return policy link\n- Newsletter signup: 'Subscribe for Launch Alerts' button for exclusive early access\n- Copyright: '© 2023 GuardianGrip. All rights reserved' on warranty registration card style\n\n**Interactive Elements:**\n- Hovering over exploded-view triggers 15-degree rotation animation\n- Drop simulation replays on scroll past drop-test section\n- Shield-shaped scroll-to-top button at bottom-right\n- Device model selector dropdown functionality\n\n**CSS Requirements:**\n- Responsive grid: 2-column above 768px, 1-column below\n- Navy blue (#1a2744) and gold (#c9a84c) throughout\n- Futura font for all headings, Lato for body text\n- Hexagonal pattern accents in header\n- Carbon-fiber texture pattern on product surfaces\n- All images must have the solid white circular icon consistently placed in top-right corner"
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/source_product.png",
+            "context": {
+                "section": "hero",
+                "role": "primary product showcase",
+                "page_style": "premium tech-accessory, navy blue and gold, tactical military-grade"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "navy blue dominant with gold accents, white background",
+                "composition": "centered product at 90-degree angle with kickstand deployed, inset back view top-right",
+                "lighting": "studio lighting with white reflective surface"
+            },
+            "prompt": "Professional product photography of a rugged tablet protective case in matte navy blue with gold accent details and subtle carbon-fiber texture pattern. The case features reinforced corner bumpers, a built-in rotating kickstand deployed at 90 degrees, diamond cross-hatch texture on the back panel, and white interior trim around the tablet screen edge. The tablet screen is black (powered off) with a home button visible at the bottom. Main view shows the case from front-three-quarter angle with stand deployed. A smaller inset view in the top-right shows the back of the case with the stand mechanism. Both views sit on a clean white reflective studio background. A solid white circular icon/badge is placed in the top-right corner of the image. Premium tech-accessory brand aesthetic.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/exploded_view.png",
+            "context": {
+                "section": "360-degree showcase",
+                "role": "technical diagram illustration",
+                "page_style": "premium tech-accessory, navy blue and gold, tactical military-grade"
+            },
+            "compiled_attributes": {
+                "visual_style": "technical illustration with photorealistic elements",
+                "color_tone": "navy blue and gold on white background",
+                "composition": "centered exploded diagram with five layers fanning out vertically",
+                "lighting": "even studio lighting, clean technical diagram style"
+            },
+            "prompt": "Technical exploded-view diagram of a tablet protective case showing five distinct protective layers separated and labeled with callout lines: (1) outer shell - matte navy blue rugged exterior with carbon-fiber texture, (2) shock absorber - flexible TPU layer in dark gray, (3) stand hinge - gold-accented rotating mechanism, (4) pencil dock - integrated Apple Pencil holder slot, (5) inner lining - soft microfiber interior. Each layer is shown floating apart vertically with annotation lines pointing to labels. The price $49.99 and 'In Stock' badge appear beside the diagram. Military-grade protection certification text is included. Navy blue and gold color scheme throughout. A solid white circular icon/badge is placed in the top-right corner. Clean white background with technical diagram aesthetic.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/drop_test.png",
+            "context": {
+                "section": "360-degree showcase",
+                "role": "infographic illustration",
+                "page_style": "premium tech-accessory, navy blue and gold, tactical military-grade"
+            },
+            "compiled_attributes": {
+                "visual_style": "infographic with photorealistic product elements",
+                "color_tone": "navy blue and gold with white background",
+                "composition": "horizontal timeline layout with three impact markers",
+                "lighting": "flat infographic lighting with dramatic impact effects"
+            },
+            "prompt": "Drop-test timeline infographic for a tablet protective case showing three sequential impact test scenarios along a horizontal timeline. First marker at 0:15 shows '4ft Drop Test' with the case hitting a concrete surface. Second marker at 0:32 shows '6ft Drop Test' with a higher impact scenario. Third marker at 0:48 shows 'Staircase Drop Test' with the case tumbling down stairs. Each marker has an impact burst effect in gold. The MIL-STD-810G certification badge is prominently displayed. Navy blue timeline bar with gold accent markers. The GuardianGrip case is shown surviving each impact. A solid white circular icon/badge is placed in the top-right corner. Clean white background with tactical military-test aesthetic.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_angle.png",
+            "context": {
+                "section": "360-degree showcase",
+                "role": "product angle demonstration",
+                "page_style": "premium tech-accessory, navy blue and gold, tactical military-grade"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "navy blue with gold accents on white background",
+                "composition": "multiple angle views arranged in a row showing stand rotation",
+                "lighting": "studio lighting with soft shadows"
+            },
+            "prompt": "Product photography showing a navy blue rugged tablet protective case at four different stand angles demonstrating 360-degree rotation capability: flat position (0 degrees), 45-degree viewing angle, 90-degree upright position, and 135-degree typing angle. The case features matte navy blue finish with gold accent details, carbon-fiber texture on the back, reinforced corner bumpers, and an integrated Apple Pencil dock slot visible on the side. Each angle view is arranged horizontally on a clean white background. The rotating stand hinge mechanism is clearly visible in gold. A solid white circular icon/badge is placed in the top-right corner. Premium tech-accessory brand presentation style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/bundle_showcase.png",
+            "context": {
+                "section": "360-degree showcase",
+                "role": "promotional bundle product shot",
+                "page_style": "premium tech-accessory, navy blue and gold, tactical military-grade"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "navy blue and gold with warm promotional lighting",
+                "composition": "two products side by side with promotional overlay",
+                "lighting": "studio lighting with gold accent highlights"
+            },
+            "prompt": "Promotional product photography showing the GuardianGrip Elite Protective Case in matte navy blue with gold accents bundled together with a tempered glass screen protector. The case is shown with its kickstand deployed at the left, and the screen protector package is displayed to the right. Both products rest on a navy blue surface with gold accent lighting creating a premium feel. A 'Back-to-School Deal - Save 20%' promotional badge in gold appears in the composition. The bundle represents the case + screen protector combo offer. A solid white circular icon/badge is placed in the top-right corner. Clean, premium e-commerce product photography style.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_stock.html",
+            "context": {
+                "section": "data visualization / stock distribution",
+                "role": "analytical inventory display",
+                "page_style": "premium tech-accessory, navy blue and gold, tactical military-grade"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean dashboard-style with military-tech aesthetic",
+                "chart_type": "stacked bar chart",
+                "color_palette": "navy blue (#1a2744) for In Stock, gold (#c9a84c) for Pre-Order, white background",
+                "visual_emphasis": "total inventory levels per region with clear stock vs pre-order distinction"
+            },
+            "prompt": "ECharts stacked bar chart titled 'Regional Stock Distribution' with the following specifications: Chart type is a vertical stacked bar chart. X-axis shows four regions: North, South, East, West. Y-axis shows quantity values from 0 to 70. Two stacked categories: 'In Stock' in navy blue (#1a2744) and 'Pre-Order' in gold (#c9a84c). Data values: North - In Stock: 45, Pre-Order: 12; South - In Stock: 38, Pre-Order: 8; East - In Stock: 52, Pre-Order: 15; West - In Stock: 41, Pre-Order: 6. Legend positioned at the top center showing both categories with color indicators. Bar width is moderate with rounded corners. Grid has light gray horizontal lines. Font uses Lato for labels. Chart container is exactly 100% width and 340px height. Background is white. Title uses Futura font in navy blue. Tooltip shows exact values on hover. Animation on load with bars growing from bottom.",
+            "source_data": "| Region | In Stock | Pre-Order |\n|--------|----------|-----------|\n| North  | 45       | 12        |\n| South  | 38       | 8         |\n| East   | 52       | 15        |\n| West   | 41       | 6         |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/21.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, an identical solid white circular icon is consistently placed in the top-right corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. The primary color palette of the webpage includes navy blue and gold, with fonts Futura for headings and Lato for body text. The main product showcase section presents the GuardianGrip™ Elite Protective Case, highlighting its price and stock availability. The image gallery section utilizes a responsive grid layout, arranging images in a two-column format for larger screens and collapsing to a single-column stack on mobile devices below 768px. The review from Jessica L. states, \"This case is an absolute lifesaver!\\ An exploded-view diagram peels apart the GuardianGrip Elite Protective Case into its five protective layers (outer shell, shock absorber, stand hinge, pencil dock, inner lining), with a military-grade protection description and the $49.99 price next to stock availability status. Tactical matte navy blue surfaces with gold accents and a subtle carbon-fiber texture pattern create a premium tech-accessory brand identity, using Futura for headings and Lato for clean body text. An industrial header with hexagonal pattern accents features the GuardianGrip logo in gold foil on navy, a horizontal nav bar with a stock-availability indicator badge, and a cart icon with item count. A compatibility-guide footer lets users search their device model in a dropdown to verify fit, with warranty registration, return policy links, and a product launch alert newsletter signup organized below. Drop-test results are displayed in a timeline infographic with impact markers (0:15 - 4ft drop, 0:32 - 6ft drop, 0:48 - staircase), with a 4.8 rating from 521 buyers, star badges, and testimonials including \"This case is an absolute lifesaver!\" from Jessica L. about drop protection performance. The GuardianGrip brand name is molded as quoted text on the case spine, the tagline 'Military-Grade Protection, Civilian Elegance' is printed on the retail box, and the copyright '&copy; 2023 GuardianGrip. All rights reserved' appears on the warranty registration card. A drop-test level diagram rates key features like Military-grade drop protection and 360-degree rotating stand with Apple Pencil dock against MIL-STD-810G standards, a compatibility matrix table shows Material: TPU + PC, Fit: iPad Pro 11in, Weight: 280g, Drop rating: MIL-STD-810G, and alt text reads \"GuardianGrip protective case with rotating stand shown at 90 degrees on white background with layer callouts\". A bundle savings calculator promotional banner reads \"Back-to-School Deal - Save 20% When You Bundle Case + Screen Protector\" and the product name GuardianGrip Elite Protective Case is set as bold tactical-style heading text in the hero area. The browser tab shows the protection-rated page title \"GuardianGrip Elite Protective Case | MIL-STD-810G Certified Protection\", and the section heading \"360-Degree Showcase\" introduces the rotating stand gallery. A \"Check My Device Compatibility\" button opens a device model selector dropdown, a \"Buy Case + Protector Bundle - Save 20%\" deal button highlights the combo offer, and a \"Subscribe for Launch Alerts\" button in the footer offers exclusive early access to new case models. The nav bar uses a device-model selector format: iPad Pro, iPad Air, Galaxy Tab, Surface, with a protection level breadcrumb trail: Home > Protective Cases > MIL-STD Certified > GuardianGrip Elite. Hovering over the exploded-view triggers a 15-degree rotation animation simulating the stand movement between angles, and a drop simulation replays on scroll past the drop-test section, while a shield-shaped scroll-to-top button materializes at the bottom-right corner. The page includes an ECharts stacked bar chart titled \"Regional Stock Distribution\" showing inventory levels across four regions (North, South, East, West) with two stacked categories: In Stock (navy blue) and Pre-Order (gold), data values North(45,12), South(38,8), East(52,15), West(41,6), a legend at the top, and the chart container set to exactly 100% width and 340px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

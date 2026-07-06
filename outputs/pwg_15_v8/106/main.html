@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intricately Carved Sphere | ArtistryCrafts Gallery Collection - Edition 23/50</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Roboto', sans-serif; color: #3a3a3a; background: #f8f6f3; line-height: 1.6; }
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* Header */
+.site-header { background: #3a3a3a; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 70px; position: sticky; top: 0; z-index: 1000; }
+.logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #d4a017; font-weight: 700; letter-spacing: 1px; }
+.logo span { color: #fff; font-size: 0.7rem; vertical-align: super; }
+.main-nav { display: flex; align-items: center; gap: 30px; }
+.main-nav > li { position: relative; }
+.main-nav > li > a { color: #ccc; font-size: 0.9rem; font-weight: 400; padding: 10px 0; transition: color 0.3s; letter-spacing: 0.5px; }
+.main-nav > li > a:hover { color: #d4a017; }
+.dropdown-menu { display: none; position: absolute; top: 100%; left: -10px; background: #3a3a3a; border: 1px solid #555; border-top: 2px solid #d4a017; min-width: 180px; padding: 8px 0; z-index: 100; }
+.dropdown-menu li a { display: block; padding: 8px 20px; color: #ccc; font-size: 0.85rem; transition: all 0.3s; }
+.dropdown-menu li a:hover { color: #d4a017; background: rgba(212,160,23,0.08); }
+.main-nav > li:hover .dropdown-menu { display: block; }
+
+/* Exhibition Banner */
+.exhibition-banner { background: linear-gradient(135deg, #d4a017, #b8860b); padding: 14px 20px; text-align: center; color: #fff; font-size: 0.95rem; font-weight: 500; letter-spacing: 1px; }
+
+/* Breadcrumb */
+.breadcrumb { padding: 16px 40px; font-size: 0.82rem; color: #999; max-width: 1300px; margin: 0 auto; }
+.breadcrumb a { color: #999; transition: color 0.3s; }
+.breadcrumb a:hover { color: #d4a017; }
+.breadcrumb .separator { color: #d4a017; margin: 0 8px; }
+.breadcrumb .current { color: #6b6b6b; font-weight: 500; }
+
+/* Main Product Section */
+.product-section { max-width: 1300px; margin: 0 auto; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; background: #f8f6f3; position: relative; }
+.product-section::before { content: ''; position: absolute; top: -50px; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(ellipse, rgba(212,160,23,0.08) 0%, transparent 70%); pointer-events: none; }
+
+/* Left Column - Orbit Viewer */
+.orbit-viewer { display: flex; flex-direction: column; align-items: center; }
+.product-card { position: relative; width: 540px; height: 540px; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, rgba(212,160,23,0.12) 0%, rgba(248,246,243,0.5) 50%, transparent 80%); border-radius: 20px; transition: transform 0.4s ease, box-shadow 0.4s ease; cursor: grab; user-select: none; }
+.product-card::before { content: ''; position: absolute; inset: 20px; border-radius: 16px; background: radial-gradient(ellipse at center, rgba(240,192,64,0.1) 0%, transparent 70%); transition: all 0.4s ease; }
+.product-card:hover { transform: translateY(-3px); box-shadow: 0 20px 60px rgba(212,160,23,0.2); }
+.product-card:hover::before { background: radial-gradient(ellipse at center, rgba(240,192,64,0.25) 0%, transparent 70%); }
+.product-card img { position: relative; z-index: 2; border-radius: 8px; pointer-events: none; }
+.product-description { margin-top: 24px; text-align: center; max-width: 460px; color: #6b6b6b; font-size: 0.9rem; line-height: 1.7; }
+.product-description strong { color: #3a3a3a; }
+
+/* Right Column - Product Info */
+.product-info { padding-top: 20px; }
+.product-info h1 { font-size: 2.2rem; color: #3a3a3a; margin-bottom: 8px; font-weight: 700; line-height: 1.3; }
+.product-subtitle { font-size: 0.85rem; color: #999; margin-bottom: 20px; letter-spacing: 0.5px; }
+.product-price { font-size: 1.8rem; color: #d4a017; font-weight: 700; margin-bottom: 24px; font-family: 'Playfair Display', serif; }
+.product-price .edition { font-size: 0.8rem; color: #999; font-weight: 400; font-family: 'Roboto', sans-serif; display: block; margin-top: 4px; }
+
+.selector-group { margin-bottom: 20px; }
+.selector-group label { display: block; font-size: 0.82rem; font-weight: 500; color: #6b6b6b; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+.selector-options { display: flex; gap: 10px; flex-wrap: wrap; }
+.selector-options button { padding: 8px 18px; border: 1.5px solid #ddd; background: #fff; border-radius: 6px; font-size: 0.85rem; color: #6b6b6b; cursor: pointer; transition: all 0.3s; font-family: 'Roboto', sans-serif; }
+.selector-options button:hover, .selector-options button.active { border-color: #d4a017; color: #d4a017; background: rgba(212,160,23,0.05); }
+
+.cta-group { display: flex; gap: 14px; margin: 28px 0 20px; }
+.btn-primary { padding: 14px 36px; background: linear-gradient(135deg, #d4a017, #b8860b); color: #fff; border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: 'Roboto', sans-serif; letter-spacing: 0.5px; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(212,160,23,0.35); }
+.btn-secondary { padding: 14px 36px; background: transparent; color: #d4a017; border: 2px solid #d4a017; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: 'Roboto', sans-serif; }
+.btn-secondary:hover { background: rgba(212,160,23,0.08); }
+
+.toggle-stand { display: flex; align-items: center; gap: 12px; margin: 20px 0; padding: 14px 18px; background: #fff; border: 1px solid #eee; border-radius: 8px; }
+.toggle-stand input[type="checkbox"] { width: 18px; height: 18px; accent-color: #d4a017; }
+.toggle-stand label { font-size: 0.9rem; color: #6b6b6b; cursor: pointer; }
+.toggle-stand .price-add { color: #d4a017; font-weight: 600; }
+
+.btn-rotation { display: inline-flex; align-items: center; gap: 10px; padding: 12px 28px; background: #3a3a3a; color: #f0c040; border: none; border-radius: 8px; font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.3s; margin-top: 10px; font-family: 'Roboto', sans-serif; }
+.btn-rotation:hover { background: #4a4a4a; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+.btn-rotation svg { width: 18px; height: 18px; }
+
+/* Viewing Guide Section */
+.viewing-guide { max-width: 1300px; margin: 60px auto; padding: 60px 40px; text-align: center; }
+.viewing-guide h2 { font-size: 2rem; color: #3a3a3a; margin-bottom: 12px; }
+.viewing-guide .subtitle { color: #999; font-size: 0.9rem; margin-bottom: 50px; }
+.rotation-sequence { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+.rotation-item { position: relative; display: flex; flex-direction: column; align-items: center; }
+.rotation-item img { border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); transition: transform 0.3s; }
+.rotation-item:hover img { transform: scale(1.03); }
+.rotation-label { margin-top: 14px; font-size: 0.8rem; color: #999; font-weight: 500; letter-spacing: 0.5px; }
+.callout-card { position: absolute; background: #fff; border: 1px solid #eee; border-left: 3px solid #d4a017; padding: 8px 14px; border-radius: 6px; font-size: 0.75rem; color: #6b6b6b; box-shadow: 0 4px 12px rgba(0,0,0,0.06); white-space: nowrap; z-index: 5; }
+.callout-card::after { content: ''; position: absolute; width: 8px; height: 8px; background: #fff; border-right: 1px solid #eee; border-bottom: 1px solid #eee; transform: rotate(45deg); }
+.callout-top { top: -10px; right: -30px; }
+.callout-top::after { bottom: -5px; left: 20px; }
+.callout-bottom { bottom: 40px; left: -40px; }
+.callout-bottom::after { top: -5px; right: 20px; }
+.callout-right { top: 50%; right: -60px; transform: translateY(-50%); }
+.callout-right::after { left: -5px; top: 50%; margin-top: -4px; border: none; border-right: 1px solid #eee; border-top: 1px solid #eee; }
+
+/* Spec Card */
+.spec-section { max-width: 900px; margin: 0 auto 60px; padding: 0 40px; }
+.spec-card { background: #3a3a3a; border-radius: 16px; padding: 40px 50px; color: #fff; }
+.spec-card h3 { font-size: 1.4rem; color: #d4a017; margin-bottom: 24px; }
+.spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.spec-item { display: flex; flex-direction: column; gap: 4px; }
+.spec-item .spec-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: #999; }
+.spec-item .spec-value { font-size: 1rem; color: #f8f6f3; font-weight: 500; }
+
+/* Reviews Section */
+.reviews-section { max-width: 1300px; margin: 0 auto; padding: 60px 40px; }
+.reviews-section h2 { font-size: 2rem; color: #3a3a3a; text-align: center; margin-bottom: 8px; }
+.rating-summary { text-align: center; margin-bottom: 40px; }
+.rating-summary .stars { color: #d4a017; font-size: 1.4rem; letter-spacing: 3px; }
+.rating-summary .rating-text { color: #6b6b6b; font-size: 0.9rem; margin-top: 6px; }
+.featured-quote { text-align: center; max-width: 700px; margin: 0 auto 40px; padding: 30px; background: #fff; border-radius: 12px; border: 1px solid #eee; position: relative; }
+.featured-quote::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 4rem; color: #d4a017; position: absolute; top: -10px; left: 20px; opacity: 0.3; }
+.featured-quote p { font-style: italic; font-size: 1.05rem; color: #3a3a3a; line-height: 1.7; }
+.featured-quote .author { margin-top: 12px; font-style: normal; font-size: 0.85rem; color: #d4a017; font-weight: 600; }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.review-card { background: #fff; border-radius: 12px; padding: 24px; border: 1px solid #eee; }
+.review-card .reviewer { font-weight: 600; color: #3a3a3a; font-size: 0.95rem; }
+.review-card .review-meta { font-size: 0.78rem; color: #999; margin: 4px 0 12px; }
+.review-card .review-stars { color: #d4a017; font-size: 0.85rem; margin-bottom: 10px; }
+.review-card .review-text { font-size: 0.88rem; color: #6b6b6b; line-height: 1.6; }
+
+/* Funnel Chart Section */
+.funnel-section { max-width: 1300px; margin: 60px auto; padding: 60px 40px; text-align: center; }
+.funnel-section h2 { font-size: 1.8rem; color: #3a3a3a; margin-bottom: 8px; }
+.funnel-section .subtitle { color: #999; font-size: 0.9rem; margin-bottom: 30px; }
+.funnel-container { display: inline-block; background: #fff; border-radius: 16px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #eee; }
+
+/* Footer */
+.site-footer { background: #2a2a2a; color: #ccc; padding: 60px 40px 30px; }
+.footer-grid { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+.footer-col h4 { font-family: 'Playfair Display', serif; color: #d4a017; font-size: 1.1rem; margin-bottom: 18px; }
+.footer-col p, .footer-col li { font-size: 0.85rem; color: #999; line-height: 1.8; }
+.footer-col a { color: #999; transition: color 0.3s; }
+.footer-col a:hover { color: #d4a017; }
+.footer-col ul li { margin-bottom: 6px; }
+.footer-form input[type="text"], .footer-form input[type="email"] { width: 100%; padding: 10px 14px; background: #3a3a3a; border: 1px solid #555; border-radius: 6px; color: #fff; font-size: 0.85rem; margin-bottom: 10px; font-family: 'Roboto', sans-serif; }
+.footer-form input::placeholder { color: #777; }
+.footer-form button { padding: 10px 24px; background: linear-gradient(135deg, #d4a017, #b8860b); color: #fff; border: none; border-radius: 6px; font-size: 0.85rem; cursor: pointer; font-family: 'Roboto', sans-serif; transition: all 0.3s; }
+.footer-form button:hover { box-shadow: 0 4px 16px rgba(212,160,23,0.3); }
+.newsletter-section { max-width: 1300px; margin: 40px auto 0; padding: 30px; background: linear-gradient(135deg, rgba(212,160,23,0.1), rgba(184,134,11,0.05)); border: 1px solid rgba(212,160,23,0.2); border-radius: 12px; text-align: center; }
+.newsletter-section h4 { color: #d4a017; font-family: 'Playfair Display', serif; margin-bottom: 8px; }
+.newsletter-section p { font-size: 0.85rem; color: #999; margin-bottom: 16px; }
+.newsletter-form { display: flex; gap: 10px; justify-content: center; max-width: 500px; margin: 0 auto; }
+.newsletter-form input { flex: 1; padding: 10px 14px; background: #3a3a3a; border: 1px solid #555; border-radius: 6px; color: #fff; font-size: 0.85rem; font-family: 'Roboto', sans-serif; }
+.newsletter-form input::placeholder { color: #777; }
+.newsletter-form button { padding: 10px 24px; background: linear-gradient(135deg, #d4a017, #b8860b); color: #fff; border: none; border-radius: 6px; font-size: 0.85rem; cursor: pointer; font-family: 'Roboto', sans-serif; white-space: nowrap; }
+.promo-card { max-width: 1300px; margin: 30px auto 0; padding: 24px 30px; background: #3a3a3a; border-radius: 12px; border: 1px solid #555; text-align: center; }
+.promo-card .tagline { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #f0c040; }
+.footer-bottom { max-width: 1300px; margin: 30px auto 0; padding-top: 20px; border-top: 1px solid #444; text-align: center; font-size: 0.8rem; color: #777; }
+
+/* Back to Top */
+.back-to-top { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: linear-gradient(135deg, #d4a017, #b8860b); color: #fff; border: none; border-radius: 12px; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 999; box-shadow: 0 4px 16px rgba(212,160,23,0.3); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
+.back-to-top.visible { opacity: 1; visibility: visible; }
+.back-to-top:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(212,160,23,0.4); }
+
+/* Fullscreen Rotation Viewer */
+.rotation-viewer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 2000; display: none; align-items: center; justify-content: center; flex-direction: column; }
+.rotation-viewer-overlay.active { display: flex; }
+.rotation-viewer-overlay .close-viewer { position: absolute; top: 20px; right: 30px; background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer; }
+.rotation-viewer-images { display: flex; gap: 20px; align-items: center; }
+.viewer-img { width: 300px; height: 300px; border-radius: 12px; opacity: 0.4; transition: all 0.5s; background-size: cover; background-position: center; }
+.viewer-img.active-img { opacity: 1; transform: scale(1.1); }
+.rotation-controls { margin-top: 30px; display: flex; gap: 16px; }
+.rotation-controls button { padding: 10px 24px; background: #d4a017; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-family: 'Roboto', sans-serif; }
+.rotation-angle-label { color: #f0c040; font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-top: 20px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .product-section { grid-template-columns: 1fr; gap: 30px; padding: 20px; }
+  .product-card { width: 100%; max-width: 400px; height: auto; aspect-ratio: 1; }
+  .product-card img { width: 100% !important; height: auto !important; max-width: 350px; }
+  .rotation-sequence { gap: 16px; }
+  .rotation-item img { width: 160px !important; height: 160px !important; }
+  .spec-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .site-header { padding: 0 20px; }
+  .main-nav { gap: 16px; }
+  .main-nav > li > a { font-size: 0.8rem; }
+  .callout-card { display: none; }
+  .viewer-img { width: 150px; height: 150px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header" id="top">
+  <div class="logo">ArtistryCrafts<span>™</span></div>
+  <nav>
+    <ul class="main-nav">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Shop All</a></li>
+      <li>
+        <a href="#">Collections ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="#">Sculptures</a></li>
+          <li><a href="#">Relief Art</a></li>
+          <li><a href="#">Carved Vessels</a></li>
+          <li><a href="#">Artist Series</a></li>
+        </ul>
+      </li>
+      <li><a href="#">About Us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Exhibition Banner -->
+<div class="exhibition-banner">
+  Gallery Collection - Limited Edition Carved Pieces - Only 50 Made!
+</div>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="#">Home</a><span class="separator">›</span>
+  <a href="#">Collections</a><span class="separator">›</span>
+  <a href="#">Sculptures</a><span class="separator">›</span>
+  <a href="#">ArtistryCrafts™ Series</a><span class="separator">›</span>
+  <span class="current">Intricately Carved Sphere</span>
+</div>
+
+<!-- Main Product Section -->
+<section class="product-section">
+  <!-- Left Column: Orbit Viewer -->
+  <div class="orbit-viewer">
+    <div class="product-card">
+      <img src="assets/product_main.png" width="500" height="500" alt="Intricately carved spherical sculpture — a hand-crafted natural stone sphere featuring elaborate surface carvings with swirling organic patterns and delicate relief motifs, polished to a warm luminous finish, displayed on a subtle amber-lit pedestal with the ArtistryCrafts™ signature engraved into the stone base, photographed against a soft gallery-white background with warm spotlight illumination">
+    </div>
+    <p class="product-description">
+      <strong>Hand-carved from premium natural stone</strong> sourced from select quarries, each sphere is a unique work of art. Intricate surface patterns are meticulously carved by master artisans, revealing the stone's natural beauty. <strong>A complimentary display stand ships with every piece.</strong>
+    </p>
+  </div>
+
+  <!-- Right Column: Product Info -->
+  <div class="product-info">
+    <h1>Intricately Carved Sphere</h1>
+    <p class="product-subtitle">ArtistryCrafts™ Gallery Collection — Edition 23/50</p>
+    <div class="product-price">
+      $59.99
+      <span class="edition">Limited Edition • Numbered Certificate Included</span>
+    </div>
+
+    <div class="selector-group">
+      <label>Stone Variant</label>
+      <div class="selector-options">
+        <button class="active">Ivory Marble</button>
+        <button>Onyx Black</button>
+        <button>Jade Green</button>
+      </div>
+    </div>
+
+    <div class="selector-group">
+      <label>Size</label>
+      <div class="selector-options">
+        <button>Small (6cm)</button>
+        <button class="active">Standard (8cm)</button>
+        <button>Large (12cm)</button>
+      </div>
+    </div>
+
+    <div class="cta-group">
+      <button class="btn-primary">Add to Cart</button>
+      <button class="btn-secondary">Buy Now</button>
+    </div>
+
+    <div class="toggle-stand">
+      <input type="checkbox" id="displayStand">
+      <label for="displayStand">Add Display Stand <span class="price-add">(+$12)</span></label>
+    </div>
+
+    <button class="btn-rotation" id="openRotation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+      View Front-to-Back Rotation
+    </button>
+  </div>
+</section>
+
+<!-- Viewing Guide Section -->
+<section class="viewing-guide">
+  <h2>Viewing Guide: Rotate to Explore</h2>
+  <p class="subtitle">Discover the artistry from every angle — 180° of hand-carved detail</p>
+  <div class="rotation-sequence">
+    <!-- Image 1: 45° -->
+    <div class="rotation-item">
+      <div class="callout-card callout-top">Hand-carved premium material</div>
+      <img src="assets/product_angle1.png" width="220" height="220" alt="Intricately carved spherical sculpture viewed at a 45-degree rotation angle, revealing the transitional surface where flowing organic carved reliefs begin to emerge from the polished stone, warm ivory-toned natural marble with subtle amber veining visible along the carved grooves, soft gallery lighting casting gentle shadows in the carved channels, ArtistryCrafts™ engraving partially visible at the base edge">
+      <span class="rotation-label">45° Rotation</span>
+    </div>
+    <!-- Image 2: 90° -->
+    <div class="rotation-item">
+      <div class="callout-card callout-bottom">180° artistic design</div>
+      <img src="assets/product_angle2.png" width="220" height="220" alt="Intricately carved spherical sculpture viewed at a 90-degree side profile rotation, showcasing the full depth of hand-carved swirling patterns and textured relief motifs across the polished natural stone surface, warm amber spotlight highlighting the dimensional grooves and smooth polished ridges, the spherical form displays masterful craftsmanship with consistent carving depth, gallery-white background with soft warm illumination">
+      <span class="rotation-label">90° Rotation</span>
+    </div>
+    <!-- Image 3: 135° -->
+    <div class="rotation-item">
+      <div class="callout-card callout-right">Polished smooth finish</div>
+      <img src="assets/product_angle3.png" width="220" height="220" alt="Intricately carved spherical sculpture viewed at a 135-degree three-quarter back rotation, revealing the convergence of carved pattern lines and the mirror-smooth polished finish on the natural stone surface, warm ivory marble with delicate amber-hued veining visible through translucent polished areas, the hand-carved relief textures create a play of light and shadow under gallery spotlight conditions">
+      <span class="rotation-label">135° Rotation</span>
+    </div>
+    <!-- Image 4: 180° -->
+    <div class="rotation-item">
+      <div class="callout-card callout-top">ArtistryCrafts™ engraved signature</div>
+      <img src="assets/product_back.png" width="220" height="220" alt="Intricately carved spherical sculpture viewed from the complete 180-degree back perspective, showing the reverse side of the hand-carved natural stone sphere with complementary carved patterns that mirror and continue the front design motif, polished smooth finish reflecting warm gallery amber lighting, the back view reveals additional depth in the carved organic swirl patterns, ArtistryCrafts™ base engraving visible from this rear angle">
+      <span class="rotation-label">180° Back View</span>
+    </div>
+  </div>
+</section>
+
+<!-- Artistic Spec Card -->
+<section class="spec-section">
+  <div class="spec-card">
+    <h3>Artistic Specifications</h3>
+    <div class="spec-grid">
+      <div class="spec-item">
+        <span class="spec-label">Material</span>
+        <span class="spec-value">Natural stone certified to OEKO-TEX® Standard 100</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">Diameter</span>
+        <span class="spec-value">8×8cm</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">Weight</span>
+        <span class="spec-value">750g</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">Finish</span>
+        <span class="spec-value">Hand-polished</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Customer Reviews -->
+<section class="reviews-section">
+  <h2>Collector Testimonials</h2>
+  <div class="rating-summary">
+    <div class="stars">★ ★ ★ ★ ★</div>
+    <p class="rating-text">4.9 rating from 78 collectors</p>
+  </div>
+
+  <div class="featured-quote">
+    <p>The carving detail is breathtaking from every angle - a true conversation piece</p>
+    <div class="author">— Diana W., Private Collector, New York • Acquired November 2022</div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="reviewer">Marcus L.</div>
+      <div class="review-meta">Gallery Owner, London • Acquired March 2023</div>
+      <div class="review-stars">★ ★ ★ ★ ★</div>
+      <p class="review-text">Displayed in our contemporary sculpture wing, this piece draws visitors in immediately. The craftsmanship is museum-quality at an accessible price point. The amber tones of the stone shift beautifully under different lighting.</p>
+    </div>
+    <div class="review-card">
+      <div class="reviewer">Sophia R.</div>
+      <div class="review-meta">Private Collector, Tokyo • Acquired January 2023</div>
+      <div class="review-stars">★ ★ ★ ★ ★</div>
+      <p class="review-text">I've collected carved stone pieces for over a decade. This sphere's attention to detail rivals pieces I've seen in galleries charging five times the price. The display stand is a lovely touch — it sits perfectly on my shelf.</p>
+    </div>
+    <div class="review-card">
+      <div class="reviewer">James T.</div>
+      <div class="review-meta">Interior Designer, Milan • Acquired February 2023</div>
+      <div class="review-stars">★ ★ ★ ★ ☆</div>
+      <p class="review-text">Purchased two for client residences. The hand-polished finish feels incredible and the carved patterns catch light in mesmerizing ways. A stunning centerpiece that sparks conversation at every gathering.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Funnel Chart Section -->
+<section class="funnel-section">
+  <h2>Customer Purchase Journey</h2>
+  <p class="subtitle">Conversion funnel analytics for this collection piece</p>
+  <div class="funnel-container">
+    <div id="funnelChart" style="width: 360px; height: 300px;"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Upcoming Exhibitions</h4>
+      <ul>
+        <li>📍 New York — The Gallery on 5th — Jan 15–28</li>
+        <li>📍 London — Kensington Art Space — Feb 10–24</li>
+        <li>📍 Tokyo — Roppongi Collective — Mar 5–18</li>
+        <li>📍 Milan — Brera Design Hall — Apr 1–14</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Collector's Club</h4>
+      <form class="footer-form">
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email Address">
+        <input type="text" placeholder="Collection Interest">
+        <button type="submit">Apply for Membership</button>
+      </form>
+    </div>
+    <div class="footer-col">
+      <h4>Care Guide</h4>
+      <ul>
+        <li><a href="#">Stone Care Basics</a></li>
+        <li><a href="#">Cleaning & Polishing</a></li>
+        <li><a href="#">Display Recommendations</a></li>
+        <li><a href="#">Storage & Handling</a></li>
+        <li><a href="#">Restoration Services</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="newsletter-section">
+    <h4>Get Early Access to New Collections</h4>
+    <p>Subscribe for preview invitations and VIP gallery privileges</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email address">
+      <button>Subscribe</button>
+    </div>
+  </div>
+
+  <div class="promo-card">
+    <p class="tagline">Sculpted Beauty in Every Dimension</p>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2023 ArtistryCrafts. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Back to Top Button -->
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+<!-- Fullscreen Rotation Viewer -->
+<div class="rotation-viewer-overlay" id="rotationOverlay">
+  <button class="close-viewer" id="closeRotation">✕</button>
+  <div class="rotation-viewer-images" id="viewerImagesContainer">
+    <div class="viewer-img active-img" id="viewerImg0"></div>
+    <div class="viewer-img" id="viewerImg1"></div>
+    <div class="viewer-img" id="viewerImg2"></div>
+    <div class="viewer-img" id="viewerImg3"></div>
+    <div class="viewer-img" id="viewerImg4"></div>
+  </div>
+  <div class="rotation-controls">
+    <button id="rotatePrev">← Previous</button>
+    <button id="rotateNext">Next →</button>
+  </div>
+  <div class="rotation-angle-label" id="angleLabel">0° — Front View</div>
+</div>
+
+<script>
+// Back to Top
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 400) {
+    backToTop.classList.add('visible');
+  } else {
+    backToTop.classList.remove('visible');
+  }
+});
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ECharts Funnel Chart
+const funnelChart = echarts.init(document.getElementById('funnelChart'));
+const funnelOption = {
+  tooltip: {
+    trigger: 'item',
+    formatter: '{b}: {c}%'
+  },
+  series: [{
+    name: 'Purchase Journey',
+    type: 'funnel',
+    left: '10%',
+    top: 10,
+    bottom: 10,
+    width: '80%',
+    min: 0,
+    max: 100,
+    minSize: '20%',
+    maxSize: '100%',
+    sort: 'descending',
+    gap: 4,
+    label: {
+      show: true,
+      position: 'inside',
+      formatter: '{b}\n{c}%',
+      fontSize: 11,
+      color: '#fff',
+      fontWeight: 500
+    },
+    itemStyle: {
+      borderColor: '#fff',
+      borderWidth: 1
+    },
+    data: [
+      { value: 100, name: 'Page Views', itemStyle: { color: '#d4a017' } },
+      { value: 68, name: 'Product Interest', itemStyle: { color: '#888888' } },
+      { value: 42, name: 'Added to Cart', itemStyle: { color: '#d4a017' } },
+      { value: 25, name: 'Checkout', itemStyle: { color: '#888888' } },
+      { value: 15, name: 'Purchased', itemStyle: { color: '#d4a017' } }
+    ]
+  }]
+};
+funnelChart.setOption(funnelOption);
+window.addEventListener('resize', () => { funnelChart.resize(); });
+
+// Drag to rotate main product card
+const productCard = document.querySelector('.product-card');
+const productImg = productCard.querySelector('img');
+let isDragging = false;
+let startX = 0;
+let currentDragIndex = 0;
+const dragImages = [
+  { src: 'assets/product_main.png', alt: 'Intricately carved spherical sculpture — a hand-crafted natural stone sphere featuring elaborate surface carvings with swirling organic patterns and delicate relief motifs, polished to a warm luminous finish, displayed on a subtle amber-lit pedestal with the ArtistryCrafts™ signature engraved into the stone base, photographed against a soft gallery-white background with warm spotlight illumination' },
+  { src: 'assets/product_angle1.png', alt: 'Intricately carved spherical sculpture viewed at a 45-degree rotation angle, revealing the transitional surface where flowing organic carved reliefs begin to emerge from the polished stone, warm ivory-toned natural marble with subtle amber veining visible along the carved grooves, soft gallery lighting casting gentle shadows in the carved channels, ArtistryCrafts™ engraving partially visible at the base edge' },
+  { src: 'assets/product_angle2.png', alt: 'Intricately carved spherical sculpture viewed at a 90-degree side profile rotation, showcasing the full depth of hand-carved swirling patterns and textured relief motifs across the polished natural stone surface, warm amber spotlight highlighting the dimensional grooves and smooth polished ridges, the spherical form displays masterful craftsmanship with consistent carving depth, gallery-white background with soft warm illumination' },
+  { src: 'assets/product_angle3.png', alt: 'Intricately carved spherical sculpture viewed at a 135-degree three-quarter back rotation, revealing the convergence of carved pattern lines and the mirror-smooth polished finish on the natural stone surface, warm ivory marble with delicate amber-hued veining visible through translucent polished areas, the hand-carved relief textures create a play of light and shadow under gallery spotlight conditions' },
+  { src: 'assets/product_back.png', alt: 'Intricately carved spherical sculpture viewed from the complete 180-degree back perspective, showing the reverse side of the hand-carved natural stone sphere with complementary carved patterns that mirror and continue the front design motif, polished smooth finish reflecting warm gallery amber lighting, the back view reveals additional depth in the carved organic swirl patterns, ArtistryCrafts™ base engraving visible from this rear angle' }
+];
+
+function handleDragStart(x) {
+  isDragging = true;
+  startX = x;
+  productCard.style.cursor = 'grabbing';
+}
+
+function handleDragMove(x) {
+  if (!isDragging) return;
+  const diff = x - startX;
+  const step = 80; 
+  const newIndex = Math.max(0, Math.min(4, Math.round(diff / step)));
+  if (newIndex !== currentDragIndex) {
+    currentDragIndex = newIndex;
+    productImg.src = dragImages[currentDragIndex].src;
+    productImg.alt = dragImages[currentDragIndex].alt;
+  }
+}
+
+function handleDragEnd() {
+  if (isDragging) {
+    isDragging = false;
+    productCard.style.cursor = 'grab';
+  }
+}
+
+productCard.addEventListener('mousedown', (e) => {
+  handleDragStart(e.clientX);
+  e.preventDefault();
+});
+
+window.addEventListener('mousemove', (e) => handleDragMove(e.clientX));
+window.addEventListener('mouseup', handleDragEnd);
+
+productCard.addEventListener('touchstart', (e) => {
+  handleDragStart(e.touches[0].clientX);
+});
+
+window.addEventListener('touchmove', (e) => {
+  if (isDragging) handleDragMove(e.touches[0].clientX);
+});
+
+window.addEventListener('touchend', handleDragEnd);
+
+// Rotation Viewer
+const overlay = document.getElementById('rotationOverlay');
+const openBtn = document.getElementById('openRotation');
+const closeBtn = document.getElementById('closeRotation');
+const viewerImgs = document.querySelectorAll('.viewer-img');
+const angleLabel = document.getElementById('angleLabel');
+const angles = ['0° — Front View', '45° — First Rotation', '90° — Side Profile', '135° — Three-Quarter Back', '180° — Back View'];
+const imageSources = [
+  'assets/product_main.png',
+  'assets/product_angle1.png',
+  'assets/product_angle2.png',
+  'assets/product_angle3.png',
+  'assets/product_back.png'
+];
+let currentAngle = 0;
+
+function updateViewer() {
+  viewerImgs.forEach((div, i) => {
+    div.classList.toggle('active-img', i === currentAngle);
+  });
+  angleLabel.textContent = angles[currentAngle];
+}
+
+function initViewerImages() {
+  viewerImgs.forEach((div, i) => {
+    div.style.backgroundImage = 'url(' + imageSources[i] + ')';
+  });
+}
+
+openBtn.addEventListener('click', () => {
+  overlay.classList.add('active');
+  currentAngle = 0;
+  initViewerImages();
+  updateViewer();
+});
+
+closeBtn.addEventListener('click', () => {
+  overlay.classList.remove('active');
+});
+
+document.getElementById('rotateNext').addEventListener('click', () => {
+  currentAngle = (currentAngle + 1) % viewerImgs.length;
+  updateViewer();
+});
+
+document.getElementById('rotatePrev').addEventListener('click', () => {
+  currentAngle = (currentAngle - 1 + viewerImgs.length) % viewerImgs.length;
+  updateViewer();
+});
+
+overlay.addEventListener('click', (e) => {
+  if (e.target === overlay) overlay.classList.remove('active');
+});
+</script>
+</body>
+</html>

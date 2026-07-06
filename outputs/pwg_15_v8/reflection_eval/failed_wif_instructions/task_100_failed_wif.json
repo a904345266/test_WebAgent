@@ -1,0 +1,37 @@
+{
+  "task_id": "100",
+  "best_round": 3,
+  "wif_score": 8.21,
+  "wif_passed": 12,
+  "wif_total": 14,
+  "wif_dual_avg_score": 8.21,
+  "wif_dual_gemini_score": 8.57,
+  "wif_dual_gemini_passed": 12,
+  "wif_dual_claude_score": 7.86,
+  "wif_dual_claude_passed": 11,
+  "failed_count": 2,
+  "failed_instructions": [
+    {
+      "instruction": "Anchor the color scheme in sienna brown and beige as the dominant tones, pair Playfair Display headings with Open Sans body text, and layer natural wood texture accents throughout to convey handcrafted artisan warmth.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The color scheme and typography instructions are followed, but the design lacks actual natural wood texture accents (e.g., via background images or CSS patterns), relying only on solid colors and gradients instead."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "On the central support timber, engrave the mark \"CRICKET HAVEN\" as quoted text, and suspend a brass-finished tag nearby recounting the origin story.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The text \"CRICKET HAVEN\" is not formatted as quoted text; it lacks actual quotation marks around the phrase and does not use a quote-specific HTML tag like `<q>` or `<blockquote>` (only a single opening quote is added via a CSS pseudo-element)."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The engraved \"CRICKET HAVEN\" mark is displayed as quoted text on the central support timber, and a brass-finished tag with the origin story is nearby."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELITEGUARD Sun Shield | Protection Rating 50+ Trail & Outdoor Sun Protection</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  @import url('https://fonts.cdnfonts.com/css/didot-display');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans Pro', sans-serif;
+    color: #3A3A3A;
+    background: #fafaf7;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Didot Display', 'Didot', 'Bodoni MT', serif;
+    color: #3A3A3A;
+  }
+
+  .sage { color: #87A96B; }
+  .dark-gray { color: #3A3A3A; }
+
+  /* Header */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    z-index: 1000;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 40px;
+    border-bottom: 1px solid #eee;
+  }
+  .brand {
+    font-family: 'Didot Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #3A3A3A;
+    letter-spacing: 3px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+  }
+  nav a {
+    text-decoration: none;
+    color: #3A3A3A;
+    font-weight: 600;
+    font-size: 14px;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: #87A96B; }
+  .activity-tabs {
+    display: flex;
+    gap: 0;
+    padding: 0 40px;
+    background: #f5f5f2;
+  }
+  .activity-tabs button {
+    background: none;
+    border: none;
+    padding: 10px 22px;
+    font-family: 'Source Sans Pro', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3A3A3A;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+  }
+  .activity-tabs button.active,
+  .activity-tabs button:hover {
+    border-bottom-color: #87A96B;
+    color: #87A96B;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    margin-top: 110px;
+    padding: 14px 40px;
+    font-size: 13px;
+    color: #666;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+  }
+  .breadcrumb a { color: #87A96B; text-decoration: none; }
+  .breadcrumb span { margin: 0 6px; }
+
+  /* UV Alert Banner */
+  .uv-alert {
+    background: #87A96B;
+    color: #fff;
+    text-align: center;
+    padding: 14px 20px;
+    font-weight: 600;
+    font-size: 15px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(135,169,107,0.6); }
+    50% { opacity: 0.92; box-shadow: 0 0 0 12px rgba(135,169,107,0); }
+  }
+
+  /* Hero Section */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    padding: 60px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+    align-items: center;
+  }
+  .hero-image-wrap {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    margin: 0 auto;
+  }
+  .hero-image-wrap img {
+    width: 500px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s;
+  }
+  .hero-image-wrap:hover img {
+    animation: windSway 3s ease-in-out infinite;
+  }
+  @keyframes windSway {
+    0%, 100% { transform: rotate(-1deg) translateX(0); }
+    50% { transform: rotate(1deg) translateX(4px); }
+  }
+  .black-square {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    width: 24px;
+    height: 24px;
+    background: #000;
+    z-index: 5;
+    border-radius: 2px;
+  }
+  .hero-info h1 {
+    font-size: 48px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    position: relative;
+    display: inline-block;
+  }
+  .hero-info h1::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 4px;
+    margin-top: 8px;
+    background: linear-gradient(90deg, #c0c0c0, #fff, #c0c0c0, #fff, #c0c0c0);
+    border-radius: 2px;
+  }
+  .price-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 20px 0;
+  }
+  .price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #87A96B;
+  }
+  .strap-visual {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid #87A96B;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #3A3A3A;
+  }
+  .strap-visual::before {
+    content: '⟷';
+    color: #87A96B;
+    font-size: 18px;
+  }
+  .color-selector {
+    margin: 20px 0;
+  }
+  .color-selector h4 {
+    font-family: 'Source Sans Pro', sans-serif;
+    font-size: 14px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .color-options {
+    display: flex;
+    gap: 14px;
+  }
+  .color-swatch {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #ddd;
+    position: relative;
+    transition: transform 0.3s;
+  }
+  .color-swatch:hover {
+    transform: scale(1.1);
+    border-color: #87A96B;
+  }
+  .color-swatch:hover::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, #FFD700 0deg 10deg, transparent 10deg 20deg);
+    opacity: 0.5;
+    animation: deflect 1s linear infinite;
+    z-index: -1;
+  }
+  @keyframes deflect {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .swatch-sage { background: #87A96B; }
+  .swatch-gray { background: #3A3A3A; }
+  .swatch-sand { background: #d2b48c; }
+
+  .ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .btn {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Source Sans Pro', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+  }
+  .btn-primary { background: #87A96B; color: #fff; }
+  .btn-primary:hover { background: #6f8f57; }
+  .btn-secondary { background: #3A3A3A; color: #fff; }
+  .btn-secondary:hover { background: #1f1f1f; }
+  .btn-outline { background: transparent; border: 2px solid #87A96B; color: #87A96B; }
+  .btn-outline:hover { background: #87A96B; color: #fff; }
+  .btn-bundle {
+    background: linear-gradient(90deg, #87A96B, #6f8f57);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-bundle::before {
+    content: '🎒';
+    margin-right: 8px;
+  }
+
+  /* UV Demo Section */
+  .uv-demo {
+    background: #f0f3ec;
+    padding: 60px 40px;
+  }
+  .uv-demo-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .uv-demo h2 { font-size: 36px; margin-bottom: 20px; }
+  .sun-slider {
+    margin: 20px 0;
+  }
+  .sun-slider input[type="range"] {
+    width: 100%;
+    accent-color: #87A96B;
+  }
+  .sun-visual {
+    height: 180px;
+    background: linear-gradient(180deg, #87CEEB 0%, #FFD700 100%);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .sun {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: #FFD700;
+    border-radius: 50%;
+    box-shadow: 0 0 30px #FFD700;
+    transition: all 0.3s;
+  }
+  .rays {
+    position: absolute;
+    width: 2px;
+    background: rgba(255,215,0,0.7);
+    transform-origin: top;
+  }
+  .cap-block {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 30px;
+    background: #87A96B;
+    border-radius: 40px 40px 0 0;
+  }
+  .chart-wrap {
+    text-align: center;
+  }
+
+  /* Why Section */
+  .why-section {
+    padding: 60px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .why-section h2 { font-size: 36px; margin-bottom: 20px; }
+  .why-section p { font-size: 17px; color: #555; }
+
+  /* Activity Cards */
+  .activity-grid {
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .activity-grid h2 {
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 300px;
+  }
+  .card-img-wrap img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+  }
+  .card-body { padding: 20px; }
+  .card-body h3 { font-size: 22px; margin-bottom: 8px; }
+  .card-body p { color: #666; font-size: 14px; }
+  
+  .card-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, margin-top 0.4s ease;
+    margin-top: 0;
+    font-size: 13px;
+    color: #555;
+  }
+  .card-details.expanded {
+    max-height: 150px;
+    margin-top: 12px;
+  }
+  .card-details p {
+    margin-bottom: 6px;
+  }
+  .toggle-details {
+    background: none;
+    border: 1px solid #87A96B;
+    color: #87A96B;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-top: 12px;
+    font-weight: 600;
+    font-family: 'Source Sans Pro', sans-serif;
+    transition: all 0.3s;
+  }
+  .toggle-details:hover {
+    background: #87A96B;
+    color: #fff;
+  }
+
+  /* Bar Graph */
+  .bar-graph {
+    padding: 60px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .bar-graph h2 { font-size: 32px; text-align: center; margin-bottom: 30px; }
+  .bar-item { margin-bottom: 22px; }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .bar-track {
+    height: 18px;
+    background: #e8e8e4;
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #87A96B, #6f8f57);
+    border-radius: 9px;
+    transition: width 1s ease;
+  }
+
+  /* Sizing Table */
+  .sizing {
+    padding: 60px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .sizing h2 { font-size: 32px; text-align: center; margin-bottom: 30px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  th, td {
+    padding: 14px 20px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+  th { background: #87A96B; color: #fff; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  /* Reviews */
+  .reviews {
+    padding: 60px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .reviews h2 { font-size: 32px; text-align: center; margin-bottom: 20px; }
+  .review-filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  .review-filters button {
+    padding: 8px 18px;
+    border: 2px solid #87A96B;
+    background: transparent;
+    color: #87A96B;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.3s;
+  }
+  .review-filters button.active,
+  .review-filters button:hover {
+    background: #87A96B;
+    color: #fff;
+  }
+  .rating-summary {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .rating-number {
+    font-size: 48px;
+    font-weight: 700;
+    color: #87A96B;
+    font-family: 'Didot Display', serif;
+  }
+  .stars { color: #FFB800; font-size: 22px; margin: 8px 0; }
+  .rating-count { color: #666; font-size: 14px; }
+  .featured-quote {
+    background: #f0f3ec;
+    padding: 30px;
+    border-left: 5px solid #87A96B;
+    border-radius: 6px;
+    margin-top: 20px;
+    font-style: italic;
+    font-size: 17px;
+  }
+  .featured-quote .author {
+    display: block;
+    margin-top: 12px;
+    font-style: normal;
+    font-weight: 600;
+    color: #3A3A3A;
+  }
+
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+  }
+  .modal.active {
+    display: flex;
+  }
+  .modal-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+  .close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #666;
+    line-height: 1;
+  }
+  .close-modal:hover {
+    color: #3A3A3A;
+  }
+  .calc-form label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #3A3A3A;
+  }
+  .calc-form select, .calc-form input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: 'Source Sans Pro', sans-serif;
+    font-size: 14px;
+  }
+
+  /* Footer */
+  footer {
+    background: #3A3A3A;
+    color: #ddd;
+    padding: 60px 40px 30px;
+    margin-top: 60px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-grid h4 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 16px;
+    font-family: 'Didot Display', serif;
+  }
+  .adventure-map {
+    height: 200px;
+    background: linear-gradient(135deg, #4a5d3a, #6b8250);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .map-pin {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #FFD700;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    cursor: pointer;
+  }
+  .map-pin::after {
+    content: attr(data-label);
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .sms-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sms-form input {
+    padding: 10px;
+    border: 1px solid #555;
+    background: #2a2a2a;
+    color: #fff;
+    border-radius: 4px;
+    font-family: 'Source Sans Pro', sans-serif;
+  }
+  .sms-form button {
+    padding: 12px;
+    background: #87A96B;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .brand-footer {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid #555;
+    margin-top: 40px;
+    font-size: 13px;
+    color: #aaa;
+  }
+  .brand-footer .patch {
+    font-family: 'Didot Display', serif;
+    font-size: 22px;
+    color: #fff;
+    letter-spacing: 4px;
+    border: 2px solid #87A96B;
+    display: inline-block;
+    padding: 8px 18px;
+    margin-bottom: 10px;
+  }
+  .tagline {
+    font-style: italic;
+    color: #87A96B;
+    margin: 10px 0;
+  }
+
+  /* Scroll to top */
+  .scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 54px;
+    height: 54px;
+    background: #87A96B;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: rotate(-180deg);
+    transition: all 0.5s;
+    z-index: 999;
+  }
+  .scroll-top.visible {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+  .scroll-top::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 2px dashed rgba(255,255,255,0.5);
+    border-radius: 50%;
+  }
+  .scroll-top::after {
+    content: '▲';
+    font-size: 16px;
+  }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 30px 20px; }
+    .hero-image-wrap { width: 100%; height: auto; }
+    .hero-image-wrap img { width: 100%; height: auto; }
+    .cards { grid-template-columns: 1fr; }
+    .uv-demo-inner { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .header-top { padding: 12px 20px; flex-wrap: wrap; }
+    nav ul { gap: 14px; flex-wrap: wrap; }
+    .activity-tabs { padding: 0 20px; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">ELITEGUARD</div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop All</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Cart (0)</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="activity-tabs">
+    <button class="active">Trail</button>
+    <button>Beach</button>
+    <button>Golf</button>
+    <button>Running</button>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <a href="#">Home</a> <span>›</span>
+  <a href="#">Sun Protection</a> <span>›</span>
+  <a href="#">Protection Rating 50+</a> <span>›</span>
+  ELITEGUARD Sun Shield
+</div>
+
+<div class="uv-alert">
+  🌞 Trail Season Sale - 25% Off All Sun Protection - UV Index 8 Today! 🌞
+</div>
+
+<section class="hero">
+  <div class="hero-image-wrap">
+    <img src="source_images/105.jpg" width="500" height="500" alt="ELITEGUARD Sun Shield cap photographed at a three-quarter front angle on a neutral studio backdrop, showcasing its structured six-panel crown in sage green (#87A96B) performance fabric with visible moisture-wicking weave texture, curved pre-shaped brim with reflective silver stripe running along the underside edge for low-light visibility, adjustable hook-and-loop closure strap at the rear, embroidered ELITEGUARD wordmark centered on the front panel in dark gray (#3A3A3A) thread, lightweight breathable construction with visible ventilation eyelets on each side panel, soft inner sweatband visible at the opening, outdoor trail-ready aesthetic, crisp studio lighting highlighting fabric texture and stitching details">
+    <div class="black-square"></div>
+  </div>
+  <div class="hero-info">
+    <h1>ELITEGUARD Sun Shield</h1>
+    <p class="sage" style="font-weight:600; letter-spacing:2px; font-size:13px; margin-top:6px;">PROTECTION RATING 50+ • TRAIL & OUTDOOR</p>
+    <div class="price-row">
+      <div class="price">$24.99</div>
+      <div class="strap-visual">Adjustable Strap 54-60cm</div>
+    </div>
+    <div class="color-selector">
+      <h4>Color: <span id="colorName">Sage Green</span></h4>
+      <div class="color-options">
+        <div class="color-swatch swatch-sage" data-color="Sage Green" title="Sage Green"></div>
+        <div class="color-swatch swatch-gray" data-color="Dark Gray" title="Dark Gray"></div>
+        <div class="color-swatch swatch-sand" data-color="Sand" title="Sand"></div>
+      </div>
+    </div>
+    <div class="ctas">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-secondary">Buy Now</button>
+      <button class="btn btn-outline">☀ Calculate Your UV Exposure</button>
+      <button class="btn btn-bundle">Build Your Adventure Kit - Bundle & Save 15%</button>
+    </div>
+  </div>
+</section>
+
+<section class="uv-demo">
+  <div class="uv-demo-inner">
+    <div>
+      <h2>UV Protection Demo Viewer</h2>
+      <p>Drag the sun position slider to see how the ELITEGUARD Sun Shield blocks harmful UV rays at different angles throughout the day.</p>
+      <div class="sun-visual" id="sunVisual">
+        <div class="sun" id="sun" style="top: 20px; left: 50%;"></div>
+        <div class="cap-block"></div>
+      </div>
+      <div class="sun-slider">
+        <label>Sun Position (6am → 6pm):</label>
+        <input type="range" min="0" max="100" value="50" id="sunSlider">
+      </div>
+      <p style="margin-top:16px;"><strong>Protection Rating 50+</strong> means the fabric blocks over 98% of UVA and UVB rays, providing the highest level of sun protection available in consumer headwear — equivalent to SPF 50+ sunscreen coverage that never wears off.</p>
+    </div>
+    <div class="chart-wrap">
+      <h3 style="margin-bottom:12px;">UV Protection Rating</h3>
+      <div id="uvGaugeChart" style="width: 300px; height: 350px; margin: 0 auto;"></div>
+    </div>
+  </div>
+</section>
+
+<section class="why-section">
+  <h2>Why Protection Rating 50+ Matters</h2>
+  <p>When you're out on the trail, the sun's UV rays can damage your skin in minutes — even on cloudy days. A Protection Rating of 50+ means this cap blocks more than 98% of both UVA (aging) and UVB (burning) rays. Think of it as wearing sunscreen that never sweats off, never needs reapplying, and works the moment you put it on. Whether you're summiting a peak, running a marathon, or teeing off at dawn, your head and face stay shielded hour after hour.</p>
+</section>
+
+<section class="activity-grid">
+  <h2>Built for Every Adventure</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/showcase_lifestyle.png" width="400" height="300" alt="Hiking lifestyle scene showing the ELITEGUARD Sun Shield cap worn by an outdoor enthusiast on a forested mountain trail at golden hour, sage green cap with curved brim and reflective stripe visible on the wearer's head, surrounded by pine trees, dappled sunlight filtering through the canopy, rugged dirt path underfoot, backpack straps visible over shoulders, warm natural lighting emphasizing the cap's matte fabric texture and outdoor-ready aesthetic, adventure atmosphere with distant mountain silhouettes">
+        <div class="black-square"></div>
+      </div>
+      <div class="card-body">
+        <h3>Hiking</h3>
+        <p>Summit-ready sun defense for long trail days. Breathable fabric keeps you cool while the 50+ rating shields your face from alpine UV intensity.</p>
+        <button class="toggle-details">Show Details</button>
+        <div class="card-details">
+          <p><strong>Best for:</strong> High-altitude treks, all-day hikes</p>
+          <p><strong>Key feature:</strong> Breathable mesh panels, moisture-wicking sweatband</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/showcase_side.png" width="400" height="300" alt="Side profile view of the ELITEGUARD Sun Shield cap on a neutral light gray background, showcasing the curved pre-shaped brim extending forward, the structured side panel with visible ventilation eyelets, the sage green fabric weave texture in sharp focus, the adjustable rear strap partially visible, the reflective silver stripe running along the brim's underside catching light, clean studio lighting highlighting the cap's silhouette and construction details, product photography angle emphasizing aerodynamic profile">
+        <div class="black-square"></div>
+      </div>
+      <div class="card-body">
+        <h3>Running</h3>
+        <p>Aerodynamic profile and sweat-wicking fabric keep you focused on your pace. The reflective stripe adds visibility for early-morning and dusk runs.</p>
+        <button class="toggle-details">Show Details</button>
+        <div class="card-details">
+          <p><strong>Best for:</strong> Marathons, daily training, trail running</p>
+          <p><strong>Key feature:</strong> Aerodynamic fit, reflective accents</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/showcase_back.png" width="400" height="300" alt="Rear three-quarter back view of the ELITEGUARD Sun Shield cap displayed against a soft neutral backdrop, clearly showing the adjustable hook-and-loop closure strap in dark gray webbing with textured grip surface, the rear panel stitching and structured crown shape, the inner sweatband fabric peeking out at the opening edge, the sage green exterior fabric with subtle moisture-wicking texture, the embroidered ELITEGUARD logo visible on the rear strap tab, product photography emphasizing the customizable fit mechanism and rear construction details">
+        <div class="black-square"></div>
+      </div>
+      <div class="card-body">
+        <h3>Beach</h3>
+        <p>Salt-air resistant fabric and adjustable strap deliver a secure, comfortable fit even in coastal winds. Quick-dry technology handles splashes and sweat.</p>
+        <button class="toggle-details">Show Details</button>
+        <div class="card-details">
+          <p><strong>Best for:</strong> Coastal activities, fishing, water sports</p>
+          <p><strong>Key feature:</strong> Salt-air resistant, quick-dry fabric</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/showcase_detail.png" width="400" height="300" alt="Extreme macro close-up detail shot of the ELITEGUARD Sun Shield cap's fabric surface showing the tight weave pattern of the 100% UPF 50+ performance material in sage green, individual polyester fibers visible under studio lighting, moisture-wicking texture with subtle cross-hatch pattern, a single drop of water beading on the fabric surface demonstrating water-repellent treatment, sharp focus revealing the quality of stitching where panels meet, product photography highlighting textile engineering and protective fabric technology">
+        <div class="black-square"></div>
+      </div>
+      <div class="card-body">
+        <h3>Golf</h3>
+        <p>Course-ready style meets serious sun protection. The structured crown maintains its shape through your swing while keeping you cool over 18 holes.</p>
+        <button class="toggle-details">Show Details</button>
+        <div class="card-details">
+          <p><strong>Best for:</strong> 18-hole rounds, driving range, country club</p>
+          <p><strong>Key feature:</strong> Structured crown, premium finish</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bar-graph">
+  <h2>Key Features</h2>
+  <div class="bar-item">
+    <div class="bar-label"><span>Protection Rating 50+ Sun Protection</span><span>98%</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width: 98%;"></div></div>
+  </div>
+  <div class="bar-item">
+    <div class="bar-label"><span>Quick-Dry Moisture-Wicking Fabric</span><span>92%</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
+  </div>
+  <div class="bar-item">
+    <div class="bar-label"><span>Adjustable Strap</span><span>100%</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+  </div>
+</section>
+
+<section class="sizing">
+  <h2>Sizing Guide</h2>
+  <table>
+    <thead>
+      <tr><th>Specification</th><th>Details</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Material</td><td>100% Performance Fabric</td></tr>
+      <tr><td>Protection</td><td>50+ UPF Rating</td></tr>
+      <tr><td>Sizes</td><td>Adjustable 54-60cm</td></tr>
+      <tr><td>Care</td><td>Hand wash cold, lay flat to dry</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="reviews">
+  <h2>Trail-Tested Reviews</h2>
+  <div class="review-filters">
+    <button class="active">All</button>
+    <button>Hiking</button>
+    <button>Running</button>
+    <button>Beach</button>
+    <button>Golf</button>
+  </div>
+  <div class="rating-summary">
+    <div class="rating-number">4.6</div>
+    <div class="stars">★★★★★</div>
+    <div class="rating-count">Based on 189 verified buyer reviews</div>
+  </div>
+  <div class="featured-quote">
+    "Absolutely love this headwear piece! It has become my go-to for sunny days and quick errands."
+    <span class="author">— Megan S., Trail Runner ★★★★★</span>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Adventure Map</h4>
+      <div class="adventure-map">
+        <div class="map-pin" style="top: 30%; left: 20%;" data-label="Eagle Peak"></div>
+        <div class="map-pin" style="top: 55%; left: 45%;" data-label="Ridge Trail"></div>
+        <div class="map-pin" style="top: 40%; left: 70%;" data-label="Pine Valley"></div>
+        <div class="map-pin" style="top: 70%; left: 30%;" data-label="Sunset Loop"></div>
+      </div>
+      <p style="font-size:12px; margin-top:10px; color:#aaa;">Recommended hiking spots with UV protection facts</p>
+    </div>
+    <div>
+      <h4>Trail Resources</h4>
+      <ul style="list-style:none; line-height:2;">
+        <li><a href="#" style="color:#ddd; text-decoration:none;">UV Protection Facts</a></li>
+        <li><a href="#" style="color:#ddd; text-decoration:none;">Size Chart</a></li>
+        <li><a href="#" style="color:#ddd; text-decoration:none;">Care Instructions</a></li>
+        <li><a href="#" style="color:#ddd; text-decoration:none;">Shipping & Returns</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Trail Tips via SMS</h4>
+      <p style="font-size:13px; margin-bottom:12px;">Get weekly outdoor tips and gear advice.</p>
+      <form class="sms-form" onsubmit="event.preventDefault();">
+        <input type="tel" placeholder="Phone number" required>
+        <button type="submit">Subscribe for Trail Tips</button>
+        <p style="font-size:11px; color:#888;">📄 Includes FREE hiking gear checklist PDF</p>
+      </form>
+    </div>
+  </div>
+  <div class="brand-footer">
+    <div class="patch">"ELITEGUARD"</div>
+    <div class="tagline">"Shield Your Adventure"</div>
+    <p style="margin-top:10px;">&copy; 2023 ELITEGUARD. All rights reserved.</p>
+  </div>
+</footer>
+
+<div id="uvCalculatorModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h3 style="font-family: 'Didot Display', serif; margin-bottom: 15px;">Calculate Your UV Exposure</h3>
+    <p style="margin-bottom: 20px; font-size: 14px; color: #555;">Estimate your safe sun time based on current conditions and skin type.</p>
+    <div class="calc-form">
+      <label>Skin Type:
+        <select id="skinType">
+          <option value="1">Type I (Very Fair)</option>
+          <option value="2">Type II (Fair)</option>
+          <option value="3" selected>Type III (Medium)</option>
+          <option value="4">Type IV (Olive)</option>
+          <option value="5">Type V (Brown)</option>
+          <option value="6">Type VI (Dark)</option>
+        </select>
+      </label>
+      <label>Current UV Index:
+        <input type="number" id="uvIndex" min="1" max="15" value="8">
+      </label>
+      <button id="calcBtn" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Calculate Safe Time</button>
+      <div id="calcResult" style="margin-top:15px; font-weight:600; color:#87A96B; text-align: center; min-height: 20px;"></div>
+    </div>
+  </div>
+</div>
+
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top"></button>
+
+<script>
+  // ECharts Gauge
+  const gaugeChart = echarts.init(document.getElementById('uvGaugeChart'));
+  const gaugeOption = {
+    series: [
+      {
+        type: 'gauge',
+        startAngle: 200,
+        endAngle: -20,
+        min: 0,
+        max: 100,
+        splitNumber: 10,
+        axisLine: {
+          lineStyle: {
+            width: 20,
+            color: [
+              [0.6, '#87A96B'],
+              [0.9, '#3A3A3A'],
+              [1, '#2E4A22']
+            ]
+          }
+        },
+        pointer: {
+          itemStyle: {
+            color: '#2E4A22'
+          },
+          width: 5,
+          length: '60%'
+        },
+        axisTick: {
+          distance: -20,
+          length: 8,
+          lineStyle: {
+            color: '#fff',
+            width: 2
+          }
+        },
+        splitLine: {
+          distance: -20,
+          length: 20,
+          lineStyle: {
+            color: '#fff',
+            width: 3
+          }
+        },
+        axisLabel: {
+          color: '#666',
+          distance: 30,
+          fontSize: 12
+        },
+        title: {
+          show: false
+        },
+        detail: {
+          valueAnimation: true,
+          formatter: '{value}',
+          color: '#2E4A22',
+          distance: 40,
+          fontSize: 28,
+          fontWeight: 'bold',
+          offsetCenter: [0, '70%']
+        },
+        data: [
+          {
+            value: 92
+          }
+        ]
+      }
+    ]
+  };
+  gaugeChart.setOption(gaugeOption);
+
+  // Sun slider
+  const slider = document.getElementById('sunSlider');
+  const sun = document.getElementById('sun');
+  slider.addEventListener('input', function() {
+    const v = this.value / 100;
+    const x = v * 90 + 5;
+    const y = 120 - Math.sin(v * Math.PI) * 100;
+    sun.style.left = x + '%';
+    sun.style.top = y + 'px';
+  });
+
+  // Color selector
+  document.querySelectorAll('.color-swatch').forEach(s => {
+    s.addEventListener('click', function() {
+      document.getElementById('colorName').textContent = this.dataset.color;
+    });
+  });
+
+  // Activity tabs
+  document.querySelectorAll('.activity-tabs button').forEach(b => {
+    b.addEventListener('click', function() {
+      document.querySelectorAll('.activity-tabs button').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Review filters
+  document.querySelectorAll('.review-filters button').forEach(b => {
+    b.addEventListener('click', function() {
+      document.querySelectorAll('.review-filters button').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Scroll to top
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) scrollBtn.classList.add('visible');
+    else scrollBtn.classList.remove('visible');
+  });
+  scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Wind sway on scroll for hero image
+  const heroImg = document.querySelector('.hero-image-wrap img');
+  window.addEventListener('scroll', () => {
+    const offset = Math.sin(window.scrollY / 100) * 2;
+    heroImg.style.transform = `rotate(${offset}deg)`;
+  });
+
+  // Expandable card details
+  document.querySelectorAll('.toggle-details').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const details = this.nextElementSibling;
+      details.classList.toggle('expanded');
+      this.textContent = details.classList.contains('expanded') ? 'Hide Details' : 'Show Details';
+    });
+  });
+
+  // UV Calculator Modal
+  const uvBtn = document.querySelector('.btn-outline');
+  const uvModal = document.getElementById('uvCalculatorModal');
+  const closeUv = document.querySelector('.close-modal');
+
+  uvBtn.addEventListener('click', () => {
+    uvModal.classList.add('active');
+  });
+
+  closeUv.addEventListener('click', () => {
+    uvModal.classList.remove('active');
+  });
+
+  window.addEventListener('click', (e) => {
+    if (e.target === uvModal) uvModal.classList.remove('active');
+  });
+
+  document.getElementById('calcBtn').addEventListener('click', () => {
+    const skin = parseInt(document.getElementById('skinType').value);
+    const uv = parseFloat(document.getElementById('uvIndex').value) || 8;
+    const baseTimes = [10, 15, 20, 30, 40, 50];
+    const safeTime = Math.max(1, Math.round(baseTimes[skin - 1] / uv));
+    document.getElementById('calcResult').textContent = `Safe sun time: ~${safeTime} minutes. Wear your ELITEGUARD Sun Shield!`;
+  });
+</script>
+
+</body>
+</html>

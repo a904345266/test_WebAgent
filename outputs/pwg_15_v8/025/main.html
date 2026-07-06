@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Delight Egg Pancake Biscuits | Artisanal Treats - Sweet & Savory Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Lato', sans-serif;
+    background: #FFF8E7;
+    color: #3D2B1F;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: #3D2B1F; }
+  a { color: #3D2B1F; text-decoration: none; }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    background: #FFF8E7;
+    padding: 12px 24px;
+    font-size: 14px;
+    border-bottom: 1px solid #F5C542;
+  }
+  .breadcrumb a { color: #3D2B1F; margin: 0 6px; }
+  .breadcrumb span.sep { color: #F5C542; }
+
+  /* Navbar */
+  nav.main-nav {
+    background: linear-gradient(180deg, #5a3f28 0%, #3D2B1F 100%);
+    color: #FFF8E7;
+    padding: 18px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 3px solid #F5C542;
+  }
+  nav.main-nav .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    color: #F5C542;
+    font-size: 24px;
+    letter-spacing: 1px;
+  }
+  nav.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  nav.main-nav ul a {
+    color: #FFF8E7;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: all 0.3s;
+  }
+  nav.main-nav ul a:hover {
+    background: #F5C542;
+    color: #3D2B1F;
+  }
+
+  /* Pulsing Banner */
+  .pulsing-banner {
+    background: #F5C542;
+    color: #3D2B1F;
+    text-align: center;
+    padding: 14px;
+    font-weight: 700;
+    font-size: 18px;
+    animation: pulse 2s infinite;
+    letter-spacing: 0.5px;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245, 197, 66, 0.7); transform: scale(1); }
+    50% { box-shadow: 0 0 20px 6px rgba(245, 197, 66, 0.4); transform: scale(1.01); }
+  }
+
+  /* Hero / Recipe Card */
+  .hero {
+    padding: 48px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .product-info {
+    position: relative;
+    margin-bottom: 40px;
+  }
+  .recipe-card {
+    background: #FFFFFF;
+    border: 2px dashed #F5C542;
+    border-radius: 12px;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 40px;
+    box-shadow: 0 10px 30px rgba(61, 43, 31, 0.1);
+    position: relative;
+  }
+  @media (max-width: 900px) {
+    .recipe-card { grid-template-columns: 1fr; }
+  }
+  .polaroid {
+    background: #FFFFFF;
+    padding: 16px 16px 48px 16px;
+    box-shadow: 0 8px 24px rgba(61, 43, 31, 0.2);
+    transform: rotate(-2deg);
+    transition: transform 0.4s;
+  }
+  .polaroid:hover { transform: rotate(0deg); }
+  .polaroid img {
+    display: block;
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+    max-width: 100%;
+    height: auto;
+  }
+  .polaroid-caption {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #3D2B1F;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  .fresh-badge {
+    position: absolute;
+    top: -18px;
+    right: 20px;
+    background: #F5C542;
+    color: #3D2B1F;
+    padding: 10px 18px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 13px;
+    transform: rotate(12deg);
+    box-shadow: 0 4px 10px rgba(61, 43, 31, 0.25);
+    border: 2px dashed #3D2B1F;
+  }
+  .fresh-badge::before {
+    content: '📌';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 18px;
+  }
+
+  .product-title {
+    font-size: 38px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #F5C542, #3D2B1F, #F5C542);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+    margin-bottom: 16px;
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .price {
+    font-size: 32px;
+    color: #3D2B1F;
+    font-weight: 700;
+    margin: 16px 0;
+  }
+  .description { margin: 16px 0; font-size: 16px; }
+  .ingredients-callout {
+    background: #FFF8E7;
+    border-left: 4px solid #F5C542;
+    padding: 14px 18px;
+    margin: 18px 0;
+    border-radius: 6px;
+    font-style: italic;
+  }
+
+  /* Foil Wrapper */
+  .foil-wrapper {
+    background: linear-gradient(135deg, #c9a830 0%, #f5e6a3 20%, #d4af37 40%, #b8860b 60%, #d4af37 80%, #f5e6a3 100%);
+    padding: 18px 28px;
+    border-radius: 6px;
+    text-align: center;
+    margin: 18px 0;
+    border: 1px solid #b8860b;
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.5), inset 0 -2px 4px rgba(0,0,0,0.2), 0 3px 10px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .foil-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.35) 50%, transparent 100%);
+    animation: foilShine 4s ease-in-out infinite;
+  }
+  @keyframes foilShine {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(50%); }
+  }
+  .foil-wrapper .embossed-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: #c9a830;
+    text-shadow:
+      1px 1px 0px rgba(255,255,255,0.7),
+      -1px -1px 0px rgba(0,0,0,0.35),
+      0 0 4px rgba(212,175,55,0.4);
+    letter-spacing: 3px;
+    position: relative;
+    z-index: 1;
+    text-transform: uppercase;
+  }
+
+  /* Nutrition Sidebar */
+  .nutrition-sidebar {
+    background: #FFF8E7;
+    border: 2px solid #F5C542;
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .nutrition-sidebar h3 {
+    font-family: 'Playfair Display', serif;
+    color: #3D2B1F;
+    margin-bottom: 16px;
+    font-size: 22px;
+    text-align: center;
+  }
+  .nutrition-sidebar .spec-table {
+    width: 100%;
+    margin: 0;
+  }
+
+  /* Selectors */
+  .selectors {
+    margin: 18px 0;
+  }
+  .selector-group {
+    margin-bottom: 14px;
+  }
+  .selector-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #3D2B1F;
+  }
+  .selector-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .selector-btn {
+    padding: 8px 16px;
+    border: 2px solid #F5C542;
+    background: #FFFFFF;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3D2B1F;
+    transition: all 0.2s;
+  }
+  .selector-btn:hover {
+    background: #FFF8E7;
+  }
+  .selector-btn.active {
+    background: #F5C542;
+    color: #3D2B1F;
+    border-color: #3D2B1F;
+  }
+
+  .cta-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 22px;
+    max-width: 360px;
+  }
+  .btn {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.25s;
+    text-align: center;
+  }
+  .btn-primary {
+    background: #F5C542;
+    color: #3D2B1F;
+    box-shadow: 0 4px 12px rgba(245, 197, 66, 0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(245, 197, 66, 0.6); }
+  .btn-secondary {
+    background: #3D2B1F;
+    color: #FFF8E7;
+  }
+  .btn-secondary:hover { background: #5a3f28; }
+  .btn-tertiary {
+    background: transparent;
+    color: #3D2B1F;
+    border: 2px solid #F5C542;
+  }
+  .btn-tertiary:hover { background: #F5C542; }
+
+  /* Orbit Viewer */
+  .orbit-section {
+    padding: 60px 24px;
+    background: #FFF8E7;
+    text-align: center;
+  }
+  .orbit-section h2 { font-size: 34px; margin-bottom: 12px; }
+  .orbit-section p.sub { margin-bottom: 30px; color: #5a3f28; }
+  .orbit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 250px);
+    gap: 20px;
+    justify-content: center;
+    margin: 30px 0;
+  }
+  @media (max-width: 600px) {
+    .orbit-grid { grid-template-columns: 1fr; }
+    .orbit-grid img { width: 100%; height: auto; }
+  }
+  .orbit-frame {
+    background: #FFFFFF;
+    border: 2px solid #F5C542;
+    border-radius: 8px;
+    padding: 10px;
+    transition: transform 0.3s;
+    cursor: grab;
+  }
+  .orbit-frame:hover { transform: scale(1.04); box-shadow: 0 8px 20px rgba(245, 197, 66, 0.3); }
+  .orbit-frame img { width: 250px; height: 250px; object-fit: cover; display: block; }
+
+  /* Spec Table */
+  .spec-table {
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFF8E7;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .spec-table th, .spec-table td {
+    padding: 14px 20px;
+    text-align: left;
+    border-bottom: 1px solid #F5C542;
+  }
+  .spec-table th {
+    background: #3D2B1F;
+    color: #F5C542;
+    font-family: 'Playfair Display', serif;
+  }
+  .spec-table tr:last-child td { border-bottom: none; }
+
+  /* What Makes Golden */
+  .golden-section {
+    padding: 70px 24px;
+    background: linear-gradient(135deg, #FFF8E7 0%, #F5C542 100%);
+    text-align: center;
+  }
+  .golden-section h2 { font-size: 42px; margin-bottom: 14px; }
+  .golden-section .tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: #3D2B1F;
+    margin-bottom: 30px;
+  }
+  .golden-content {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 17px;
+    color: #3D2B1F;
+  }
+
+  /* Nutrition Comparison */
+  .compare-section {
+    padding: 60px 24px;
+    background: #FFFFFF;
+  }
+  .compare-section h2 { text-align: center; margin-bottom: 30px; font-size: 32px; }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .compare-card {
+    background: #FFF8E7;
+    border: 2px solid #F5C542;
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+  }
+  .compare-card h4 { color: #F5C542; margin-bottom: 10px; font-size: 20px; }
+  .compare-card .us { color: #3D2B1F; font-weight: 700; }
+  .compare-card .them { color: #888; font-style: italic; }
+
+  /* Heatmap */
+  .heatmap-section {
+    padding: 60px 24px;
+    background: #FFF8E7;
+    text-align: center;
+  }
+  .heatmap-section h2 { font-size: 32px; margin-bottom: 20px; }
+  .heatmap-container {
+    width: 100%;
+    height: 420px;
+    max-width: 1100px;
+    margin: 0 auto;
+    border: 2px solid #F5C542;
+    border-radius: 10px;
+    background: #FFFFFF;
+  }
+
+  /* Taste Test */
+  .taste-section {
+    padding: 60px 24px;
+    background: #FFFFFF;
+    text-align: center;
+  }
+  .taste-section h2 { font-size: 32px; margin-bottom: 10px; }
+  .taste-section .sub { margin-bottom: 30px; color: #5a3f28; }
+  .radar-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+  }
+  .stars { margin: 20px 0; font-size: 22px; color: #F5C542; }
+  .testimonial {
+    max-width: 600px;
+    margin: 30px auto;
+    font-style: italic;
+    font-size: 18px;
+    background: #FFF8E7;
+    padding: 24px;
+    border-radius: 10px;
+    border-left: 4px solid #F5C542;
+  }
+  .testimonial .author { display: block; margin-top: 10px; font-weight: 700; color: #3D2B1F; }
+
+  /* Feature Cards */
+  .features-section {
+    padding: 60px 24px;
+    background: #FFF8E7;
+  }
+  .features-section h2 { text-align: center; margin-bottom: 30px; font-size: 32px; }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .feature-card {
+    background: #FFFFFF;
+    padding: 30px 22px;
+    border-radius: 12px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .feature-card:hover {
+    border-color: #F5C542;
+    box-shadow: 0 0 30px rgba(245, 197, 66, 0.6);
+    transform: translateY(-4px);
+  }
+  .feature-card .icon { font-size: 44px; margin-bottom: 12px; }
+  .feature-card h4 { margin-bottom: 10px; color: #3D2B1F; }
+  .particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #F5C542;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* Footer */
+  footer {
+    background: #3D2B1F;
+    color: #FFF8E7;
+    padding: 50px 24px 20px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-grid h4 { color: #F5C542; margin-bottom: 14px; font-size: 20px; }
+  .footer-grid ul { list-style: none; }
+  .footer-grid ul li { margin-bottom: 8px; }
+  .footer-grid a { color: #FFF8E7; }
+  .footer-grid a:hover { color: #F5C542; }
+  .poll-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+    cursor: pointer;
+  }
+  .signup-form input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #F5C542;
+    background: #FFF8E7;
+    border-radius: 6px;
+    color: #3D2B1F;
+  }
+  .copyright {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #5a3f28;
+    color: #FFF8E7;
+    font-size: 14px;
+  }
+
+  /* Scroll to top */
+  #scrollTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #F5C542;
+    color: #3D2B1F;
+    border: 3px solid #3D2B1F;
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    box-shadow: 0 4px 12px rgba(61, 43, 31, 0.3);
+    z-index: 999;
+  }
+  #scrollTop.visible { opacity: 1; pointer-events: auto; }
+  #scrollTop:hover { transform: scale(1.1); }
+</style>
+</head>
+<body>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="#">Home</a> <span class="sep">›</span>
+  <a href="#">Treats</a> <span class="sep">›</span>
+  <a href="#">All-Natural</a> <span class="sep">›</span>
+  <span>Golden Delight Egg Pancake Biscuits</span>
+</div>
+
+<!-- Navigation -->
+<nav class="main-nav">
+  <div class="logo">🍪 Golden Delight Egg Pancake Biscuits</div>
+  <ul>
+    <li><a href="#">Original</a></li>
+    <li><a href="#">Matcha</a></li>
+    <li><a href="#">Chocolate</a></li>
+    <li><a href="#">Spicy</a></li>
+    <li><a href="#">Gift Boxes</a></li>
+  </ul>
+</nav>
+
+<!-- Pulsing Banner -->
+<div class="pulsing-banner">
+  🎉 Treat Box Special - 3 Packs for $30 - Fresh Batch Just Baked! 🎉
+</div>
+
+<!-- Hero / Recipe Card -->
+<section class="hero">
+  <div class="product-info">
+    <div class="fresh-badge">FRESH BATCH</div>
+    <h1 class="product-title">Golden Delight™ Egg Pancake Biscuits</h1>
+    <div class="foil-wrapper">
+      <span class="embossed-text">Golden Delight™</span>
+    </div>
+    <div class="price">$12.99</div>
+    <p class="description">
+      Hand-crafted egg pancake biscuits baked to golden perfection. Each crispy bite delivers the nostalgic
+      sweetness of traditional egg waffles paired with the satisfying crunch of artisanal biscuits — a treat
+      that balances comfort and craftsmanship in every piece.
+    </p>
+    <div class="ingredients-callout">
+      <strong>🌿 All-Natural Ingredients:</strong> Free-range eggs, stone-milled flour, pure cane sugar,
+      real butter, and a whisper of sea salt. No artificial flavors, colors, or preservatives.
+    </div>
+    <div class="selectors">
+      <div class="selector-group">
+        <label>Color / Variant:</label>
+        <div class="selector-options">
+          <button class="selector-btn active">Original Golden</button>
+          <button class="selector-btn">Matcha Green</button>
+          <button class="selector-btn">Chocolate Brown</button>
+        </div>
+      </div>
+      <div class="selector-group">
+        <label>Size:</label>
+        <div class="selector-options">
+          <button class="selector-btn active">200g (10 pcs)</button>
+          <button class="selector-btn">400g (20 pcs)</button>
+          <button class="selector-btn">600g (30 pcs)</button>
+        </div>
+      </div>
+    </div>
+    <div class="cta-group">
+      <button class="btn btn-primary">🛒 Add to Cart - $12.99</button>
+      <button class="btn btn-secondary">📦 Start Subscription Box - Save 15%</button>
+      <button class="btn btn-tertiary">🎁 Try All 6 Flavors - Sampler Pack $18</button>
+    </div>
+  </div>
+
+  <div class="recipe-card">
+    <div class="polaroid">
+      <img src="source_images/25.jpg" width="400" height="400" alt="Golden Delight egg pancake biscuits packaging">
+      <div class="polaroid-caption">~ Freshly Baked ~</div>
+    </div>
+    <div class="nutrition-sidebar">
+      <h3>Nutrition & Specifications</h3>
+      <table class="spec-table">
+        <thead>
+          <tr><th>Specification</th><th>Details</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Net Weight</td><td>200g</td></tr>
+          <tr><td>Dimensions</td><td>18×10×5 cm</td></tr>
+          <tr><td>Servings</td><td>10 pieces</td></tr>
+          <tr><td>Shelf Life</td><td>12 months</td></tr>
+          <tr><td>Storage</td><td>Cool dry place below 25°C</td></tr>
+          <tr><td>Certification</td><td>OEKO-TEX® All-Natural Verified</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 180° Orbit Viewer -->
+<section class="orbit-section">
+  <h2>Interactive 180° Orbit Viewer</h2>
+  <p class="sub">Drag across the frames to sweep through the rotation</p>
+  <div class="orbit-grid" id="orbitGrid">
+    <div class="orbit-frame">
+      <img src="assets/rotation_frame_1.png" width="250" height="250" alt="Golden Delight egg pancake biscuit at starting angled view showing golden-yellow rectangular cracker with black sesame seeds scattered across its crispy surface, photographed from a three-quarter perspective against a clean neutral white background">
+    </div>
+    <div class="orbit-frame">
+      <img src="assets/rotation_frame_2.png" width="250" height="250" alt="Golden Delight egg pancake biscuit at 60-degree rotation showing the side profile of the golden-yellow rectangular cracker with black sesame seeds, mid-rotation on vertical axis against a neutral white background">
+    </div>
+    <div class="orbit-frame">
+      <img src="assets/rotation_frame_3.png" width="250" height="250" alt="Golden Delight egg pancake biscuit at 120-degree rotation showing the reverse side angle of the golden-yellow rectangular cracker with black sesame seeds, continuing smooth vertical axis rotation against a neutral white background">
+    </div>
+    <div class="orbit-frame">
+      <img src="assets/rotation_frame_4.png" width="250" height="250" alt="Golden Delight egg pancake biscuit at final 180-degree opposing angled view showing the mirrored perspective of the golden-yellow rectangular cracker with black sesame seeds, completing the rotation sequence against a neutral white background">
+    </div>
+  </div>
+  <button class="btn btn-primary" onclick="alert('Launching full-screen 180° rotation viewer...')">🔍 Launch Full-Screen 180° Viewer</button>
+</section>
+
+<!-- What Makes Them Golden -->
+<section class="golden-section">
+  <h2>What Makes Them Golden</h2>
+  <p class="tagline">Crispy Golden Goodness in Every Bite</p>
+  <div class="golden-content">
+    <p>
+      Every Golden Delight biscuit begins its journey in small-batch ovens where free-range eggs from local
+      farms are whisked with stone-milled flour and pure cane sugar. We source our black sesame seeds from
+      heritage farms in Asia, ensuring each seed carries the deep, nutty aroma that defines our signature flavor.
+    </p>
+    <p style="margin-top:16px;">
+      The result is a biscuit that captures the golden warmth of a morning pancake — crisp on the outside,
+      delicately tender within, and finished with a whisper of sea salt that elevates every bite. It's not
+      just a snack; it's a small ritual of joy.
+    </p>
+  </div>
+</section>
+
+<!-- Nutrition Comparison Panel -->
+<section class="compare-section">
+  <h2>Why Golden Delight Stands Apart</h2>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>Ingredients</h4>
+      <p class="us">✓ All-natural ingredients</p>
+      <p class="them">Competitors: artificial additives</p>
+    </div>
+    <div class="compare-card">
+      <h4>Preservatives</h4>
+      <p class="us">✓ No artificial preservatives</p>
+      <p class="them">Competitors: chemical stabilizers</p>
+    </div>
+    <div class="compare-card">
+      <h4>Texture</h4>
+      <p class="us">✓ Crispy golden texture</p>
+      <p class="them">Competitors: often soggy or stale</p>
+    </div>
+  </div>
+</section>
+
+<!-- ECharts Heatmap -->
+<section class="heatmap-section">
+  <h2>Nutritional Comparison</h2>
+  <div id="heatmapChart" class="heatmap-container"></div>
+</section>
+
+<!-- Blind Taste Test -->
+<section class="taste-section">
+  <h2>Blind Taste-Test Results</h2>
+  <p class="sub">Rated by 412 treat lovers</p>
+  <div class="radar-wrap">
+    <svg width="360" height="360" viewBox="0 0 360 360">
+      <!-- Background diamond grid (4-sided) -->
+      <g stroke="#F5C542" stroke-width="1" fill="none" opacity="0.4">
+        <polygon points="180,60 300,180 180,300 60,180"/>
+        <polygon points="180,90 270,180 180,270 90,180"/>
+        <polygon points="180,120 240,180 180,240 120,180"/>
+        <polygon points="180,150 210,180 180,210 150,180"/>
+      </g>
+      <!-- Axes -->
+      <g stroke="#3D2B1F" stroke-width="1" opacity="0.3">
+        <line x1="180" y1="180" x2="180" y2="60"/>
+        <line x1="180" y1="180" x2="300" y2="180"/>
+        <line x1="180" y1="180" x2="180" y2="300"/>
+        <line x1="180" y1="180" x2="60" y2="180"/>
+      </g>
+      <!-- Data polygon: Crispiness 4.8, Sweetness 4.6, Egg Flavor 4.9, Texture 4.7 (scale 5) -->
+      <polygon points="180,64.8 290.4,180 180,297.6 67.2,180" fill="#F5C542" fill-opacity="0.4" stroke="#3D2B1F" stroke-width="2"/>
+      <!-- Data points -->
+      <circle cx="180" cy="64.8" r="5" fill="#3D2B1F"/>
+      <circle cx="290.4" cy="180" r="5" fill="#3D2B1F"/>
+      <circle cx="180" cy="297.6" r="5" fill="#3D2B1F"/>
+      <circle cx="67.2" cy="180" r="5" fill="#3D2B1F"/>
+      <!-- Labels -->
+      <text x="180" y="45" text-anchor="middle" font-family="Playfair Display" font-size="14" fill="#3D2B1F" font-weight="700">Crispiness 4.8</text>
+      <text x="315" y="185" text-anchor="start" font-family="Playfair Display" font-size="14" fill="#3D2B1F" font-weight="700">Sweetness 4.6</text>
+      <text x="180" y="325" text-anchor="middle" font-family="Playfair Display" font-size="14" fill="#3D2B1F" font-weight="700">Egg Flavor 4.9</text>
+      <text x="45" y="185" text-anchor="end" font-family="Playfair Display" font-size="14" fill="#3D2B1F" font-weight="700">Texture 4.7</text>
+    </svg>
+  </div>
+  <div class="stars">★★★★★ 4.8 / 5</div>
+  <div class="testimonial">
+    "These biscuits are dangerously addictive - the egg pancake flavor is spot on!"
+    <span class="author">— Amy L.</span>
+  </div>
+</section>
+
+<!-- Feature Cards -->
+<section class="features-section">
+  <h2>Why You'll Love Them</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="icon">🥚</div>
+      <h4>Free-Range Eggs</h4>
+      <p>Sourced from local farms for rich, golden flavor.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🌾</div>
+      <h4>Stone-Milled Flour</h4>
+      <p>Traditional milling preserves nutrients and taste.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🍯</div>
+      <h4>Pure Cane Sugar</h4>
+      <p>No high-fructose corn syrup — ever.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">✨</div>
+      <h4>Small-Batch Baked</h4>
+      <p>Every batch is crafted with care and attention.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Flavor Poll</h4>
+      <p>What is Your Favorite Flavor?</p>
+      <label class="poll-option"><input type="radio" name="flavor"> Original</label>
+      <label class="poll-option"><input type="radio" name="flavor"> Matcha</label>
+      <label class="poll-option"><input type="radio" name="flavor"> Chocolate</label>
+      <label class="poll-option"><input type="radio" name="flavor"> Spicy</label>
+    </div>
+    <div>
+      <h4>Treat Recipes</h4>
+      <ul>
+        <li><a href="#">Biscuit Ice Cream Sandwiches</a></li>
+        <li><a href="#">Golden Crumble Topping</a></li>
+        <li><a href="#">Matcha Dip Delight</a></li>
+        <li><a href="#">Chocolate Drizzle Stack</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Nutritional FAQ</h4>
+      <ul>
+        <li><a href="#">Are these gluten-free?</a></li>
+        <li><a href="#">Calorie count per piece?</a></li>
+        <li><a href="#">Allergen information</a></li>
+        <li><a href="#">Storage tips</a></li>
+      </ul>
+    </div>
+    <div class="signup-form">
+      <h4>New Flavor Alerts</h4>
+      <p>Signup for new flavor launch alerts and tasting event invites.</p>
+      <input type="email" placeholder="Your email address">
+      <button class="btn btn-primary" style="width:100%;">Get Notified of New Flavors</button>
+    </div>
+  </div>
+  <div class="copyright">&copy; 2023 Golden Delight. All rights reserved</div>
+</footer>
+
+<!-- Scroll to Top -->
+<button id="scrollTop" title="Scroll to top">🍪</button>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script>
+  // Scroll to top
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) scrollBtn.classList.add('visible');
+    else scrollBtn.classList.remove('visible');
+  });
+  scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Orbit drag interaction
+  const grid = document.getElementById('orbitGrid');
+  const frames = grid.querySelectorAll('.orbit-frame');
+  let isDragging = false, startX = 0;
+  grid.addEventListener('mousedown', (e) => { isDragging = true; startX = e.clientX; });
+  window.addEventListener('mouseup', () => { isDragging = false; });
+  grid.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const delta = e.clientX - startX;
+    const idx = Math.min(3, Math.max(0, Math.floor((delta + 200) / 100)));
+    frames.forEach((f, i) => {
+      f.style.opacity = i === idx ? '1' : '0.5';
+      f.style.transform = i === idx ? 'scale(1.05)' : 'scale(1)';
+    });
+  });
+
+  // Feature card particle effect
+  document.querySelectorAll('.feature-card').forEach(card => {
+    card.addEventListener('mouseenter', (e) => {
+      const rect = card.getBoundingClientRect();
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement('span');
+        p.className = 'particle';
+        p.style.left = (e.clientX - rect.left) + 'px';
+        p.style.top = (e.clientY - rect.top) + 'px';
+        card.appendChild(p);
+        const angle = (Math.PI * 2 * i) / 12;
+        const dist = 60 + Math.random() * 40;
+        p.animate([
+          { transform: 'translate(0,0) scale(1)', opacity: 1 },
+          { transform: `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px) scale(0)`, opacity: 0 }
+        ], { duration: 800, easing: 'ease-out' });
+        setTimeout(() => p.remove(), 800);
+      }
+    });
+  });
+
+  // Selector buttons
+  document.querySelectorAll('.selector-options').forEach(group => {
+    group.querySelectorAll('.selector-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('.selector-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  });
+
+  // ECharts Heatmap
+  (function() {
+    const chartDom = document.getElementById('heatmapChart');
+    if (!chartDom || typeof echarts === 'undefined') return;
+    const heatmapChart = echarts.init(chartDom);
+    const variants = ['Original', 'Honey', 'Matcha', 'Chocolate'];
+    const nutrients = ['Calories', 'Protein', 'Fat', 'Carbs', 'Fiber'];
+    const data = [
+      [0,0,75],[1,0,45],[2,0,60],[3,0,80],[4,0,30],
+      [0,1,80],[1,1,40],[2,1,55],[3,1,85],[4,1,25],
+      [0,2,65],[1,2,50],[2,2,50],[3,2,70],[4,2,40],
+      [0,3,85],[1,3,35],[2,3,70],[3,3,90],[4,3,20]
+    ];
+    heatmapChart.setOption({
+      tooltip: {
+        position: 'top',
+        formatter: function(p) {
+          return variants[p.value[1]] + ' - ' + nutrients[p.value[0]] + ': ' + p.value[2];
+        }
+      },
+      grid: {
+        top: '10%',
+        left: '15%',
+        right: '12%',
+        bottom: '18%'
+      },
+      xAxis: {
+        type: 'category',
+        data: nutrients,
+        splitArea: { show: true },
+        axisLabel: { fontFamily: 'Lato', fontSize: 13, color: '#3D2B1F' }
+      },
+      yAxis: {
+        type: 'category',
+        data: variants,
+        splitArea: { show: true },
+        axisLabel: { fontFamily: 'Lato', fontSize: 13, color: '#3D2B1F' }
+      },
+      visualMap: {
+        min: 0,
+        max: 100,
+        calculable: true,
+        orient: 'horizontal',
+        left: 'center',
+        bottom: '0%',
+        inRange: {
+          color: ['#FFFFFF', '#F5C542', '#000000']
+        },
+        textStyle: { color: '#3D2B1F' }
+      },
+      series: [{
+        name: 'Nutritional Value',
+        type: 'heatmap',
+        data: data,
+        label: {
+          show: true,
+          formatter: function(p) { return p.value[2]; },
+          fontSize: 14,
+          fontWeight: 'bold',
+          color: '#3D2B1F'
+        },
+        emphasis: {
+          itemStyle: {
+            shadowBlur: 10,
+            shadowColor: 'rgba(0, 0, 0, 0.5)'
+          }
+        }
+      }]
+    });
+    window.addEventListener('resize', function() { heatmapChart.resize(); });
+  })();
+</script>
+
+</body>
+</html>

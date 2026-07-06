@@ -1,0 +1,92 @@
+{
+  "task_id": "21",
+  "best_round": 3,
+  "wif_score": 7.06,
+  "wif_passed": 10,
+  "wif_total": 17,
+  "wif_dual_avg_score": 7.06,
+  "wif_dual_gemini_score": 5.88,
+  "wif_dual_gemini_passed": 10,
+  "wif_dual_claude_score": 8.24,
+  "wif_dual_claude_passed": 14,
+  "failed_count": 7,
+  "failed_instructions": [
+    {
+      "instruction": "The primary color palette of the webpage includes navy blue and gold, with fonts Futura for headings and Lato for body text.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies using the \"Futura\" font for headings, but the HTML code uses \"Jost\" instead."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "Instruction specifies Futura for headings, but the HTML uses Jost font instead."
+      }
+    },
+    {
+      "instruction": "The main product showcase section presents the GuardianGrip™ Elite Protective Case, highlighting its price and stock availability.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The HTML presents the GuardianGrip Elite Protective Case, highlighting its price and stock availability, but it omits the trademark symbol (™) from the product name as specified in the instruction."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "The image gallery section utilizes a responsive grid layout, arranging images in a two-column format for larger screens and collapsing to a single-column stack on mobile devices below 768px.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The media query for collapsing the image gallery to a single-column stack is set at a max-width of 900px instead of the specified 768px."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The gallery uses a 2-column grid on larger screens and collapses to 1 column, but the breakpoint is at 900px rather than 768px as specified."
+      }
+    },
+    {
+      "instruction": "Tactical matte navy blue surfaces with gold accents and a subtle carbon-fiber texture pattern create a premium tech-accessory brand identity, using Futura for headings and Lato for clean body text.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specified using Futura for headings, but the HTML code uses Jost instead."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The instruction specifies Futura for headings, but the HTML uses Jost as the heading font. Also, the carbon-fiber texture is implemented as a subtle diagonal line pattern rather than a carbon-fiber weave."
+      }
+    },
+    {
+      "instruction": "A drop-test level diagram rates key features like Military-grade drop protection and 360-degree rotating stand with Apple Pencil dock against MIL-STD-810G standards, a compatibility matrix table shows Material: TPU + PC, Fit: iPad Pro 11in, Weight: 280g, Drop rating: MIL-STD-810G, and alt text reads \"GuardianGrip protective case with rotating stand shown at 90 degrees on white background with layer callouts\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt text contains additional sentences beyond the exact text specified in the instruction."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "A bundle savings calculator promotional banner reads \"Back-to-School Deal - Save 20% When You Bundle Case + Screen Protector\" and the product name GuardianGrip Elite Protective Case is set as bold tactical-style heading text in the hero area.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The HTML includes the promotional banner with the correct text and the product name as a bold tactical-style heading in the hero area, but it fails to include a bundle savings calculator within the banner as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "The page includes an ECharts stacked bar chart titled \"Regional Stock Distribution\" showing inventory levels across four regions (North, South, East, West) with two stacked categories: In Stock (navy blue) and Pre-Order (gold), data values North(45,12), South(38,8), East(52,15), West(41,6), a legend at the top, and the chart container set to exactly 100% width and 340px height.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The ECharts configuration is missing the `title` property for \"Regional Stock Distribution\" (it was only added as an HTML heading outside the chart)."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

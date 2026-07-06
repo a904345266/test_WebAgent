@@ -1,0 +1,70 @@
+{
+  "task_id": "10",
+  "best_round": 1,
+  "wif_score": 7.94,
+  "wif_passed": 12,
+  "wif_total": 17,
+  "wif_dual_avg_score": 7.94,
+  "wif_dual_gemini_score": 7.06,
+  "wif_dual_gemini_passed": 12,
+  "wif_dual_claude_score": 8.82,
+  "wif_dual_claude_passed": 15,
+  "failed_count": 5,
+  "failed_instructions": [
+    {
+      "instruction": "\"LHHOMME Classic Comfort Essential\" is prominently displayed in the main product showcase.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The main product heading (<h1>) only displays \"Classic Comfort Essential\" instead of the full requested text \"LHHOMME Classic Comfort Essential\", making the exact phrase less prominent in the primary showcase area."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "A 360-degree spin viewer occupies the hero showcase, letting users rotate the LHHOMME Classic Comfort Essential through four color tabs (Midnight Black, Sky Blue, Golden Mustard, Crimson Red), with a breathable fabric description panel and a $29.99 price tag anchored at the bottom.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The price tag is placed near the top of the right-side hero content in the normal document flow, rather than being anchored at the bottom as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "Streetwear color blocking splits the page into warm gray and golden yellow zones with crimson accent strips, using Roboto Slab for display headings and Noto Sans for body copy to create an urban fashion aesthetic.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The HTML does not split the page into warm gray and golden yellow zones as instructed; instead, it uses off-white and dark gray backgrounds for the main sections, using warm gray and yellow only for text or minor accents."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The page uses Roboto Slab and Noto Sans correctly, and includes warm gray, golden yellow, and crimson colors. However, the layout does not clearly \"split the page into warm gray and golden yellow zones\" — the background is predominantly beige/cream with subtle gradients, not distinct color-blocked zones, and crimson accent strips are not prominently featured as strips."
+      }
+    },
+    {
+      "instruction": "Below the size picker, a color-matched \"Add to Cart\" button shifts hue to match the selected swatch on click, while a heart-shaped wishlist icon sits beside it, and a \"Join LHHOMME Club for 10% Off\" subscribe button appears in the footer banner.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The \"Add to Cart\" button changes color when hovering over the swatches (`mouseenter` event), rather than on click as specified in the instruction. Additionally, the subscribe button text is \"Subscribe\" instead of \"Join LHHOMME Club for 10% Off\" (which is used as a heading instead)."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "Hovering over color swatches triggers a smooth cross-fade transition on the main product image, and a lazy-loading fade-in effect brings gallery thumbnails into view as the user scrolls, with a floating scroll-to-top button appearing after 300px.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The lazy-loading fade-in effect is applied to feature tiles and a fabric panel, but there are no gallery thumbnails implemented that fade into view as the user scrolls."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The color swatch hover triggers cross-fade on main image (✓), scroll-to-top appears after 300px (✓), and fade-in effect exists via IntersectionObserver (✓). However, the instruction mentions \"gallery thumbnails\" fading in on scroll, but there are no gallery thumbnails in the HTML — the fade-in is applied to feature tiles and a fabric panel, not gallery thumbnails."
+      }
+    }
+  ]
+}

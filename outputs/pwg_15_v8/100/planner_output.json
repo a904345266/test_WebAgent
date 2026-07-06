@@ -1,0 +1,109 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete HTML product showcase page for the Cricket Haven Heritage Twin™ wooden artisan product. The page must contain EXACTLY five <img> tags total — no more, no less. Use these image paths: assets/product_front_0deg.png (0°), assets/product_angle_45deg.png (45°), assets/product_side_90deg.png (90°), assets/product_angle_135deg.png (135°), assets/product_back_180deg.png (180°). Each <img> tag MUST have an exceptionally detailed alt attribute describing the product's appearance, texture, color, angle, and context.\n\n**Page Structure:**\n\n1. **Browser title**: \"Heritage Twin | CRICKET HAVEN Artisan Collection\"\n\n2. **Top promotional strip**: Full-width sienna-brown (#A0522D) bar with white text: \"Artisan Market Days - Save 20% this week!\"\n\n3. **Navigation bar**: White background with CRICKET HAVEN™ wordmark logo (Playfair Display, sienna brown). Nav entries: New Arrivals, Natural Wood, Brass, Gift Sets. Right side: search field + account, wishlist, cart icons (use Unicode or CSS shapes, NOT img tags).\n\n4. **Breadcrumb**: Home > Collections > Artisan Series > Heritage Twin (small, muted text)\n\n5. **Showcase area**: CSS grid with two equal-width panels (1fr 1fr), collapses to single column below 768px.\n   - **Left panel**: Interactive 360° spinner. Display the 5 product images in a carousel/rotation viewer. Users can drag to rotate through 0°→180°. Show current angle indicator. The images are: assets/product_front_0deg.png, assets/product_angle_45deg.png, assets/product_side_90deg.png, assets/product_angle_135deg.png, assets/product_back_180deg.png. Include a \"View in 180°\" button that launches a full-screen rotation viewer.\n   - **Right panel**: Product name \"Heritage Twin\" in bold Playfair Display serif. Price: $49.99. Artisan origin narrative text. Note: \"All mounting hardware ships inside the box.\" Three CTA buttons: sienna-brown \"Add to Cart\", outlined \"Book Artisan Consultation\" (opens craft workshop scheduler), and \"View in 180°\". Engraved text \"CRICKET HAVEN\" as quoted text on central support timber description. Brass-finished tag with origin story.\n\n6. **Feature icons section**: Three feature callouts — Natural Wood Construction, Brass Floral Accents, Twin-Section Symmetry. Use CSS icons (no img tags).\n\n7. **Feature cards**: CSS-styled text callout cards in a two-column grid (no images, text only). Cards describe craftsmanship details. On hover, ease upward 3px with warm sienna halo bloom behind.\n\n8. **\"The Craft Behind It\" section**: Material sourcing and handcraft narrative, ending with tagline 'Crafted Symmetry in Every Grain'.\n\n9. **Customer endorsement block**: Header showing 4.7 aggregate score from 128 buyers with star badges. Three verified purchaser quotes with purchase history and satisfaction scores praising craftsmanship and natural wood beauty.\n\n10. **Craftsmanship Ratings section**: Heading \"Craftsmanship Ratings\" with an ECharts bar chart panel. Five bars: Material Quality (9.2), Finish (8.8), Symmetry (9.5), Durability (8.6), Artistic Value (9.3). Sienna-brown-to-beige gradient. Numeric labels on top of bars. Container fills full width at 320px tall. Reference: assets/chart_craftsmanship.html (width: 100%, height: 320px).\n\n11. **Care guide table**: Material: Natural Wood, Finish: Light matte seal (OEKO-TEX® certified), Dimensions: 18×12×24cm, Hardware: Brass alloy.\n\n12. **Footer**: Three responsive columns — Care Guides, Material Sourcing Notes, Seasonal-Craft Newsletter form with \"Join our Seasonal Collection List\" button. Copyright: '&copy; 2023 CRICKET HAVEN. All rights reserved'.\n\n13. **Return-to-top button**: Floral-shaped control in lower-right corner, appears on scroll.\n\n**Design tokens**: Primary color sienna brown (#A0522D), secondary beige (#F5DEB3), natural wood texture accents. Playfair Display for headings, Open Sans for body text. Warm, handcrafted artisan aesthetic throughout."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/product_front_0deg.png",
+            "context": {
+                "section": "showcase panel",
+                "role": "product showcase - front view",
+                "page_style": "artisan warm, natural wood, sienna brown and beige"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic studio product photography",
+                "color_tone": "warm natural wood tones with brass gold accents",
+                "composition": "centered object, straight-on front view, neutral gray background",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "Photorealistic studio product photograph of the Cricket Haven Heritage Twin, a handcrafted natural light wood dual-section decorative stand. The product features two symmetrical rounded oval sections joined at the center, with vertical wooden dowel spindles forming an open cage-like structure between a flat oval top surface and matching oval base. At the center top, a brass floral rosette medallion with a brass ring hook rises upward. The wood shows natural grain texture in light honey-blonde tones. Shot straight-on at 0 degrees (front view) against a neutral medium-gray background with soft studio lighting. The product is approximately 18cm wide, 12cm deep, 24cm tall. Clean, minimal product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_angle_45deg.png",
+            "context": {
+                "section": "showcase panel",
+                "role": "product showcase - 45 degree angle view",
+                "page_style": "artisan warm, natural wood, sienna brown and beige"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic studio product photography",
+                "color_tone": "warm natural wood tones with brass gold accents",
+                "composition": "centered object, three-quarter angle view, neutral gray background",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "Photorealistic studio product photograph of the Cricket Haven Heritage Twin, a handcrafted natural light wood dual-section decorative stand, rotated 45 degrees from front view. The twin-section symmetrical design shows depth perspective with the left section more prominent. Vertical wooden dowel spindles form the open cage structure. The brass floral rosette medallion and ring hook at center top are visible at an angle, showing the brass metallic sheen. Natural wood grain texture in light honey-blonde tones is clearly visible on the curved top surface. Shot at 45-degree rotation against a neutral medium-gray background with soft studio lighting. Clean product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_side_90deg.png",
+            "context": {
+                "section": "showcase panel",
+                "role": "product showcase - 90 degree side view",
+                "page_style": "artisan warm, natural wood, sienna brown and beige"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic studio product photography",
+                "color_tone": "warm natural wood tones with brass gold accents",
+                "composition": "centered object, direct side profile view, neutral gray background",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "Photorealistic studio product photograph of the Cricket Haven Heritage Twin, a handcrafted natural light wood dual-section decorative stand, rotated 90 degrees showing the direct side profile. From this angle, the twin sections appear as one unified rounded form with the vertical wooden dowel spindles creating a dense parallel pattern. The brass ring hook at center top is seen in profile as a thin vertical brass element. The oval top and base appear as elongated curves. Natural wood grain runs horizontally across the visible surface. Shot at exactly 90-degree side view against a neutral medium-gray background with soft studio lighting. Clean product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_angle_135deg.png",
+            "context": {
+                "section": "showcase panel",
+                "role": "product showcase - 135 degree angle view",
+                "page_style": "artisan warm, natural wood, sienna brown and beige"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic studio product photography",
+                "color_tone": "warm natural wood tones with brass gold accents",
+                "composition": "centered object, three-quarter rear angle view, neutral gray background",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "Photorealistic studio product photograph of the Cricket Haven Heritage Twin, a handcrafted natural light wood dual-section decorative stand, rotated 135 degrees from front view (three-quarter rear angle). The right section is now more prominent showing the back-side perspective. Vertical wooden dowel spindles form the open cage structure visible from behind. The brass floral rosette medallion and ring hook at center top are seen from the rear-three-quarter angle. Natural wood grain texture in light honey-blonde tones visible on the curved surfaces. Shot at 135-degree rotation against a neutral medium-gray background with soft studio lighting. Clean product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_back_180deg.png",
+            "context": {
+                "section": "showcase panel",
+                "role": "product showcase - 180 degree back view",
+                "page_style": "artisan warm, natural wood, sienna brown and beige"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic studio product photography",
+                "color_tone": "warm natural wood tones with brass gold accents",
+                "composition": "centered object, direct back view, neutral gray background",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "Photorealistic studio product photograph of the Cricket Haven Heritage Twin, a handcrafted natural light wood dual-section decorative stand, rotated 180 degrees showing the complete back view. The twin-section symmetrical design is mirrored from the front, with two rounded oval sections joined at center. Vertical wooden dowel spindles form the open cage structure. The brass floral rosette medallion at center top is seen from behind, with the brass ring hook visible. The engraved \"CRICKET HAVEN\" mark on the central support timber is visible from this angle. Natural wood grain texture in light honey-blonde tones. Shot at exactly 180 degrees (back view) against a neutral medium-gray background with soft studio lighting. Clean product photography style.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_craftsmanship.html",
+            "context": {
+                "section": "Craftsmanship Ratings",
+                "role": "analytical - displaying customer satisfaction ratings",
+                "page_style": "artisan warm, natural wood, sienna brown and beige"
+            },
+            "compiled_attributes": {
+                "chart_type": "bar chart",
+                "chart_style": "clean, presentation-oriented, warm artisan aesthetic",
+                "color_palette": "sienna brown to beige gradient (#A0522D to #F5DEB3)",
+                "visual_emphasis": "numeric labels on top of each bar, Symmetry bar highest at 9.5"
+            },
+            "prompt": "Create an ECharts bar chart titled 'Craftsmanship Ratings' with five vertical bars representing: Material Quality (9.2), Finish (8.8), Symmetry (9.5), Durability (8.6), and Artistic Value (9.3). The bars should use a sienna-brown-to-beige vertical gradient fill (from #A0522D at bottom to #F5DEB3 at top). Each bar should have its numeric value label displayed on top in a clear dark font. The Y-axis should range from 0 to 10. The chart container should be 320px tall and fill 100% width. Use Playfair Display or serif font for the title, Open Sans for axis labels. Background should be warm beige (#FAF0E6). Grid lines should be subtle and light. Add rounded corners to bars. The chart should have a warm, artisan feel consistent with a handcrafted wood product brand.",
+            "source_data": "| Category | Score |\n|---|---|\n| Material Quality | 9.2 |\n| Finish | 8.8 |\n| Symmetry | 9.5 |\n| Durability | 8.6 |\n| Artistic Value | 9.3 |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/100.jpg]\n\nYou are provided a product image. Generate a complete HTML product showcase page. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. A series of images creating a uniform rotational view of the product on its vertical axis, smoothly turning 180 degrees from front to back. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. Anchor the color scheme in sienna brown and beige as the dominant tones, pair Playfair Display headings with Open Sans body text, and layer natural wood texture accents throughout to convey handcrafted artisan warmth. Rather than adding photographs, present the feature cards and captions as CSS-styled text callout cards laid out in a two-column grid built for comfortable browsing. Build the showcase area from twin equal-width panels held in a symmetrical CSS grid that mirrors the product's dual-section concept side by side (and collapses to one stacked column below 768px viewport width); within the left panel, embed an interactive spinner where shoppers grab and drag the Cricket Haven Heritage Twin™ through a half-turn (0° to 180°) so they can freeze at any intermediate angle to study the natural wood grain and brass floral detailing, while the companion panel carries the artisan origin narrative, prints $49.99 as the listed price, and reassures buyers that all mounting hardware ships inside the box. At the top of the page, use the CRICKET HAVEN™ wordmark as the logo, with nav entries for New Arrivals, Collections, and Artisan Series accompanied by a search field plus account, wishlist, and cart icons. Break the footer into a set of responsive columns—one dedicated to care guides, a middle one detailing material sourcing notes, and a final one holding the seasonal-craft newsletter form—then sign off with the copyright notice '&copy; 2023 CRICKET HAVEN. All rights reserved' Present a customer endorsement block featuring quotes from three verified purchasers—each tagged with their purchase history and satisfaction scores praising the craftsmanship and natural wood beauty—headed by a 4.7 aggregate score tallied from 128 buyers and displayed with star badges. On the central support timber, engrave the mark \"CRICKET HAVEN\" as quoted text, and suspend a brass-finished tag nearby recounting the origin story. Feature icons flag natural wood construction, brass floral accents, and twin-section symmetry; the care guide table records Material: Natural Wood, Finish: Light matte seal (OEKO-TEX® certified), Dimensions: 18×12×24cm, Hardware: Brass alloy; the image alt text reads \"Cricket Haven Heritage Twin, front view\". Across the top of the page runs a sienna-brown promotional strip announcing \"Artisan Market Days - Save 20% this week!\", while within the showcase panel the Heritage Twin product name is set in bold serif type. In the browser tab, display the title \"Heritage Twin | CRICKET HAVEN Artisan Collection\"; deeper on the page, insert a section headed \"The Craft Behind It\" that unfolds the material sourcing and handcraft narrative, ending on the tagline 'Crafted Symmetry in Every Grain'. Checkout begins via a sienna-brown \"Add to Cart\" button; beside it, a \"Book Artisan Consultation\" button opens the craft workshop scheduler and a \"View in 180°\" button launches a full-screen rotation viewer that carries the product 180° from front to back; in the footer, a \"Join our Seasonal Collection List\" button lets visitors opt into new-arrival notifications. Populate the menu bar with craft-type categories—New Arrivals, Natural Wood, Brass, and Gift Sets—and set the breadcrumb path to Home > Collections > Artisan Series > Heritage Twin. When a feature card receives hover focus, ease it upward by 3 pixels while a warm sienna halo blooms behind it; separately, once the user scrolls down, a floral-shaped return-to-top control materializes in the lower-right corner. Beneath the heading \"Craftsmanship Ratings\", include an ECharts bar chart panel whose five bars—Material Quality (9.2), Finish (8.8), Symmetry (9.5), Durability (8.6) and Artistic Value (9.3)—flow through a sienna-brown-to-beige gradient and carry numeric labels perched on top; the container should fill the full available width at 320px tall. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

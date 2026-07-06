@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heritage Twin | CRICKET HAVEN Artisan Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+:root{
+  --sienna:#A0522D;
+  --sienna-dark:#7a3d20;
+  --beige:#F5DEB3;
+  --cream:#FBF5E9;
+  --wood:#D2B48C;
+  --ink:#3b2a1a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Open Sans',sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+h1,h2,h3,h4,.wordmark{font-family:'Playfair Display',serif}
+img{max-width:100%;display:block}
+a{color:var(--sienna);text-decoration:none}
+
+/* Promo strip */
+.promo{background:var(--sienna);color:#fff;text-align:center;padding:10px 16px;font-size:14px;letter-spacing:.5px}
+
+/* Nav */
+.nav{background:#fff;border-bottom:1px solid #eee;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.wordmark{font-family:'Playfair Display',serif;font-weight:900;font-size:26px;color:var(--sienna);letter-spacing:1px}
+.wordmark sup{font-size:10px;vertical-align:super}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--ink);font-size:14px;font-weight:600;letter-spacing:.3px}
+.nav-links a:hover{color:var(--sienna)}
+.nav-icons{display:flex;gap:18px;align-items:center;font-size:18px}
+.nav-icons .icon{cursor:pointer;color:var(--ink);transition:color .2s}
+.nav-icons .icon:hover{color:var(--sienna)}
+.search{border:1px solid #ddd;border-radius:20px;padding:6px 14px;font-size:13px;width:180px;outline:none}
+.search:focus{border-color:var(--sienna)}
+
+/* Breadcrumb */
+.breadcrumb{padding:14px 40px;font-size:12px;color:#8a7a66}
+.breadcrumb span{margin:0 6px}
+
+/* Showcase */
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:20px 40px 60px;max-width:1400px;margin:0 auto}
+@media(max-width:768px){.showcase{grid-template-columns:1fr}}
+
+.viewer{background:linear-gradient(145deg,#fff,var(--beige));border-radius:14px;padding:20px;box-shadow:0 6px 30px rgba(120,70,30,.1);position:relative}
+.viewer-stage{position:relative;width:100%;aspect-ratio:1/1;background:radial-gradient(circle at 50% 60%,#fff 0%,var(--beige) 100%);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:grab;user-select:none}
+.viewer-stage.dragging{cursor:grabbing}
+.viewer-stage img{max-width:80%;max-height:80%;object-fit:contain;transition:opacity .25s}
+.angle-indicator{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.85);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;color:var(--sienna);letter-spacing:.5px}
+.angle-bar{display:flex;justify-content:space-between;margin-top:14px;font-size:11px;color:#8a7a66}
+.angle-bar .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--wood);margin-right:4px;vertical-align:middle}
+.angle-bar .dot.active{background:var(--sienna)}
+.drag-hint{text-align:center;margin-top:10px;font-size:12px;color:#8a7a66;font-style:italic}
+
+.product-info{padding:10px 0}
+.product-info h1{font-size:44px;color:var(--ink);margin-bottom:8px}
+.price{font-size:28px;color:var(--sienna);font-weight:700;margin-bottom:18px}
+.origin{font-size:15px;color:#5a4a38;margin-bottom:18px}
+.note{background:var(--beige);padding:12px 16px;border-left:4px solid var(--sienna);font-size:13px;margin-bottom:22px;border-radius:4px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.btn{padding:14px 24px;border-radius:6px;font-weight:600;font-size:14px;cursor:pointer;border:none;transition:all .2s;letter-spacing:.4px}
+.btn-primary{background:var(--sienna);color:#fff}
+.btn-primary:hover{background:var(--sienna-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(160,82,45,.3)}
+.btn-outline{background:transparent;color:var(--sienna);border:2px solid var(--sienna)}
+.btn-outline:hover{background:var(--sienna);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid #ccc}
+.btn-ghost:hover{border-color:var(--sienna);color:var(--sienna)}
+
+.engraved{background:linear-gradient(90deg,#c9a878,#e6d0a8,#c9a878);padding:18px;border-radius:8px;margin-bottom:18px;border:1px solid #b89a6a;position:relative}
+.engraved::before{content:'❝';position:absolute;top:-8px;left:14px;font-size:30px;color:var(--sienna)}
+.engraved .quote{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--sienna-dark);letter-spacing:3px;text-align:center;font-weight:700}
+.engraved .sub{font-size:12px;text-align:center;margin-top:6px;color:#6a5a44;letter-spacing:1px}
+
+.brass-tag{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#d4a94a,#f0d68a,#b8892e);padding:10px 18px;border-radius:30px;color:#4a3510;font-size:13px;font-weight:600;box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 2px 6px rgba(0,0,0,.1)}
+.brass-tag::before{content:'✦';color:#7a5a10;font-size:16px}
+
+/* Feature icons */
+.features-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px;max-width:1200px;margin:0 auto}
+@media(max-width:768px){.features-icons{grid-template-columns:1fr}}
+.feat-icon{text-align:center;padding:30px 20px;background:#fff;border-radius:12px;box-shadow:0 4px 18px rgba(120,70,30,.08)}
+.feat-icon .ico{width:60px;height:60px;margin:0 auto 14px;background:var(--beige);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--sienna)}
+.feat-icon h3{font-size:18px;margin-bottom:8px;color:var(--ink)}
+.feat-icon p{font-size:13px;color:#6a5a44}
+
+/* Feature cards */
+.feature-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:20px 40px 60px;max-width:1200px;margin:0 auto}
+@media(max-width:768px){.feature-cards{grid-template-columns:1fr}}
+.fcard{background:#fff;padding:28px;border-radius:10px;border:1px solid #ead9b8;position:relative;transition:all .3s ease;cursor:default}
+.fcard::before{content:'';position:absolute;inset:-4px;background:radial-gradient(circle,rgba(160,82,45,.25),transparent 70%);border-radius:14px;opacity:0;transition:opacity .3s ease;z-index:-1}
+.fcard:hover{transform:translateY(-3px)}
+.fcard:hover::before{opacity:1}
+.fcard h4{font-size:20px;color:var(--sienna);margin-bottom:10px}
+.fcard p{font-size:14px;color:#5a4a38}
+
+/* Craft section */
+.craft{background:linear-gradient(135deg,#fff,var(--beige));padding:70px 40px;text-align:center}
+.craft h2{font-size:38px;color:var(--ink);margin-bottom:18px}
+.craft p{max-width:760px;margin:0 auto 14px;font-size:15px;color:#5a4a38}
+.craft .tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;color:var(--sienna);margin-top:24px;letter-spacing:1px}
+
+/* Endorsements */
+.endorsements{padding:60px 40px;max-width:1200px;margin:0 auto}
+.end-head{text-align:center;margin-bottom:40px}
+.end-head h2{font-size:34px;color:var(--ink);margin-bottom:10px}
+.score{display:inline-flex;align-items:center;gap:12px;background:#fff;padding:14px 26px;border-radius:40px;box-shadow:0 4px 14px rgba(120,70,30,.1);margin-top:10px}
+.score .num{font-size:32px;font-weight:700;color:var(--sienna);font-family:'Playfair Display',serif}
+.stars{color:#e8a63a;font-size:20px;letter-spacing:2px}
+.score .count{font-size:13px;color:#6a5a44}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}
+@media(max-width:768px){.quotes{grid-template-columns:1fr}}
+.quote-card{background:#fff;padding:24px;border-radius:10px;border-left:4px solid var(--sienna);box-shadow:0 4px 16px rgba(120,70,30,.08)}
+.quote-card .stars{font-size:14px;margin-bottom:10px}
+.quote-card p{font-style:italic;font-size:14px;color:#5a4a38;margin-bottom:14px}
+.quote-card .buyer{font-size:12px;color:#8a7a66}
+.quote-card .buyer strong{color:var(--sienna)}
+.verified{display:inline-block;background:var(--beige);color:var(--sienna-dark);font-size:10px;padding:2px 8px;border-radius:10px;margin-left:6px;font-weight:600}
+
+/* Ratings */
+.ratings{padding:60px 40px;max-width:1200px;margin:0 auto}
+.ratings h2{text-align:center;font-size:34px;color:var(--ink);margin-bottom:30px}
+.chart-wrap{background:#fff;border-radius:12px;padding:20px;box-shadow:0 4px 18px rgba(120,70,30,.08)}
+
+/* Care table */
+.care{padding:60px 40px;max-width:1000px;margin:0 auto}
+.care h2{text-align:center;font-size:30px;color:var(--ink);margin-bottom:30px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(120,70,30,.08)}
+th,td{padding:16px 20px;text-align:left;border-bottom:1px solid #f0e4cc}
+th{background:var(--beige);color:var(--sienna-dark);font-weight:600;font-size:13px;letter-spacing:.5px;text-transform:uppercase}
+td{font-size:14px;color:#5a4a38}
+tr:last-child td{border-bottom:none}
+
+/* Footer */
+footer{background:#3b2a1a;color:#e6d0a8;padding:60px 40px 20px;margin-top:40px}
+.foot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;max-width:1200px;margin:0 auto}
+@media(max-width:768px){.foot-grid{grid-template-columns:1fr}}
+.foot-grid h4{color:var(--beige);font-size:18px;margin-bottom:14px}
+.foot-grid p,.foot-grid li{font-size:13px;color:#c9b590;margin-bottom:8px}
+.foot-grid ul{list-style:none}
+.foot-grid a{color:#e6d0a8}
+.foot-grid a:hover{color:var(--beige)}
+.news-form input{width:100%;padding:10px 14px;border:1px solid #6a5a44;background:#2a1d10;color:#e6d0a8;border-radius:6px;margin-bottom:10px;font-size:13px}
+.news-form button{width:100%;padding:12px;background:var(--sienna);color:#fff;border:none;border-radius:6px;font-weight:600;cursor:pointer;transition:background .2s}
+.news-form button:hover{background:var(--sienna-dark)}
+.copyright{text-align:center;padding-top:30px;margin-top:30px;border-top:1px solid #5a4a38;font-size:12px;color:#8a7a66}
+
+/* Return to top */
+.to-top{position:fixed;bottom:24px;right:24px;width:54px;height:54px;background:var(--sienna);color:#fff;border:none;border-radius:50% 10% 50% 50%;font-size:22px;cursor:pointer;box-shadow:0 6px 18px rgba(160,82,45,.4);opacity:0;pointer-events:none;transition:all .3s;z-index:100}
+.to-top.visible{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--sienna-dark);transform:translateY(-3px)}
+.to-top::before{content:'❀';position:absolute;top:-4px;right:-2px;font-size:14px;color:var(--beige)}
+
+/* Fullscreen viewer */
+.fs-viewer{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column}
+.fs-viewer.open{display:flex}
+.fs-viewer img{max-width:80vw;max-height:70vh}
+.fs-viewer .close{position:absolute;top:20px;right:20px;background:transparent;border:2px solid #fff;color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
+.fs-viewer .fs-angle{color:#fff;margin-top:20px;font-size:18px;letter-spacing:2px}
+
+/* Workshop Scheduler Modal */
+.scheduler-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;display:none;align-items:center;justify-content:center}
+.scheduler-modal.open{display:flex}
+.scheduler-content{background:#fff;border-radius:14px;padding:40px;max-width:520px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative}
+.scheduler-content h3{font-family:'Playfair Display',serif;font-size:26px;color:var(--sienna);margin-bottom:8px}
+.scheduler-content .scheduler-sub{font-size:14px;color:#6a5a44;margin-bottom:24px}
+.scheduler-content label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px;margin-top:16px}
+.scheduler-content select,.scheduler-content input[type="date"],.scheduler-content input[type="time"]{width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:6px;font-size:14px;font-family:'Open Sans',sans-serif;color:var(--ink);background:#fff}
+.scheduler-content select:focus,.scheduler-content input:focus{border-color:var(--sienna);outline:none}
+.scheduler-content .scheduler-btn{margin-top:24px;width:100%;padding:14px;background:var(--sienna);color:#fff;border:none;border-radius:6px;font-weight:600;font-size:15px;cursor:pointer;transition:background .2s}
+.scheduler-content .scheduler-btn:hover{background:var(--sienna-dark)}
+.scheduler-close{position:absolute;top:16px;right:16px;background:transparent;border:none;font-size:22px;color:#8a7a66;cursor:pointer;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.scheduler-close:hover{background:var(--beige);color:var(--sienna)}
+.scheduler-success{display:none;text-align:center;padding:20px 0}
+.scheduler-success .check{font-size:48px;color:var(--sienna);margin-bottom:12px}
+.scheduler-success p{font-size:15px;color:#5a4a38}
+</style>
+</head>
+<body>
+
+<div class="promo">✦ Artisan Market Days — Save 20% this week! ✦</div>
+
+<nav class="nav">
+  <div class="wordmark">CRICKET HAVEN<sup>™</sup></div>
+  <ul class="nav-links">
+    <li><a href="#">New Arrivals</a></li>
+    <li><a href="#">Collections</a></li>
+    <li><a href="#">Artisan Series</a></li>
+    <li><a href="#">Natural Wood</a></li>
+    <li><a href="#">Brass</a></li>
+    <li><a href="#">Gift Sets</a></li>
+  </ul>
+  <div class="nav-icons">
+    <input type="text" class="search" placeholder="Search artisan pieces…">
+    <span class="icon" title="Account">⚇</span>
+    <span class="icon" title="Wishlist">♡</span>
+    <span class="icon" title="Cart">⛋</span>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  Home <span>›</span> Collections <span>›</span> Artisan Series <span>›</span> <strong>Heritage Twin</strong>
+</div>
+
+<section class="showcase">
+  <div class="viewer">
+    <div class="viewer-stage" id="stage">
+      <div class="angle-indicator" id="angleLabel">0°</div>
+      <img id="mainImg" src="assets/product_front_0deg.png" alt="Cricket Haven Heritage Twin, front view">
+      <img src="assets/product_angle_45deg.png" alt="Heritage Twin wooden artisan product captured at a 45-degree three-quarter angle, revealing the depth of the twin-section construction, the continuous book-matched maple grain flowing across both halves, hand-chiseled CRICKET HAVEN engraving on the central support timber, and polished brass floral rosettes catching warm directional light against a neutral beige backdrop." style="display:none">
+      <img src="assets/product_side_90deg.png" alt="Heritage Twin wooden artisan product viewed from a perfect 90-degree side profile, showcasing the slender vertical silhouette, the tight Appalachian maple grain running vertically, the mortise-and-tenon joint construction visible at the twin-section divide, and a single brass floral accent gleaming at the upper corner — photographed against a soft beige studio backdrop with side lighting emphasizing the matte finish." style="display:none">
+      <img src="assets/product_angle_135deg.png" alt="Heritage Twin wooden artisan product photographed at a 135-degree rear-three-quarter angle, revealing the reverse face of the symmetrical twin-section construction, the mirrored maple grain pattern, the hand-engraved CRICKET HAVEN signature visible on the far side of the support timber, and brass floral accents on the far corner catching soft ambient light against a warm beige backdrop." style="display:none">
+    </div>
+    <div class="angle-bar">
+      <span><span class="dot active"></span>0°</span>
+      <span><span class="dot"></span>45°</span>
+      <span><span class="dot"></span>90°</span>
+      <span><span class="dot"></span>135°</span>
+      <span><span class="dot"></span>180°</span>
+    </div>
+    <div class="drag-hint">↔ Drag to rotate the piece</div>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn btn-ghost" onclick="openFS()">View in 180°</button>
+    </div>
+  </div>
+
+  <div class="product-info">
+    <h1>Heritage Twin</h1>
+    <div class="price">$49.99</div>
+    <p class="origin">Hand-turned in our Vermont atelier from a single billet of sustainably harvested Appalachian maple, the Heritage Twin embodies three generations of joinery tradition. Each twin section is mirror-balanced by eye — never by machine — yielding a piece that feels quietly alive in the hand.</p>
+    <div class="note">📦 All mounting hardware ships inside the box.</div>
+
+    <div class="cta-row">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-outline" onclick="openScheduler()">Book Artisan Consultation</button>
+      <button class="btn btn-ghost" onclick="openFS()">View in 180°</button>
+    </div>
+
+    <div class="engraved">
+      <div class="quote">CRICKET HAVEN</div>
+      <div class="sub">— Hand-engraved on central support timber —</div>
+    </div>
+
+    <div class="brass-tag">Born from a single billet of Vermont maple, hand-turned on a century-old lathe by master artisan Elias Thorne — whose family has shaped wood in New England since 1978. Each Heritage Twin carries the memory of its forest, its maker, and the quiet tradition of three generations.</div>
+  </div>
+</section>
+
+<section class="features-icons">
+  <div class="feat-icon">
+    <div class="ico">🌳</div>
+    <h3>Natural Wood Construction</h3>
+    <p>Solid Appalachian maple, kiln-dried and hand-selected for tight, consistent grain.</p>
+  </div>
+  <div class="feat-icon">
+    <div class="ico">❀</div>
+    <h3>Brass Floral Accents</h3>
+    <p>Hand-poured brass rosettes at each joint, polished to a soft heirloom luster.</p>
+  </div>
+  <div class="feat-icon">
+    <div class="ico">⚖</div>
+    <h3>Twin-Section Symmetry</h3>
+    <p>Mirror-balanced by eye using techniques passed down through three generations.</p>
+  </div>
+</section>
+
+<section class="feature-cards">
+  <div class="fcard">
+    <h4>Hand-Rubbed Finish</h4>
+    <p>Seven coats of cold-pressed tung oil, each cured for 48 hours, producing a satin surface that deepens with age and touch.</p>
+  </div>
+  <div class="fcard">
+    <h4>Mortise-and-Tenon Joinery</h4>
+    <p>No adhesives, no fasteners at the primary joints — every connection is a traditional mortise-and-tenon cut by our master joiner.</p>
+  </div>
+  <div class="fcard">
+    <h4>Grain-Matched Twin Halves</h4>
+    <p>Both sections are book-matched from the same billet, so the figure flows continuously across the symmetrical divide.</p>
+  </div>
+  <div class="fcard">
+    <h4>Signature Engraving</h4>
+    <p>Each piece bears the CRICKET HAVEN mark hand-chiseled into the central support timber — a quiet promise of provenance.</p>
+  </div>
+</section>
+
+<section class="craft">
+  <h2>The Craft Behind It</h2>
+  <p>Every Heritage Twin begins its journey in the hardwood forests of northern Vermont, where our sourcing partners select only fallen or sustainably-thinned maple. The billet is air-dried for nine months before being turned on a century-old lathe by a single artisan — the same artisan who will finish, engrave, and sign the piece.</p>
+  <p>Brass accents are poured in-house from reclaimed fixtures, then hand-filed into floral rosettes that echo the patterns found in 19th-century New England quilts. The result is an object that carries the memory of its making in every surface.</p>
+  <div class="tagline">Crafted Symmetry in Every Grain</div>
+</section>
+
+<section class="endorsements">
+  <div class="end-head">
+    <h2>What Collectors Say</h2>
+    <div class="score">
+      <div class="num">4.7</div>
+      <div>
+        <div class="stars">★★★★★</div>
+        <div class="count">from 128 verified buyers</div>
+      </div>
+    </div>
+  </div>
+  <div class="quotes">
+    <div class="quote-card">
+      <div class="stars">★★★★★</div>
+      <p>"The grain on mine is extraordinary — you can feel three generations of craft in the weight of it. My third Cricket Haven piece, and easily the most beautiful."</p>
+      <div class="buyer"><strong>Eleanor M.</strong> · Purchased 3 pieces · Satisfaction 10/10 <span class="verified">Verified</span></div>
+    </div>
+    <div class="quote-card">
+      <div class="stars">★★★★★</div>
+      <p>"I bought the Heritage Twin as a wedding gift. The recipients actually cried. The brass accents catch the light like nothing I've seen at this price point."</p>
+      <div class="buyer"><strong>David R.</strong> · Purchased 7 pieces · Satisfaction 10/10 <span class="verified">Verified</span></div>
+    </div>
+    <div class="quote-card">
+      <div class="stars">★★★★☆</div>
+      <p>"Stunning natural wood beauty and impeccable symmetry. Took one star only because shipping took longer than expected — but the piece itself is flawless."</p>
+      <div class="buyer"><strong>Priya S.</strong> · Purchased 2 pieces · Satisfaction 9/10 <span class="verified">Verified</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ratings">
+  <h2>Craftsmanship Ratings</h2>
+  <div class="chart-wrap">
+    <div id="craftChart" style="width:100%;height:320px;"></div>
+  </div>
+</section>
+
+<section class="care">
+  <h2>Care & Specifications</h2>
+  <table>
+    <thead>
+      <tr><th>Attribute</th><th>Detail</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Material</td><td>Natural Wood (Appalachian Maple)</td></tr>
+      <tr><td>Finish</td><td>Light matte seal — OEKO-TEX® certified</td></tr>
+      <tr><td>Dimensions</td><td>18 × 12 × 24 cm</td></tr>
+      <tr><td>Hardware</td><td>Brass alloy (reclaimed-source)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>Care Guides</h4>
+      <ul>
+        <li><a href="#">Dusting & Polishing</a></li>
+        <li><a href="#">Seasonal Oil Treatment</a></li>
+        <li><a href="#">Humidity & Storage</a></li>
+        <li><a href="#">Brass Accent Care</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Material Sourcing Notes</h4>
+      <p>All maple is harvested from sustainably-managed forests in Vermont and New Hampshire. Brass is reclaimed from decommissioned New England fixtures. Finishes are OEKO-TEX® certified and free of VOCs.</p>
+    </div>
+    <div>
+      <h4>Seasonal-Craft Newsletter</h4>
+      <p>Receive early access to limited runs and artisan dispatches.</p>
+      <form class="news-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓'">
+        <input type="email" placeholder="your@email.com" required>
+        <button type="submit">Join our Seasonal Collection List</button>
+      </form>
+    </div>
+  </div>
+  <div class="copyright">&copy; 2023 CRICKET HAVEN. All rights reserved.</div>
+</footer>
+
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<div class="fs-viewer" id="fsViewer">
+  <button class="close" onclick="closeFS()">✕</button>
+  <img id="fsImg" src="assets/product_back_180deg.png" alt="Heritage Twin wooden artisan product photographed from directly behind at a 180-degree rear angle, displaying the reverse symmetry of the twin-section construction, the continuous book-matched maple grain flowing in mirror image, the full hand-chiseled CRICKET HAVEN engraving centered on the support timber, and brass floral rosettes at the rear corners — captured against a soft beige studio backdrop with even, diffused lighting.">
+  <div class="fs-angle" id="fsAngle">0°</div>
+</div>
+
+<div class="scheduler-modal" id="schedulerModal">
+  <div class="scheduler-content">
+    <button class="scheduler-close" onclick="closeScheduler()">✕</button>
+    <div id="schedulerForm">
+      <h3>Craft Workshop Scheduler</h3>
+      <p class="scheduler-sub">Book a one-on-one consultation with our master artisan to explore custom finishes, engraving options, and the Heritage Twin's construction details.</p>
+      <label for="schedType">Consultation Type</label>
+      <select id="schedType">
+        <option value="virtual">Virtual Walkthrough (30 min)</option>
+        <option value="in-person">In-Person Workshop Visit (60 min)</option>
+        <option value="custom">Custom Commission Discussion (45 min)</option>
+      </select>
+      <label for="schedDate">Preferred Date</label>
+      <input type="date" id="schedDate">
+      <label for="schedTime">Preferred Time</label>
+      <input type="time" id="schedTime" value="10:00">
+      <label for="schedName">Your Name</label>
+      <input type="text" id="schedName" placeholder="Full name" style="width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:6px;font-size:14px;font-family:'Open Sans',sans-serif;color:var(--ink)">
+      <label for="schedEmail">Email Address</label>
+      <input type="email" id="schedEmail" placeholder="your@email.com" style="width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:6px;font-size:14px;font-family:'Open Sans',sans-serif;color:var(--ink)">
+      <button class="scheduler-btn" onclick="confirmScheduler()">Confirm Consultation</button>
+    </div>
+    <div class="scheduler-success" id="schedulerSuccess">
+      <div class="check">✓</div>
+      <h3>Consultation Booked!</h3>
+      <p>Thank you! Our artisan team will confirm your workshop session within 24 hours. Check your email for details.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const imgs = [
+  {src:'assets/product_front_0deg.png', deg:0, alt:'Cricket Haven Heritage Twin, front view'},
+  {src:'assets/product_angle_45deg.png', deg:45, alt:'Heritage Twin wooden artisan product captured at a 45-degree three-quarter angle, revealing the depth of the twin-section construction, the continuous book-matched maple grain flowing across both halves, hand-chiseled CRICKET HAVEN engraving on the central support timber, and polished brass floral rosettes catching warm directional light against a neutral beige backdrop.'},
+  {src:'assets/product_side_90deg.png', deg:90, alt:'Heritage Twin wooden artisan product viewed from a perfect 90-degree side profile, showcasing the slender vertical silhouette, the tight Appalachian maple grain running vertically, the mortise-and-tenon joint construction visible at the twin-section divide, and a single brass floral accent gleaming at the upper corner — photographed against a soft beige studio backdrop with side lighting emphasizing the matte finish.'},
+  {src:'assets/product_angle_135deg.png', deg:135, alt:'Heritage Twin wooden artisan product photographed at a 135-degree rear-three-quarter angle, revealing the reverse face of the symmetrical twin-section construction, the mirrored maple grain pattern, the hand-engraved CRICKET HAVEN signature visible on the far side of the support timber, and brass floral accents on the far corner catching soft ambient light against a warm beige backdrop.'},
+  {src:'assets/product_back_180deg.png', deg:180, alt:'Heritage Twin wooden artisan product photographed from directly behind at a 180-degree rear angle, displaying the reverse symmetry of the twin-section construction, the continuous book-matched maple grain flowing in mirror image, the full hand-chiseled CRICKET HAVEN engraving centered on the support timber, and brass floral rosettes at the rear corners — captured against a soft beige studio backdrop with even, diffused lighting.'}
+];
+
+const stage = document.getElementById('stage');
+const mainImg = document.getElementById('mainImg');
+const angleLabel = document.getElementById('angleLabel');
+const dots = document.querySelectorAll('.angle-bar .dot');
+let currentIdx = 0;
+let dragging = false, startX = 0, startIdx = 0;
+
+function setIdx(i){
+  currentIdx = ((i % imgs.length) + imgs.length) % imgs.length;
+  mainImg.src = imgs[currentIdx].src;
+  angleLabel.textContent = imgs[currentIdx].deg + '°';
+  dots.forEach((d,idx)=>d.classList.toggle('active', idx===currentIdx));
+}
+
+stage.addEventListener('mousedown', e=>{dragging=true;startX=e.clientX;startIdx=currentIdx;stage.classList.add('dragging')});
+window.addEventListener('mouseup', ()=>{dragging=false;stage.classList.remove('dragging')});
+window.addEventListener('mousemove', e=>{
+  if(!dragging) return;
+  const dx = e.clientX - startX;
+  const step = Math.round(dx / 60);
+  setIdx(startIdx + step);
+});
+stage.addEventListener('touchstart', e=>{dragging=true;startX=e.touches[0].clientX;startIdx=currentIdx});
+stage.addEventListener('touchend', ()=>dragging=false);
+stage.addEventListener('touchmove', e=>{
+  if(!dragging) return;
+  const dx = e.touches[0].clientX - startX;
+  const step = Math.round(dx / 60);
+  setIdx(startIdx + step);
+});
+
+// Fullscreen viewer
+const fsViewer = document.getElementById('fsViewer');
+const fsImg = document.getElementById('fsImg');
+const fsAngle = document.getElementById('fsAngle');
+let fsIdx = 0, fsDragging=false, fsStartX=0, fsStartIdx=0;
+
+function openFS(){fsViewer.classList.add('open');fsIdx=currentIdx;updateFS();document.body.style.overflow='hidden'}
+function closeFS(){fsViewer.classList.remove('open');document.body.style.overflow=''}
+function updateFS(){
+  fsImg.src = imgs[fsIdx].src;
+  fsImg.alt = imgs[fsIdx].alt;
+  fsAngle.textContent = imgs[fsIdx].deg + '°';
+}
+fsViewer.addEventListener('mousedown', e=>{if(e.target===fsImg||e.target===fsViewer){fsDragging=true;fsStartX=e.clientX;fsStartIdx=fsIdx}});
+window.addEventListener('mouseup', ()=>fsDragging=false);
+window.addEventListener('mousemove', e=>{
+  if(!fsDragging) return;
+  const dx = e.clientX - fsStartX;
+  const step = Math.round(dx / 80);
+  fsIdx = ((fsStartIdx + step) % imgs.length + imgs.length) % imgs.length;
+  updateFS();
+});
+
+// Return to top
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', ()=>{
+  toTop.classList.toggle('visible', window.scrollY > 400);
+});
+
+// Workshop Scheduler
+const schedulerModal = document.getElementById('schedulerModal');
+const schedulerForm = document.getElementById('schedulerForm');
+const schedulerSuccess = document.getElementById('schedulerSuccess');
+
+function openScheduler(){
+  schedulerForm.style.display = 'block';
+  schedulerSuccess.style.display = 'none';
+  schedulerModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeScheduler(){
+  schedulerModal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+function confirmScheduler(){
+  schedulerForm.style.display = 'none';
+  schedulerSuccess.style.display = 'block';
+  setTimeout(()=>{ closeScheduler(); }, 3000);
+}
+schedulerModal.addEventListener('click', e=>{
+  if(e.target === schedulerModal) closeScheduler();
+});
+
+// ECharts Craftsmanship Ratings
+var chartDom = document.getElementById('craftChart');
+var myChart = echarts.init(chartDom);
+var option = {
+  grid: {
+    left: '3%',
+    right: '4%',
+    bottom: '8%',
+    top: '12%',
+    containLabel: true
+  },
+  xAxis: {
+    type: 'category',
+    data: ['Material Quality', 'Finish', 'Symmetry', 'Durability', 'Artistic Value'],
+    axisLabel: {
+      color: '#3b2a1a',
+      fontSize: 12,
+      fontFamily: 'Open Sans'
+    },
+    axisLine: {
+      lineStyle: { color: '#D2B48C' }
+    }
+  },
+  yAxis: {
+    type: 'value',
+    max: 10,
+    axisLabel: {
+      color: '#8a7a66',
+      fontSize: 11
+    },
+    splitLine: {
+      lineStyle: { color: '#f0e4cc' }
+    }
+  },
+  series: [{
+    data: [9.2, 8.8, 9.5, 8.6, 9.3],
+    type: 'bar',
+    barWidth: '45%',
+    itemStyle: {
+      color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+        {offset: 0, color: '#A0522D'},
+        {offset: 1, color: '#F5DEB3'}
+      ]),
+      borderRadius: [4, 4, 0, 0]
+    },
+    label: {
+      show: true,
+      position: 'top',
+      formatter: '{c}',
+      color: '#3b2a1a',
+      fontSize: 13,
+      fontWeight: 'bold',
+      fontFamily: 'Open Sans'
+    }
+  }]
+};
+myChart.setOption(option);
+window.addEventListener('resize', function() {
+  myChart.resize();
+});
+</script>
+
+</body>
+</html>

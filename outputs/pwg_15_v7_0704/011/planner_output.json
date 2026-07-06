@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML page for the LUMIÈRE ProVision 4K Device product showcase. The page title in the browser tab should be 'LUMIÈRE ProVision 4K | Ultra HD Device with Studio Microphone'. Use Montserrat for body text and Playfair Display for headings. Primary color palette: light grey blue (#B0C4DE) and dark navy (#1B2A4A) with a subtle film-grain texture overlay for a professional broadcast aesthetic.\n\n**Header/Nav:** Flexbox nav bar with links: Home, Cameras, Lenses, Accessories, Support. On smaller screens (<768px) flex-direction: column; on larger screens flex-direction: row. Breadcrumb trail below nav: Home > Cameras > ProVision Series > LUMIÈRE ProVision 4K.\n\n**Main Layout:** Dashboard-style CSS grid with three areas:\n- Large product viewer panel (top-left, spans 2 columns)\n- Compact spec sidebar column (top-right)\n- Bottom sample-gallery strip (full width)\nOn mobile (<768px), reflow into single-column stack.\n\n**Product Viewer Panel:** Contains the source product image (path: source_images/11.jpg, width: 100%, height: auto) as the main hero image. Product name 'LUMIÈRE ProVision 4K Device' rendered as bold tech-style headline with glowing blue underline animation. Price displayed as '$199.99'. Below the main image, a multi-angle product viewer strip showing 4 additional angles (front, side, top, rear) as clickable thumbnails.\n\n**Spec Sidebar:** Tech callout boxes highlighting: '4K Ultra HD Recording', 'Studio-Grade Microphone', 'Optical Image Stabilization'. Spec table listing: Sensor: 1/2.3\" CMOS, Resolution: 3840x2160, Storage: SDXC 128GB, Battery: 1500mAh. USB-C and HDMI port icons displayed. Hovering over spec icons triggers a recording indicator blink animation (pulsing red dot). ECharts pie chart titled 'Feature Importance' showing: 4K Video Recording (35%), Studio-Grade Audio (25%), Battery Life (20%), Display Quality (12%), Connectivity (8%) with segment colors in shades of light grey blue and dark navy. Chart container exactly 350px width and 300px height (path: assets/chart_feature_importance.html, width: 350px, height: 300px).\n\n**CTAs:** 'Add to Cart - $199.99' button in dark navy, 'Compare with Other Models' button, 'View 4K Sample Gallery' button.\n\n**Launch Countdown:** Timer ticking down with text 'Launch Special - Free Carrying Case with Every ProVision Order This Week'.\n\n**Customer Testimonials:** Reviews from Jessica L. (5 stars, March 15, 2023), Samuel T. (4 stars, February 28, 2023), Emily R. (5 stars, January 10, 2023) with star ratings and review dates.\n\n**Sample Gallery Strip:** 4 additional product images at different angles (paths: assets/product_side.png, assets/product_top.png, assets/product_rear.png, assets/product_detail.png, each width: 25%, height: 200px).\n\n**Footer (Support Hub):** Three-column CSS grid: Column 1 - Warranty Registration form; Column 2 - Firmware Download links; Column 3 - Driver Update Subscription form with 'Subscribe for Firmware Updates' button offering free color calibration guide download. Copyright text: '© 2023 LUMIÈRE Optics. All rights reserved'.\n\n**Floating Elements:** Live-chat bubble at bottom-right corner. Device-shaped scroll-to-top button at bottom-right (above chat bubble).\n\n**Animations:** Lens aperture effect expands and contracts on product image border on scroll. Recording indicator blink animation on spec icon hover.\n\n**Exactly 5 <img> tags total:**\n1. source_images/11.jpg - main product image with alt='LUMIÈRE ProVision 4K device with mounted shotgun microphone on woven sisal surface with olive green seating in background, front three-quarter view'\n2. assets/product_side.png - alt='LUMIÈRE ProVision 4K device side profile showing USB and HD ports, coiled microphone cable, and lens barrel with ZOOM marking on woven sisal rug with olive green sofa in background'\n3. assets/product_top.png - alt='LUMIÈRE ProVision 4K device top-down view showing laser-etched LUMIÈRE brand name on top panel, hot shoe mount with attached shotgun microphone, and control buttons on woven sisal surface with olive green seating visible'\n4. assets/product_rear.png - alt='LUMIÈRE ProVision 4K device rear view showing LCD screen, control dials, and battery compartment on woven sisal rug with out-of-focus olive green tufted sofa in background'\n5. assets/product_detail.png - alt='Close-up detail of LUMIÈRE ProVision 4K device lens showing SOLARIS branding, 4K ULTRA HD marking on body, and textured matte black finish on woven sisal surface with olive green sofa backdrop'\n\nAll images show the product consistently placed on a woven, coarse sisal rug in natural beige tone, with a portion of a tufted, vibrant olive green sofa visible and out of focus in the background. No other img tags permitted."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/product_side.png",
+            "context": {
+                "section": "product viewer panel",
+                "role": "product showcase - side angle",
+                "page_style": "cinematography-inspired dark navy with light grey blue accents, professional broadcast aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural with matte black product, beige sisal, olive green background",
+                "composition": "centered object, side profile view, shallow depth of field",
+                "lighting": "soft natural studio lighting with subtle shadows"
+            },
+            "prompt": "Photorealistic product photograph of a matte black compact 4K camera device shown from the side profile. The camera has visible USB and HD ports on its side panel, a coiled black cable connecting to a mounted shotgun microphone with foam windscreen on top. The lens barrel shows 'ZOOM' text marking. The device sits on a woven, coarse sisal rug in natural beige/tan tone. In the background, a portion of a tufted, vibrant olive green sofa is visible but out of focus (bokeh effect). Professional product photography style with soft natural lighting, shallow depth of field, clean composition centered on the product.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_top.png",
+            "context": {
+                "section": "product viewer panel",
+                "role": "product showcase - top angle",
+                "page_style": "cinematography-inspired dark navy with light grey blue accents, professional broadcast aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural with matte black product, beige sisal, olive green background",
+                "composition": "centered object, top-down bird's eye view, shallow depth of field",
+                "lighting": "soft natural studio lighting with subtle shadows"
+            },
+            "prompt": "Photorealistic product photograph of a matte black compact 4K camera device shown from a top-down bird's eye view. The top panel shows a laser-etched 'LUMIÈRE' brand name, a hot shoe mount with an attached shotgun microphone featuring a black foam windscreen, and various control buttons and dials. The device sits on a woven, coarse sisal rug in natural beige/tan tone. In the background, a portion of a tufted, vibrant olive green sofa is visible but out of focus. Professional product photography style with soft natural lighting, shallow depth of field, clean centered composition.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_rear.png",
+            "context": {
+                "section": "product viewer panel",
+                "role": "product showcase - rear angle",
+                "page_style": "cinematography-inspired dark navy with light grey blue accents, professional broadcast aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "natural with matte black product, beige sisal, olive green background",
+                "composition": "centered object, rear three-quarter view, shallow depth of field",
+                "lighting": "soft natural studio lighting with subtle shadows"
+            },
+            "prompt": "Photorealistic product photograph of a matte black compact 4K camera device shown from the rear/back angle. The rear view shows an LCD screen, control dials, menu buttons, and a battery compartment door. The shotgun microphone with foam windscreen is visible on top extending forward. The device sits on a woven, coarse sisal rug in natural beige/tan tone. In the background, a portion of a tufted, vibrant olive green sofa is visible but out of focus with bokeh effect. Professional product photography style with soft natural lighting, shallow depth of field, clean centered composition.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_detail.png",
+            "context": {
+                "section": "product viewer panel",
+                "role": "product showcase - close-up detail",
+                "page_style": "cinematography-inspired dark navy with light grey blue accents, professional broadcast aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro product photography",
+                "color_tone": "natural with matte black product, beige sisal, olive green background",
+                "composition": "cropped detail, close-up on lens and body markings",
+                "lighting": "soft natural studio lighting highlighting texture and details"
+            },
+            "prompt": "Photorealistic close-up macro product photograph of a matte black compact 4K camera device. The shot focuses on the lens area showing 'SOLARIS' branding on the lens ring, '4K ULTRA HD' marking on the camera body, and the textured matte black finish of the device. The lens has a wide aperture with visible glass elements. The device sits on a woven, coarse sisal rug in natural beige/tan tone with visible fiber texture. In the background, a portion of a tufted, vibrant olive green sofa is softly visible but out of focus. Professional macro product photography style with soft natural lighting highlighting surface textures and details.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_feature_importance.html",
+            "context": {
+                "section": "spec sidebar",
+                "role": "analytical - feature importance breakdown",
+                "page_style": "cinematography-inspired dark navy with light grey blue accents, professional broadcast aesthetic"
+            },
+            "compiled_attributes": {
+                "chart_type": "pie chart",
+                "chart_style": "clean, dashboard-style, presentation-oriented",
+                "color_palette": "shades of light grey blue (#B0C4DE, #8FA8C8, #6E8CB0) and dark navy (#1B2A4A, #2C3E5A)",
+                "visual_emphasis": "4K Video Recording segment (35%) should be most prominent"
+            },
+            "prompt": "Create an ECharts pie chart titled 'Feature Importance' with exactly 350px width and 300px height. The chart displays five segments: 4K Video Recording (35%), Studio-Grade Audio (25%), Battery Life (20%), Display Quality (12%), and Connectivity (8%). Use a color palette of shades of light grey blue and dark navy: assign #1B2A4A (dark navy) to the largest segment (4K Video Recording 35%), #2C3E5A to Studio-Grade Audio (25%), #B0C4DE (light grey blue) to Battery Life (20%), #8FA8C8 to Display Quality (12%), and #6E8CB0 to Connectivity (8%). The chart should have a clean, dashboard-style appearance with white labels showing percentage values, a subtle legend below the chart, and smooth rounded segment edges. Background should be transparent or very light. Font should use Montserrat for labels. Include a subtle shadow effect on segments for depth.",
+            "source_data": "| Feature | Percentage |\n|---|---|\n| 4K Video Recording | 35% |\n| Studio-Grade Audio | 25% |\n| Battery Life | 20% |\n| Display Quality | 12% |\n| Connectivity | 8% |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/11.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, the product is consistently placed on a woven, coarse sisal rug in a natural beige tone, with a portion of a tufted, vibrant olive green sofa visible and out of focus in the background. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. The primary color palette includes light grey blue and dark navy with Montserrat used for body text and Playfair Display for headings. The customer testimonials section contains reviews from users like Jessica L., Samuel T., and Emily R. with star ratings and review dates. The header layout has a flexbox structure that arranges content in a column on smaller screens and a row on larger screens. The product details section quotes the text \"$199.99\" as the product price. A multi-angle product viewer in the showcase area presents the LUMIÈRE ProVision 4K Device from front, side, top, and rear angles on a woven sisal surface, with a professional 4K ultra HD recording description and the $199.99 price alongside USB-C and HDMI port icons. Cinematography-inspired dark navy panels with light grey blue accents and a subtle film-grain texture create a professional broadcast aesthetic, using Montserrat for clean body text and Playfair Display for cinematic product headings. A support hub footer organizes warranty registration, firmware download links, and a driver update subscription form in three columns, with a floating live-chat bubble at the bottom-right corner. The LUMIÈRE brand name is laser-etched as quoted text on the device body top panel, the tagline 'Capture Every Detail in 4K' is printed on the packaging sleeve, and the copyright '&copy; 2023 LUMIÈRE Optics. All rights reserved' appears in the user manual. A dashboard-style multi-panel CSS grid divides the page into a large product viewer panel, a compact spec sidebar column, and a bottom sample-gallery strip, responsively reflowing into a single-column stack on mobile screens. Tech callout boxes highlight key features like 4K Ultra HD recording and Studio-grade microphone with Optical image stabilization, a spec table lists Sensor: 1/2.3\" CMOS, Resolution: 3840x2160, Storage: SDXC 128GB, Battery: 1500mAh, and alt text reads \"LUMIÈRE ProVision 4K device with mounted shotgun microphone on woven sisal surface with olive green seating in background, front three-quarter view\". A launch event countdown timer ticks down with the promotional text \"Launch Special - Free Carrying Case with Every ProVision Order This Week\", and the product name LUMIÈRE ProVision 4K Device is rendered as a bold tech-style headline with a glowing blue underline in the display area. The browser tab carries the model-number tech title \"LUMIÈRE ProVision 4K | Ultra HD Device with Studio Microphone\", and the section heading \"Technical Specifications\" introduces the spec table and sensor diagram area. A \"Add to Cart - $199.99\" button in dark navy initiates purchase, a \"Compare with Other Models\" button opens a side-by-side spec comparison sheet, a \"View 4K Sample Gallery\" button opens a high-resolution photo gallery, and a \"Subscribe for Firmware Updates\" button in the footer offers a free color calibration guide download. The nav bar links to product line pages: Home, Cameras, Lenses, Accessories, and Support, and the breadcrumb trail encodes the series: Home > Cameras > ProVision Series > LUMIÈRE ProVision 4K. Hovering over spec icons triggers a recording indicator blink animation that pulses a red dot, and a lens aperture effect expands and contracts on the product image border on scroll, with a device-shaped scroll-to-top button emerging at the bottom-right corner. The page includes an ECharts pie chart titled \"Feature Importance\" showing five segments: 4K Video Recording (35%), Studio-Grade Audio (25%), Battery Life (20%), Display Quality (12%), and Connectivity (8%), with segment colors using shades of light grey blue and dark navy, and the chart container set to exactly 350px width and 300px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

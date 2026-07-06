@@ -1,0 +1,14 @@
+{
+  "101": {
+    "index": 101,
+    "html_changed": false,
+    "img_changed": true,
+    "html_issues": [],
+    "img_issues": [
+      "The natural wooden planter box is not visible in the frame.",
+      "The large tropical plant is not clearly presented; only blurred leaves are visible in the background, failing the requirement for the plant to be positioned immediately to the left in the described manner.",
+      "The product (checkered top) appears distorted and unnatural; it looks like an open vest or split garment rather than the solid top shown in the source photo.",
+      "The structure of the top does not match the source product, appearing to have a large unnatural gap or split down the center."
+    ]
+  }
+}

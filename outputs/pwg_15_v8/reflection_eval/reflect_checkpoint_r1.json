@@ -1,0 +1,240 @@
+{
+  "148": {
+    "index": 148,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[FAIL] Exactly five <img> tags in total: Only 4 <img> tags are present in the HTML. The design brief requires exactly 5 (one source product image + four additional product showcase images), but the code is missing one additional showcase image.",
+      "[PARTIAL] Each image features a real-life model showing his face: The Style C showcase image alt text states \"face partially visible\" rather than fully showing the model's face as required by the brief (\"showing his face\").",
+      "[PARTIAL] 'Find Your Perfect Style' quiz button launches an interactive proportion guide: The quiz button exists with correct text and styling, but there is no JavaScript functionality or modal/panel to launch an interactive proportion guide when tapped."
+    ],
+    "img_issues": []
+  },
+  "11": {
+    "index": 11,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[FAIL] Exactly five `<img>` tags in total: The HTML contains 6 `<img>` tags instead of the required 5. The sixth image appears in the \"4K Rotation Viewer\" modal (`<img src=\"source_images/11.jpg\" alt=\"LUMIÈRE ProVision 4K device rotation view\">`), violating the constraint that only one source product image and four additional showcase images are permitted.",
+      "[FAIL] ECharts pie visualization panel: The implementation uses an `<iframe>` pointing to an external file (`assets/chart_feature_importance.html`) rather than rendering an actual ECharts pie chart with JavaScript. The five wedges (4K Video Recording 35%, Studio-Grade Audio 25%, Battery Life 20%, Display Quality 12%, Connectivity 8%) with the specified light grey blue palette against dark navy are not directly rendered in the page.",
+      "[FAIL] LUMIÈRE™ wordmark rendered as a quoted string: The brief requires the wordmark to appear \"rendered as a quoted string\" (e.g., `\"LUMIÈRE™\"`), but the logo in the header displays as plain `LUMIÈRE` without quotation marks and without the ™ symbol."
+    ],
+    "img_issues": [
+      "Product design mismatch: The generated camera has a rectangular, boxy shape with 'LUMIERE' and 'ProVision 4K' branding, which significantly differs from the source product photo that shows a camcorder-style camera with a vertical handgrip and different text layout.",
+      "Product design mismatch: The generated camera features a boxy design and added branding ('LUMIERE') not present in the source photo, altering the product's identity.",
+      "Product design mismatch: The close-up view reveals a product body shape and port layout (USB/HDMI on a flat side) that does not match the source product's grip and side panel design.",
+      "Product design mismatch: Similar to the first generated image, the product shape is incorrect (boxy vs. camcorder style) and includes hallucinated text ('LUMIERE', 'ProVision 4K')."
+    ]
+  },
+  "132": {
+    "index": 132,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[FAIL] ECharts radar chart panel: The radar chart is implemented as an `<iframe>` referencing an external file (`assets/chart_radar.html`) rather than being an actual ECharts implementation embedded in the page. The requirement specifies \"an ECharts radar chart panel\" which should be rendered directly using the ECharts library, not loaded from an external HTML file.",
+      "[PARTIAL] Hero area layout - two-column relationship on desktop: The brief specifies \"a product showcase section that pairs a large image...with an in-depth write-up\" in a layout with \"side annotation callouts popping out at 200px grid offsets forming a two-column relationship on desktop.\" The current implementation places the image in a centered single column with the product narrative entirely below it in a separate section, rather than pairing them side-by-side in a two-column desktop layout. The annotation callouts are absolutely positioned around the image rather than forming a proper two-column grid relationship with the narrative content.",
+      "[PARTIAL] Hero image alt text: The brief specifies the alt text should read \"Real-life model with face visible wearing the Checkered Piece suit, posing to showcase the tailored fit\" but the actual alt text is significantly different and much longer, not matching the specified text."
+    ],
+    "img_issues": [
+      "The suit design does not match the source product photo. The generated suit features black piping on the lapels and pockets, and gold stripes on the sleeves and pants, which are not present in the source blazer.",
+      "The pose is very similar to Image 2, not sufficiently showcasing a 'different position' as requested.",
+      "The suit design does not match the source product photo (added black and gold piping/trim).",
+      "The pose is nearly identical to Image 1, failing the instruction to pose in different positions.",
+      "The suit design does not match the source product photo. The side view clearly shows gold and black piping on the pants and jacket which are absent in the source.",
+      "The suit design does not match the source product photo. The close-up clearly shows black trim on the lapels and gold piping, unlike the source blazer which has plain lapels.",
+      "The suit design does not match the source product photo (added piping/trim).",
+      "The background is an office setting, which is inconsistent with the grey studio background used in the other generated images."
+    ]
+  },
+  "10": {
+    "index": 10,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[FAIL] Identical background requirement for all images: The orbit viewer images (showcase_front.png, showcase_side.png, showcase_detail.png) do not share the required identical background. Their alt texts describe different backgrounds (\"warm neutral studio backdrop,\" \"minimalist warm gray backdrop,\" and no background mentioned) instead of the mandated dark wooden room divider, antique-style table with lamp, and brown upholstered chair.",
+      "[PARTIAL] Interactive spin viewer with grab and swivel functionality: The implementation provides a button that opens an overlay displaying a static grid of 4 images, but lacks any actual drag-to-rotate or swipe interaction that would let shoppers \"grab and swivel\" the product through a 180° rotation.",
+      "[PARTIAL] Price anchoring the lower edge of the showcase: The $29.99 price is positioned immediately after the product headline near the top of the product card, with the orbit button, color tabs, and color notes appearing below it, rather than anchoring the lower edge of the showcase area.",
+      "[FAIL] Tagline heading positioned above the newsletter block: The \"Classic Comfort, Modern Style\" oversized display-type heading is placed in the editorial section in the middle of the page, not directly above the newsletter block which is located in the footer.",
+      "[FAIL] Color swatch hover effect on product card: The brief requires that hovering any color swatch nudges the main product card upward by 3px with a soft glow, but the CSS only applies this transform and glow effect when the entire `.product-card` is hovered, not when individual `.color-tab` swatches are hovered."
+    ],
+    "img_issues": [
+      "Background inconsistency: The background includes a large patterned rug and a wall with a painting and sconce on the left, which are not present in the other generated images (which show a wooden floor and no wall art).",
+      "The background is not identical to the other images in the series as required by the instruction."
+    ]
+  },
+  "101": {
+    "index": 101,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[FAIL] Exactly five <img> tags required: Only 4 <img> tags are present in the code (product_main.png, product_detail.png, lookbook_1.png, lookbook_2.png). The brief requires exactly 5 images total (1 source product image + 4 additional showcase images).",
+      "[FAIL] \"CHECKERED LANE™\" wrapped in quotation marks with metallic foil rendering in the hero banner just above the product presentation: This element is only present in the header as the logo. The hero section does not contain a metallic foil \"CHECKERED LANE™\" text wrapped in quotation marks positioned above the product image.",
+      "[PARTIAL] \"Checkered Charm in Every Thread\" tagline placement beneath styling tips: The tagline is placed above the styling tips content (`<p class=\"style-tagline\">` appears before `<p class=\"style-content\">`) instead of beneath the tips as specified in the brief."
+    ],
+    "img_issues": []
+  },
+  "17": {
+    "index": 17,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[FAIL] Exactly five `<img>` tags in total: The page contains 6 `<img>` tags instead of the required exactly 5. The \"View Sound Demo Specs\" full-screen rotation overlay includes an additional `<img src=\"source_images/17.jpg\">` tag, exceeding the permitted count of one source product image plus four showcase images.",
+      "[PARTIAL] Each image consistently presented with out-of-focus black wireless charging pad positioned to the left: The `alt` attributes for all five required images fail to mention the minimalist black wireless charging pad that the brief specifies should accompany the product in every image. Additionally, the second showcase image's `alt` text describes the surface as a generic \"black surface\" rather than the required \"sleek, dark gray brushed metal desktop,\" breaking the consistency requirement across all images.",
+      "[PARTIAL] ECharts horizontal bar chart panel with specified data, gradient, and annotations: The ECharts chart is implemented via an `<iframe>` referencing an external file (`assets/chart_compatibility.html`) rather than being rendered directly in the HTML. This makes it impossible to verify that the chart is a horizontal bar type, that it plots the six specified device categories with their exact numeric ratings (Smartphones 9.5, Tablets 9.0, Laptops 8.8, Smart TVs 8.2, Gaming Consoles 7.5, Speakers 9.2), that it uses a red-to-white gradient fill, or that each bar is annotated with its numeric value."
+    ],
+    "img_issues": [
+      "The product shown (cable with USB-C connectors and 'Audio Ascent' branding) does not match the source product photo (cable with balanced audio connectors and a slider/clip mechanism).",
+      "The cable texture and color (high contrast black and silver) differ significantly from the source product (dark gray/black).",
+      "The wireless charging pad to the left is too sharp and in-focus; the instruction requires it to be out-of-focus.",
+      "The product shown (cable with USB-C connectors and 'Audio Ascent' branding) does not match the source product photo.",
+      "The cable texture and color differ significantly from the source product.",
+      "The wireless charging pad to the left is too sharp and in-focus; the instruction requires it to be out-of-focus.",
+      "The product shown (cable with USB-C connectors and 'Audio Ascent' branding) does not match the source product photo.",
+      "The cable texture and color differ significantly from the source product.",
+      "The wireless charging pad to the left is too sharp and in-focus; the instruction requires it to be out-of-focus.",
+      "The product shown (cable with USB-C connectors and 'Audio Ascent' branding) does not match the source product photo.",
+      "The cable texture and color differ significantly from the source product.",
+      "The image is a close-up that cuts off the USB-C connectors, failing to present the full product consistently with a standard showcase view (though close-ups can be valid, the product mismatch is the primary failure)."
+    ]
+  },
+  "117": {
+    "index": 117,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[PARTIAL] Identical semi-transparent white oval shape across all images: The ovals are not identical in size and position. The main product image and macro image use 90×50px ovals positioned at top:30px; right:30px, while the three gallery images use smaller 60×34px ovals positioned at top:22px; right:22px. The requirement specifies \"identical\" ovals.",
+      "[PARTIAL] ECharts area chart panel with specific data and styling: The chart is implemented via an `<iframe src=\"assets/chart_community.html\">` referencing an external file rather than embedding an actual ECharts chart. The specific requirements (green area fill at 40% opacity, smoothed curve, monthly data 120/185/240/310/420/580, 100% width, 260px height) cannot be verified in the HTML code itself."
+    ],
+    "img_issues": [
+      "The product does not match the source photo: the glaze color is green/grey instead of the source's light blue, and the base is an ornate carved wood instead of the simple black lacquer base in the source.",
+      "The oval shape in the top-right appears as a solid light-grey shape rather than a clearly semi-transparent overlay, though this is ambiguous against the black background.",
+      "The product does not match the source photo: the glaze color is green/grey instead of light blue, and the base is ornate carved wood instead of simple black.",
+      "The oval shape appears solid/opaque rather than semi-transparent.",
+      "The product does not match the source photo: glaze color and base design are incorrect.",
+      "The product shows internal dividers which are not a feature of the source product.",
+      "The oval shape appears solid/opaque.",
+      "The texture color is green/grey, mismatching the source product's light blue color.",
+      "The oval shape contains the texture pattern, which fits the semi-transparent description, but the underlying product color is wrong.",
+      "The product does not match the source photo: glaze color and base design are incorrect.",
+      "The oval shape in the top-right corner is solid white and opaque, completely obscuring the background shelves, failing the 'semi-transparent' requirement."
+    ]
+  },
+  "105": {
+    "index": 105,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[FAIL] Solid black square in bottom-left corner of images: No CSS or HTML implementation exists to render a solid black square overlay on any of the five images; the black square is only mentioned in alt text descriptions but is not visually implemented.",
+      "[FAIL] Alt attribute exact text for source product image: The brief specifies the alt attribute should read \"ELITEGUARD sun shield in sage green with reinforced brim and adjustable strap\" but the actual alt text is a much longer, different description.",
+      "[PARTIAL] Didot Display font for headings: The code uses Playfair Display as the primary heading font with Didot Display only listed as a CSS fallback, but Didot Display is not actually loaded from any font service (only Playfair Display and Source Sans Pro are loaded from Google Fonts).",
+      "[PARTIAL] Color hover glow effect on shield brim: The hover effect applies a scale transform and box-shadow glow to the color swatches themselves, rather than illuminating the shield brim in the product image with a soft sage-green spotlight as specified.",
+      "[FAIL] ECharts gauge chart implementation: The code uses an iframe referencing an external file (assets/chart_uv_gauge.html) instead of implementing an ECharts gauge chart directly in the page with the specified color ranges (sage green for 0-60, dark gray for 60-90, dark green for 90-100) and needle pointing to 92."
+    ],
+    "img_issues": [
+      "The product shown (green hiking cap) does not match the source product photo (white baseball cap with NY logo).",
+      "The product shown (green hiking cap detail) does not match the source product photo (white baseball cap with NY logo).",
+      "The product shown (green hiking cap worn by a model) does not match the source product photo (white baseball cap with NY logo).",
+      "The product shown (green fabric with water droplets) does not match the source product photo (white baseball cap with NY logo)."
+    ]
+  },
+  "21": {
+    "index": 21,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[FAIL] White circular icon on all images: The solid white circular icon is only applied to the four gallery showcase images via `.gallery-item::after`, but is entirely missing from the source product image in the hero section (`.hero-img-wrap`).",
+      "[FAIL] Two-column layout with spec sidebar on wider displays: The showcase/feature breakdown section uses a single-column layout (`.layers` with `flex-direction:column`). There is no spec sidebar aligned next to the feature cards in a two-column arrangement on wider viewports.",
+      "[PARTIAL] Bundle-savings calculator in promotional banner: The promotional banner displays the \"Back-to-School Deal\" text and a bundle button, but contains no interactive bundle-savings calculator as specified.",
+      "[PARTIAL] \"Check My Device Compatibility\" button interaction: The button and dropdown are both statically visible side-by-side; tapping the button does not surface or toggle the dropdown as described.",
+      "[PARTIAL] \"Subscribe for Launch Alerts\" notification functionality: The button exists in the footer but has no JavaScript or mechanism to open up notifications for upcoming case drops.",
+      "[FAIL] Device-model selector positioned above breadcrumb: The device-model selector and breadcrumb are placed side-by-side in a horizontal flex row (`.nav-strip` with `justify-content:space-between`), not with the selector sitting above the breadcrumb as specified.",
+      "[PARTIAL] Shield-shaped back-to-top control: The back-to-top button uses a hexagonal `clip-path` (`polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)`) instead of a shield shape.",
+      "[FAIL] ECharts stacked bar chart implementation: The regional stock distribution chart is loaded via an external `<iframe>` pointing to `assets/chart_regional_stock.html` rather than being implemented directly with ECharts in the page. The specific data values (North(45,12), South(38,8), East(52,15), West(41,6)), navy-blue/gold stacked series, and top-edge legend cannot be verified as present."
+    ],
+    "img_issues": [
+      "Missing the required solid white circular icon in the top-right corner.",
+      "Product design mismatch: The generated image shows a rugged case with 'GuardianGrip Elite' branding and a triangle texture, which differs significantly from the simpler case design and diamond/grid texture in the source photo.",
+      "Missing the required solid white circular icon in the top-right corner.",
+      "Product design mismatch: The generated image shows a rugged case with 'GuardianGrip Elite' branding, differing from the source product.",
+      "Missing the required solid white circular icon in the top-right corner.",
+      "Product design mismatch: The generated image features 'GuardianGrip Elite' branding and a different texture than the source.",
+      "Missing the required solid white circular icon in the top-right corner.",
+      "The image is a close-up of a texture and does not show the full product context, making it hard to verify consistency with the source product's overall look.",
+      "Product design mismatch: The triangle texture differs slightly from the diamond/grid texture in the source photo's inset."
+    ]
+  },
+  "100": {
+    "index": 100,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[FAIL] Exactly five <img> tags in total: The HTML contains only 2 `<img>` tags (mainImg and fsImg). The brief explicitly requires exactly five `<img>` tags—one source product image and four additional showcase images for the rotational view. The JavaScript array holds 5 image references but they are not rendered as separate `<img>` elements in the DOM.",
+      "[FAIL] Nav entries for New Arrivals, Collections, and Artisan Series: The navigation menu contains \"New Arrivals, Natural Wood, Brass, and Gift Sets\" but is missing the required \"Collections\" and \"Artisan Series\" entries specified in the brief.",
+      "[FAIL] ECharts bar chart panel: The brief requires an ECharts bar chart with five bars (Material Quality 9.2, Finish 8.8, Symmetry 9.5, Durability 8.6, Artistic Value 9.3) with sienna-brown-to-beige gradient and numeric labels. The implementation uses an `<iframe>` pointing to an external file (`assets/chart_craftsmanship.html`) rather than implementing an actual ECharts chart directly in the page.",
+      "[FAIL] Image alt text reads \"Cricket Haven Heritage Twin, front view\": The brief specifies the main product image alt text should read exactly \"Cricket Haven Heritage Twin, front view\". The actual alt text is an extremely long paragraph describing the product in extensive detail, not the specified concise text."
+    ],
+    "img_issues": [
+      "The product design does not match the source photo; the handle is rendered as a thick brass ring instead of the thin gold loop seen in the source.",
+      "The wood texture appears too smooth and polished, lacking the bamboo texture visible in the source image.",
+      "Product design mismatch: The handle is a thick ring and the wood texture is incorrect compared to the source.",
+      "While the angle represents a rotation, the product model itself is inconsistent with the reference.",
+      "Product design mismatch: The handle style is inconsistent with the other generated images (appears as a thin loop here, but a thick ring in others).",
+      "At this side angle (90 degrees), the two lobes of the product merge into a single wide shape, losing the distinct figure-8 structure visible in the source.",
+      "The viewpoint is nearly identical to the image at index 2 (approx. 45-degree angle), failing to progress the 180-degree rotation sequence.",
+      "Product design mismatch (thick ring handle, smooth wood texture).",
+      "The image includes text 'CRICKET HAVEN' engraved on the product, which is not present in the source photo.",
+      "Product design mismatch (thick ring handle, smooth wood texture)."
+    ]
+  },
+  "106": {
+    "index": 106,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[FAIL] Exactly five <img> tags in total: The HTML contains 10 <img> tags instead of the required 5. The main product section has 1 image, the rotation sequence has 4 images (correct), but the fullscreen rotation viewer overlay adds 5 additional <img> tags, violating the \"No other <img> tags are permitted on the page\" requirement.",
+      "[FAIL] ECharts funnel chart panel: The design brief requires an ECharts funnel chart, but the implementation uses an `<iframe>` pointing to an external file (`assets/chart_funnel.html`) instead of embedding an actual ECharts chart. The chart content, styling, and rendering are not present in the HTML code itself."
+    ],
+    "img_issues": [
+      "The generated object does not match the source product photo. The source shows dark purple/black beads with a geometric radial carving pattern, while the generated image shows a large maroon/reddish-brown sphere with a lotus flower carving pattern.",
+      "The generated object appears to be a round box or container with a lid (indicated by the seam and distinct side patterns), whereas the source appears to be a solid bead.",
+      "A watermark 'ArtistryCrafts' is added to the object, which is not present in the source photo.",
+      "The background color is significantly darker than the source, though still neutral.",
+      "The generated object does not match the source product photo (color and carving pattern mismatch).",
+      "The object structure (round box with seam) differs from the source bead.",
+      "Watermark 'ArtistryCrafts' is present.",
+      "The generated object does not match the source product photo.",
+      "The side view shows vine/leaf carvings and a seam, suggesting a box structure not present in the source.",
+      "Watermark is faintly visible or consistent with the set.",
+      "The generated object does not match the source product photo.",
+      "Watermark 'ArtistryCrafts' is present.",
+      "The generated object does not match the source product photo.",
+      "This image (presumably the back view) is nearly identical to the front view, implying symmetry, but the product details (color, carving) are still wrong compared to the source.",
+      "Watermark 'ArtistryCrafts' is present."
+    ]
+  },
+  "25": {
+    "index": 25,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[PARTIAL] Selectors (color/size): No color or size selectors are implemented on the product page.",
+      "[PARTIAL] \"Golden Delight™\" embossed lettering across foil wrapper: The brand name appears in the product title but lacks the embossed lettering effect on a foil wrapper visual, and the ™ symbol is missing from the displayed product name.",
+      "[PARTIAL] Radar chart implementation: The SVG radar chart background grid uses pentagons (5-sided shapes) but the data polygon only has 4 points, creating a structural mismatch between the grid and the data visualization.",
+      "[PARTIAL] ECharts heatmap panel: The heatmap is implemented as an iframe referencing an external file (`assets/heatmap_nutrition.html`) rather than being directly implemented in the HTML with ECharts. The actual heatmap content (4x5 grid, cell intensities, white-to-yellow-to-black gradient, numeric labels) is not present in the generated HTML code."
+    ],
+    "img_issues": [
+      "Product appearance mismatch: The generated cracker has a thick, bumpy, and glossy/wet texture resembling fried dough or tofu skin, whereas the source product is a thin, dry, and matte cracker.",
+      "Seed inconsistency: The black seeds appear as shiny, raised spheres or beads, unlike the flat black sesame seeds in the source photo.",
+      "Texture quality: The surface looks unnaturally waxy and undulating, reducing visual appeal for a cracker product.",
+      "Product appearance mismatch: The generated cracker has a thick, bumpy, and glossy/wet texture resembling fried dough, unlike the thin, dry source cracker.",
+      "Seed inconsistency: The black seeds appear as shiny, raised spheres instead of flat sesame seeds.",
+      "Texture quality: The surface looks unnaturally waxy and undulating.",
+      "Product appearance mismatch: The generated cracker has a thick, bumpy, and glossy/wet texture, unlike the thin, dry source cracker.",
+      "Seed inconsistency: The black seeds appear as shiny, raised spheres instead of flat sesame seeds.",
+      "Texture quality: The surface looks unnaturally waxy and undulating.",
+      "Product appearance mismatch: The generated cracker has a thick, bumpy, and glossy/wet texture, unlike the thin, dry source cracker.",
+      "Seed inconsistency: The black seeds appear as shiny, raised spheres instead of flat sesame seeds.",
+      "Texture quality: The surface looks unnaturally waxy and undulating."
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "task_id": "11",
+  "best_round": 2,
+  "wif_score": 7.81,
+  "wif_passed": 13,
+  "wif_total": 16,
+  "wif_dual_avg_score": 7.81,
+  "wif_dual_gemini_score": 8.12,
+  "wif_dual_gemini_passed": 13,
+  "wif_dual_claude_score": 7.5,
+  "wif_dual_claude_passed": 12,
+  "failed_count": 3,
+  "failed_instructions": [
+    {
+      "instruction": "The LUMIÈRE brand name is laser-etched as quoted text on the device body top panel, the tagline 'Capture Every Detail in 4K' is printed on the packaging sleeve, and the copyright '&copy; 2023 LUMIÈRE Optics. All rights reserved' appears in the user manual.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies that the copyright should appear in the user manual, but it is placed in the website's footer instead. Additionally, the brand name is not formatted as quoted text in the description of the device's top panel."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The LUMIÈRE brand name is not shown as quoted text laser-etched on the device body top panel (only mentioned in an image alt attribute), and the copyright appears in the footer rather than in a user manual context."
+      }
+    },
+    {
+      "instruction": "Tech callout boxes highlight key features like 4K Ultra HD recording and Studio-grade microphone with Optical image stabilization, a spec table lists Sensor: 1/2.3\" CMOS, Resolution: 3840x2160, Storage: SDXC 128GB, Battery: 1500mAh, and alt text reads \"LUMIÈRE ProVision 4K device with mounted shotgun microphone on woven sisal surface with olive green seating in background, front three-quarter view\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt text in the HTML uses \"woven sisal rug\" and \"olive green sofa\" instead of the instructed \"woven sisal surface\" and \"olive green seating\"."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The alt text on the main image reads \"woven sisal rug with olive green sofa in background\" instead of the required \"woven sisal surface with olive green seating in background\"."
+      }
+    },
+    {
+      "instruction": "A \"Add to Cart - $199.99\" button in dark navy initiates purchase, a \"Compare with Other Models\" button opens a side-by-side spec comparison sheet, a \"View 4K Sample Gallery\" button opens a high-resolution photo gallery, and a \"Subscribe for Firmware Updates\" button in the footer offers a free color calibration guide download.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The \"Add to Cart\" button does not include the price \"- $199.99\" in its text, and its background color is an accent blue gradient rather than dark navy."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The primary button says \"Add to Cart\" without the \"- $199.99\" price in the button text as specified in the instruction."
+      }
+    }
+  ]
+}

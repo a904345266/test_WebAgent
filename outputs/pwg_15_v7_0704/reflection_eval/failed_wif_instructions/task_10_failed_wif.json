@@ -1,0 +1,59 @@
+{
+  "task_id": "10",
+  "best_round": 0,
+  "wif_score": 7.65,
+  "wif_passed": 13,
+  "wif_total": 17,
+  "wif_dual_avg_score": 7.65,
+  "wif_dual_gemini_score": 7.65,
+  "wif_dual_gemini_passed": 13,
+  "wif_dual_claude_score": 7.65,
+  "wif_dual_claude_passed": 13,
+  "failed_count": 4,
+  "failed_instructions": [
+    {
+      "instruction": "\"LHHOMME Classic Comfort Essential\" is prominently displayed in the main product showcase.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The main product title contains a typo (\"LHHOMME Classic Comfort Comfort Essential\" instead of \"LHHOMME Classic Comfort Essential\"), so the exact requested text is not displayed in the main product showcase."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The product title displays \"LHHOMME Classic Comfort Comfort Essential\" (duplicated \"Comfort\") instead of \"LHHOMME Classic Comfort Essential\"."
+      }
+    },
+    {
+      "instruction": "A 360-degree spin viewer occupies the hero showcase, letting users rotate the LHHOMME Classic Comfort Essential through four color tabs (Midnight Black, Sky Blue, Golden Mustard, Crimson Red), with a breathable fabric description panel and a $29.99 price tag anchored at the bottom.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The $29.99 price tag is located at the top of the details column, right below the product title, rather than being anchored at the bottom as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The hero shows a static image with a \"360° SPIN VIEW\" badge but no actual 360-degree spin/rotation functionality. The four color options are swatches/thumbnails, not \"tabs\" for rotating the spin viewer. Also, the product title is duplicated (\"Classic Comfort Comfort Essential\")."
+      }
+    },
+    {
+      "instruction": "A live countdown timer ticks down to the limited-edition drop deadline with the promotional text \"48 Hours Left - Summer Collection Sale 20% Off\", while the product name LHHOMME Classic Comfort Essential scrolls as a marquee headline across the showcase banner.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The promotional text in the HTML uses an em-dash (\"—\") instead of the requested hyphen (\"-\") in \"48 Hours Left - Summer Collection Sale 20% Off\"."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The countdown heading uses \"48 Hours Left — Summer Collection Sale 20% Off\" with em-dash instead of hyphen, and the product title displays \"LHHOMME Classic Comfort Comfort Essential\" (duplicated \"Comfort\") instead of the correct \"LHHOMME Classic Comfort Essential\"."
+      }
+    },
+    {
+      "instruction": "Below the size picker, a color-matched \"Add to Cart\" button shifts hue to match the selected swatch on click, while a heart-shaped wishlist icon sits beside it, and a \"Join LHHOMME Club for 10% Off\" subscribe button appears in the footer banner.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies a \"Join LHHOMME Club for 10% Off\" subscribe button, but the actual button text is \"SUBSCRIBE\" (the requested text was used as a heading instead)."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

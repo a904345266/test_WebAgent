@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for 'Heritage Twin | CRICKET HAVEN Artisan Collection'. The page uses sienna brown (#A0522D) and beige (#F5F5DC) as primary colors, with 'Playfair Display' for headings and 'Open Sans' for body text (imported via Google Fonts).\n\n**Header**: Fixed top header with 'CRICKET HAVEN' as the brand logo in Playfair Display serif font (quoted text style). Navigation links: New Arrivals, Natural wood, Brass, Gift Sets, Collections, Artisan Series. Right side: search bar with magnifying glass icon, account icon, wishlist heart icon, and cart icon. Breadcrumb trail below: Home > Collections > Artisan Series > Heritage Twin.\n\n**Promotional Banner**: Full-width banner in sienna brown background with white text: 'Artisan Market Days - Save 20% this week!'\n\n**Hero/Showcase Section**: Symmetrical dual-column CSS grid layout (equal-width panels side by side, collapses to single column below 768px). Left panel: 360-degree orbit viewer area showing the product image (path: source_images/100.jpg, width: 100%, height: 500px) with drag-rotate functionality description, product name 'Heritage Twin' in bold Playfair Display serif, price '$49.99' with note 'mounting hardware included', 'Add to Cart' button in sienna brown, 'Book Artisan Consultation' button outlined. Right panel: Handcrafted artisan description, color/size selectors, and product highlights.\n\n**Feature Icons Section**: Row of feature icons marking: Natural wood construction, Brass floral accent, Twin-section symmetry. Each with icon and label.\n\n**Image Gallery Section**: Two-column CSS grid layout (collapses to single column below 768px) with 4 additional product showcase images arranged in a 2x2 grid. Each card has hover effect (lifts 3px with sienna glow shadow). Images: (path: assets/gallery_rotate_60.png, width: 100%, height: 350px), (path: assets/gallery_rotate_120.png, width: 100%, height: 350px), (path: assets/gallery_rotate_180.png, width: 100%, height: 350px), (path: assets/gallery_detail.png, width: 100%, height: 350px). Each with description text below.\n\n**The Craft Behind It Section**: Material sourcing and handcraft process story with natural wood texture accents.\n\n**Care Guide Table**: Table listing Material: Natural wood, Finish: Light matte seal, Dimensions: 18x12x24cm, Hardware: Brass alloy.\n\n**Customer Testimonials Section**: 4.7 rating from 128 buyers with star badges. Three verified buyer quotes with purchase history and satisfaction scores. Testimonials about craftsmanship quality and natural wood beauty.\n\n**ECharts Bar Chart**: Container at exactly 100% width and 320px height (path: assets/chart_craftsmanship.html, width: 100%, height: 320px). Title 'Craftsmanship Ratings' showing quality scores: Material Quality (9.2), Finish (8.8), Symmetry (9.5), Durability (8.6), Artistic Value (9.3). Bars in sienna brown and beige gradient with value labels.\n\n**Footer**: Multi-column responsive grid with care guides, material sourcing info, seasonal-craft newsletter subscription form with 'Subscribe for New Arrivals' button. Copyright '&copy; 2023 CRICKET HAVEN. All rights reserved' etched style.\n\n**Scroll-to-top button**: Floral-shaped button at bottom-right that blooms into view.\n\n**360-degree rotation effect**: Product image spins as user scrolls through showcase area.\n\nExactly 5 <img> tags total: one for source product image (source_images/100.jpg) and four for gallery images. Every <img> must have detailed alt attributes describing product appearance, texture, color, angle, and context. Page title: 'Heritage Twin | CRICKET HAVEN Artisan Collection'. Tagline 'Crafted Symmetry in Every Grain' on brass-finished tag. Brand name 'CRICKET HAVEN' engraved on central support structure description."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/gallery_rotate_60.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - rotational view",
+                "page_style": "artisan-craft, warm sienna brown and beige tones"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm natural wood tones with brass accents",
+                "composition": "centered object, three-quarter view rotated 60 degrees from front",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A dual-section figure-8 shaped natural light wood stand (bamboo-like appearance) rotated approximately 60 degrees from the front view, showing the right side more prominently. The product has two symmetrical oval sections connected at the center with vertical wooden dowel spindles forming a cage-like structure. A brass floral accent with a ring handle sits at the top center. The wood shows natural grain texture in warm beige tones. Studio photography on a neutral gray background. The brass hardware gleams with a warm golden tone. Professional product photography with soft even lighting.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_rotate_120.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - rotational view",
+                "page_style": "artisan-craft, warm sienna brown and beige tones"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm natural wood tones with brass accents",
+                "composition": "centered object, three-quarter view rotated 120 degrees from front",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A dual-section figure-8 shaped natural light wood stand rotated approximately 120 degrees from the front view, showing more of the back-left side. The product has two symmetrical oval sections connected at the center with vertical wooden dowel spindles forming a cage-like structure. A brass floral accent with a ring handle is visible at the top center from this angle. The wood shows natural grain texture in warm beige tones. Studio photography on a neutral gray background. The brass hardware shows its profile from this angle. Professional product photography with soft even lighting.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_rotate_180.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - back view",
+                "page_style": "artisan-craft, warm sienna brown and beige tones"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm natural wood tones with brass accents",
+                "composition": "centered object, direct back view rotated 180 degrees",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A dual-section figure-8 shaped natural light wood stand showing the complete back view (180 degree rotation from front). The product has two symmetrical oval sections connected at the center with vertical wooden dowel spindles forming a cage-like structure. The brass floral accent with ring handle is visible from behind at the top center. The wood shows natural grain texture in warm beige tones. The base shows the same figure-8 shape. Studio photography on a neutral gray background. Professional product photography with soft even lighting showing the symmetrical twin-section design from the rear.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_detail.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product detail close-up",
+                "page_style": "artisan-craft, warm sienna brown and beige tones"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro product photography",
+                "color_tone": "warm natural wood tones with brass accents",
+                "composition": "cropped detail shot focusing on brass floral accent and wood grain",
+                "lighting": "soft studio lighting highlighting texture details"
+            },
+            "prompt": "Close-up detail shot of the brass floral accent and ring handle on top of a natural light wood dual-section stand. The brass flower-shaped base with intricate petal details and the polished ring handle are in sharp focus. Surrounding wood shows fine natural grain texture in warm beige tones. The vertical wooden dowel spindles are visible in the background slightly out of focus. Studio macro photography on neutral gray background. The craftsmanship of the brass hardware and wood joinery is highlighted. Warm golden brass contrasts beautifully with the natural wood tones.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_craftsmanship.html",
+            "context": {
+                "section": "customer testimonials / ratings",
+                "role": "analytical - showing craftsmanship quality scores",
+                "page_style": "artisan-craft, warm sienna brown and beige tones"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean, presentation-oriented with artisan aesthetic",
+                "chart_type": "bar chart",
+                "color_palette": "sienna brown (#A0522D) to beige (#F5F5DC) gradient",
+                "visual_emphasis": "Symmetry dimension should stand out as highest score"
+            },
+            "prompt": "Create an ECharts bar chart titled 'Craftsmanship Ratings' with a clean, artisan-aesthetic design. The chart displays quality scores across five dimensions as horizontal or vertical bars: Material Quality (9.2), Finish (8.8), Symmetry (9.5), Durability (8.6), and Artistic Value (9.3). Bars should use a gradient from sienna brown (#A0522D) to beige (#F5F5DC). Each bar should have its value label displayed clearly. The y-axis shows the five dimensions, x-axis shows scores from 0 to 10. Background should be warm beige/cream. Font should use Playfair Display for title and Open Sans for labels. Chart container is 100% width and 320px height. Add subtle grid lines in light beige. The Symmetry bar (9.5) should be visually emphasized as the highest score.",
+            "source_data": "| Dimension | Score |\n|---|---|\n| Material Quality | 9.2 |\n| Finish | 8.8 |\n| Symmetry | 9.5 |\n| Durability | 8.6 |\n| Artistic Value | 9.3 |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/100.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. A series of images creating a uniform rotational view of the product on its vertical axis, smoothly turning 180 degrees from front to back. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. The primary color palette of the webpage consists of sienna brown and beige, with 'Playfair Display' used for headings and 'Open Sans' for body text. The customer testimonials section presents reviews from users, highlighting their satisfaction and experiences with the product. The image gallery features a grid layout with images and descriptions arranged in a two-column format for easy viewing. The header includes the quoted text \"CRICKET HAVEN\" as the brand name. A 360-degree orbit viewer in the showcase area lets users drag-rotate the Cricket Haven Heritage Twin to examine the natural natural wood grain and brass floral accent from every angle, with a handcrafted artisan description and the $49.99 price noting a mounting hardware is included. Warm tones of sienna brown and beige with natural wood texture accents create an artisan-craft aesthetic, using Playfair Display for elegant headings and Open Sans for clean body text, conveying a handcrafted warmth theme. The header region includes the brand name CRICKET HAVEN as a logo, navigation links for sections like New Arrivals, Collections, and Artisan Series, and a search bar with icons for account, wishlist, and cart. A multi-column footer arranges care guides, material sourcing info, and a seasonal-craft newsletter subscription form in a responsive grid, including care guides, material sourcing info, and a seasonal-craft newsletter subscription form. A customer endorsement section features quotes from three verified buyers with their purchase history and satisfaction scores alongside the 4.7 rating from 128 buyers, star badges, and testimonials about craftsmanship quality and natural wood beauty. The CRICKET HAVEN brand name is engraved as quoted text on the central support structure, the tagline 'Crafted Symmetry in Every Grain' is printed on a brass-finished tag, and the copyright '&copy; 2023 CRICKET HAVEN. All rights reserved' is etched on the base. A symmetrical dual-column layout mirrors the twin-section design with equal-width panels arranged side by side, using a CSS grid that responsively collapses into a single stacked column on screens below 768px. Feature icons mark key features like Natural natural wood construction and Brass floral accent with Twin-section symmetry, a care guide table lists Material: Natural Natural wood, Finish: Light matte seal, Dimensions: 18x12x24cm, Hardware: Brass alloy, and alt text reads \"Cricket Haven Heritage Twin showing dual-section natural wood structure with brass floral accent, front view\". A promotional banner highlights \"Artisan Market Days - Save 20% this week!\" in sienna brown, and the product name Heritage Twin is set as bold serif text in the showcase area. The browser tab carries the page title \"Heritage Twin | CRICKET HAVEN Artisan Collection\", and the section heading \"The Craft Behind It\" leads into the material sourcing and handcraft process story. A \"Add to Cart\" button in sienna brown initiates checkout, a \"Book Artisan Consultation\" button schedules a craft workshop session, and a \"Subscribe for New Arrivals\" button in the footer offers seasonal collection updates. The menu bar organizes by craft type: New Arrivals, Natural wood, Brass, and Gift Sets, and the breadcrumb trail follows the collection: Home > Collections > Artisan Series > Heritage Twin. Hovering over gallery cards gently lifts them 3px with a sienna glow shadow, and a 360-degree rotation effect spins the product image as the user scrolls, while a floral-shaped scroll-to-top button blooms into view at the bottom-right corner. The page includes an ECharts bar chart titled \"Craftsmanship Ratings\" showing quality scores across five dimensions: Material Quality (9.2), Finish (8.8), Symmetry (9.5), Durability (8.6), and Artistic Value (9.3), with bars colored in sienna brown and beige gradient, value labels on each bar, and the chart container set to exactly 100% width and 320px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

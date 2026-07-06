@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GuardianGrip™ Elite Protective Case | MIL-STD-810G Certified Protection</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Futura:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a2744;
+  --navy-deep:#0f1a30;
+  --gold:#c9a84c;
+  --gold-light:#e0c377;
+  --ink:#0b1222;
+  --paper:#f4f1ea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Lato',sans-serif;
+  color:var(--ink);
+  background-color:var(--paper);
+  line-height:1.55;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(26,39,68,0.03) 0px, rgba(26,39,68,0.03) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(26,39,68,0.03) 0px, rgba(26,39,68,0.03) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(45deg, rgba(26,39,68,0.05) 0px, rgba(26,39,68,0.05) 2px, transparent 2px, transparent 8px),
+    repeating-linear-gradient(-45deg, rgba(26,39,68,0.05) 0px, rgba(26,39,68,0.05) 2px, transparent 2px, transparent 8px);
+}
+h1,h2,h3,h4{font-family:'Futura','Century Gothic',sans-serif;font-weight:700;color:var(--navy);letter-spacing:.5px}
+img{max-width:100%;display:block}
+a{color:var(--navy);text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header.site{
+  background:var(--navy);
+  color:#fff;
+  border-bottom:3px solid var(--gold);
+  position:relative;
+  overflow:hidden;
+}
+header.site::before,header.site::after{
+  content:"";
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:120px;height:120px;
+  background:
+    linear-gradient(30deg, transparent 40%, rgba(201,168,76,.15) 40% 60%, transparent 60%),
+    linear-gradient(150deg, transparent 40%, rgba(201,168,76,.15) 40% 60%, transparent 60%),
+    linear-gradient(90deg, transparent 40%, rgba(201,168,76,.15) 40% 60%, transparent 60%);
+  background-size:30px 30px;
+  opacity:.6;
+}
+header.site::before{left:-20px}
+header.site::after{right:-20px}
+.hex-wrap{
+  display:flex;align-items:center;justify-content:center;
+  padding:22px 10px;gap:14px;position:relative;z-index:2;
+}
+.hex{
+  width:44px;height:50px;background:var(--gold);
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  flex-shrink:0;
+}
+.hex.right{background:var(--gold-light)}
+.logo{
+  font-family:'Futura',sans-serif;font-weight:700;
+  font-size:1.6rem;letter-spacing:2px;
+  background: linear-gradient(135deg, #c9a84c 0%, #f3e5ab 25%, #c9a84c 50%, #8a6d2b 75%, #e0c377 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 8px rgba(201,168,76,0.6));
+}
+.logo span{
+  background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.nav-strip{
+  background:var(--navy-deep);
+  display:flex;flex-direction:column;align-items:center;
+  padding:10px 20px;gap:8px;
+}
+.nav-upper{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;
+}
+.breadcrumb{font-size:.85rem;color:#cfd6e4}
+.breadcrumb a{color:var(--gold-light)}
+.nav-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+select.model-select{
+  background:#fff;border:1px solid var(--gold);color:var(--navy);
+  padding:6px 10px;border-radius:3px;font-family:'Lato',sans-serif;font-size:.85rem;
+}
+.stock-badge{
+  background:var(--gold);color:var(--navy);font-weight:700;
+  padding:4px 10px;border-radius:3px;font-size:.8rem;
+}
+.cart-icon{
+  position:relative;color:#fff;font-size:1.3rem;
+}
+.cart-count{
+  position:absolute;top:-8px;right:-10px;
+  background:var(--gold);color:var(--navy);
+  border-radius:50%;width:18px;height:18px;
+  font-size:.7rem;display:flex;align-items:center;justify-content:center;font-weight:700;
+}
+
+/* Hero */
+.hero{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  padding:60px 20px;max-width:1200px;margin:0 auto;
+}
+.hero-text h1{font-size:2.6rem;line-height:1.1;margin-bottom:14px}
+.hero-text .tagline{
+  color:var(--gold);font-style:italic;font-size:1.15rem;margin-bottom:20px;
+  border-left:3px solid var(--gold);padding-left:12px;
+}
+.price-row{display:flex;align-items:center;gap:14px;margin:18px 0}
+.price{font-size:2rem;font-weight:700;color:var(--navy);font-family:'Futura',sans-serif}
+.live-stock{
+  display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:#2a7a3a;font-weight:700;
+}
+.live-stock::before{
+  content:"";width:10px;height:10px;background:#2a7a3a;border-radius:50%;
+  animation:pulse 1.4s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.btn{
+  padding:12px 26px;border:none;cursor:pointer;font-family:'Futura',sans-serif;
+  font-weight:700;letter-spacing:1px;border-radius:4px;transition:all .25s;
+  text-transform:uppercase;font-size:.9rem;
+}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 6px 16px rgba(201,168,76,.5)}
+.btn-secondary{background:var(--navy);color:var(--gold);border:2px solid var(--gold)}
+.btn-secondary:hover{background:var(--navy-deep)}
+.hero-img-wrap{position:relative;display:flex;justify-content:center}
+.hero-img-wrap img{
+  width:100%;max-width:600px;height:auto;border-radius:8px;
+  box-shadow:0 20px 50px rgba(26,39,68,.35);
+  border:3px solid var(--gold);
+}
+.white-circle-icon{
+  position:absolute;top:14px;right:14px;width:38px;height:38px;pointer-events:none;z-index:2;
+}
+
+/* Showcase section */
+.showcase{
+  background:var(--navy);color:#fff;padding:70px 20px;position:relative;overflow:hidden;
+}
+.showcase::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(201,168,76,0.02) 0px, rgba(201,168,76,0.02) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(201,168,76,0.02) 0px, rgba(201,168,76,0.02) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(45deg, rgba(201,168,76,0.04) 0px, rgba(201,168,76,0.04) 2px, transparent 2px, transparent 8px),
+    repeating-linear-gradient(-45deg, rgba(201,168,76,0.04) 0px, rgba(201,168,76,0.04) 2px, transparent 2px, transparent 8px);
+  pointer-events:none;
+}
+.showcase .container{position:relative;z-index:2}
+.showcase h2{color:var(--gold);font-size:2.2rem;text-align:center}
+.showcase .stag{color:var(--gold-light);text-align:center;font-style:italic;margin-bottom:40px}
+.showcase-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;
+}
+.layers{
+  display:flex;flex-direction:column;gap:24px;
+  perspective:1000px;transform-style:preserve-3d;
+  position:relative;padding:20px 0;
+}
+.layers::before{
+  content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;
+  background:repeating-linear-gradient(to bottom, var(--gold) 0, var(--gold) 4px, transparent 4px, transparent 8px);
+  z-index:0;opacity:0.5;
+}
+.layer{
+  background:linear-gradient(135deg,#243556 0%,#1a2744 100%);
+  border-left:4px solid var(--gold);
+  padding:18px 22px;border-radius:6px;
+  display:flex;align-items:center;gap:18px;
+  transition:all .3s;cursor:pointer;position:relative;z-index:1;
+  box-shadow:0 15px 25px rgba(0,0,0,0.3);
+}
+.layer:nth-child(1){transform:rotateX(15deg) translateY(0px) translateZ(40px)}
+.layer:nth-child(2){transform:rotateX(15deg) translateY(10px) translateZ(30px)}
+.layer:nth-child(3){transform:rotateX(15deg) translateY(20px) translateZ(20px)}
+.layer:nth-child(4){transform:rotateX(15deg) translateY(30px) translateZ(10px)}
+.layer:nth-child(5){transform:rotateX(15deg) translateY(40px) translateZ(0px)}
+.layer:hover{
+  transform:rotateX(15deg) translateY(-3px) translateZ(60px) !important;
+  box-shadow:0 20px 40px rgba(201,168,76,.35), inset 0 0 40px rgba(201,168,76,.1);
+}
+.layer-num{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--gold);color:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-family:'Futura',sans-serif;flex-shrink:0;
+}
+.layer h4{color:var(--gold);margin-bottom:4px;font-size:1.1rem}
+.layer p{color:#cfd6e4;font-size:.92rem}
+.spec-sidebar{
+  background:rgba(201,168,76,.08);
+  border:1px solid var(--gold);
+  border-radius:8px;
+  padding:24px;
+  position:sticky;
+  top:20px;
+}
+.spec-sidebar h4{
+  color:var(--gold);
+  margin-bottom:16px;
+  font-size:1.2rem;
+}
+.spec-sidebar ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.spec-sidebar li{
+  padding:10px 0;
+  border-bottom:1px solid rgba(201,168,76,.15);
+  color:#cfd6e4;
+  font-size:.95rem;
+}
+.spec-sidebar li:last-child{
+  border-bottom:none;
+}
+.spec-sidebar li strong{
+  color:var(--gold-light);
+  display:inline-block;
+  min-width:110px;
+}
+.sidebar-badge{
+  margin-top:20px;
+  background:var(--gold);
+  color:var(--navy);
+  padding:10px 16px;
+  border-radius:4px;
+  text-align:center;
+  font-weight:700;
+  font-family:'Futura',sans-serif;
+  font-size:.9rem;
+  letter-spacing:1px;
+}
+.mil-copy{
+  text-align:center;margin-top:40px;max-width:700px;margin-left:auto;margin-right:auto;
+  color:#d8dde8;font-size:1rem;line-height:1.7;
+}
+.mil-copy strong{color:var(--gold)}
+
+/* Gallery */
+.gallery{padding:70px 20px;max-width:1200px;margin:0 auto}
+.gallery h2{text-align:center;font-size:2rem;margin-bottom:10px}
+.gallery .sub{text-align:center;color:#5a6478;margin-bottom:40px;font-style:italic}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:24px;
+}
+.gallery-item{
+  position:relative;border-radius:8px;overflow:hidden;
+  box-shadow:0 10px 28px rgba(26,39,68,.18);
+  border:2px solid var(--navy);
+  background:var(--navy);
+}
+.gallery-item img{
+  width:100%;height:auto;display:block;
+  transition:transform .4s;
+}
+.gallery-item:hover img{transform:scale(1.03)}
+.gallery-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent, rgba(26,39,68,.9));
+  color:#fff;padding:30px 16px 14px;font-size:.85rem;
+}
+
+/* Spine Section */
+.spine-section{
+  padding:60px 20px;text-align:center;background:var(--paper);
+}
+.case-spine{
+  display:inline-block;
+  background:linear-gradient(90deg, #111b2e, #1a2744, #111b2e);
+  padding:50px 25px;
+  border-left:5px solid var(--gold);
+  border-right:5px solid var(--gold);
+  box-shadow:0 10px 30px rgba(0,0,0,0.3), inset 0 0 30px rgba(0,0,0,0.5);
+  position:relative;
+}
+.spine-quote{
+  font-family:'Futura',sans-serif;font-weight:700;font-size:1.4rem;letter-spacing:2px;
+  color:#1a2744;
+  text-shadow:1px 1px 1px rgba(255,255,255,0.2), -1px -1px 1px rgba(0,0,0,0.9);
+  position:relative;
+}
+.spine-caption{
+  margin-top:20px;font-style:italic;color:#5a6478;max-width:500px;margin-left:auto;margin-right:auto;
+}
+
+/* Drop test timeline */
+.droptest{
+  background:linear-gradient(180deg,var(--paper) 0%,#e8e2d3 100%);
+  padding:70px 20px;
+}
+.droptest h2{text-align:center;font-size:2rem;margin-bottom:10px}
+.droptest .sub{text-align:center;color:#5a6478;margin-bottom:40px;font-style:italic}
+.timeline{
+  max-width:640px;margin:0 auto;position:relative;padding:20px 0;
+}
+.timeline::before{
+  content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--gold),var(--navy));
+  transform:translateX(-50%);
+}
+.tl-item{
+  position:relative;width:50%;padding:14px 30px;
+}
+.tl-item:nth-child(odd){margin-left:0;text-align:right}
+.tl-item:nth-child(even){margin-left:50%}
+.tl-item::before{
+  content:"";position:absolute;top:22px;width:18px;height:18px;border-radius:50%;
+  background:var(--gold);border:3px solid var(--navy);
+}
+.tl-item:nth-child(odd)::before{right:-9px}
+.tl-item:nth-child(even)::before{left:-9px}
+.tl-time{font-family:'Futura',sans-serif;color:var(--gold);font-weight:700;font-size:1.1rem}
+.tl-desc{color:var(--navy);font-weight:700}
+.meter{
+  max-width:600px;margin:50px auto 0;background:var(--navy);
+  padding:30px;border-radius:8px;color:#fff;border:2px solid var(--gold);
+}
+.meter h4{color:var(--gold);text-align:center;margin-bottom:24px;font-family:'Futura',sans-serif}
+.meter-gauge{position:relative;padding-bottom:30px}
+.meter-track{
+  height:24px;background:#2a3a5c;border-radius:12px;overflow:visible;position:relative;
+  border:1px solid rgba(201,168,76,0.3);
+}
+.meter-fill{
+  height:100%;width:92%;
+  background:linear-gradient(90deg, #4a5b7c, var(--gold), var(--gold-light));
+  border-radius:12px;position:relative;
+}
+.meter-needle{
+  position:absolute;top:-8px;left:92%;width:4px;height:40px;
+  background:#fff;transform:translateX(-50%);
+  box-shadow:0 0 8px rgba(255,255,255,0.8);border-radius:2px;
+}
+.meter-needle::after{
+  content:"92%";position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+  color:var(--gold);font-weight:700;font-family:'Futura',sans-serif;font-size:.9rem;
+}
+.meter-thresholds{position:relative;height:20px;margin-top:10px}
+.threshold{
+  position:absolute;transform:translateX(-50%);font-size:.75rem;color:#8a94a8;
+  font-family:'Futura',sans-serif;letter-spacing:.5px;
+}
+.threshold.active{
+  color:var(--gold);font-weight:700;text-shadow:0 0 8px rgba(201,168,76,0.5);
+}
+
+/* Testimonial */
+.testimonial{
+  background:var(--navy);color:#fff;padding:70px 20px;position:relative;overflow:hidden;
+}
+.testimonial::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(201,168,76,0.02) 0px, rgba(201,168,76,0.02) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(201,168,76,0.02) 0px, rgba(201,168,76,0.02) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(45deg, rgba(201,168,76,0.04) 0px, rgba(201,168,76,0.04) 2px, transparent 2px, transparent 8px),
+    repeating-linear-gradient(-45deg, rgba(201,168,76,0.04) 0px, rgba(201,168,76,0.04) 2px, transparent 2px, transparent 8px);
+  pointer-events:none;
+}
+.testimonial .container{text-align:center;max-width:800px;position:relative;z-index:2}
+.stars{
+  font-size:2rem;margin-bottom:10px;position:relative;display:inline-block;line-height:1;
+}
+.stars-bg{color:#3a4a6c;letter-spacing:2px}
+.stars-fg{
+  position:absolute;left:0;top:0;width:96%;overflow:hidden;color:var(--gold);
+  letter-spacing:2px;white-space:nowrap;
+}
+.rating-row{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-bottom:30px}
+.stat{background:rgba(201,168,76,.1);border:1px solid var(--gold);padding:14px 22px;border-radius:6px}
+.stat strong{display:block;color:var(--gold);font-size:1.4rem;font-family:'Futura',sans-serif}
+.stat span{font-size:.85rem;color:#cfd6e4}
+.badges{display:flex;justify-content:center;gap:18px;margin:20px 0 30px;flex-wrap:wrap}
+.badge-ico{
+  width:54px;height:54px;border-radius:50%;
+  background:var(--gold);color:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+}
+.badge-ico svg{width:28px;height:28px}
+.quote{
+  font-size:1.3rem;font-style:italic;color:#fff;margin:20px 0 14px;line-height:1.5;
+}
+.sig{color:var(--gold);font-family:'Futura',sans-serif;font-weight:700;letter-spacing:1px}
+
+/* Compatibility */
+.compat{padding:70px 20px;max-width:1100px;margin:0 auto}
+.compat h2{text-align:center;font-size:2rem;margin-bottom:30px}
+table.specs{
+  width:100%;border-collapse:collapse;background:#fff;
+  box-shadow:0 8px 24px rgba(26,39,68,.12);border-radius:8px;overflow:hidden;
+}
+table.specs th,table.specs td{
+  padding:14px 18px;text-align:left;border-bottom:1px solid #e6e2d6;
+}
+table.specs th{background:var(--navy);color:var(--gold);font-family:'Futura',sans-serif;letter-spacing:.5px}
+table.specs tr:last-child td{border-bottom:none}
+table.specs td:first-child{font-weight:700;color:var(--navy);width:35%}
+.compat-cta{text-align:center;margin-top:30px}
+.compat-dropdown{margin-top:14px}
+
+/* Promo banner */
+.promo{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 100%);
+  padding:40px 20px;text-align:center;
+  border-top:4px solid var(--navy);border-bottom:4px solid var(--navy);
+}
+.promo h3{color:var(--navy);font-size:1.6rem;margin-bottom:10px}
+.promo p{color:var(--navy);margin-bottom:18px;font-size:1.05rem}
+.promo .btn{background:var(--navy);color:var(--gold)}
+.promo .btn:hover{background:var(--navy-deep)}
+.bundle-calc{
+  background:rgba(26,39,68,.12);
+  border:2px solid var(--navy);
+  border-radius:8px;
+  padding:20px;
+  max-width:420px;
+  margin:20px auto;
+  text-align:left;
+}
+.bundle-calc .calc-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 0;
+  color:var(--navy);
+}
+.bundle-calc .calc-divider{
+  height:1px;
+  background:rgba(26,39,68,.2);
+  margin:8px 0;
+}
+.bundle-calc .calc-total{
+  font-weight:700;
+  font-size:1.15rem;
+  font-family:'Futura',sans-serif;
+}
+.bundle-calc input[type="checkbox"]{
+  margin-right:6px;
+  transform:scale(1.2);
+  cursor:pointer;
+}
+
+/* Chart */
+.chart-section{padding:70px 20px;max-width:1100px;margin:0 auto}
+.chart-section h2{text-align:center;font-size:2rem;margin-bottom:10px}
+.chart-section .sub{text-align:center;color:#5a6478;margin-bottom:30px;font-style:italic}
+.chart-frame{
+  background:#fff;border:2px solid var(--navy);border-radius:8px;
+  box-shadow:0 10px 28px rgba(26,39,68,.15);overflow:hidden;
+}
+.chart-frame #stock-chart{width:100%;height:340px;display:block}
+
+/* Back to top */
+#btt{
+  position:fixed;bottom:30px;right:30px;z-index:99;
+  width:54px;height:64px;
+  background:var(--navy);color:var(--gold);
+  clip-path:polygon(50% 0%,100% 12%,100% 65%,50% 100%,0% 65%,0% 12%);
+  display:none;align-items:center;justify-content:center;
+  cursor:pointer;border:none;font-size:1.4rem;font-weight:700;
+  box-shadow:0 8px 20px rgba(26,39,68,.4);
+  transition:transform .25s;
+}
+#btt:hover{transform:translateY(-4px)}
+#btt.show{display:flex}
+
+/* Footer */
+footer.site{
+  background:var(--navy-deep);color:#cfd6e4;padding:50px 20px 20px;
+  border-top:3px solid var(--gold);
+}
+.footer-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:30px;
+}
+footer h4{color:var(--gold);margin-bottom:14px;font-size:1rem}
+footer a{color:#cfd6e4;display:block;padding:4px 0;font-size:.9rem}
+footer a:hover{color:var(--gold)}
+footer input[type=email]{
+  width:100%;padding:10px;border:1px solid var(--gold);background:#0b1222;color:#fff;
+  border-radius:3px;margin-bottom:10px;font-family:'Lato',sans-serif;
+}
+.copyright{
+  max-width:1200px;margin:30px auto 0;padding-top:20px;
+  border-top:1px solid rgba(201,168,76,.2);text-align:center;font-size:.85rem;color:#8a94a8;
+}
+.subscribe-notif{
+  background:var(--gold);
+  color:var(--navy);
+  padding:10px 14px;
+  border-radius:4px;
+  margin-top:10px;
+  font-weight:700;
+  font-size:.85rem;
+  text-align:center;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;padding:40px 20px}
+  .hero-text h1{font-size:2rem}
+  .gallery-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .showcase-grid{grid-template-columns:1fr}
+  .tl-item{width:100%;margin-left:0!important;text-align:left!important;padding-left:40px;padding-right:10px}
+  .timeline::before{left:14px}
+  .tl-item::before{left:5px!important;right:auto!important}
+  header.site::before,header.site::after{display:none}
+  .layer{transform:none !important}
+  .layer:hover{transform:translateY(-3px) !important}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="hex-wrap">
+    <div class="hex"></div>
+    <div class="logo">GUARDIAN<span>GRIP</span>™</div>
+    <div class="hex right"></div>
+  </div>
+  <nav class="nav-strip">
+    <div class="nav-upper">
+      <select class="model-select" aria-label="Device model selector">
+        <option>iPad Pro 11"</option>
+        <option>iPad Air</option>
+        <option>Galaxy Tab</option>
+        <option>Surface Pro</option>
+      </select>
+      <span class="stock-badge">In Stock</span>
+      <a href="#" class="cart-icon" aria-label="Cart">🛒<span class="cart-count">0</span></a>
+    </div>
+    <div class="breadcrumb">
+      <a href="#">Home</a> &gt; <a href="#">Protective Cases</a> &gt; <a href="#">MIL-STD Certified</a> &gt; <strong>GuardianGrip Elite</strong>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>GuardianGrip™ Elite Protective Case</h1>
+    <p class="tagline">Military-Grade Protection, Civilian Elegance</p>
+    <div class="price-row">
+      <span class="price">$49.99</span>
+      <span class="live-stock">In Stock — 12 units</span>
+    </div>
+    <p>Built to MIL-STD-810G standards, the Elite wraps your device in a multi-layer fortress of TPU® and polycarbonate — engineered to survive the real world without sacrificing an ounce of style.</p>
+    <div class="cta-row">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-secondary">Buy Now</button>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <img src="source_images/21.jpg" width="100%" style="max-width:600px;height:auto" alt="GuardianGrip protective case">
+    <svg class="white-circle-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#ffffff" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.25))"/></svg>
+  </div>
+</section>
+
+<section class="showcase">
+  <div class="container">
+    <h2>Protection Showcase</h2>
+    <p class="stag">Military-Grade Protection, Civilian Elegance</p>
+    <div class="showcase-grid">
+      <div class="layers">
+        <div class="layer"><div class="layer-num">1</div><div><h4>Outer Shell</h4><p>Reinforced polycarbonate exoskeleton with carbon-fiber weave underlay for impact dispersion.</p></div></div>
+        <div class="layer"><div class="layer-num">2</div><div><h4>Shock Absorber</h4><p>TPU® micro-cellular core compresses on impact, dissipating kinetic energy across 360°.</p></div></div>
+        <div class="layer"><div class="layer-num">3</div><div><h4>Stand Hinge</h4><p>Precision-machined aluminum hinge rated for 20,000+ fold cycles with 3-angle detent.</p></div></div>
+        <div class="layer"><div class="layer-num">4</div><div><h4>Pencil Dock</h4><p>Magnetic Apple Pencil cradle with auto-pair alignment and inductive charging passthrough.</p></div></div>
+        <div class="layer"><div class="layer-num">5</div><div><h4>Inner Lining</h4><p>Microfiber velvet lining prevents micro-scratches on your device's finish.</p></div></div>
+      </div>
+      <aside class="spec-sidebar">
+        <h4>Quick Specs</h4>
+        <ul>
+          <li><strong>Material:</strong> TPU® + PC</li>
+          <li><strong>Fit:</strong> iPad Pro 11in</li>
+          <li><strong>Weight:</strong> 280g</li>
+          <li><strong>Dimensions:</strong> 25×18×1.5cm</li>
+          <li><strong>Drop Rating:</strong> MIL-STD-810G</li>
+        </ul>
+        <div class="sidebar-badge">MIL-STD-810G Certified</div>
+      </aside>
+    </div>
+    <p class="mil-copy">Every GuardianGrip Elite undergoes <strong>26 independent drop tests</strong> per the MIL-STD-810G protocol — surviving concrete, tile, and asphalt from heights up to 6 feet. <strong>Military-grade protection</strong> wrapped in a silhouette refined for the boardroom, the classroom, and everywhere between.</p>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2>Product Gallery</h2>
+  <p class="sub">Every angle. Every detail. Engineered to impress.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="assets/showcase_angle.png" width="100%" height="auto" alt="Side angle view of the matte navy blue GuardianGrip Elite protective case for iPad Pro, showcasing the integrated aluminum kickstand mechanism folded flush into the rear spine, with visible gold trim accents along the edges and the carbon-fiber weave texture catching studio light from the upper left.">
+      <svg class="white-circle-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#ffffff" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.25))"/></svg>
+      <div class="gallery-caption">Side angle — kickstand mechanism</div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/showcase_stand.png" width="100%" height="auto" alt="GuardianGrip Elite case with the rear kickstand fully deployed at a 65-degree viewing angle, resting on a light oak desk surface, displaying the navy blue matte tactical finish with gold hinge detail and a soft shadow cast beneath the elevated tablet.">
+      <svg class="white-circle-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#ffffff" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.25))"/></svg>
+      <div class="gallery-caption">Stand fully deployed</div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/showcase_pencil_dock.png" width="100%" height="auto" alt="Extreme close-up macro shot of the magnetic Apple Pencil dock on the upper right spine of the navy GuardianGrip case, revealing the recessed charging cradle, gold-rimmed alignment magnets, and the smooth TPU transition into the polycarbonate shell.">
+      <svg class="white-circle-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#ffffff" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.25))"/></svg>
+      <div class="gallery-caption">Apple Pencil dock close-up</div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/showcase_texture.png" width="100%" height="auto" alt="Tight top-down close-up of the textured diamond-pattern back surface of the GuardianGrip Elite case in matte tactical navy, showing the raised carbon-fiber weave underlay, precision-milled gold accent lines, and micro-perforated grip texture illuminated by raking side light.">
+      <svg class="white-circle-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#ffffff" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.25))"/></svg>
+      <div class="gallery-caption">Diamond-pattern back texture</div>
+    </div>
+  </div>
+</section>
+
+<section class="spine-section">
+  <div class="case-spine">
+    <span class="spine-quote">"GuardianGrip"</span>
+  </div>
+  <p class="spine-caption">Look closely at the case spine and you'll find "GuardianGrip" molded directly into the material, presented as a quoted signature.</p>
+</section>
+
+<section class="droptest" id="droptest">
+  <h2>Drop-Test Timeline</h2>
+  <p class="sub">Real impacts. Real survival.</p>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-time">0:15</div><div class="tl-desc">4ft drop onto concrete — zero damage</div></div>
+    <div class="tl-item"><div class="tl-time">0:32</div><div class="tl-desc">6ft drop onto tile — screen intact</div></div>
+    <div class="tl-item"><div class="tl-time">0:48</div><div class="tl-desc">Staircase tumble — all corners protected</div></div>
+  </div>
+  <div class="meter">
+    <h4>MIL-STD-810G Drop-Test Rating</h4>
+    <div class="meter-gauge">
+      <div class="meter-track">
+        <div class="meter-fill"></div>
+        <div class="meter-needle"></div>
+      </div>
+      <div class="meter-thresholds">
+        <span class="threshold" style="left: 20%;">Consumer</span>
+        <span class="threshold" style="left: 50%;">Industrial</span>
+        <span class="threshold active" style="left: 85%;">MIL-STD-810G</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial">
+  <div class="container">
+    <div class="stars" aria-label="4.8 out of 5 stars">
+      <span class="stars-bg">★★★★★</span>
+      <span class="stars-fg">★★★★★</span>
+    </div>
+    <div class="rating-row">
+      <div class="stat"><strong>4.8</strong><span>Average Rating</span></div>
+      <div class="stat"><strong>521</strong><span>Verified Buyers</span></div>
+    </div>
+    <div class="badges">
+      <div class="badge-ico" title="MIL-STD Certified">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+      </div>
+      <div class="badge-ico" title="Drop Tested">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      </div>
+      <div class="badge-ico" title="Warranty">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+      </div>
+      <div class="badge-ico" title="Eco Certified">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+      </div>
+    </div>
+    <p class="quote">"This case is an absolute lifesaver! Dropped my iPad off the kitchen counter onto tile and not a scratch. The kickstand is rock-solid and the finish feels premium."</p>
+    <p class="sig">— Jessica L.</p>
+  </div>
+</section>
+
+<section class="compat">
+  <h2>Compatibility Matrix</h2>
+  <table class="specs">
+    <thead><tr><th>Specification</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Material</td><td>TPU® + Polycarbonate</td></tr>
+      <tr><td>Fit</td><td>iPad Pro 11"</td></tr>
+      <tr><td>Weight</td><td>280g</td></tr>
+      <tr><td>Dimensions</td><td>25 × 18 × 1.5 cm</td></tr>
+      <tr><td>Drop Rating</td><td>MIL-STD-810G</td></tr>
+    </tbody>
+  </table>
+  <div class="compat-cta">
+    <button class="btn btn-primary" id="check-compat-btn">Check My Device Compatibility</button>
+    <div class="compat-dropdown" id="compat-dropdown" style="display:none">
+      <select class="model-select" style="padding:10px 14px;font-size:1rem">
+        <option>Select your device…</option>
+        <option>iPad Pro 11"</option>
+        <option>iPad Air</option>
+        <option>Galaxy Tab</option>
+        <option>Surface Pro</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="promo">
+  <h3>Back-to-School Deal</h3>
+  <p>Save 20% When You Bundle Case + Screen Protector</p>
+  <div class="bundle-calc">
+    <div class="calc-row">
+      <span>GuardianGrip Elite Case</span>
+      <span>$49.99</span>
+    </div>
+    <div class="calc-row">
+      <label><input type="checkbox" id="add-protector" checked> + Screen Protector</label>
+      <span id="protector-price">$29.99</span>
+    </div>
+    <div class="calc-divider"></div>
+    <div class="calc-row">
+      <span>Subtotal:</span>
+      <span id="calc-subtotal">$79.98</span>
+    </div>
+    <div class="calc-row">
+      <span>Bundle Discount (20%):</span>
+      <span id="calc-discount">-$15.99</span>
+    </div>
+    <div class="calc-row calc-total">
+      <span>Bundle Total:</span>
+      <span id="calc-total">$63.98</span>
+    </div>
+  </div>
+  <button class="btn" id="bundle-btn">Buy Case + Protector Bundle — Save 20%</button>
+</section>
+
+<section class="chart-section">
+  <h2>Regional Stock Distribution</h2>
+  <p class="sub">Live inventory across four distribution zones</p>
+  <div class="chart-frame">
+    <div id="stock-chart"></div>
+  </div>
+</section>
+
+<button id="btt" aria-label="Back to top">▲</button>
+
+<footer class="site">
+  <div class="footer-grid">
+    <div>
+      <h4>Fit Verification</h4>
+      <select class="model-select" style="width:100%">
+        <option>Select device model…</option>
+        <option>iPad Pro 11"</option>
+        <option>iPad Air</option>
+        <option>Galaxy Tab</option>
+        <option>Surface Pro</option>
+      </select>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <a href="#">Warranty Registration</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Shipping Info</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div>
+      <h4>Launch Alerts</h4>
+      <p style="font-size:.9rem;margin-bottom:10px">Be first to know about new drops and exclusive bundles.</p>
+      <input type="email" placeholder="your@email.com">
+      <button class="btn btn-primary" id="subscribe-btn" style="width:100%">Subscribe for Launch Alerts</button>
+      <div id="subscribe-notif" class="subscribe-notif" style="display:none">
+        ✓ You're subscribed! You'll be notified about upcoming case drops.
+      </div>
+    </div>
+  </div>
+  <div class="copyright">&copy; 2023 GuardianGrip. All rights reserved.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<script>
+(function(){
+  var btt=document.getElementById('btt');
+  var dt=document.getElementById('droptest');
+  window.addEventListener('scroll',function(){
+    if(!dt)return;
+    var r=dt.getBoundingClientRect();
+    if(r.bottom<0){btt.classList.add('show')}else{btt.classList.remove('show')}
+  });
+  btt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+  var checkBtn=document.getElementById('check-compat-btn');
+  var compatDd=document.getElementById('compat-dropdown');
+  if(checkBtn&&compatDd){
+    checkBtn.addEventListener('click',function(){
+      compatDd.style.display=compatDd.style.display==='none'?'block':'none';
+    });
+  }
+
+  var subBtn=document.getElementById('subscribe-btn');
+  var subNotif=document.getElementById('subscribe-notif');
+  if(subBtn&&subNotif){
+    subBtn.addEventListener('click',function(){
+      subNotif.style.display='block';
+      setTimeout(function(){subNotif.style.display='none';},4000);
+    });
+  }
+
+  var protectorCb=document.getElementById('add-protector');
+  if(protectorCb){
+    protectorCb.addEventListener('change',function(){
+      var casePrice=49.99;
+      var protectorPrice=29.99;
+      var hasProtector=this.checked;
+      var subtotal=hasProtector?casePrice+protectorPrice:casePrice;
+      var discount=hasProtector?subtotal*0.20:0;
+      var total=subtotal-discount;
+      document.getElementById('calc-subtotal').textContent='$'+subtotal.toFixed(2);
+      document.getElementById('calc-discount').textContent='-$'+discount.toFixed(2);
+      document.getElementById('calc-total').textContent='$'+total.toFixed(2);
+      document.getElementById('protector-price').style.opacity=hasProtector?'1':'0.4';
+    });
+  }
+
+  // Cart logic
+  var cartCountEl = document.querySelector('.cart-count');
+  var cartCount = 0;
+  function updateCart(add) {
+    cartCount += add;
+    if(cartCountEl) cartCountEl.textContent = cartCount;
+  }
+  var addBtn = document.querySelector('.hero .btn-primary');
+  if(addBtn) addBtn.addEventListener('click', function() { updateCart(1); });
+  var bundleBtn = document.getElementById('bundle-btn');
+  if(bundleBtn) bundleBtn.addEventListener('click', function() { updateCart(2); });
+
+  // Live stock ticking logic
+  var stockEl = document.querySelector('.live-stock');
+  var stockCount = 12;
+  setInterval(function() {
+    var change = Math.random() > 0.5 ? -1 : 1;
+    stockCount = Math.max(1, Math.min(20, stockCount + change));
+    if(stockEl) stockEl.textContent = 'In Stock — ' + stockCount + ' units';
+  }, 3000);
+
+  var chartDom=document.getElementById('stock-chart');
+  if(chartDom&&typeof echarts!=='undefined'){
+    var myChart=echarts.init(chartDom);
+    var option={
+      legend:{
+        data:['In Stock','Pre-Order'],
+        top:'top'
+      },
+      grid:{
+        left:'3%',
+        right:'4%',
+        bottom:'3%',
+        containLabel:true
+      },
+      xAxis:{
+        type:'category',
+        data:['North','South','East','West']
+      },
+      yAxis:{
+        type:'value'
+      },
+      series:[
+        {
+          name:'In Stock',
+          type:'bar',
+          stack:'total',
+          data:[45,38,52,41],
+          itemStyle:{color:'#1a2744'}
+        },
+        {
+          name:'Pre-Order',
+          type:'bar',
+          stack:'total',
+          data:[12,8,15,6],
+          itemStyle:{color:'#c9a84c'}
+        }
+      ]
+    };
+    myChart.setOption(option);
+    window.addEventListener('resize',function(){
+      myChart.resize();
+    });
+  }
+})();
+</script>
+</body>
+</html>

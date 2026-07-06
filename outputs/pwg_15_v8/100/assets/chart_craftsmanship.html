@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Craftsmanship Ratings</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 320px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    var chartDom = document.getElementById('chart');
+    var myChart = echarts.init(chartDom);
+
+    var option = {
+      backgroundColor: '#FAF0E6',
+      title: {
+        text: 'Craftsmanship Ratings',
+        left: 'center',
+        top: 12,
+        textStyle: {
+          fontFamily: "'Playfair Display', Georgia, serif",
+          fontSize: 20,
+          fontWeight: 700,
+          color: '#5C3317'
+        }
+      },
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: {
+          type: 'shadow'
+        },
+        backgroundColor: 'rgba(250, 240, 230, 0.95)',
+        borderColor: '#A0522D',
+        borderWidth: 1,
+        textStyle: {
+          fontFamily: "'Open Sans', sans-serif",
+          color: '#5C3317'
+        }
+      },
+      grid: {
+        left: '8%',
+        right: '6%',
+        bottom: '14%',
+        top: '22%',
+        containLabel: true
+      },
+      xAxis: {
+        type: 'category',
+        data: ['Material\nQuality', 'Finish', 'Symmetry', 'Durability', 'Artistic\nValue'],
+        axisLabel: {
+          fontFamily: "'Open Sans', sans-serif",
+          fontSize: 11,
+          color: '#6B4226',
+          interval: 0,
+          lineHeight: 14
+        },
+        axisLine: {
+          lineStyle: {
+            color: '#C4A882'
+          }
+        },
+        axisTick: {
+          show: false
+        }
+      },
+      yAxis: {
+        type: 'value',
+        min: 0,
+        max: 10,
+        interval: 2,
+        axisLabel: {
+          fontFamily: "'Open Sans', sans-serif",
+          fontSize: 11,
+          color: '#6B4226'
+        },
+        axisLine: {
+          show: false
+        },
+        axisTick: {
+          show: false
+        },
+        splitLine: {
+          lineStyle: {
+            color: 'rgba(160, 82, 45, 0.12)',
+            type: 'dashed'
+          }
+        }
+      },
+      series: [
+        {
+          type: 'bar',
+          data: [
+            { value: 9.2 },
+            { value: 8.8 },
+            { value: 9.5 },
+            { value: 8.6 },
+            { value: 9.3 }
+          ],
+          barWidth: '45%',
+          itemStyle: {
+            color: new echarts.graphic.LinearGradient(0, 1, 0, 0, [
+              { offset: 0, color: '#A0522D' },
+              { offset: 0.5, color: '#C8956C' },
+              { offset: 1, color: '#F5DEB3' }
+            ]),
+            borderRadius: [6, 6, 0, 0],
+            shadowColor: 'rgba(160, 82, 45, 0.18)',
+            shadowBlur: 6,
+            shadowOffsetY: 3
+          },
+          label: {
+            show: true,
+            position: 'top',
+            fontFamily: "'Open Sans', sans-serif",
+            fontSize: 14,
+            fontWeight: 600,
+            color: '#3E2112',
+            formatter: '{c}',
+            distance: 8
+          },
+          emphasis: {
+            itemStyle: {
+              color: new echarts.graphic.LinearGradient(0, 1, 0, 0, [
+                { offset: 0, color: '#8B4513' },
+                { offset: 0.5, color: '#B8804A' },
+                { offset: 1, color: '#FAEBD7' }
+              ]),
+              shadowColor: 'rgba(160, 82, 45, 0.3)',
+              shadowBlur: 10
+            }
+          }
+        }
+      ],
+      animationDuration: 1200,
+      animationEasing: 'cubicOut'
+    };
+
+    myChart.setOption(option);
+
+    window.addEventListener('resize', function() {
+      myChart.resize();
+    });
+  </script>
+</body>
+</html>

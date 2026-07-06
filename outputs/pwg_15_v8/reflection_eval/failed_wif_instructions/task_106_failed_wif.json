@@ -1,0 +1,37 @@
+{
+  "task_id": "106",
+  "best_round": 3,
+  "wif_score": 8.93,
+  "wif_passed": 12,
+  "wif_total": 14,
+  "wif_dual_avg_score": 8.93,
+  "wif_dual_gemini_score": 8.57,
+  "wif_dual_gemini_passed": 12,
+  "wif_dual_claude_score": 9.29,
+  "wif_dual_claude_passed": 13,
+  "failed_count": 2,
+  "failed_instructions": [
+    {
+      "instruction": "The main product showcase area prominently features the product name 'Intricately Carved Sphere' typeset as an elegant gallery-label display heading, the quoted price text \"$59.99\", and an orbit-style viewer arranged as a central spotlight-illuminated display card (with a responsive layout that centers on mobile) that allows visitors to drag the Intricately Carved Sphere by ArtistryCrafts™ through a 180° swing from front to back for close inspection of its floral patterns, with descriptive copy noting the hand-carved premium stone origin and confirming that a display stand ships with it.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies that the viewer allows inspection of the sphere's \"floral patterns\", but the HTML code describes them as \"organic patterns\" and \"swirling patterns\" without mentioning \"floral\" anywhere in the text or alt attributes."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "Rotation checkpoint markers rendered as CSS/SVG text callout cards (not additional images) annotate key features like Hand-carved premium material, 180° artistic design, and Polished smooth finish at each rotation stage; an artistic spec card lists Material: Natural stone certified to OEKO-TEX® Standard 100, Diameter: 8×8cm, Weight: 750g, Finish: Hand-polished; the product image alt text reads \"Intricately carved spherical sculpture\"; preserve the °, ® and × symbols.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The product image alt text contains a long description instead of reading exactly \"Intricately carved spherical sculpture\" as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

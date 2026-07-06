@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Material Composition</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    font-family: 'Noto Sans', Arial, Helvetica, sans-serif;
+  }
+  #chart {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+  }
+  .chart-card {
+    width: 350px;
+    height: 350px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(44, 62, 80, 0.12), 0 2px 6px rgba(44, 62, 80, 0.06);
+    padding: 14px 14px 10px 14px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+  .chart-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2C3E50;
+    text-align: center;
+    letter-spacing: 0.5px;
+    margin: 0 0 4px 0;
+    text-transform: uppercase;
+  }
+  .chart-subtitle {
+    font-size: 9px;
+    color: #8a94a0;
+    text-align: center;
+    margin: 0 0 4px 0;
+    letter-spacing: 0.3px;
+  }
+  #pie {
+    flex: 1;
+    width: 100%;
+  }
+  .annotation {
+    font-size: 9px;
+    color: #C9A96E;
+    text-align: center;
+    margin-top: 4px;
+    letter-spacing: 0.4px;
+    font-style: italic;
+    border-top: 1px solid #f0ebe0;
+    padding-top: 5px;
+  }
+</style>
+</head>
+<body>
+<div id="chart">
+  <div class="chart-card">
+    <div class="chart-title">Material Composition</div>
+    <div class="chart-subtitle">Fit &amp; Material · Primary Fabric Breakdown</div>
+    <div id="pie"></div>
+    <div class="annotation">Spec · Buttons: dual-clasp front</div>
+  </div>
+</div>
+<script>
+  const chart = echarts.init(document.getElementById('pie'));
+  const option = {
+    backgroundColor: 'transparent',
+    textStyle: {
+      fontFamily: 'Noto Sans, Arial, sans-serif'
+    },
+    tooltip: {
+      trigger: 'item',
+      backgroundColor: '#2C3E50',
+      borderColor: '#C9A96E',
+      borderWidth: 1,
+      textStyle: { color: '#ffffff', fontFamily: 'Noto Sans', fontSize: 12 },
+      formatter: '{b}: {d}%'
+    },
+    legend: {
+      bottom: 0,
+      left: 'center',
+      itemWidth: 10,
+      itemHeight: 10,
+      itemGap: 14,
+      icon: 'circle',
+      textStyle: {
+        color: '#2C3E50',
+        fontFamily: 'Noto Sans',
+        fontSize: 10,
+        fontWeight: 500
+      }
+    },
+    series: [
+      {
+        name: 'Composition',
+        type: 'pie',
+        radius: ['42%', '72%'],
+        center: ['50%', '48%'],
+        avoidLabelOverlap: true,
+        itemStyle: {
+          borderColor: '#ffffff',
+          borderWidth: 2,
+          borderRadius: 3
+        },
+        label: {
+          show: true,
+          position: 'outside',
+          formatter: '{b}\n{d}%',
+          color: '#2C3E50',
+          fontFamily: 'Noto Sans',
+          fontSize: 10,
+          fontWeight: 500,
+          lineHeight: 14
+        },
+        labelLine: {
+          length: 8,
+          length2: 8,
+          lineStyle: { color: '#b8bfc7', width: 1 }
+        },
+        emphasis: {
+          scale: true,
+          scaleSize: 4,
+          itemStyle: {
+            shadowBlur: 12,
+            shadowColor: 'rgba(44, 62, 80, 0.25)'
+          }
+        },
+        data: [
+          {
+            value: 70,
+            name: 'Fabric Blend',
+            itemStyle: { color: '#2C3E50' },
+            label: {
+              fontSize: 11,
+              fontWeight: 600,
+              color: '#2C3E50'
+            }
+          },
+          {
+            value: 30,
+            name: 'Composite Fiber',
+            itemStyle: { color: '#C9A96E' },
+            label: {
+              fontSize: 10,
+              fontWeight: 500,
+              color: '#2C3E50'
+            }
+          }
+        ]
+      }
+    ]
+  };
+  chart.setOption(option);
+  window.addEventListener('resize', () => chart.resize());
+</script>
+</body>
+</html>

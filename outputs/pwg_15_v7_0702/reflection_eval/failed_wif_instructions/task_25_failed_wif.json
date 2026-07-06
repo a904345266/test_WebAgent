@@ -1,0 +1,92 @@
+{
+  "task_id": "25",
+  "best_round": 2,
+  "wif_score": 7.06,
+  "wif_passed": 10,
+  "wif_total": 17,
+  "wif_dual_avg_score": 7.06,
+  "wif_dual_gemini_score": 5.88,
+  "wif_dual_gemini_passed": 10,
+  "wif_dual_claude_score": 8.24,
+  "wif_dual_claude_passed": 14,
+  "failed_count": 7,
+  "failed_instructions": [
+    {
+      "instruction": "The webpage primarily uses yellow black and white colors with 'Lato' font for body text and 'Playfair Display' for headings.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The webpage primarily uses brown and cream colors instead of the requested black and white, as seen in the CSS variables (`--brown`, `--cream`) applied to the body background and text."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "The product image gallery is structured as a grid layout with four images per row on medium-sized screens.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The CSS sets the gallery grid to display two images per row on medium-sized screens (max-width: 900px) instead of four as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The gallery-grid uses grid-template-columns:repeat(4,1fr) by default, but the media query at max-width:900px changes it to 2 columns, meaning medium screens (around 768px) show 2 per row, not 4. However, \"medium-sized screens\" typically refers to tablet/medium desktop range; at widths above 900px it shows 4 per row which aligns with medium-to-large. This is acceptable interpretation."
+      }
+    },
+    {
+      "instruction": "A recipe-blog footer features a flavor poll widget asking \"What is Your Favorite Flavor?\", links to treat recipes, nutritional FAQ, and a newsletter form for new flavor launch alerts and tasting event invitations.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The newsletter form includes new flavor launch alerts but fails to mention tasting event invitations as specified in the instruction."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "The Golden Delight brand name is printed as quoted text on the foil wrapper, the tagline 'Crispy Golden Goodness in Every Bite' is embossed on the packaging seal, and the copyright '&copy; 2023 Golden Delight. All rights reserved' is printed on the back packaging panel.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The HTML includes the required text, but it places the copyright in the website's footer rather than on a \"back packaging panel,\" and the tagline is simply styled as a text span rather than being embossed on a packaging seal."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The brand name is shown as quoted text (\"Golden Delight\") but described as embossed in gold foil rather than printed; the tagline is presented but not clearly indicated as embossed on the packaging seal (shown with dashed border styling); the copyright appears in the footer but not indicated as being on the back packaging panel. These are text descriptions on a webpage rather than actual packaging representations, but the quoted brand name, tagline, and copyright text do all appear."
+      }
+    },
+    {
+      "instruction": "A nutrition comparison panel contrasts key features like All-natural ingredients and No artificial preservatives with Crispy golden texture against competitor brands, a spec table shows Net weight: 200g, Servings: 10 pieces, Shelf life: 12 months, Storage: Cool dry place, Certification: All-Natural Verified, and alt text reads \"Golden Delight egg pancake biscuits packaging showing golden crispy texture with individually wrapped pieces, cross-section view\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The spec table is missing the \"Certification: All-Natural Verified\" row as requested in the instruction."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The spec table is missing the \"Certification: All-Natural Verified\" row."
+      }
+    },
+    {
+      "instruction": "A fresh batch alert banner pulses \"Treat Box Special - 3 Packs for $30 - Fresh Batch Just Baked!\" in golden yellow, and the product name Golden Delight Egg Pancake Biscuits is rendered as bold golden text with a subtle shimmer effect in the showcase area.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The product name in the showcase area is rendered in brown text without a shimmer effect, whereas the instruction specifically requested it to be bold golden text with a subtle shimmer effect in the showcase area (the effect was mistakenly applied to the header instead)."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "An \"Add to Cart - $12.99\" button in golden yellow initiates checkout, a \"Start Subscription Box - Save 15%\" button sets up recurring treat deliveries, a \"Try All 6 Flavors - Sampler Pack $18\" button promotes the variety pack, and a \"Subscribe for New Flavor Alerts\" button in the footer offers tasting event invitations.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The \"Add to Cart\" button is missing \" - $12.99\" in its text (it only says \"🛒 Add to Cart\"), and the footer subscription button says \"Subscribe for New Flavor Alert\" instead of the plural \"Alerts\"."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The \"Add to Cart\" button does not display \"$12.99\" in its label (just \"Add to Cart\"), and the \"Subscribe for New Flavor Alerts\" button text says \"Subscribe for New Flavor Alert\" (missing 's'). Also the Add to Cart button uses dark brown background, not golden yellow."
+      }
+    }
+  ]
+}

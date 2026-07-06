@@ -1,0 +1,59 @@
+{
+  "task_id": "100",
+  "best_round": 0,
+  "wif_score": 8.34,
+  "wif_passed": 14,
+  "wif_total": 18,
+  "wif_dual_avg_score": 8.34,
+  "wif_dual_gemini_score": 7.78,
+  "wif_dual_gemini_passed": 14,
+  "wif_dual_claude_score": 8.89,
+  "wif_dual_claude_passed": 16,
+  "failed_count": 4,
+  "failed_instructions": [
+    {
+      "instruction": "Warm tones of sienna brown and beige with natural wood texture accents create an artisan-craft aesthetic, using Playfair Display for elegant headings and Open Sans for clean body text, conveying a handcrafted warmth theme.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The HTML implements the requested colors (sienna brown and beige) and fonts (Playfair Display and Open Sans), but it fails to include actual \"natural wood texture accents\" in the design, relying entirely on solid colors and gradients rather than wood texture images or patterns."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "The header region includes the brand name CRICKET HAVEN as a logo, navigation links for sections like New Arrivals, Collections, and Artisan Series, and a search bar with icons for account, wishlist, and cart.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The navigation links in the header do not include \"Collections\" and \"Artisan Series\" as specified in the instruction, but instead list \"Natural wood\", \"Brass\", and \"Gift Sets\"."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The navigation links are \"New Arrivals, Natural wood, Brass, Gift Sets\" instead of including \"Collections\" and \"Artisan Series\" as specified in the instruction."
+      }
+    },
+    {
+      "instruction": "The CRICKET HAVEN brand name is engraved as quoted text on the central support structure, the tagline 'Crafted Symmetry in Every Grain' is printed on a brass-finished tag, and the copyright '&copy; 2023 CRICKET HAVEN. All rights reserved' is etched on the base.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The HTML mentions that the brand name is engraved on the central support structure in the description, but it fails to present it as quoted text (e.g., `\"CRICKET HAVEN\"`) or state that it is engraved \"as quoted text\" as explicitly requested in the instruction."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The brand name \"CRICKET HAVEN\" is mentioned in text as engraved on the central support, the tagline appears as quoted text (though styled with a border rather than depicted as a brass-finished tag - it's mentioned in the paragraph as being on a brass-finished tag), and the copyright is referenced as etched on the base. All three elements are described in the content as required."
+      }
+    },
+    {
+      "instruction": "Feature icons mark key features like Natural natural wood construction and Brass floral accent with Twin-section symmetry, a care guide table lists Material: Natural Natural wood, Finish: Light matte seal, Dimensions: 18x12x24cm, Hardware: Brass alloy, and alt text reads \"Cricket Haven Heritage Twin showing dual-section natural wood structure with brass floral accent, front view\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt text for the image does not match the requested text (\"Cricket Haven Heritage Twin showing dual-section natural wood structure with brass floral accent, front view\"), and the text for the material and feature icon is missing the repeated word \"Natural\" as specified in the instruction."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The care table lists Material as \"Natural wood\" instead of \"Natural Natural wood\" as specified; also the alt text on the main product image does not match the required alt text \"Cricket Haven Heritage Twin showing dual-section natural wood structure with brass floral accent, front view\"."
+      }
+    }
+  ]
+}

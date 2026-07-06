@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>6-Month Revenue Trend</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    font-family: 'Source Sans Pro', Arial, Helvetica, sans-serif;
+  }
+  #chart {
+    width: 100%;
+    height: 280px;
+  }
+</style>
+</head>
+<body>
+<div id="chart"></div>
+<script>
+  const chart = echarts.init(document.getElementById('chart'), null, { renderer: 'canvas' });
+
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+  const revenue = [4200, 5100, 4800, 6300, 7200, 8100];
+
+  const option = {
+    backgroundColor: '#FFFFFF',
+    title: {
+      text: '6-Month Revenue Trend',
+      left: 24,
+      top: 16,
+      textStyle: {
+        fontFamily: 'Source Sans Pro, Arial, sans-serif',
+        fontSize: 16,
+        fontWeight: 600,
+        color: '#333333'
+      }
+    },
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: '#FFFFFF',
+      borderColor: '#E0E0E0',
+      borderWidth: 1,
+      textStyle: {
+        fontFamily: 'Source Sans Pro, Arial, sans-serif',
+        color: '#333333',
+        fontSize: 13
+      },
+      formatter: function (params) {
+        const p = params[0];
+        return `<div style="font-weight:600;color:#333">${p.name}</div>
+                <div style="color:#FF6B6B;font-weight:600;margin-top:4px">Revenue: $${p.value.toLocaleString()}</div>`;
+      }
+    },
+    grid: {
+      left: 60,
+      right: 24,
+      top: 64,
+      bottom: 36
+    },
+    xAxis: {
+      type: 'category',
+      data: months,
+      boundaryGap: false,
+      axisLine: { lineStyle: { color: '#E0E0E0' } },
+      axisTick: { show: false },
+      axisLabel: {
+        fontFamily: 'Source Sans Pro, Arial, sans-serif',
+        fontSize: 12,
+        color: '#666666'
+      }
+    },
+    yAxis: {
+      type: 'value',
+      min: 0,
+      max: 9000,
+      interval: 1500,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: {
+        fontFamily: 'Source Sans Pro, Arial, sans-serif',
+        fontSize: 12,
+        color: '#666666',
+        formatter: function (v) { return '$' + v.toLocaleString(); }
+      },
+      splitLine: {
+        lineStyle: {
+          color: '#E0E0E0',
+          type: 'dashed'
+        }
+      }
+    },
+    series: [
+      {
+        name: 'Revenue',
+        type: 'line',
+        smooth: true,
+        symbol: 'circle',
+        symbolSize: 16,
+        showSymbol: true,
+        lineStyle: {
+          color: '#FF6B6B',
+          width: 3
+        },
+        itemStyle: {
+          color: '#FF6B6B',
+          borderColor: '#FFFFFF',
+          borderWidth: 2
+        },
+        emphasis: {
+          itemStyle: {
+            color: '#FF6B6B',
+            borderColor: '#FFFFFF',
+            borderWidth: 3,
+            shadowBlur: 10,
+            shadowColor: 'rgba(255,107,107,0.4)'
+          }
+        },
+        data: revenue,
+        animationDuration: 1800,
+        animationEasing: 'cubicOut',
+        animationDelay: function (idx) { return idx * 120; }
+      }
+    ],
+    animationDuration: 1800,
+    animationEasing: 'cubicOut'
+  };
+
+  chart.setOption(option);
+
+  window.addEventListener('resize', function () {
+    chart.resize();
+  });
+</script>
+</body>
+</html>

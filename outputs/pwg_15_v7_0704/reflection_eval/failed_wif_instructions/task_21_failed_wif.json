@@ -1,0 +1,48 @@
+{
+  "task_id": "21",
+  "best_round": 2,
+  "wif_score": 7.95,
+  "wif_passed": 14,
+  "wif_total": 17,
+  "wif_dual_avg_score": 7.95,
+  "wif_dual_gemini_score": 8.24,
+  "wif_dual_gemini_passed": 14,
+  "wif_dual_claude_score": 7.65,
+  "wif_dual_claude_passed": 13,
+  "failed_count": 3,
+  "failed_instructions": [
+    {
+      "instruction": "The main product showcase section presents the GuardianGrip™ Elite Protective Case, highlighting its price and stock availability.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The HTML presents the product, price, and stock availability in the main showcase (hero) section, but it omits the trademark symbol (™) from the product name \"GuardianGrip™\" as specified in the instruction."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "A drop-test level diagram rates key features like Military-grade drop protection and 360-degree rotating stand with Apple Pencil dock against MIL-STD-810G standards, a compatibility matrix table shows Material: TPU + PC, Fit: iPad Pro 11in, Weight: 280g, Drop rating: MIL-STD-810G, and alt text reads \"GuardianGrip protective case with rotating stand shown at 90 degrees on white background with layer callouts\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt text for the image contains extra descriptive text appended to it rather than exactly matching the requested string \"GuardianGrip protective case with rotating stand shown at 90 degrees on white background with layer callouts\"."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "The compatibility matrix and alt text are present. The drop-test level diagram includes Military-grade drop protection, 360° Rotating Stand, and Apple Pencil Dock as separate items, but the instruction specifies \"360-degree rotating stand with Apple Pencil dock\" as a single feature. However, all required features are represented and rated against MIL-STD-810G."
+      }
+    },
+    {
+      "instruction": "A bundle savings calculator promotional banner reads \"Back-to-School Deal - Save 20% When You Bundle Case + Screen Protector\" and the product name GuardianGrip Elite Protective Case is set as bold tactical-style heading text in the hero area.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies a \"bundle savings calculator promotional banner,\" but the HTML only includes a static promotional banner with the text and lacks any calculator functionality or interface."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

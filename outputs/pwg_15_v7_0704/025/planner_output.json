@@ -1,0 +1,109 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML page for 'Golden Delight Egg Pancake Biscuits' product showcase. The page must use yellow, black, and white colors with warm bakery tones (golden yellow #D4A017, dark brown #3E2723, warm ivory #FFF8E7). Use 'Lato' font for body text and 'Playfair Display' for headings (import from Google Fonts). The page must contain EXACTLY 5 <img> tags total - no more, no less.\n\nPAGE STRUCTURE:\n\n1. FRESH BATCH ALERT BANNER: Full-width pulsing banner at top with golden yellow background, text 'Treat Box Special - 3 Packs for $30 - Fresh Batch Just Baked!' with pulse animation.\n\n2. NAVIGATION BAR: Dark brown background with nav links: Original, Matcha, Chocolate, Spicy, Gift Boxes. Logo text 'Golden Delight' in golden yellow.\n\n3. BREADCRUMB: 'Home > Treats > All-Natural > Golden Delight Egg Pancake Biscuits' with dietary filter styling.\n\n4. HERO SHOWCASE SECTION: Two-column layout. Left column has product title 'Golden Delight Egg Pancake Biscuits' rendered as bold golden text with subtle shimmer CSS animation effect, tagline 'Crispy Golden Goodness in Every Bite', price '$12.99' with 'Fresh Batch' label badge, product description, and three CTA buttons: 'Add to Cart - $12.99' (golden yellow), 'Start Subscription Box - Save 15%', 'Try All 6 Flavors - Sampler Pack $18'. Right column has the SOURCE PRODUCT IMAGE: <img src='source_images/25.jpg' alt='Stack of golden rectangular egg pancake biscuits with black sesame seeds scattered across the surface, viewed from a three-quarter angle showing the crispy layered texture and warm golden-brown color, arranged on a light gray plate with a few pieces leaning against the stack, the biscuits appear thin and crisp with a slightly rough textured surface dotted with glossy black sesame seeds' style='width:100%;max-width:500px;'>\n\n5. IMAGE GALLERY SECTION: Grid layout with 4 images per row on medium screens (CSS: display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;). Contains 4 additional <img> tags showing the cracker rotating sequence:\n- <img src='assets/gallery_2.png' alt='Golden rectangular egg pancake biscuit with black sesame seeds, rotated slightly to the right from the original angled view, showing the side profile and layered crispy texture, warm golden-yellow color with scattered black sesame seeds on a neutral light background' style='width:100%;height:200px;object-fit:cover;'>\n- <img src='assets/gallery_3.png' alt='Golden rectangular egg pancake biscuit with black sesame seeds, rotated 90 degrees showing the full side edge view, revealing the thin crispy layers and golden-brown interior texture, black sesame seeds visible along the edge, neutral warm background' style='width:100%;height:200px;object-fit:cover;'>\n- <img src='assets/gallery_4.png' alt='Golden rectangular egg pancake biscuit with black sesame seeds, rotated past 90 degrees showing the opposite face beginning to emerge, the crispy golden surface with scattered black sesame seeds catching light, warm bakery-toned neutral background' style='width:100%;height:200px;object-fit:cover;'>\n- <img src='assets/gallery_5.png' alt='Golden rectangular egg pancake biscuit with black sesame seeds, rotated 180 degrees to the opposing angled view from the original, showing the reverse three-quarter angle with the same crispy golden texture and black sesame seed distribution, arranged on a light surface with warm bakery lighting' style='width:100%;height:200px;object-fit:cover;'>\n\n6. UNBOXING VIEWER SECTION: Interactive cross-section reveal showing crispy layers inside packaging, all-natural ingredients description, $12.99 price with Fresh Batch label. Include clickable element that reveals cross-section.\n\n7. WHAT MAKES THEM GOLDEN SECTION: Ingredient sourcing and flavor story with warm bakery photography styling.\n\n8. RECIPE-CARD LAYOUT: Cookbook page mimic with polaroid-style frame containing product photo on left, nutrition sidebar column on right. Responsive: stacks to single column on mobile (media query max-width:768px).\n\n9. NUTRITION COMPARISON PANEL: Contrasts All-natural ingredients, No artificial preservatives, Crispy golden texture against competitor brands. Spec table: Net weight: 200g, Servings: 10 pieces, Shelf life: 12 months, Storage: Cool dry place, Certification: All-Natural Verified. Alt text: 'Golden Delight egg pancake biscuits packaging showing golden crispy texture with individually wrapped pieces, cross-section view'.\n\n10. BLIND TASTE-TEST RESULTS SECTION: Flavor rating radar chart (path: assets/chart_radar.html, width:100%, height:400px) showing Crispiness: 4.8, Sweetness: 4.6, Egg Flavor: 4.9, Texture: 4.7 from 412 treat lovers. Star badges and testimonial: 'These biscuits are dangerously addictive - the egg pancake flavor is spot on!' from Amy L.\n\n11. ECHARTS HEATMAP SECTION: Chart titled 'Nutritional Comparison' (path: assets/chart_heatmap.html, width:100%, height:420px) displaying 4x5 grid comparing Original, Honey, Matcha, Chocolate across Calories, Protein, Fat, Carbs, Fiber. Colors: white (low) to yellow (medium) to black (high). Value labels in each cell.\n\n12. FOOTER: Recipe-blog style with flavor poll widget 'What is Your Favorite Flavor?' (radio buttons for 6 flavors), links to treat recipes, nutritional FAQ, newsletter form for new flavor alerts and tasting event invitations. 'Subscribe for New Flavor Alerts' button. Copyright: '© 2023 Golden Delight. All rights reserved'.\n\n13. SCROLL-TO-TOP BUTTON: Biscuit-shaped button at bottom-right corner.\n\n14. ANIMATIONS: Hover over gallery cards triggers crunch particle effect with golden crumbs flying outward (CSS/JS). Steam waft animation rises from biscuit image on scroll. Shimmer effect on product name text.\n\n15. BROWSER TAB TITLE: 'Golden Delight Egg Pancake Biscuits | Artisanal Treats - Sweet & Savory Profile'\n\nInclude all CSS inline in <style> tag, all JS inline in <script> tag. Import ECharts from CDN for the radar chart. The heatmap chart is a separate HTML file referenced via iframe or embedded. Ensure exactly 5 img tags total across the entire page."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/gallery_2.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - rotation sequence frame 2",
+                "page_style": "warm bakery artisanal treat brand"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm golden yellow with dark brown accents",
+                "composition": "centered object, three-quarter angle rotated right",
+                "lighting": "soft natural bakery lighting"
+            },
+            "prompt": "A single golden rectangular egg pancake biscuit cracker with black sesame seeds scattered across its surface, photographed from a three-quarter angle slightly rotated to the right compared to a standard front view. The biscuit shows its crispy layered texture with warm golden-brown coloring. Black sesame seeds are glossy and distributed naturally across the surface. The cracker appears thin and crisp with a slightly rough textured surface. Shot on a neutral warm ivory background with soft bakery lighting. Product photography style, clean and appetizing, matching the style of artisanal treat branding.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_3.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - rotation sequence frame 3 (side view)",
+                "page_style": "warm bakery artisanal treat brand"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm golden yellow with dark brown accents",
+                "composition": "centered object, full side edge view at 90 degrees",
+                "lighting": "soft natural bakery lighting"
+            },
+            "prompt": "A golden rectangular egg pancake biscuit cracker with black sesame seeds, photographed from a full side edge view at 90 degrees rotation, revealing the thin crispy layered interior texture. The golden-brown layers are visible along the edge, showing multiple thin crisp layers stacked together. Black sesame seeds are visible along the top edge. The cracker stands upright showing its thin profile. Shot on a neutral warm ivory background with soft bakery lighting. Product photography style, clean and appetizing, matching artisanal treat branding with warm golden tones.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_4.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - rotation sequence frame 4",
+                "page_style": "warm bakery artisanal treat brand"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm golden yellow with dark brown accents",
+                "composition": "centered object, rotated past 90 degrees showing opposite face emerging",
+                "lighting": "soft natural bakery lighting"
+            },
+            "prompt": "A golden rectangular egg pancake biscuit cracker with black sesame seeds, photographed from an angle rotated past 90 degrees, showing the opposite face beginning to emerge. The crispy golden surface with scattered black sesame seeds catches the light beautifully. The cracker shows its thin rectangular shape with the reverse side partially visible. Warm golden-yellow color dominates with dark brown toasted edges. Shot on a neutral warm ivory background with soft bakery lighting. Product photography style, clean and appetizing, matching artisanal treat branding.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_5.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase - rotation sequence frame 5 (180 degree opposing view)",
+                "page_style": "warm bakery artisanal treat brand"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "warm golden yellow with dark brown accents",
+                "composition": "centered object, opposing three-quarter angle at 180 degrees from original",
+                "lighting": "soft natural bakery lighting"
+            },
+            "prompt": "A stack of golden rectangular egg pancake biscuit crackers with black sesame seeds scattered across the surface, viewed from the opposing three-quarter angle at 180 degrees rotation from the original view. The biscuits are arranged on a light gray surface with a few pieces leaning against the stack, showing the same crispy golden texture and black sesame seed distribution from the opposite angle. Warm golden-brown color with glossy black sesame seeds. Soft bakery lighting creates appetizing shadows. Product photography style matching artisanal treat branding with warm ivory background.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_radar.html",
+            "context": {
+                "section": "blind taste-test results",
+                "role": "analytical - flavor rating visualization",
+                "page_style": "warm bakery artisanal treat brand"
+            },
+            "compiled_attributes": {
+                "chart_type": "radar chart",
+                "chart_style": "clean presentation-oriented",
+                "color_palette": "golden yellow, dark brown, warm ivory",
+                "visual_emphasis": "high ratings across all flavor dimensions"
+            },
+            "prompt": "Create an ECharts radar chart titled 'Blind Taste-Test Results from 412 Treat Lovers'. The chart has 4 axes: Crispiness (4.8/5), Sweetness (4.6/5), Egg Flavor (4.9/5), Texture (4.7/5). The radar area is filled with golden yellow color (#D4A017) with 0.3 opacity, bordered with dark brown (#3E2723). Axis labels use Playfair Display font in dark brown. Background is warm ivory (#FFF8E7). Scale from 0 to 5. Include star badges next to each rating value. The chart container should be responsive with width 100% and height 400px. Add a subtle animation on load where the radar shape expands from center.",
+            "source_data": "| Dimension | Rating (out of 5) |\n|---|---|\n| Crispiness | 4.8 |\n| Sweetness | 4.6 |\n| Egg Flavor | 4.9 |\n| Texture | 4.7 |\n\nSample size: 412 treat lovers"
+        },
+        {
+            "save_path": "assets/chart_heatmap.html",
+            "context": {
+                "section": "nutritional comparison",
+                "role": "comparative - nutrient intensity visualization",
+                "page_style": "warm bakery artisanal treat brand"
+            },
+            "compiled_attributes": {
+                "chart_type": "heatmap",
+                "chart_style": "dashboard-style clean",
+                "color_palette": "white to yellow to black gradient",
+                "visual_emphasis": "relative nutrient intensity across variants"
+            },
+            "prompt": "Create an ECharts heatmap chart titled 'Nutritional Comparison' displaying a 4x5 grid. X-axis: Calories, Protein, Fat, Carbs, Fiber. Y-axis: Original, Honey, Matcha, Chocolate. Cell values on 0-100 intensity scale. Color transition: white (#FFFFFF) for low values, golden yellow (#D4A017) for medium values, dark brown/black (#1A1A1A) for high values. Each cell displays its numeric value label in contrasting text color (dark text on light cells, light text on dark cells). Use Lato font for labels. Chart container exactly 100% width and 420px height. Include a color legend bar on the right side showing the white-yellow-black gradient scale. Grid lines in light gray. Title in Playfair Display font, dark brown color.",
+            "source_data": "| Variant | Calories | Protein | Fat | Carbs | Fiber |\n|---|---|---|---|---|---|\n| Original | 72 | 45 | 58 | 80 | 35 |\n| Honey | 78 | 42 | 55 | 85 | 30 |\n| Matcha | 65 | 50 | 52 | 75 | 42 |\n| Chocolate | 82 | 48 | 62 | 88 | 38 |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/25.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. A seamless sequence of images showing the single product (cracker) smoothly rotating 180 degrees on its vertical axis, from its current angled view to its opposing angled view, against a simple, neutral background. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. The webpage primarily uses yellow black and white colors with 'Lato' font for body text and 'Playfair Display' for headings. The main product showcase includes a large image of the egg pancake biscuits and a detailed product description. The product image gallery is structured as a grid layout with four images per row on medium-sized screens. The webpage includes the distinct text 'Golden Delight Egg Pancake Biscuits' in the header. An unboxing viewer displays the Golden Delight Egg Pancake Biscuits with a clickable cross-section reveal showing the crispy layers inside the packaging, an all-natural ingredients description, and the $12.99 price with a Fresh Batch label. Warm bakery tones of golden yellow, dark brown, and warm ivory with appetizing bakery photography styling create a cheerful artisanal treat brand mood, using Lato for friendly body text and Playfair Display for premium treat headings. A recipe-blog footer features a flavor poll widget asking \"What is Your Favorite Flavor?\", links to treat recipes, nutritional FAQ, and a newsletter form for new flavor launch alerts and tasting event invitations. A blind taste-test results section displays a flavor rating radar chart (Crispiness: 4.8, Sweetness: 4.6, Egg Flavor: 4.9, Texture: 4.7) from 412 treat lovers, with star badges and testimonials like \"These biscuits are dangerously addictive - the egg pancake flavor is spot on!\" from Amy L. The Golden Delight brand name is printed as quoted text on the foil wrapper, the tagline 'Crispy Golden Goodness in Every Bite' is embossed on the packaging seal, and the copyright '&copy; 2023 Golden Delight. All rights reserved' is printed on the back packaging panel. A recipe-card layout mimics a cookbook page with the product photo in a polaroid-style frame on the left and a nutrition sidebar column on the right, responsively stacking into a single column on mobile devices. A nutrition comparison panel contrasts key features like All-natural ingredients and No artificial preservatives with Crispy golden texture against competitor brands, a spec table shows Net weight: 200g, Servings: 10 pieces, Shelf life: 12 months, Storage: Cool dry place, Certification: All-Natural Verified, and alt text reads \"Golden Delight egg pancake biscuits packaging showing golden crispy texture with individually wrapped pieces, cross-section view\". A fresh batch alert banner pulses \"Treat Box Special - 3 Packs for $30 - Fresh Batch Just Baked!\" in golden yellow, and the product name Golden Delight Egg Pancake Biscuits is rendered as bold golden text with a subtle shimmer effect in the showcase area. The browser tab carries the flavor-profile page title \"Golden Delight Egg Pancake Biscuits | Artisanal Treats - Sweet & Savory Profile\", and the section heading \"What Makes Them Golden\" opens the ingredient sourcing and flavor story. An \"Add to Cart - $12.99\" button in golden yellow initiates checkout, a \"Start Subscription Box - Save 15%\" button sets up recurring treat deliveries, a \"Try All 6 Flavors - Sampler Pack $18\" button promotes the variety pack, and a \"Subscribe for New Flavor Alerts\" button in the footer offers tasting event invitations. The nav bar categorizes by flavor: Original, Matcha, Chocolate, Spicy, and Gift Boxes, and the breadcrumb trail includes dietary filters: Home > Treats > All-Natural > Golden Delight Egg Pancake Biscuits. Hovering over gallery cards triggers a crunch particle effect with golden crumbs flying outward, and a steam waft animation gently rises from the biscuit image as the user scrolls down the page, while a biscuit-shaped scroll-to-top button appears at the bottom-right corner. The page includes an ECharts heatmap chart titled \"Nutritional Comparison\" displaying a 4x5 grid comparing four biscuit variants (Original, Honey, Matcha, Chocolate) across five nutrients: Calories, Protein, Fat, Carbs, and Fiber, with cell values on a 0-100 intensity scale, colors transitioning from white (low) through yellow (medium) to black (high), value labels in each cell, and the chart container set to exactly 100% width and 420px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

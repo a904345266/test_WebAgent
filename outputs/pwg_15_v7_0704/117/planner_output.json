@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML page for the 'Crackle Glaze Desktop Piece' by Studio Mira. The page title is 'Crackle Glaze Tabletop Piece | Hand-Thrown Ceramic Tabletop Art by Studio Mira'. Use Playfair Display for headings and Raleway for body text. Color palette: green (#4A7C59), white (#FAFAFA), black (#1A1A1A), with crackle glaze tones of pale celadon green (#C8D8C4) and dark crackle lines (#2D3A2E).\n\n**Header Section**: Handcrafted header with subtle ceramic glaze texture background. 'Studio Mira' brand name in hand-drawn style logo. Navigation bar with links: Home, Collections (dropdown: Wheel-Thrown, Hand-Built, Glazed, Raku), About the Artisan, Cart. Breadcrumb trail: Home > Ceramics > Studio Mira Collection > Crackle Glaze Desktop Piece.\n\n**Hero/Display Area**: Product name 'Crackle Glaze Desktop Piece' as elegant serif heading with decorative underline. Tagline 'Handcrafted Art for Your Workspace' on a kiln-fired tag. Price $34.99 labeled as 'Unique Piece' with maker marks visible. Source product image (path: source_images/117.jpg, width: 500px, height: 500px) with slow 360-degree rotation effect on scroll. Macro-texture viewer letting users zoom 10x into the crackle glaze surface. 'Add Custom Engraving' button and 'Gift Wrap This Item' toggle button.\n\n**Kiln-Firing Story Banner**: Full-width banner reading 'Artisan Market Days - Buy 2 Get 1 Free on All Ceramics This Weekend' in green and white.\n\n**Image Gallery Grid**: Grid layout with 4 additional product showcase images, each in a centered card with description. Cards evenly spaced. Hovering reveals artisan signature with gentle fade-in transition. Images:\n- (path: assets/gallery_side.png, width: 400px, height: 400px): Side angle view\n- (path: assets/gallery_top.png, width: 400px, height: 400px): Top-down compartment view\n- (path: assets/gallery_macro.png, width: 400px, height: 400px): Macro crackle texture\n- (path: assets/gallery_lifestyle.png, width: 400px, height: 400px): Workspace lifestyle shot\nAll images have semi-transparent white oval in top-right corner.\n\n**Process Timeline Section**: 'The Crackle Glaze Process' heading naming the five-step firing technique. Numbered making steps highlighting: Handcrafted crackle glaze finish, Stable weighted base, Multi-compartment design. Vertical narrative story-scroll layout with inset images floating in single reading column, responsive.\n\n**Material Origin Card**: Lists Material: Ceramic, Dimensions: 10x10x12cm, Weight: 600g, Compartments: 3.\n\n**Artisan Process Review Section**: Before-and-after studio photos with buyer testimonials. 5-star ratings from 67 reviewers. Quoted review: 'Absolutely thrilled with this desktop piece! The crackle glaze is even more stunning and intricate in person.' from collector Robert H.\n\n**Data Visualization Section**: ECharts area chart titled 'Artisan Community Growth' (path: assets/chart_community.html, width: 100%, height: 260px) showing monthly member count Jan-Jun: 120, 185, 240, 310, 420, 580. Area filled green at 40% opacity, smooth curve.\n\n**Footer**: 'Join the Artisan Community' with subscription form for exclusive craft preview invites. Navigation links. Copyright '&copy; 2023 All rights reserved' etched style. Pottery-wheel-shaped scroll-to-top button at bottom-right that spins into view.\n\nEvery img tag must have exceptionally detailed alt attributes describing product appearance, texture, color, angle, and context. Exactly 5 img tags total (1 source + 4 gallery). No other img tags permitted."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/gallery_side.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "artisan-craft, elegant ceramic studio aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "muted celadon green, dark wood, neutral gray",
+                "composition": "centered object, three-quarter side angle view",
+                "lighting": "soft studio lighting with subtle shadows"
+            },
+            "prompt": "A crackle glaze ceramic desktop piece photographed from a three-quarter side angle, showing the cylindrical pale celadon green body with distinctive dark crackle pattern lines across the surface. The piece sits on a dark carved wooden base. The crackle glaze shows a network of fine irregular cracks in dark gray-green tones against the light mint-green ceramic. A semi-transparent white oval shape is placed in the top-right corner of the image. Dark background, gray fabric surface beneath. Professional product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_top.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase",
+                "page_style": "artisan-craft, elegant ceramic studio aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "muted celadon green, dark interior, neutral tones",
+                "composition": "top-down overhead view, centered",
+                "lighting": "even studio lighting from above"
+            },
+            "prompt": "Top-down overhead view of a crackle glaze ceramic desktop piece showing three interior compartments. The cylindrical piece has pale celadon green exterior with dark crackle pattern. Looking down into the open top reveals three separate compartments for holding pens and brushes. The crackle glaze texture is visible on the rim. A semi-transparent white oval shape is placed in the top-right corner. Dark background, professional product photography.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_macro.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - macro detail",
+                "page_style": "artisan-craft, elegant ceramic studio aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro photography",
+                "color_tone": "pale celadon green with dark crackle lines",
+                "composition": "extreme close-up cropped detail",
+                "lighting": "bright focused macro lighting"
+            },
+            "prompt": "Extreme macro close-up of crackle glaze ceramic surface texture. The pale celadon green glaze shows an intricate network of fine dark crackle lines forming irregular polygonal patterns across the ceramic surface. The crackle pattern resembles a frozen river or shattered ice. The glaze has a subtle glossy sheen. A semi-transparent white oval shape is placed in the top-right corner. High detail, professional macro photography showing the handcrafted artisan quality of the crackle glaze technique.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/gallery_lifestyle.png",
+            "context": {
+                "section": "image gallery",
+                "role": "product showcase - lifestyle context",
+                "page_style": "artisan-craft, elegant ceramic studio aesthetic"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle photography",
+                "color_tone": "warm neutral tones with celadon green accent",
+                "composition": "wide shot, product in workspace setting",
+                "lighting": "soft natural window light"
+            },
+            "prompt": "Lifestyle photograph of a crackle glaze ceramic desktop pen holder placed on a wooden desk in a creative workspace. The pale celadon green cylindrical piece with dark crackle pattern holds several paint brushes and pens. Surrounding elements include a leather notebook, a small potted plant, and art supplies. Soft natural window light illuminates the scene. A semi-transparent white oval shape is placed in the top-right corner. Warm, inviting artisan workspace atmosphere.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_community.html",
+            "context": {
+                "section": "artisan community growth section",
+                "role": "analytical - showing community growth over time",
+                "page_style": "artisan-craft, elegant ceramic studio aesthetic with green, white, black palette"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean, presentation-oriented, minimal",
+                "chart_type": "area chart with smooth curve",
+                "color_palette": "green (#4A7C59) at 40% opacity fill, dark green line, white background, dark gray text",
+                "visual_emphasis": "upward growth trend from January to June"
+            },
+            "prompt": "ECharts area chart titled 'Artisan Community Growth' showing monthly member count. X-axis: January, February, March, April, May, June. Y-axis: member count from 0 to 700. Data points: Jan=120, Feb=185, Mar=240, Apr=310, May=420, Jun=580. The area under the curve is filled with green color (#4A7C59) at 40% opacity. The line is smooth curve in dark green (#2D5A3D). White background, clean grid lines in light gray. Font: Raleway for labels. Chart container is exactly 100% width and 260px height. Include tooltip on hover showing month and member count.",
+            "source_data": "| Month | Members |\n|-------|---------|\n| January | 120 |\n| February | 185 |\n| March | 240 |\n| April | 310 |\n| May | 420 |\n| June | 580 |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/117.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images in the series, an identical semi-transparent white oval shape is consistently placed in the top-right corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. The webpage uses a primary color palette of green, white, and black, with 'Playfair Display' for headings and 'Raleway' for body text. The footer region invites users to join an artisan community, offering exclusive offers and featuring subscription and navigation links. The image gallery is organized in a grid layout with each image and description card centered and evenly spaced. The testimonials section includes the quoted text \"Absolutely thrilled with this desktop piece! The crackle glaze is even more stunning and intricate in person.\". A macro-texture viewer in the display area lets users zoom 10x into the Crackle Glaze Desktop Piece surface to see the crackled ceramic pattern, with a handcrafted artisan description and the $34.99 price labeled as a Unique Piece with maker marks visible. Ceramic glaze tones of green, white, and black with a distinctive crackle pattern texture define the palette, using Playfair Display for artisan headings and Raleway for clean modern body text, evoking an artisan-craft aesthetic. A handcrafted header with a subtle ceramic glaze texture background features the 'Studio Mira' brand name in a hand-drawn style logo and a simple navigation bar with links to Home, Collections, About the Artisan, and Cart. An artisan process review section pairs before-and-after studio photos with buyer testimonials, showing 5-star ratings from 67 reviewers and including the quoted review \"Absolutely thrilled with this desktop piece! The crackle glaze is even more stunning and intricate in person.\" from collector Robert H. The Crackle Glaze Desktop Piece product name is glazed as a signature quoted text on the base, the tagline 'Handcrafted Art for Your Workspace' is written on a kiln-fired tag, and the copyright '&copy; 2023 All rights reserved' is etched on the underside. A vertical narrative story-scroll layout takes the reader through the making process with inset images floating in a single reading column, responsively maintaining the narrative flow on all screen sizes. A process timeline highlights key features like Handcrafted crackle glaze finish and Stable weighted base with Multi-compartment design as numbered making steps, a material origin card lists Material: Ceramic, Dimensions: 10x10x12cm, Weight: 600g, Compartments: 3, and alt text reads \"Crackle glaze desktop piece showing green and white crackled surface texture with three compartments, macro view\". A kiln-firing story banner reads \"Artisan Market Days - Buy 2 Get 1 Free on All Ceramics This Weekend\" and the product name Crackle Glaze Desktop Piece is set as an elegant serif heading with a decorative underline in the display area. The browser tab carries the artisan-technique page title \"Crackle Glaze Tabletop Piece | Hand-Thrown Ceramic Tabletop Art by Studio Mira\", and the section heading \"The Crackle Glaze Process\" names the five-step firing technique. A \"Add Custom Engraving\" button opens a personalization tool for initials on the base, a \"Gift Wrap This Item\" toggle button adds artisan wrapping paper, and a \"Join the Artisan Community\" subscribe button in the footer offers exclusive craft preview invites. The menu links to craft-technique categories: Wheel-Thrown, Hand-Built, Glazed, and Raku, and the breadcrumb trail follows the artisan collection: Home > Ceramics > Studio Mira Collection > Crackle Glaze Desktop Piece. Hovering over gallery cards reveals the artisan signature with a gentle fade-in transition, and a slow 360-degree rotation effect spins the product image as the user scrolls down the page, while a pottery-wheel-shaped scroll-to-top button spins into view at the bottom-right. The page includes an ECharts area chart titled \"Artisan Community Growth\" showing monthly member count from January to June at 120, 185, 240, 310, 420, and 580, with the area filled in green at 40% opacity, a smooth curve, and the chart container set to exactly 100% width and 260px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

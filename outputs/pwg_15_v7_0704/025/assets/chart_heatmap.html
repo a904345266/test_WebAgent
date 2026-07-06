@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nutritional Comparison</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 420px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    const chart = echarts.init(document.getElementById('chart'), null, { renderer: 'canvas' });
+
+    const xCategories = ['Calories', 'Protein', 'Fat', 'Carbs', 'Fiber'];
+    const yCategories = ['Original', 'Honey', 'Matcha', 'Chocolate'];
+
+    const rawData = [
+      [72, 45, 58, 80, 35],
+      [78, 42, 55, 85, 30],
+      [65, 50, 52, 75, 42],
+      [82, 48, 62, 88, 38]
+    ];
+
+    const data = [];
+    for (let y = 0; y < yCategories.length; y++) {
+      for (let x = 0; x < xCategories.length; x++) {
+        data.push([x, y, rawData[y][x]]);
+      }
+    }
+
+    const option = {
+      backgroundColor: 'transparent',
+      title: {
+        text: 'Nutritional Comparison',
+        left: 'center',
+        top: 16,
+        textStyle: {
+          fontFamily: 'Playfair Display, serif',
+          fontSize: 22,
+          fontWeight: 700,
+          color: '#3B2412'
+        }
+      },
+      tooltip: {
+        formatter: function (p) {
+          return `${yCategories[p.value[1]]} · ${xCategories[p.value[0]]}<br/>Intensity: <b>${p.value[2]}</b>`;
+        }
+      },
+      grid: {
+        top: 70,
+        left: 110,
+        right: 140,
+        bottom: 50
+      },
+      xAxis: {
+        type: 'category',
+        data: xCategories,
+        splitArea: { show: true },
+        axisLine: { lineStyle: { color: '#D0D0D0' } },
+        axisTick: { show: false },
+        axisLabel: {
+          fontFamily: 'Lato, sans-serif',
+          fontSize: 12,
+          color: '#3B2412',
+          fontWeight: 700
+        }
+      },
+      yAxis: {
+        type: 'category',
+        data: yCategories,
+        splitArea: { show: true },
+        axisLine: { lineStyle: { color: '#D0D0D0' } },
+        axisTick: { show: false },
+        axisLabel: {
+          fontFamily: 'Lato, sans-serif',
+          fontSize: 13,
+          color: '#3B2412',
+          fontWeight: 700
+        }
+      },
+      visualMap: {
+        min: 0,
+        max: 100,
+        calculable: false,
+        orient: 'vertical',
+        right: 20,
+        top: 'center',
+        itemHeight: 220,
+        itemWidth: 14,
+        text: ['High', 'Low'],
+        textStyle: {
+          fontFamily: 'Lato, sans-serif',
+          color: '#3B2412',
+          fontSize: 11
+        },
+        inRange: {
+          color: ['#FFFFFF', '#D4A017', '#1A1A1A']
+        }
+      },
+      series: [{
+        name: 'Intensity',
+        type: 'heatmap',
+        data: data,
+        label: {
+          show: true,
+          fontFamily: 'Lato, sans-serif',
+          fontSize: 14,
+          fontWeight: 700,
+          formatter: function (p) {
+            return p.value[2];
+          },
+          color: function (p) {
+            return p.value[2] >= 55 ? '#FFFFFF' : '#1A1A1A';
+          }
+        },
+        emphasis: {
+          itemStyle: {
+            shadowBlur: 10,
+            shadowColor: 'rgba(0,0,0,0.3)'
+          }
+        },
+        itemStyle: {
+          borderColor: '#E5E5E5',
+          borderWidth: 1
+        }
+      }]
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', () => chart.resize());
+  </script>
+</body>
+</html>

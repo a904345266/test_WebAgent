@@ -1,0 +1,37 @@
+{
+  "task_id": "117",
+  "best_round": 3,
+  "wif_score": 9.29,
+  "wif_passed": 12,
+  "wif_total": 14,
+  "wif_dual_avg_score": 9.29,
+  "wif_dual_gemini_score": 8.57,
+  "wif_dual_gemini_passed": 12,
+  "wif_dual_claude_score": 10.0,
+  "wif_dual_claude_passed": 14,
+  "failed_count": 2,
+  "failed_instructions": [
+    {
+      "instruction": "Collector feedback lives inside the artisan-process review area as CSS-styled quote cards: a 5-star average across 67 reviewers plus Robert H.'s note—\"Absolutely thrilled with this desktop piece! The crackle glaze is even more stunning and intricate in person.\"",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The collector feedback is placed in a separate, standalone `<section class=\"reviews\">` rather than being nested inside an \"artisan-process\" area as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "A process timeline rendered as CSS/SVG numbered step blocks walks through making steps—Handcrafted crackle glaze finish, Stable weighted base, and Multi-compartment design; a material-origin spec table records Material: Ceramic (OEKO-TEX® certified clay), Dimensions: 10×10×12cm, Weight: 600g, Compartments: 3; and the alt attribute of the <img> tag reads \"Crackle glaze desktop piece with three compartments, macro view\" .",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt attribute of the macro `<img>` tag contains a long descriptive text instead of reading exactly \"Crackle glaze desktop piece with three compartments, macro view\" as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

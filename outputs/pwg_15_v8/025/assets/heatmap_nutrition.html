@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nutritional Comparison</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: 'Lato', Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 420px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    const chart = echarts.init(document.getElementById('chart'));
+
+    const nutrients = ['Calories', 'Protein', 'Fat', 'Carbs', 'Fiber'];
+    const variants = ['Original', 'Honey', 'Matcha', 'Chocolate'];
+
+    const rawData = [
+      // Original
+      [0, 0, 75], [1, 0, 45], [2, 0, 60], [3, 0, 80], [4, 0, 30],
+      // Honey
+      [0, 1, 85], [1, 1, 40], [2, 1, 55], [3, 1, 85], [4, 1, 25],
+      // Matcha
+      [0, 2, 70], [1, 2, 50], [2, 2, 50], [3, 2, 75], [4, 2, 40],
+      // Chocolate
+      [0, 3, 90], [1, 3, 35], [2, 3, 70], [3, 3, 90], [4, 3, 20]
+    ];
+
+    const option = {
+      backgroundColor: '#FAF6EE',
+      title: {
+        text: 'Nutritional Comparison',
+        left: 'center',
+        top: 14,
+        textStyle: {
+          fontFamily: 'Playfair Display, serif',
+          fontSize: 22,
+          fontWeight: 700,
+          color: '#3D2B1F'
+        }
+      },
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: 'rgba(255, 250, 240, 0.96)',
+        borderColor: '#C9A66B',
+        borderWidth: 1,
+        textStyle: {
+          fontFamily: 'Lato, sans-serif',
+          color: '#3D2B1F',
+          fontSize: 13
+        },
+        formatter: function (p) {
+          const v = variants[p.data[1]];
+          const n = nutrients[p.data[0]];
+          return '<b style="color:#3D2B1F">' + v + '</b><br/>' +
+                 '<span style="color:#8B6B3D">' + n + ':</span> <b>' + p.data[2] + '</b>';
+        }
+      },
+      grid: {
+        top: 70,
+        left: 110,
+        right: 90,
+        bottom: 50
+      },
+      xAxis: {
+        type: 'category',
+        data: nutrients,
+        splitArea: { show: true },
+        axisLine: { lineStyle: { color: '#D9C9A8' } },
+        axisTick: { show: false },
+        axisLabel: {
+          fontFamily: 'Lato, sans-serif',
+          fontSize: 13,
+          fontWeight: 700,
+          color: '#3D2B1F'
+        }
+      },
+      yAxis: {
+        type: 'category',
+        data: variants,
+        splitArea: { show: true },
+        axisLine: { lineStyle: { color: '#D9C9A8' } },
+        axisTick: { show: false },
+        axisLabel: {
+          fontFamily: 'Lato, sans-serif',
+          fontSize: 13,
+          fontWeight: 700,
+          color: '#3D2B1F'
+        }
+      },
+      visualMap: {
+        min: 0,
+        max: 100,
+        calculable: true,
+        orient: 'vertical',
+        right: 10,
+        top: 'center',
+        itemHeight: 220,
+        itemWidth: 14,
+        textStyle: {
+          fontFamily: 'Lato, sans-serif',
+          color: '#3D2B1F',
+          fontSize: 11
+        },
+        inRange: {
+          color: ['#FFFFFF', '#F5C542', '#3D2B1F']
+        }
+      },
+      series: [{
+        name: 'Nutritional Score',
+        type: 'heatmap',
+        data: rawData,
+        label: {
+          show: true,
+          fontFamily: 'Lato, sans-serif',
+          fontSize: 14,
+          fontWeight: 700,
+          formatter: function (p) {
+            return p.data[2];
+          },
+          color: '#3D2B1F'
+        },
+        emphasis: {
+          itemStyle: {
+            shadowBlur: 10,
+            shadowColor: 'rgba(61, 43, 31, 0.4)'
+          }
+        },
+        itemStyle: {
+          borderColor: '#FAF6EE',
+          borderWidth: 2,
+          borderRadius: 3
+        }
+      }]
+    };
+
+    chart.setOption(option);
+    window.addEventListener('resize', function () {
+      chart.resize();
+    });
+  </script>
+</body>
+</html>

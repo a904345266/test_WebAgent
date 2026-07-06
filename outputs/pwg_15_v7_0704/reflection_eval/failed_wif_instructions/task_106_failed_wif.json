@@ -1,0 +1,37 @@
+{
+  "task_id": "106",
+  "best_round": 1,
+  "wif_score": 9.41,
+  "wif_passed": 15,
+  "wif_total": 17,
+  "wif_dual_avg_score": 9.41,
+  "wif_dual_gemini_score": 8.82,
+  "wif_dual_gemini_passed": 15,
+  "wif_dual_claude_score": 10.0,
+  "wif_dual_claude_passed": 17,
+  "failed_count": 2,
+  "failed_instructions": [
+    {
+      "instruction": "An exhibition announcement banner reads \"Gallery Collection - Limited Edition Carved Pieces - Only 50 Made!\" and the product name Intricately Carved Sphere is typeset as an elegant gallery-label display heading in the centerpiece area.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The exhibition announcement banner uses em-dashes (\"—\") instead of the requested hyphens (\"-\") in the text \"Gallery Collection - Limited Edition Carved Pieces - Only 50 Made!\"."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "A \"View in 360 Degrees\" button activates the full-screen rotation viewer, an \"Add Display Stand (+$12)\" toggle button offers the matching pedestal, and a \"Subscribe for Collection Previews\" button in the footer offers VIP gallery access to new releases.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The \"View in 360 Degrees\" button only scrolls to a section on the page instead of activating a full-screen rotation viewer as requested."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "All three elements present: \"View in 360 Degrees\" button, \"Add Display Stand (+$12)\" toggle button, and \"Subscribe for Collection Previews\" button in the footer for VIP gallery access."
+      }
+    }
+  ]
+}

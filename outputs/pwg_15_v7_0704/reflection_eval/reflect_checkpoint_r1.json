@@ -1,0 +1,261 @@
+{
+  "132": {
+    "index": 132,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[FAIL] Exactly five <img> tags in total: The page contains 6 <img> tags instead of the required 5 (one source product image + four showcase images).",
+      "[FAIL] Each image features a real-life model showing her face: The hero image is described as a \"Flat lay photograph\" with no model present. The overview image shows a \"male model\" but the brief specifies \"her face\" indicating a female model. Gallery images do not specify female models showing their faces.",
+      "[FAIL] Material composition pie chart showing 70% Fabric blend and 30% Composite fiber: The specifications section states \"78% Wool, 22% Silk\" which contradicts the required 70%/30% composition from the design brief.",
+      "[FAIL] Alt text reading \"Checkered piece flat lay showing notch lapel and gold button detail\": No <img> tag in the page contains this specific alt text. The fit/material section uses an SVG and iframe instead of an image with this required alt text.",
+      "[FAIL] ECharts radar chart with specific implementation details: The code uses an iframe placeholder (`<iframe src=\"assets/chart_radar.html\">`) instead of an actual ECharts implementation. The specific ratings (Comfort 8.5, Durability 9.0, Fit 8.8, Style 9.5, Value 8.2) and styling (radar area filled in dark blue-gray at 30% opacity) cannot be verified as they are delegated to an external file."
+    ],
+    "img_issues": [
+      "The blazer pattern is a multi-colored plaid (blue/yellow/brown tones), which significantly differs from the black and white small check pattern of the source product.",
+      "The blazer appearance is inconsistent with Images 2 and 4, which show a grey/black check pattern.",
+      "The blazer pattern and color tone (grey/blue check) are inconsistent with Images 1 and 3, which show a warmer, multi-colored plaid pattern. A product showcase must have consistent product appearance.",
+      "While closer to the source, the pattern still appears slightly more complex/grey than the high-contrast black and white check of the source.",
+      "The blazer pattern is a multi-colored plaid, mismatching the source product's black and white check.",
+      "The blazer appears to have two visible buttons, whereas the source product clearly has a single black button closure.",
+      "The blazer appearance is inconsistent with Images 2 and 4.",
+      "The blazer pattern and color tone are inconsistent with Images 1 and 3. The set shows two different blazer variations (colored plaid vs. grey check), which violates consistency for a product showcase.",
+      "The pattern is a greyish check, which is close but not an exact match to the stark black and white of the source."
+    ]
+  },
+  "11": {
+    "index": 11,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[FAIL] Tagline 'Capture Every Detail in 4K' printed on the packaging sleeve: This tagline is completely missing from the HTML code and is not referenced anywhere in the page content or alt texts.",
+      "[PARTIAL] Copyright '&copy; 2023 LUMIÈRE Optics. All rights reserved' appears in the user manual: The copyright text is present in the footer, but there is no user manual section in the HTML where this copyright should appear as specified.",
+      "[PARTIAL] Section heading \"Technical Specifications\" introduces the spec table and sensor diagram area: The \"Technical Specifications\" heading and spec table are present, but there is no sensor diagram area included in the page.",
+      "[PARTIAL] \"Compare with Other Models\" button opens a side-by-side spec comparison sheet: The button exists with the correct text, but it has no onclick handler, link, or JavaScript functionality to actually open a comparison sheet.",
+      "[PARTIAL] \"View 4K Sample Gallery\" button opens a high-resolution photo gallery: The button exists with the correct text, but it has no onclick handler, link, or JavaScript functionality to actually open a high-resolution photo gallery."
+    ],
+    "img_issues": [
+      "The product branding text 'LUMIÈRE' on the camera body does not match the source product which features '4K ULTRA HD' and 'SOLARIS'.",
+      "The camera body design and button layout (e.g., red ring button, MODE/MENU buttons) differ significantly from the source product's simpler design."
+    ]
+  },
+  "10": {
+    "index": 10,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[FAIL] Image background and model consistency: The four additional showcase images do not share the identical background (dark wooden room divider, antique-style table with lamp, brown upholstered chair) or feature the same photo-realistic model as required. Their alt texts describe \"neutral studio backdrop,\" \"light studio background,\" \"neutral backdrop,\" and \"clean studio background\" without mentioning a model.",
+      "[FAIL] ECharts bar chart implementation: The chart is implemented as an `<iframe>` pointing to an external file (`assets/chart_color_sales.html`) rather than an actual embedded ECharts bar chart. The specific data values (Midnight Black: 320, Sky Blue: 275, Golden Mustard: 180, Crimson Red: 245) and bar colors matching each variant name cannot be verified or guaranteed.",
+      "[PARTIAL] Product title text: The main product heading displays \"LHHOMME Classic Comfort Comfort Essential\" with a duplicated \"Comfort\" word instead of the correct \"LHHOMME Classic Comfort Essential\".",
+      "[PARTIAL] 360-degree spin viewer functionality: While the 360° spin viewer badge and four color tabs are present in the UI, the implementation only cross-fades between static images on color selection rather than providing actual product rotation functionality.",
+      "[PARTIAL] Price tag positioning: The $29.99 price tag is displayed near the top of the product details column rather than being anchored at the bottom of the hero showcase as specified.",
+      "[PARTIAL] Gallery alt text model description: The four thumbnail image alt texts do not describe the product as being shown \"on model standing pose\" as indicated in the example format; they describe standalone product shots against studio backdrops instead."
+    ],
+    "img_issues": [
+      "Product design mismatch: The source t-shirt is plain white, but the generated t-shirt is black and features the text 'LHHOMME' on the chest.",
+      "Background layout mismatch: The arrangement of furniture is mirrored compared to the source image. In the source, the brown chair is on the left and the table with the lamp is on the right; in the generated image, the table is on the left and the chair is on the right.",
+      "Framing mismatch: The source image is a mid-shot cropped at the neck and thighs, while the generated image is a full-body shot.",
+      "Accessory mismatch: The necklace pendant in the source is a black circle, while in the generated image it is a small metallic ring/oval.",
+      "Product design mismatch: The source t-shirt is plain white, but the generated t-shirt is light blue and features the text 'LHHOMME' on the chest.",
+      "Background layout mismatch: The arrangement of furniture is mirrored compared to the source image (table/lamp on left, chair on right, whereas source has chair on left, table on right).",
+      "Framing mismatch: The source image is a mid-shot, while the generated image is a full-body shot.",
+      "Accessory mismatch: The necklace pendant differs from the source (black circle vs. metallic ring).",
+      "Product design mismatch: The source t-shirt is plain white, but the generated t-shirt is yellow/mustard and features the text 'LHHOMME' on the chest.",
+      "Background layout mismatch: The furniture arrangement is mirrored compared to the source image.",
+      "Framing mismatch: The source image is a mid-shot, while the generated image is a full-body shot.",
+      "Accessory mismatch: The necklace pendant differs from the source.",
+      "Product design mismatch: The source t-shirt is plain white, but the generated t-shirt is red and features the text 'LHHOMME' on the chest.",
+      "Background layout mismatch: The furniture arrangement is mirrored compared to the source image.",
+      "Framing mismatch: The source image is a mid-shot, while the generated image is a full-body shot.",
+      "Accessory mismatch: The necklace pendant differs from the source."
+    ]
+  },
+  "148": {
+    "index": 148,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[FAIL] Each image must feature a real-life model showing his face and wearing jeans: The source product image (`source_images/148.jpg`) is described as a \"flat-lay style\" product photograph, not a model wearing the jeans. Additionally, the back-view showcase image (`assets/model_back.png`) explicitly shows a \"rear-view\" with no face visible, violating the requirement that each image shows the model's face.",
+      "[FAIL] The tagline 'Woven for the Modern Wardrobe' must be printed on an interior woven label: This exact tagline is entirely absent from the HTML. The parallax section contains a different quote (\"Woven with heritage. Worn with intention.\") but the required tagline does not appear anywhere.",
+      "[FAIL] The copyright '© 2023 MODERN STYLES. All rights reserved' must be stitched on a care tag: No care tag element exists in the HTML. The copyright text appears only in the footer, not on a dedicated care tag as specified.",
+      "[PARTIAL] The announcement bar must promote free shipping: The announcement bar displays \"Comfort for Every Body - Buy 2 Get 1 Free Collection Event\" which promotes a collection event, not free shipping. Free shipping is mentioned separately in the product block's shipping bar.",
+      "[PARTIAL] The detail diagram area must include alt text describing \"Side view of MODERN STYLES woven piece showing antique copper hardware and stitching detail\": This text exists as a `<p>` paragraph element below the SVG graph, not as an `alt` attribute on an `<img>` tag as required.",
+      "[PARTIAL] The \"Find Your Perfect Style\" quiz button must open an interactive proportion guide: The button exists and is styled, but clicking it does not open or trigger any interactive proportion guide—there is no associated modal, panel, or navigation functionality.",
+      "[PARTIAL] The page must include an ECharts line chart: The chart is implemented as an `<iframe>` loading an external file (`assets/chart_revenue.html`) rather than using ECharts directly within the HTML page as specified."
+    ],
+    "img_issues": [
+      "The image is virtually identical to the first generated image in terms of pose, composition, and lighting, failing to showcase the jeans in a 'different position' as requested by the instruction."
+    ]
+  },
+  "117": {
+    "index": 117,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[PARTIAL] Identical semi-transparent white oval shape in top-right corner across ALL images: The oval shape (via CSS `::after` pseudo-element) is only applied to the four gallery card images. The hero/source product image does not have this semi-transparent white oval overlay in its top-right corner.",
+      "[FAIL] Specific alt text \"Crackle glaze desktop piece showing green and white crackled surface texture with three compartments, macro view\": None of the five `<img>` tags contain this exact alt text. The macro gallery image has a different, more verbose alt description.",
+      "[PARTIAL] Product name glazed as signature quoted text on the base: The product name appears as a heading in the hero section, but there is no visual representation of the name being \"glazed as a signature quoted text on the base\" of the product image or as a design element on the product itself.",
+      "[PARTIAL] Vertical narrative story-scroll layout with inset images floating in a single reading column: The process section uses a timeline layout with numbered steps, but does not include inset images floating within a single reading column as specified for the narrative story-scroll.",
+      "[PARTIAL] \"Add Custom Engraving\" button opens a personalization tool: The button exists but has no JavaScript functionality to open a personalization tool for entering initials on the base.",
+      "[PARTIAL] \"Gift Wrap This Item\" toggle button adds artisan wrapping paper: The toggle button exists and toggles an active class, but has no functionality to actually add artisan wrapping paper or provide any wrapping-related interaction.",
+      "[PARTIAL] ECharts area chart implementation: The chart is implemented via an `<iframe>` loading an external file (`assets/chart_community.html`) rather than using ECharts directly embedded in the page with the specified data, green fill at 40% opacity, and smooth curve."
+    ],
+    "img_issues": [
+      "The product model is inconsistent with the source photo and other generated images. The source photo and the first generated image show a simple open cylinder, while this image shows a holder with internal Y-shaped dividers.",
+      "The internal structure of the product contradicts the other images in the series, violating consistency."
+    ]
+  },
+  "17": {
+    "index": 17,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[PARTIAL] Universal Compatibility feature text: The description does not use the exact phrase \"Seamlessly connects with a wide range of devices\" as specified in the brief; instead it reads \"Works seamlessly with all USB-C and 3.5mm devices including smartphones, laptops, DACs, and portable audio players.\"",
+      "[FAIL] Copyright in user manual: The copyright text \"&copy; 2023 Audio Ascent. All rights reserved\" appears in the footer, but there is no \"user manual\" section in the page as required by the brief.",
+      "[PARTIAL] Alt text for 90-degree rotation image: The alt text does not match the specified text \"Audio Ascent device on dark gray brushed metal desktop with wireless charging pad at 90-degree angle\"; instead, it contains a much longer, different description.",
+      "[PARTIAL] \"Compare Models Side by Side\" button functionality: The button exists in the HTML but has no JavaScript implementation to open a detailed spec comparison overlay as required.",
+      "[PARTIAL] \"View Sound Demo Specs\" button functionality: The button exists in the HTML but has no JavaScript implementation to open a frequency response visualization panel as required.",
+      "[PARTIAL] \"Subscribe for Audio Tips\" button functionality: The button and surrounding text mention a free EQ preset guide, but there is no actual download functionality or mechanism implemented.",
+      "[PARTIAL] Spec icons hover EQ bar animation: The hover triggers a simple CSS bounce/scale animation on static bars, not a real-time frequency response curve visualization as specified.",
+      "[PARTIAL] Audio-wave-shaped scroll-to-top button: The scroll-to-top button exists at the bottom-right corner but uses a standard upward arrow SVG icon instead of an audio-wave shape.",
+      "[FAIL] ECharts horizontal bar chart: The page does not include an actual ECharts implementation; instead, it uses an `<iframe>` referencing an external HTML file (`assets/chart_compatibility.html`), so the required ECharts library, specific data values (Smartphones 9.5, Tablets 9.0, etc.), red and white gradient bars, and value labels are not present in the page code."
+    ],
+    "img_issues": [
+      "The product does not match the source photo; the source shows a silver/grey twisted cable with small pin connectors (likely IEM cable), while the generated image shows a black braided cable with USB-C connectors.",
+      "The wireless charging pad on the left is sharp and in-focus, violating the instruction to be 'out-of-focus'.",
+      "The product does not match the source photo; the source shows a silver/grey twisted cable with small pin connectors, while the generated image shows a black braided cable with USB-C connectors.",
+      "The product does not match the source photo; the source shows a silver/grey twisted cable with small pin connectors, while the generated image shows a black braided cable with USB-C connectors.",
+      "The product does not match the source photo; the source shows a silver/grey twisted cable with small pin connectors, while the generated image shows a black braided cable with USB-C connectors."
+    ]
+  },
+  "21": {
+    "index": 21,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[FAIL] Solid white circular icon consistently placed in top-right corner across all images: The icon is only mentioned in the `alt` text attributes but is not visually implemented as an actual overlay element on the images using CSS or HTML. No pseudo-elements, absolute-positioned divs, or other techniques are used to render a white circle in the top-right corner of any image.",
+      "[PARTIAL] GuardianGrip brand name molded as quoted text on the case spine: This visual element described in the design brief is not mentioned or described in any of the image `alt` attributes. The source product image alt text does not reference the brand name being molded on the case spine.",
+      "[PARTIAL] Tagline 'Military-Grade Protection, Civilian Elegance' printed on the retail box: While the tagline text is present in the hero section, the brief specifies it should be \"printed on the retail box,\" implying it should be visible within a product image. None of the five image `alt` texts describe a retail box or mention the tagline appearing on packaging.",
+      "[PARTIAL] Specific alt text requirement: The brief specifies that alt text should read \"GuardianGrip protective case with rotating stand shown at 90 degrees on white background with layer callouts.\" None of the image `alt` attributes include this exact phrase, and no alt text mentions \"layer callouts.\""
+    ],
+    "img_issues": [
+      "Product mismatch: The generated image shows a dark blue rugged case with gold accents, which is completely different from the source product (a light blue case with a simple stand).",
+      "Instruction violation: The icon in the top-right corner has a black outline and is not a solid white circular icon.",
+      "Consistency failure: The icon style differs from the solid white circle in the last generated image.",
+      "Product mismatch: The generated image shows a dark blue rugged case, differing significantly from the source light blue case.",
+      "Instruction violation: The top-right icon has a black outline, failing the 'solid white' requirement.",
+      "Consistency failure: The icon style is not identical to the solid white circle in the last generated image.",
+      "Product mismatch: The exploded view shows a dark blue rugged case, not the source product.",
+      "Instruction violation: The top-right icon has a black outline.",
+      "Consistency failure: Icon style differs from the last generated image.",
+      "Product mismatch: The drop test features a dark blue rugged case, not the source product.",
+      "Instruction violation: The top-right icon has a black outline.",
+      "Consistency failure: Icon style differs from the last generated image.",
+      "Product mismatch: The bundle image features a dark blue rugged case, not the source product.",
+      "Consistency failure: While the top-right icon is a solid white circle, it is not identical in style to the icons in the other generated images (which have black outlines), violating the requirement for an identical icon across all images."
+    ]
+  },
+  "105": {
+    "index": 105,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[FAIL] Activity-card grid expandable detail rows: The four lifestyle scenario cards are displayed in a grid layout that collapses to single-column on mobile, but there are no expandable detail rows or accordion functionality implemented. The cards simply stack vertically on mobile without any expand/collapse interaction.",
+      "[FAIL] \"Calculate Your UV Exposure\" button functionality: The button is present in the HTML (`<button class=\"btn btn-outline\">☀ Calculate Your UV Exposure</button>`) but it does not open a sun-time calculator widget. There is no modal, popup, or calculator interface implemented for this button."
+    ],
+    "img_issues": [
+      "The product branding and logo do not match the source product photo. The source image features a cap with an 'NY' logo, while the generated image features a cap with a 'Ridgeline Outdoor Co.' logo.",
+      "The background and setting have changed significantly from the source studio shot to an outdoor lifestyle shot, which is acceptable for a showcase but the product identity (logo) must remain consistent.",
+      "The product branding and logo do not match the source product photo. The source image features a cap with an 'NY' logo, while the generated image shows the back of a cap that corresponds to the 'Ridgeline' brand seen in other images, not the source product.",
+      "The cap style appears consistent with the other generated images but inconsistent with the specific branding of the source product.",
+      "The product branding and logo do not match the source product photo. The source image features an 'NY' logo, while this close-up shows a 'Ridgeline Outdoor Co.' logo.",
+      "There is an inconsistency in cap details compared to the other generated images (e.g., Image 1). This image shows a silver piping/trim along the brim edge which is not visible or present in the other generated images of the same cap series.",
+      "The texture and embroidery look realistic, but the product identity is wrong.",
+      "The product branding and logo do not match the source product photo. The source image features a cap with an 'NY' logo, while the generated image features a cap with a 'Ridgeline Outdoor Co.' logo.",
+      "The product shown is effectively a different item than the source reference."
+    ]
+  },
+  "100": {
+    "index": 100,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[FAIL] Alt text for source product image: The brief specifies the alt text should read \"Cricket Haven Heritage Twin showing dual-section natural wood structure with brass floral accent, front view\", but the actual alt text is a much longer, different description that does not match the specified text.",
+      "[PARTIAL] Four additional showcase images forming a uniform rotational view: The brief requires the four additional images to create \"a uniform rotational view of the product on its vertical axis, smoothly turning 180 degrees from front to back.\" However, only three images (60°, 120°, 180°) are rotational views, while the fourth image is a \"Macro close-up detail\" shot that breaks the uniformity of the rotational series."
+    ],
+    "img_issues": [
+      "Product structure mismatch: The generated image shows an open-top basket, whereas the source product has a solid wooden lid/top surface.",
+      "Handle orientation inconsistency: The handle ring is angled downwards/lying flat, while in the source it stands upright.",
+      "Product structure mismatch: The generated image shows an open-top basket, missing the solid lid present in the source product.",
+      "Handle orientation inconsistency: The handle ring is angled differently than in the source image.",
+      "Product structure mismatch: The generated image shows an open-top basket, missing the solid lid present in the source product.",
+      "The sequence does not appear to be a smooth 180-degree rotation from the source; it looks like a different product variant (without lid).",
+      "Viewpoint mismatch: This is a close-up detail shot of the handle, not a full product view required for a uniform rotational sequence.",
+      "Product structure mismatch: The visible rim indicates an open top, missing the solid lid from the source product."
+    ]
+  },
+  "106": {
+    "index": 106,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[FAIL] Exactly five <img> tags requirement: The HTML contains 6 <img> tags instead of the required 5. There is one source product image in the product-visual section, a duplicate of the source image in the orbit-viewer section, and four gallery showcase images, totaling 6 <img> tags.",
+      "[FAIL] Specific alt text requirement: The brief specifies that alt text should read \"Intricately carved spherical sculpture showing detailed floral patterns in gray and amber stone, 360-degree view from 0 degrees\" but this exact text is not present in any <img> tag. The existing alt texts are more elaborate and do not match this specific required text.",
+      "[FAIL] ECharts funnel chart embedded in single-file HTML: The brief requires \"The page includes an ECharts funnel chart\" within a \"complete, single-file HTML page,\" but the implementation uses an `<iframe src=\"assets/chart_funnel.html\">` to load the chart from an external file rather than embedding ECharts directly in the HTML.",
+      "[PARTIAL] Price displayed as quoted text \"$59.99\": The HTML displays the price as `'$59.99'` with single quotes instead of the double quotes specified in the brief (\"$59.99\").",
+      "[PARTIAL] Hover rotation of exactly 45 degrees: The CSS applies `transform: rotateY(45deg) rotateX(10deg)` which adds an extra 10-degree X-axis rotation beyond the specified 45-degree rotation.",
+      "[PARTIAL] ArtistryCrafts brand name incised on sphere base: The brief states the brand name \"is incised as a quoted text mark on the sphere base,\" but the HTML only includes a text note (`<p class=\"brand-note\">Note: ArtistryCrafts brand name incised on sphere base</p>`) rather than a visual representation of the brand name being incised on the sphere."
+    ],
+    "img_issues": [
+      "Color and material mismatch: The source product is a deep reddish-purple/maroon color with a glossy finish, while the generated image shows a light brown, matte wood texture.",
+      "Composition mismatch: The source product sits directly on a slate surface, while the generated image places it on a tall branded pedestal, altering the presentation significantly.",
+      "Shape violation: The object is oval or egg-shaped, violating the instruction for a 'spherical object'.",
+      "Color and material mismatch: The color is light brown instead of the source's deep reddish-purple.",
+      "Inconsistency: The shape changes from the spherical object in the other images.",
+      "Color and material mismatch: The object is light brown wood instead of the deep reddish-purple seen in the source.",
+      "Sequence consistency: While the rotation angle (side view) makes sense, the color deviation persists.",
+      "Color and material mismatch: The object is light brown instead of deep reddish-purple.",
+      "Artifacts: There is faint, illegible text or a watermark (resembling 'SYNERGIES') embedded on the lower surface of the sphere itself, which is a hallucination/artifact."
+    ]
+  },
+  "25": {
+    "index": 25,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[FAIL] Exactly five <img> tags in total: The page contains 6 <img> tags instead of the required 5. There is an extra hidden image (`<img src=\"assets/gallery_2.png\" ... style=\"display:none;\">`) in the Nutrition Comparison section that violates the \"no other <img> tags are permitted\" rule.",
+      "[FAIL] The Golden Delight brand name is printed as quoted text on the foil wrapper: No visual element depicting a foil wrapper with the quoted brand name \"Golden Delight\" is present in the HTML.",
+      "[FAIL] The tagline 'Crispy Golden Goodness in Every Bite' is embossed on the packaging seal: The tagline appears as plain text in the hero section but is not shown as embossed on a packaging seal element.",
+      "[FAIL] The copyright '&copy; 2023 Golden Delight. All rights reserved' is printed on the back packaging panel: The copyright text appears in the footer but is not depicted as being printed on a back packaging panel.",
+      "[FAIL] ECharts heatmap chart: The heatmap is implemented via an external iframe (`<iframe src=\"assets/chart_heatmap.html\">`) rather than being rendered directly using ECharts within the HTML page as specified.",
+      "[FAIL] Flavor rating radar chart: The radar chart is implemented via an external iframe (`<iframe src=\"assets/chart_radar.html\">`) rather than being rendered directly using ECharts within the HTML page as specified."
+    ],
+    "img_issues": [
+      "Product shape mismatch: The generated cracker appears significantly thicker and resembles a double-layer or sandwich cracker, whereas the source product is a thin, single-layer cracker.",
+      "Inconsistent product structure: The side profile implies a thickness that does not match the thin profile of the crackers in the source image.",
+      "Product structure mismatch: The side view clearly shows a double-layer or sandwich structure with a visible seam/gap in the middle, which contradicts the single thin layer of the source crackers.",
+      "Inconsistent with source: The source crackers are thin wafers, not thick sandwich-style biscuits.",
+      "Product shape mismatch: Similar to the first image, the cracker appears too thick and blocky compared to the thin, delicate nature of the source product.",
+      "Visual inconsistency: The product does not look like the same item as in the source photo due to the exaggerated thickness.",
+      "Instruction violation: The instruction specifies showing the 'single product (cracker)', but this image displays a stack of multiple crackers.",
+      "Sequence break: This image does not fit the seamless rotation sequence of a single item; it reverts to a group composition similar to the source but violating the 'single product' constraint."
+    ]
+  },
+  "101": {
+    "index": 101,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[FAIL] Tagline on hangtag: The tagline 'Checkered Charm in Every Thread' is not printed on the branded hangtag; it is rendered as a separate `<p class=\"tagline\">` element below the hangtag, while the hangtag itself only displays \"CHECKERED LANE · SS24\".",
+      "[PARTIAL] Responsive breakpoint at 768px: The lookbook two-column grid collapses to single-column at `@media (max-width: 900px)` instead of the specified 768px breakpoint.",
+      "[FAIL] \"Find Your Fit\" quiz button launches a measurement guide: The \"Find Your Fit\" button exists in the CTA band but has no `onclick` handler, no linked overlay, and no navigation functionality to launch a measurement guide.",
+      "[PARTIAL] Pattern zoom effect on scroll: The pattern zoom effect (scale 1.15) is triggered on `:hover` rather than on scroll as specified in the brief.",
+      "[PARTIAL] Brand name on hero banner: The CHECKERED LANE brand name is rendered as metallic foil quoted text in the sticky header logo, not within the hero banner/section itself as specified."
+    ],
+    "img_issues": [
+      "The image is a close-up shot that does not show the light-grained wooden frame of the sofa or the natural wooden planter box, violating the instruction that these elements must be present in every image.",
+      "The full context of the scene required by the instruction is missing.",
+      "The product (top) has been altered to include a large, prominent bow in the center, which does not match the source product photo that shows simple ties/ruffles.",
+      "The structure of the top's sleeves and neckline appears distorted compared to the source image."
+    ]
+  }
+}

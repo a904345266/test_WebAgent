@@ -1,0 +1,20 @@
+{
+  "101": {
+    "index": 101,
+    "html_changed": true,
+    "img_changed": true,
+    "html_issues": [
+      "[FAIL] Tagline on hangtag: The tagline 'Checkered Charm in Every Thread' is not printed on the branded hangtag; it is rendered as a separate `<p class=\"tagline\">` element below the hangtag, while the hangtag itself only displays \"CHECKERED LANE · SS24\".",
+      "[PARTIAL] Responsive breakpoint at 768px: The lookbook two-column grid collapses to single-column at `@media (max-width: 900px)` instead of the specified 768px breakpoint.",
+      "[FAIL] \"Find Your Fit\" quiz button launches a measurement guide: The \"Find Your Fit\" button exists in the CTA band but has no `onclick` handler, no linked overlay, and no navigation functionality to launch a measurement guide.",
+      "[PARTIAL] Pattern zoom effect on scroll: The pattern zoom effect (scale 1.15) is triggered on `:hover` rather than on scroll as specified in the brief.",
+      "[PARTIAL] Brand name on hero banner: The CHECKERED LANE brand name is rendered as metallic foil quoted text in the sticky header logo, not within the hero banner/section itself as specified."
+    ],
+    "img_issues": [
+      "The image is a close-up shot that does not show the light-grained wooden frame of the sofa or the natural wooden planter box, violating the instruction that these elements must be present in every image.",
+      "The full context of the scene required by the instruction is missing.",
+      "The product (top) has been altered to include a large, prominent bow in the center, which does not match the source product photo that shows simple ties/ruffles.",
+      "The structure of the top's sleeves and neckline appears distorted compared to the source image."
+    ]
+  }
+}

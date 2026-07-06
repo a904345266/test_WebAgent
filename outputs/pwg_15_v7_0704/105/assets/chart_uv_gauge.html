@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UV Protection Rating</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: 'Source Sans Pro', Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 300px;
+      height: 350px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    const chart = echarts.init(document.getElementById('chart'), null, { renderer: 'canvas' });
+
+    const option = {
+      backgroundColor: 'transparent',
+      title: {
+        text: 'UV Protection Rating',
+        left: 'center',
+        top: 12,
+        textStyle: {
+          fontFamily: '"Didot Display", "Didot", "Bodoni 72", "Playfair Display", Georgia, serif',
+          fontSize: 16,
+          fontWeight: 400,
+          color: '#3A3A3A',
+          letterSpacing: 0.5
+        }
+      },
+      series: [
+        {
+          type: 'gauge',
+          center: ['50%', '60%'],
+          radius: '85%',
+          startAngle: 210,
+          endAngle: -30,
+          min: 0,
+          max: 100,
+          splitNumber: 10,
+          axisLine: {
+            lineStyle: {
+              width: 18,
+              lineCap: 'round',
+              color: [
+                [0.6, '#87A96B'],
+                [0.9, '#3A3A3A'],
+                [1, '#2D5A27']
+              ]
+            }
+          },
+          pointer: {
+            icon: 'path://M12.8,0.3l-12,7.2c-0.4,0.2-0.4,0.8,0,1l12,7.2c0.3,0.2,0.7,0,0.8-0.3l0,0c0.2-0.3,0.1-0.7-0.2-0.9L2.7,7.5l10.7-6.5c0.3-0.2,0.4-0.6,0.2-0.9l0,0C13.5,0.3,13.1,0.1,12.8,0.3z',
+            length: '62%',
+            width: 6,
+            offsetCenter: [0, '-2%'],
+            itemStyle: {
+              color: '#3A3A3A'
+            }
+          },
+          axisTick: {
+            show: false
+          },
+          splitLine: {
+            show: false
+          },
+          axisLabel: {
+            show: false
+          },
+          anchor: {
+            show: true,
+            size: 12,
+            itemStyle: {
+              color: '#3A3A3A',
+              borderColor: '#ffffff',
+              borderWidth: 2
+            }
+          },
+          title: {
+            show: false
+          },
+          detail: {
+            valueAnimation: true,
+            formatter: function(value) {
+              return '{val|' + value + '}{unit|}';
+            },
+            rich: {
+              val: {
+                fontSize: 48,
+                fontWeight: 700,
+                fontFamily: '"Source Sans Pro", Arial, sans-serif',
+                color: '#3A3A3A',
+                padding: [0, 0, 0, 0]
+              },
+              unit: {
+                fontSize: 14,
+                color: '#3A3A3A',
+                fontFamily: '"Source Sans Pro", Arial, sans-serif',
+                padding: [10, 0, 0, 4]
+              }
+            },
+            offsetCenter: [0, '30%'],
+            color: '#3A3A3A'
+          },
+          data: [
+            {
+              value: 92
+            }
+          ]
+        }
+      ]
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', function() {
+      chart.resize();
+    });
+  </script>
+</body>
+</html>

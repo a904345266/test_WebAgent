@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Artisan Community Growth</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: 'Raleway', Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 260px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    var chart = echarts.init(document.getElementById('chart'));
+
+    var option = {
+      backgroundColor: 'transparent',
+      title: {
+        text: 'Artisan Community Growth',
+        left: 'center',
+        top: 8,
+        textStyle: {
+          fontFamily: "'Playfair Display', serif",
+          fontSize: 18,
+          fontWeight: 700,
+          color: '#1a1a1a'
+        }
+      },
+      tooltip: {
+        trigger: 'axis',
+        backgroundColor: 'rgba(255,255,255,0.96)',
+        borderColor: '#2e7d32',
+        borderWidth: 1,
+        textStyle: {
+          fontFamily: "'Raleway', sans-serif",
+          color: '#1a1a1a',
+          fontSize: 13
+        },
+        formatter: function(params) {
+          return '<strong>' + params[0].name + '</strong><br/>Members: ' + params[0].value;
+        }
+      },
+      grid: {
+        top: 55,
+        left: 55,
+        right: 25,
+        bottom: 35
+      },
+      xAxis: {
+        type: 'category',
+        data: ['January', 'February', 'March', 'April', 'May', 'June'],
+        boundaryGap: false,
+        axisLine: {
+          lineStyle: {
+            color: '#cccccc'
+          }
+        },
+        axisTick: {
+          show: false
+        },
+        axisLabel: {
+          fontFamily: "'Raleway', sans-serif",
+          fontSize: 11,
+          color: '#1a1a1a',
+          margin: 10
+        }
+      },
+      yAxis: {
+        type: 'value',
+        name: 'Members',
+        nameTextStyle: {
+          fontFamily: "'Raleway', sans-serif",
+          fontSize: 11,
+          color: '#1a1a1a',
+          padding: [0, 40, 0, 0]
+        },
+        axisLine: {
+          show: false
+        },
+        axisTick: {
+          show: false
+        },
+        axisLabel: {
+          fontFamily: "'Raleway', sans-serif",
+          fontSize: 11,
+          color: '#1a1a1a'
+        },
+        splitLine: {
+          lineStyle: {
+            color: '#e0e0e0',
+            type: 'dashed'
+          }
+        }
+      },
+      animationDuration: 1500,
+      animationEasing: 'cubicOut',
+      series: [
+        {
+          name: 'Members',
+          type: 'line',
+          smooth: true,
+          symbol: 'circle',
+          symbolSize: 7,
+          showSymbol: true,
+          data: [120, 185, 240, 310, 420, 580],
+          lineStyle: {
+            color: '#2e7d32',
+            width: 3
+          },
+          itemStyle: {
+            color: '#2e7d32',
+            borderColor: '#ffffff',
+            borderWidth: 2
+          },
+          areaStyle: {
+            color: {
+              type: 'linear',
+              x: 0,
+              y: 0,
+              x2: 0,
+              y2: 1,
+              colorStops: [
+                { offset: 0, color: 'rgba(46, 125, 50, 0.45)' },
+                { offset: 1, color: 'rgba(46, 125, 50, 0.08)' }
+              ]
+            }
+          },
+          emphasis: {
+            itemStyle: {
+              color: '#1b5e20',
+              borderColor: '#ffffff',
+              borderWidth: 2,
+              shadowBlur: 8,
+              shadowColor: 'rgba(46, 125, 50, 0.4)'
+            }
+          }
+        }
+      ]
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', function() {
+      chart.resize();
+    });
+  </script>
+</body>
+</html>

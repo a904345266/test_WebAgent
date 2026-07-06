@@ -1,0 +1,59 @@
+{
+  "task_id": "105",
+  "best_round": 2,
+  "wif_score": 6.79,
+  "wif_passed": 10,
+  "wif_total": 14,
+  "wif_dual_avg_score": 6.79,
+  "wif_dual_gemini_score": 7.14,
+  "wif_dual_gemini_passed": 10,
+  "wif_dual_claude_score": 6.43,
+  "wif_dual_claude_passed": 9,
+  "failed_count": 4,
+  "failed_instructions": [
+    {
+      "instruction": "Inside the showcase area, build a UV-protection demo viewer with a sun-position slider (implemented via CSS/SVG) that illustrates how the ELITEGUARD™ Sun Shield deflects rays at varying angles, supported by Protection Rating 50+ copy, a $24.99 price tag, and a text callout describing the adjustable strap feature.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The UV-protection demo viewer is placed in its own section rather than inside the showcase area, the $24.99 price tag is missing from the demo viewer (it only appears in the hero section), and the visual deflection of rays is not implemented (the `.ray` CSS class is never used in the HTML or JavaScript)."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The UV demo has a sun-position slider, Protection Rating 50+ copy, and text about the adjustable strap, but the $24.99 price tag is not inside the showcase/demo area—it's in the hero section. Also the instruction specifies the demo should be \"Inside the showcase area,\" but interpretation aside, the price is not included within the demo viewer itself."
+      }
+    },
+    {
+      "instruction": "Sage green pairs with dark gray and a safety-visibility reflective stripe to shape the visual tone; the type system uses 'Didot Display' for outdoor-premium headings and 'Source Sans Pro' for body copy to reinforce an activewear character.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies using 'Didot Display' for headings, but the CSS sets 'Bodoni Moda' as the primary font for headings (`font-family: 'Bodoni Moda', 'Didot Display', serif;`), making 'Didot Display' only a fallback."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The font stack uses 'Bodoni Moda' as the primary heading font with 'Didot Display' only as a fallback; Didot Display was not loaded via Google Fonts import and Bodoni Moda is what actually renders, not matching the instruction's specified 'Didot Display' for headings."
+      }
+    },
+    {
+      "instruction": "Down in the trail-community footer, a CSS/SVG-built adventure locations list presents recommended hiking spots as text cards, joined by UV-protection facts, size-chart links, an SMS signup form for weekly outdoor tips, and the copyright notice '&copy; 2023 ELITEGUARD. All rights reserved'.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies a \"CSS/SVG-built adventure locations list,\" but the HTML uses emojis (🥾) instead of SVGs for the location list icons."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The adventure locations list uses emoji (🥾) rather than being CSS/SVG-built; otherwise elements are present."
+      }
+    },
+    {
+      "instruction": "Selecting \"Calculate Your UV Exposure\" launches a sun-time calculator widget; a \"Build Your Adventure Kit - Bundle & Save 15%\" button promotes the gear combo; and clicking the footer's \"Subscribe for Trail Tips\" button delivers a complimentary hiking-gear checklist in PDF form.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The \"Subscribe for Trail Tips\" button only triggers an alert message simulating delivery, but it does not actually deliver, download, or link to a PDF file as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The subscribe button only shows an alert message; it does not deliver a PDF checklist."
+      }
+    }
+  ]
+}

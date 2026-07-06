@@ -1,0 +1,132 @@
+{
+  "10": {
+    "index": 10,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": [
+      "The model featured is different from the other generated images (different ethnicity and facial features).",
+      "The background layout is inconsistent with the other generated images; the table and lamp are on the left and the chair is on the right, whereas in the other images the chair is on the left and the table/lamp are on the right."
+    ]
+  },
+  "17": {
+    "index": 17,
+    "html_changed": false,
+    "img_changed": true,
+    "html_issues": [],
+    "img_issues": [
+      "The product color is silver/light gray, which is inconsistent with the dark gray/black product in the source photo and the other generated images.",
+      "The product design and branding (AA-17, triangle logo) differ significantly from the other generated images (AUDIOAGENT, AA logo), violating consistency."
+    ]
+  },
+  "21": {
+    "index": 21,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": []
+  },
+  "117": {
+    "index": 117,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": []
+  },
+  "132": {
+    "index": 132,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[FAIL] Alt text for material composition image: The brief explicitly requires the alt text to read \"Checkered piece flat lay showing notch lapel and gold button detail\", but the current alt text for `chart_material.png` describes a model portrait instead (\"Portrait photograph of a female model with her face clearly visible, wearing the Checkered Piece blazer, shown in a three-quarter view...\").",
+      "[PARTIAL] Promotional banner text: The brief specifies the banner should read \"New Arrivals - Complimentary Tailoring on All Pieces This Week\" with a regular hyphen, but the HTML uses an em dash \"—\" instead (\"New Arrivals — Complimentary Tailoring on All Pieces This Week\")."
+    ],
+    "img_issues": [
+      "The blazer pattern is a multi-colored plaid (grey/blue/yellow), which significantly differs from the black and white check pattern of the source product photo.",
+      "Inconsistent product appearance compared to other generated images which show the correct black and white pattern.",
+      "The blazer pattern is a multi-colored plaid, which does not match the black and white check pattern of the source product photo.",
+      "The blazer appears to have a two-button closure, whereas the source product features a single-button closure.",
+      "Inconsistent product appearance compared to other generated images."
+    ]
+  },
+  "100": {
+    "index": 100,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": [
+      "Structural mismatch with source product: the top is rendered as an open rim or hollow container, whereas the source product has a solid flat top.",
+      "Breaks the uniform framing of the series by being a close-up shot instead of a full product view.",
+      "Does not show the complete product, failing the requirement for a uniform rotational view of the whole item."
+    ]
+  },
+  "148": {
+    "index": 148,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] Alt text \"Side view of MODERN STYLES woven piece showing antique copper hardware and stitching detail\" for the stretch-test infographic: The specified alt text is not implemented as an `alt` attribute on any `<img>` tag. Instead, the text appears as a paragraph element with additional content appended (\"— tensile response across stretch zones\"). While the descriptive text is present on the page, it does not fulfill the requirement of being an alt attribute on an image element."
+    ],
+    "img_issues": []
+  },
+  "106": {
+    "index": 106,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": [
+      "The object's color and material (brown wood) do not match the source product, which is a dark reddish-purple, glossy material.",
+      "The carving details, particularly the center of the floral pattern, differ from the source (textured wood grain vs. smooth dark dome).",
+      "A branded stand with the text 'ARTISTRYCRAFTS' has been added, which is not present in the source photo and complicates the 'simple, neutral background' requirement.",
+      "The object is oval or egg-shaped, violating the instruction for a 'spherical object' and the shape seen in the source photo.",
+      "The color and material (brown wood) do not match the source product (dark reddish-purple).",
+      "The object's color and material (brown wood) do not match the source product (dark reddish-purple).",
+      "The carving pattern and lighting do not fully align with the source product's specific glossy aesthetic.",
+      "The object's color and material (brown wood) do not match the source product.",
+      "There is a faint text artifact or watermark (appearing to read 'SYNERGIES' or similar) on the lower surface of the sphere.",
+      "The view appears almost identical to the front view (Image 1), which may not effectively show a 180-degree rotation to a distinct back view unless the object is perfectly symmetric, but the color mismatch remains the primary issue."
+    ]
+  },
+  "105": {
+    "index": 105,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[PARTIAL] Solid black square in bottom-left corner of every image: The black square has `border-radius: 2px` applied in the CSS, giving it slightly rounded corners rather than being a true solid square as specified.",
+      "[PARTIAL] Alt text for source product image must include \"UV blocking demo\": The hero image alt text is comprehensive and describes appearance, texture, color, angle, and context, but does not explicitly include \"UV blocking demo\" as specifically required in the brief."
+    ],
+    "img_issues": []
+  },
+  "25": {
+    "index": 25,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[FAIL] Seamless sequence of images showing the single product smoothly rotating 180 degrees on its vertical axis: The 4th gallery image (gallery_5.png) shows \"packaging showing golden crispy texture with individually wrapped pieces, cross-section view\" instead of continuing the product rotation sequence. This breaks the seamless 180-degree rotation requirement, as the sequence should show the product rotating from its angled view to its opposing angled view, not switch to packaging.",
+      "[PARTIAL] Alt text for the 4th gallery image must comprehensively describe the image content including the product's appearance, texture, color, angle, and any relevant context: The alt text \"Golden Delight egg pancake biscuits packaging showing golden crispy texture with individually wrapped pieces, cross-section view\" does not describe the product's appearance, texture, color, or angle as required. It only describes the packaging view without the comprehensive product details (appearance, texture, color, angle) that the other gallery images include."
+    ],
+    "img_issues": [
+      "The image shows a stack of crackers instead of a single product, violating the instruction to show the 'single product (cracker)'.",
+      "The image does not follow the rotation sequence; it reverts to a composition similar to the source photo rather than showing the opposing angled view of the single rotating cracker."
+    ]
+  },
+  "11": {
+    "index": 11,
+    "html_changed": false,
+    "img_changed": false,
+    "html_issues": [],
+    "img_issues": []
+  },
+  "101": {
+    "index": 101,
+    "html_changed": false,
+    "img_changed": true,
+    "html_issues": [],
+    "img_issues": [
+      "The natural wooden planter box is not visible in the frame.",
+      "The large tropical plant is not clearly presented; only blurred leaves are visible in the background, failing the requirement for the plant to be positioned immediately to the left in the described manner.",
+      "The product (checkered top) appears distorted and unnatural; it looks like an open vest or split garment rather than the solid top shown in the source photo.",
+      "The structure of the top does not match the source product, appearing to have a large unnatural gap or split down the center."
+    ]
+  }
+}

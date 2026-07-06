@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete HTML product showcase page for the Audio Ascent AA-17 premium braided audio cable. The page must have the browser tab title 'Audio Ascent AA-17 | Premium High-Fidelity Audio Device'.\n\n**Overall Layout & Style:**\n- Dashboard-style multi-panel grid with a spacious product viewer panel, a slim spec sidebar column, and a bottom comparison strip\n- On compact displays, every panel collapses into one vertical stack\n- Black-dominant backgrounds and panels with vivid red accent lines and white text\n- Bold sans-serif headings above clean sans-serif body copy\n- Precision audio-technology, tech-industrial aesthetic\n\n**Header:**\n- Flexbox layout: brand name 'Audio Ascent™' as logo on the left, navigation links on the right\n- Nav links: Home, Audio Devices, Accessories, Cables, Support\n- Breadcrumb below: Home > Audio Devices > Over-Ear Series > Audio Ascent AA-17\n\n**Product Display Region:**\n- Click-and-drag to rotate the Audio Ascent device across a front-to-back 180° arc\n- Device rests on a dark gray brushed metal desktop with a minimalist black wireless charging pad softly blurred off to the left\n- Panel combines high-fidelity sound blurb with $129.99 price flanked by USB-C and 3.5mm compatibility icons\n- Audio Ascent name in bold tech-style type with glowing red underline\n- Promotional line: 'Launch Special - Free Carrying Case with Every Order This Week' with a product-drop countdown widget next to it\n- Exactly 5 <img> tags total: one for source product image (source_images/17.jpg) and four additional product showcase images (assets/showcase_angle1.png, assets/showcase_angle2.png, assets/showcase_angle3.png, assets/showcase_angle4.png)\n- Every <img> tag MUST include an exceptionally clear, detailed, descriptive alt attribute describing the product's appearance, texture, color, angle, and surrounding elements\n- The product image alt text reads 'Audio Ascent premium high-fidelity audio device'\n- The product is a braided audio cable with twisted black and silver metallic appearance, 3.5mm gold-plated audio jack connector, two USB-C connectors, and a small clip attachment, coiled on dark gray brushed metal surface\n\n**Spec Sidebar:**\n- 'Technical Specifications' heading introducing spec table and frequency graph region\n- Spec table: Driver: 40mm, Frequency: 20Hz-20kHz, Impedance: 32ohm, Cable: 1.2m\n- CSS/SVG-rendered frequency response graph (no <img> tag) visualizing spec table data\n- Tech callout boxes highlighting: Universal Compatibility ('Seamlessly connects with a wide range of devices.') and High-fidelity sound with Noise isolation\n- Hovering over spec icons triggers CSS/SVG-driven EQ bar animation with subtle red glow\n\n**Review Section:**\n- Aggregate 4.9 score from 456 verified buyers\n- Frequency-band sub-scores: Bass 4.9, Mids 4.8, Highs 5.0 with star indicators\n- Testimonial from Kevin R.: 'The sound clarity is unreal - best audio device I have owned' mentioning preferred EQ profile settings\n\n**ECharts Panel:**\n- Horizontal bar chart titled 'Device Compatibility Scores' plotting connection quality ratings: Smartphones 9.5, Tablets 9.0, Laptops 8.8, Smart TVs 8.2, Gaming Consoles 7.5, Speakers 9.2\n- Red-to-white gradient fill, each bar annotated with numeric value\n- Container spans full page width at 360px tall (path: assets/chart_compatibility.html, width: 100%, height: 360px)\n\n**Footer:**\n- Three-column live-chat support layout: warranty registration, driver download links, firmware update notification subscription form\n- Tagline 'Sound That Elevates' prominently featured\n- 'Subscribe for Audio Tips' button grants free EQ preset guide download\n- '&copy; 2023 Audio Ascent. All rights reserved'\n- Floating chat bubble pinned bottom-right\n\n**Interactive Elements:**\n- 'Compare Models Side by Side' button pulls up detailed spec comparison overlay\n- 'View Sound Demo Specs' opens full-screen 180° rotation viewer\n- Audio-wave-silhouette scroll-to-top button lifts into view at bottom-right on scroll\n- Add to Cart / Buy Now CTAs\n- Color/size selectors\n\n**Engraved detail:** The Audio Ascent name is engraved into the aluminum housing on the product body, presented in quotation marks."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_angle1.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "tech-industrial, black-dominant with red accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark, monochrome with metallic silver and gold accents",
+                "composition": "centered object, top-down view of coiled cable",
+                "lighting": "studio lighting with soft shadows"
+            },
+            "prompt": "A premium braided audio cable coiled neatly on a sleek dark gray brushed metal desktop surface. The cable features a twisted black and silver metallic braided texture with a 3.5mm gold-plated audio jack connector on one end and two USB-C connectors on the other end, plus a small metallic clip attachment in the middle. To the left of the cable, a minimalist black wireless charging pad sits softly out of focus. The scene is lit with professional studio lighting, creating subtle reflections on the brushed metal surface. Film strip border effect with black bars and white rectangular perforations at top and bottom edges. The Audio Ascent name is subtly engraved on the cable's aluminum connector housing.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_angle2.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "tech-industrial, black-dominant with red accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark, monochrome with metallic silver and gold accents",
+                "composition": "angled side view, close-up of connectors",
+                "lighting": "studio lighting with dramatic side light"
+            },
+            "prompt": "Close-up angled side view of a premium braided audio cable's connector ends on a sleek dark gray brushed metal desktop. The 3.5mm gold-plated audio jack gleams under studio lighting, with the two USB-C connectors and small metallic clip visible. The cable's twisted black and silver braided texture is clearly detailed. To the left, a minimalist black wireless charging pad is softly blurred in the background. Professional product photography with dramatic side lighting creating depth and highlighting the metallic finishes. Film strip border effect at top and bottom.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_angle3.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "tech-industrial, black-dominant with red accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark, monochrome with metallic silver and gold accents",
+                "composition": "wide shot, cable uncoiled in S-curve",
+                "lighting": "soft natural studio lighting"
+            },
+            "prompt": "A premium braided audio cable laid out in an elegant S-curve on a sleek dark gray brushed metal desktop surface, showing its full length. The twisted black and silver metallic braided texture runs the entire length, with the 3.5mm gold-plated audio jack at one end and two USB-C connectors at the other, connected by a small metallic clip. To the left, a minimalist black wireless charging pad sits softly out of focus. Clean, minimal product photography with soft even lighting. Film strip border effect at top and bottom edges.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_angle4.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "tech-industrial, black-dominant with red accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "dark, monochrome with metallic silver and gold accents",
+                "composition": "macro detail shot of braided texture",
+                "lighting": "high contrast studio lighting"
+            },
+            "prompt": "Extreme macro detail shot of the braided texture of a premium audio cable on a dark gray brushed metal desktop. The intricate twisted black and silver metallic weave pattern is shown in sharp detail, with the aluminum connector housing visible showing the engraved 'Audio Ascent' name in quotation marks. The 3.5mm gold-plated connector tip catches the light. To the far left, a minimalist black wireless charging pad is barely visible and heavily blurred. High contrast studio lighting emphasizes the texture and craftsmanship. Film strip border effect at top and bottom.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_compatibility.html",
+            "context": {
+                "section": "product features / compatibility",
+                "role": "analytical, comparative",
+                "page_style": "tech-industrial, black-dominant with red accents"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean, dashboard-style, presentation-oriented",
+                "chart_type": "horizontal bar chart",
+                "color_palette": "red-to-white gradient on black background",
+                "visual_emphasis": "numeric values annotated on each bar, Smartphones highest at 9.5"
+            },
+            "prompt": "Create an ECharts horizontal bar chart titled 'Device Compatibility Scores' with a black background matching the tech-industrial page style. The chart plots connection quality ratings for six device categories: Smartphones (9.5), Tablets (9.0), Laptops (8.8), Smart TVs (8.2), Gaming Consoles (7.5), and Speakers (9.2). Each bar uses a red-to-white gradient fill (from vivid red #FF0000 to white #FFFFFF). Each bar is annotated with its numeric value at the end. The x-axis ranges from 0 to 10. White text labels for category names on the y-axis. The container spans full page width at 360px tall. Grid lines are subtle dark gray. Title is in bold white sans-serif font.",
+            "source_data": "| Device Category | Score |\n|----------------|-------|\n| Smartphones | 9.5 |\n| Tablets | 9.0 |\n| Laptops | 8.8 |\n| Smart TVs | 8.2 |\n| Gaming Consoles | 7.5 |\n| Speakers | 9.2 |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/17.jpg]\n\nYou are provided a product image. Generate a complete HTML product showcase page. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For each image, the product is consistently presented on the exact same surface of a sleek, dark gray brushed metal desktop, accompanied by a single, identical, out-of-focus, minimalist black wireless charging pad positioned to the left. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. Pursuing a precision audio-technology, tech-industrial aesthetic, the page grounds itself in black-dominant backgrounds and panels lifted by a vivid red accent line and supporting white text, with bold sans-serif headings placed above clean sans body copy. In the left portion of the header region, the brand name 'Audio Ascent™' takes prominent placement as the logo, arranged via flexbox so that the brand logo sits on the left and the navigation links occupy the right. 'Universal Compatibility: Seamlessly connects with a wide range of devices.' appears among the listed product features. Within the display region, users can click and drag to rotate the Audio Ascent device across a front-to-back 180° arc ; the device rests on a dark gray brushed metal desktop with a minimalist black wireless charging pad softly blurred off to the left, and the surrounding panel combines a high-fidelity sound blurb with the $129.99 price flanked by USB-C and 3.5mm compatibility icons, capped by the Audio Ascent name set in bold tech-style type with a glowing red underline. Spanning three columns of the footer's live-chat support layout are warranty registration, driver download links, and a firmware update notification subscription form; a floating chat bubble stays pinned in the bottom-right. The audiophile review section reports an aggregate 4.9 score from 456 verified buyers, broken out into frequency-band sub-scores (Bass 4.9, Mids 4.8, Highs 5.0) with star indicators; a detailed testimonial from Kevin R. reads \"The sound clarity is unreal - best audio device I have owned\" and mentions his preferred EQ profile settings. Engraved into the aluminum housing on the product body is the Audio Ascent name, presented in quotation marks. The page is organized as a dashboard-style multi-panel grid divided into a spacious product viewer panel, a slim spec sidebar column, and a bottom comparison strip; on compact displays, every panel collapses into one vertical stack. Tech callout boxes highlight key features like Universal Compatibility and High-fidelity sound with Noise isolation; a CSS/SVG-rendered frequency response graph (no <img> tag) visualizes the spec table data (Driver: 40mm, Frequency: 20Hz-20kHz, Impedance: 32ohm, Cable: 1.2m); the product image alt text reads \"Audio Ascent premium high-fidelity audio device\" . Next to the promotional line \"Launch Special - Free Carrying Case with Every Order This Week\", a product-drop widget counts down; the footer area prominently features the tagline 'Sound That Elevates'. Give the browser tab the model-number tech title \"Audio Ascent AA-17 | Premium High-Fidelity Audio Device\", and deeper into the page use \"Technical Specifications\" to introduce the spec table and frequency graph region; close the page footer with '&copy; 2023 Audio Ascent. All rights reserved' Clicking \"Compare Models Side by Side\" pulls up a detailed spec comparison overlay; \"View Sound Demo Specs\" opens a full-screen 180° rotation viewer of the product; and the footer's \"Subscribe for Audio Tips\" button grants a free EQ preset guide download. The nav bar lists Home, Audio Devices, Accessories, Cables, and Support as product line pages, with the series encoded in the breadcrumb as Home > Audio Devices > Over-Ear Series > Audio Ascent AA-17. Hovering over the spec icons sets off a CSS/SVG-driven EQ bar animation wrapped in a subtle red glow; independently, an audio-wave-silhouette scroll-to-top button lifts into view at the bottom-right whenever the user scrolls downward. Include an ECharts horizontal bar chart panel called \"Device Compatibility Scores\" that plots connection quality ratings for six device categories: Smartphones 9.5, Tablets 9.0, Laptops 8.8, Smart TVs 8.2, Gaming Consoles 7.5, and Speakers 9.2; use a red-to-white gradient fill, annotate each bar with its numeric value, and size the container to span the full page width at 360px tall. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

@@ -1,0 +1,16 @@
+{
+  "101": {
+    "index": 101,
+    "html_changed": true,
+    "img_changed": false,
+    "html_issues": [
+      "[FAIL] ECharts doughnut chart: The page uses an `<iframe>` referencing an external file (`assets/chart_price.html`) instead of implementing an actual ECharts doughnut chart within the page. The requirement specifies an ECharts doughnut chart with three specific segments (Original Price $89.99 at 55%, Discount Amount $29.70 at 18%, Final Price $59.99 at 27%), segment colors in pink/purple/gray, center text showing \"33% OFF\", and a 380px × 320px container — none of which are rendered via ECharts in the HTML."
+    ],
+    "img_issues": [
+      "The natural wooden planter box is not visible in the frame.",
+      "The large tropical plant is not clearly presented; only blurred leaves are visible in the background, failing the requirement for the plant to be positioned immediately to the left in the described manner.",
+      "The product (checkered top) appears distorted and unnatural; it looks like an open vest or split garment rather than the solid top shown in the source photo.",
+      "The structure of the top does not match the source product, appearing to have a large unnatural gap or split down the center."
+    ]
+  }
+}

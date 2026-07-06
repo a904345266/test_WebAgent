@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Purchase Journey</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #funnel-chart {
+      width: 360px;
+      height: 300px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart">
+    <div id="funnel-chart"></div>
+  </div>
+  <script>
+    var chartDom = document.getElementById('funnel-chart');
+    var myChart = echarts.init(chartDom, null, { renderer: 'canvas' });
+
+    var option = {
+      backgroundColor: 'transparent',
+      title: {
+        text: 'Customer Purchase Journey',
+        left: 'center',
+        top: 8,
+        textStyle: {
+          fontFamily: 'Playfair Display, serif',
+          fontSize: 15,
+          fontWeight: 600,
+          color: '#2C2C2C'
+        }
+      },
+      tooltip: {
+        trigger: 'item',
+        formatter: function(params) {
+          return params.name + ': ' + params.value + '%';
+        },
+        backgroundColor: 'rgba(255,255,255,0.95)',
+        borderColor: '#ccc',
+        borderWidth: 1,
+        textStyle: {
+          fontFamily: 'Roboto, sans-serif',
+          fontSize: 12,
+          color: '#333'
+        }
+      },
+      series: [
+        {
+          name: 'Customer Purchase Journey',
+          type: 'funnel',
+          left: '15%',
+          right: '15%',
+          top: 50,
+          bottom: 15,
+          width: '70%',
+          min: 0,
+          max: 100,
+          minSize: '10%',
+          maxSize: '100%',
+          sort: 'descending',
+          gap: 4,
+          label: {
+            show: true,
+            position: 'inside',
+            fontFamily: 'Roboto, sans-serif',
+            fontSize: 11,
+            fontWeight: 500,
+            color: '#FFFFFF',
+            formatter: function(params) {
+              return params.name + '\n' + params.value + '%';
+            },
+            lineHeight: 16
+          },
+          labelLine: {
+            show: false
+          },
+          itemStyle: {
+            borderColor: 'transparent',
+            borderWidth: 0
+          },
+          emphasis: {
+            label: {
+              fontSize: 13
+            },
+            itemStyle: {
+              shadowBlur: 15,
+              shadowColor: 'rgba(0,0,0,0.3)'
+            }
+          },
+          data: [
+            {
+              value: 100,
+              name: 'Page Views',
+              itemStyle: {
+                color: '#808080',
+                shadowBlur: 6,
+                shadowColor: 'rgba(0,0,0,0.15)',
+                shadowOffsetY: 2
+              }
+            },
+            {
+              value: 68,
+              name: 'Product Interest',
+              itemStyle: {
+                color: '#FFBF00',
+                shadowBlur: 6,
+                shadowColor: 'rgba(0,0,0,0.15)',
+                shadowOffsetY: 2
+              }
+            },
+            {
+              value: 42,
+              name: 'Added to Cart',
+              itemStyle: {
+                color: '#A9A9A9',
+                shadowBlur: 6,
+                shadowColor: 'rgba(0,0,0,0.15)',
+                shadowOffsetY: 2
+              }
+            },
+            {
+              value: 25,
+              name: 'Checkout',
+              itemStyle: {
+                color: '#D4A017',
+                shadowBlur: 6,
+                shadowColor: 'rgba(0,0,0,0.15)',
+                shadowOffsetY: 2
+              }
+            },
+            {
+              value: 15,
+              name: 'Purchased',
+              itemStyle: {
+                color: '#808080',
+                shadowBlur: 6,
+                shadowColor: 'rgba(0,0,0,0.15)',
+                shadowOffsetY: 2
+              }
+            }
+          ]
+        }
+      ]
+    };
+
+    myChart.setOption(option);
+
+    window.addEventListener('resize', function() {
+      myChart.resize();
+    });
+  </script>
+</body>
+</html>

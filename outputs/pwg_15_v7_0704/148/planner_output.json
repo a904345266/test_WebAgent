@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML product page for 'Premium Woven Piece [MS-DN-048]' by MODERN STYLES. The page uses coral gray (#E8836B) and white as primary colors, with Source Sans Pro for body text and Didot Decor for headings.\n\n**Structure:**\n\n1. **Browser Tab Title**: 'Premium Woven Piece [MS-DN-048] | MODERN STYLES Heritage Collection'\n\n2. **Announcement Bar**: Full-width top bar reading 'Comfort for Every Body - Buy 2 Get 1 Free Collection Event' in coral text on white background.\n\n3. **Header**: Full-width header beneath announcement bar. 'MODERN STYLES' brand name in coral letters (Didot Decor, 32px). Horizontal nav bar with links: Style A, Style B, Style C (tab system). Minimalist cart counter badge showing '0'.\n\n4. **Breadcrumb**: Home > Collection > Fabric piece > Style A > MS-DN-048\n\n5. **Hero Section**: Magazine-style full-width hero image in CSS grid layout. Hero image (path: assets/hero_model.png, width: 100%, height: 600px) showing a model wearing the jeans. Offset spec column floating at 35% width on the right side, responsively stacking to single column on tablet/mobile.\n\n6. **Product Title & Price Block**: 'Premium Woven Piece' as 48px weight callout (Didot Decor). Price: $79.99. Green 'Free Shipping Over $50' bar above checkout area.\n\n7. **Source Product Image**: The provided jeans image (source_images/148.jpg) displayed at 500x600px with detailed alt text.\n\n8. **Comparison Viewer**: Three display setups side by side, each showing the Premium Woven Piece with stretch-fabric comfort description, $79.99 price, and 'In Stock' availability indicator. Each uses one of the 4 model images.\n\n9. **Color/Size Selectors**: Color swatches and size dropdown.\n\n10. **CTAs**: 'Add to Cart' and 'Buy Now' buttons in coral.\n\n11. **Stretch-Test Infographic**: Tensile graph showing comfort vs. rigidity. Detail diagram table: Material: 98% Fabric 2% Fiber, Cut: Standard, Length: 32in. Alt text: 'Side view of MODERN STYLES woven piece showing antique copper hardware and stitching detail'.\n\n12. **Material Section**: Heading '12oz Stretch Material Breakdown' with composition details.\n\n13. **Rating Distribution**: 4.6 average from 198 buyers. Horizontal bars: 5-star: 82%, 4-star: 12%, 3-star: 4%, 2-star: 1%, 1-star: 1%, with star icons. Expandable testimonials including 'Perfect stretch' from David K.\n\n14. **ECharts Line Chart**: '6-Month Revenue Trend' chart (path: assets/chart_revenue.html, width: 100%, height: 280px) showing Jan-Jun revenue: $4,200, $5,100, $4,800, $6,300, $7,200, $8,100 with smooth coral curve and data point markers.\n\n15. **Quiz Button**: 'Find Your Perfect Style' interactive proportion guide button.\n\n16. **Parallax Background**: Fabric texture background at 0.5x scroll speed.\n\n17. **Scroll-to-Top Tab**: Woven-style tab sliding up from bottom-right corner.\n\n18. **Footer**: Brand information, quick links, 'Get Style Updates' subscribe button. Copyright: '© 2023 MODERN STYLES. All rights reserved.'\n\n**Texture Simulator**: Moving cursor across showcase image shows texture variation zones in real time (CSS/JS effect).\n\n**Parallax**: Smooth parallax scroll effect on fabric texture background.\n\nExactly 5 img tags total: source_images/148.jpg + assets/hero_model.png + assets/model_front.png + assets/model_side.png + assets/model_back.png. All img tags must have exceptionally detailed alt attributes describing product appearance, texture, color, angle, and context."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/hero_model.png",
+            "context": {
+                "section": "hero",
+                "role": "hero banner image",
+                "page_style": "upscale boutique, coral gray and white, modern minimal"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic editorial fashion photography",
+                "color_tone": "coral gray accents with indigo denim and white background",
+                "composition": "full-body centered model shot with negative space",
+                "lighting": "soft studio lighting with natural feel"
+            },
+            "prompt": "Editorial fashion photograph of a real-life male model wearing raw indigo denim jogger-style jeans with elastic waistband and cream drawstring. The model is standing in a relaxed confident pose against a clean white studio background with subtle coral gray accent lighting. The jeans feature a tapered leg, faded wash denim texture, and a visible care label patch on the right thigh. Full body shot showing the model's face, torso, and legs. High-end boutique fashion photography style with soft natural lighting.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_front.png",
+            "context": {
+                "section": "comparison viewer",
+                "role": "product showcase image",
+                "page_style": "upscale boutique, coral gray and white, modern minimal"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion product photography",
+                "color_tone": "indigo denim with coral gray accents on white",
+                "composition": "centered front-facing full body shot",
+                "lighting": "even studio lighting"
+            },
+            "prompt": "Fashion product photograph of a real-life male model standing front-facing wearing raw indigo denim jogger jeans with elastic waistband and cream-colored drawstring. The model shows his face with a neutral confident expression. The jeans have a relaxed tapered fit with faded wash texture and visible stitching details. Clean white background with subtle coral gray tonal accents. Full body shot from head to toe showing the complete garment. Professional e-commerce product photography style.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_side.png",
+            "context": {
+                "section": "comparison viewer",
+                "role": "product showcase image",
+                "page_style": "upscale boutique, coral gray and white, modern minimal"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion product photography",
+                "color_tone": "indigo denim with coral gray accents on white",
+                "composition": "side profile full body shot",
+                "lighting": "even studio lighting"
+            },
+            "prompt": "Fashion product photograph of a real-life male model in side profile pose wearing raw indigo denim jogger jeans with elastic waistband and cream drawstring. The model's face is visible in profile. The jeans show the side seam detail, tapered leg silhouette, and the fabric drape from the side angle. Faded wash denim texture visible. Clean white background with subtle coral gray accents. Full body shot from head to toe. Professional e-commerce product photography.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/model_back.png",
+            "context": {
+                "section": "comparison viewer",
+                "role": "product showcase image",
+                "page_style": "upscale boutique, coral gray and white, modern minimal"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic fashion product photography",
+                "color_tone": "indigo denim with coral gray accents on white",
+                "composition": "three-quarter back view full body shot",
+                "lighting": "even studio lighting"
+            },
+            "prompt": "Fashion product photograph of a real-life male model in a three-quarter back view pose wearing raw indigo denim jogger jeans with elastic waistband and cream drawstring. The model is turning slightly to show his face over his shoulder. The jeans display the back pocket design, elastic waistband gathering, and tapered leg from behind. Faded wash denim with visible texture. Clean white background with subtle coral gray tonal accents. Full body shot. Professional e-commerce product photography style.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_revenue.html",
+            "context": {
+                "section": "revenue analytics",
+                "role": "analytical",
+                "page_style": "upscale boutique, coral gray and white, modern minimal"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean presentation-oriented",
+                "chart_type": "line chart",
+                "color_palette": "coral (#E8836B) line on white background with gray grid",
+                "visual_emphasis": "smooth upward revenue trend with data point markers"
+            },
+            "prompt": "ECharts line chart titled '6-Month Revenue Trend'. X-axis shows months Jan through Jun. Y-axis shows revenue in dollars. Data points: Jan=$4,200, Feb=$5,100, Mar=$4,800, Apr=$6,300, May=$7,200, Jun=$8,100. Smooth curve line in coral color (#E8836B) with circular data point markers at each month. White background with light gray grid lines. Chart container is 100% width and 280px height. Clean minimal styling with Source Sans Pro font for labels. Tooltip on hover showing exact values.",
+            "source_data": "| Month | Revenue |\n|-------|---------|\n| Jan   | $4,200  |\n| Feb   | $5,100  |\n| Mar   | $4,800  |\n| Apr   | $6,300  |\n| May   | $7,200  |\n| Jun   | $8,100  |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/148.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Each image features a real-life model, showing his face and wearing these jeans, posing in different positions to showcase it. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. The primary color palette consists of coral gray and white with Source Sans Pro used for body text and Didot Decor for headings The footer contains sections for brand information quick links and a subscription form for updates The quoted text 'MODERN STYLES' appears in the header as the brand name, the tagline 'Woven for the Modern Wardrobe' is printed on an interior woven label, and the copyright '© 2023 MODERN STYLES. All rights reserved' is stitched on the care tag. The footer includes the quoted text '&copy; 2023 MODERN STYLES. All rights reserved.' A comparison viewer in the showcase area places three display setups side by side displaying the Premium Woven Piece, each with a stretch-fabric comfort description and the $79.99 price matched with an In Stock availability indicator. Raw indigo fabric textures bleed into coral accent highlights across a white canvas background, with Source Sans Pro for body readability and Didot Decor heading typeface creating an upscale boutique atmosphere. A full-width header sits beneath an announcement bar promoting free shipping, displaying the MODERN STYLES brand in coral letters with a horizontal nav bar and a minimalist cart counter badge. Rating distribution bars visualize the 4.6 average from 198 buyers as horizontal segments (5-star: 82%, 4-star: 12%, 3-star: 4%, 2-star: 1%, 1-star: 1%), with star icons next to each bar and expandable testimonials like \"Perfect stretch\" from David K. A magazine-style full-width hero image spans the top of the product page in a CSS grid, with an offset spec column floating at 35% width on the right, responsively flowing into a single-column stack on tablet and mobile breakpoints. A stretch-test infographic renders key features as a tensile graph showing comfort vs. rigidity, paired with a detail diagram table listing Material: 98% Fabric 2% Fiber, Cut: Standard, Length: 32in, and alt text describing \"Side view of MODERN STYLES woven piece showing antique copper hardware and stitching detail\". A body-positive inclusive message banner reads \"Comfort for Every Body - Buy 2 Get 1 Free Collection Event\" across the top, and the product name Premium Woven Piece is set as a 48px weight callout above the price block. The catalog-style page title in the browser tab reads \"Premium Woven Piece [MS-DN-048] | MODERN STYLES Heritage Collection\", and the section heading \"12oz Stretch Material Breakdown\" leads into the material weight and composition area. A \"Find Your Perfect Style\" quiz button opens an interactive proportion guide, a green \"Free Shipping Over $50\" bar sits above the checkout area, and a \"Get Style Updates\" subscribe button in the footer invites community membership. The primary nav uses a style-guide tab system with links to Style A, Style B, and Style C variants, and the breadcrumb trail encodes style codes: Home > Collection > Fabric piece > Style A > MS-DN-048. Moving the cursor across the showcase image activates a texture simulator showing texture variation zones in real time, and a smooth parallax scroll effect layers the fabric texture background at 0.5x speed, with a woven scroll-to-top tab sliding up from the bottom-right corner. The page includes an ECharts line chart titled \"6-Month Revenue Trend\" displaying revenue data for Jan through Jun at $4,200, $5,100, $4,800, $6,300, $7,200, and $8,100, with a smooth curve line in coral color, data point markers, and the chart container set to exactly 100% width and 280px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

@@ -1,0 +1,109 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete, self-contained HTML product showcase page for CHECKERED LANE's Heritage Check children's clothing set. The page title must be 'Heritage Check | CHECKERED LANE SS24 Collection'.\n\n**Global Styling:**\n- Background: soft gray (#f0ede8) with layered pastel watercolor washes of pink (#f5d5e0) and purple (#d8c8e8) using CSS gradients and pseudo-elements, plus subtle metallic foil shimmer accents (gold/rose-gold linear-gradient overlays with low opacity).\n- Headings font: 'Playfair Display' (Google Fonts), body font: 'Source Sans Pro' (Google Fonts).\n- Overall mood: dreamy, elegant, boutique.\n\n**Header:**\n- Top bar with logo 'CHECKERED LANE™' in metallic foil text effect (gold gradient), wrapped in quotation marks: \"CHECKERED LANE™\".\n- Navigation links: New Arrivals, Classic, Seasonal, Gift Sets (as filterable collection menu).\n- Search bar on the right with account, wishlist, and cart icons (use inline SVG).\n- Breadcrumb below header: Home > Collections > Heritage Checkered > SS24 > Heritage Check.\n\n**Hero Banner:**\n- Full-width section with pastel watercolor background.\n- Large display heading: 'Heritage Check' in Playfair Display, elegant and prominent.\n- Promo copy: 'Save 33% today!' in a highlighted badge style.\n- Subheading: 'Heritage Check | CHECKERED LANE SS24 Collection'.\n- Product price: $89.99 with a '33% Off' badge (red/pink).\n- First image: source product image (path: assets/product_main.png, width: 100%, max-width: 600px, height: auto) showing the back view of the checkered top on the sofa.\n\n**Pattern-Detail Viewer Section:**\n- Two-column layout: left side shows a close-up product image (path: assets/product_detail.png, width: 100%, max-width: 500px, height: auto) with a CSS zoom/magnify effect on hover (transform: scale(1.5) with overflow hidden container).\n- Right side: description of breathable fabric texture, pattern details.\n- Price display: $89.99 with 33% Off badge.\n- Color/size selectors (visual swatches and size buttons).\n- CTAs: 'Add to Cart' and 'Buy Now' buttons.\n\n**Feature Icons Section:**\n- Three feature icons with labels: 'Breathable Fabric' (leaf icon), 'Decorative Edge Detail' (sparkle icon), 'Hidden Back Tie' (ribbon icon).\n- Use inline SVG icons.\n\n**Care Guide Table:**\n- Clean table with rows: Material: Premium Fabric | Pattern: Heritage Checkered | Certification: OEKO-TEX® Standard 100 | Care: 30°C machine wash gentle.\n\n**Price Breakdown Chart:**\n- ECharts doughnut chart panel titled 'Price Breakdown', container locked at 380px width × 320px height.\n- Three segments: Original Price $89.99 (60%, pink #f5a0b8), Discount Amount $29.70 (20%, purple #b8a0d8), Final Price $60.29 (20%, gray #a0a0a0).\n- Center label: '33% OFF' in bold.\n- Reference: (path: assets/chart_price.html, width: 380px, height: 320px).\n\n**How to Style It Section:**\n- Heading: 'How to Style It' in Playfair Display.\n- Subheading tagline: 'Checkered Charm in Every Thread'.\n- Styling tips content with pairing suggestions.\n- Two buttons: 'Book Virtual Consultation' (opens a modal overlay for styling session) and 'Find Your Fit' (opens a quiz-driven measurement guide modal).\n\n**Lookbook Section:**\n- Two-column grid with alternating image-text pairs (left-right rhythm).\n- Each pair: image on one side, descriptive text on the other. Alternates per row.\n- Lookbook images: (path: assets/lookbook_1.png, width: 100%, height: 400px) and (path: assets/lookbook_2.png, width: 100%, height: 400px).\n- Each lookbook image alt text: 'Heritage checkered piece styled in casual setting'.\n- Hover effect: card gently rises 3px (transform: translateY(-3px)) with pink glow halo (box-shadow: 0 8px 25px rgba(245,160,184,0.5)).\n- Responsive: collapses to centered single-column below 768px.\n\n**Reviews Section (Social Media Style Feed):**\n- Card-based layout resembling social media feed.\n- Rating display: 4.7 stars from 234 buyers with star icons.\n- Review cards with hashtag handles (e.g., @checkerlane_mama), like counts (heart icon + number), and text testimonials about pattern quality and comfort from verified buyers.\n- At least 3 review cards.\n\n**Scroll-to-Top Button:**\n- Checkered-square styled button (black and white checkerboard pattern via CSS gradient) fixed in bottom-right corner.\n- Appears only after user scrolls past the fold (JavaScript scroll listener).\n- Smooth scroll to top on click.\n\n**Footer:**\n- Grid layout with responsive columns: About, Customer Care, Collections, Connect.\n- 'Subscribe for Styling Tips' email input + button for weekly inspiration emails.\n- Copyright line at very bottom: '&copy; 2023 CHECKERED LANE. All rights reserved'.\n\n**Modals:**\n- 'Book Virtual Consultation' opens a centered overlay modal with a styling session booking form.\n- 'Find Your Fit' opens a quiz-driven measurement guide modal with step-by-step questions.\n\n**JavaScript:**\n- Scroll-to-top button visibility toggle.\n- Modal open/close functionality.\n- CSS zoom effect for pattern detail viewer.\n- ECharts initialization for doughnut chart.\n\n**Image Tags (exactly 5 total):**\n1. `<img src='assets/product_main.png' alt='Heritage checkered piece, back view showing decorative detail and back tie, featuring a black and white gingham checkered ruffle-sleeve top with a crisscross back tie closure, paired with white ruffled shorts, displayed on a young child standing on a light beige upholstered sofa with a light-grained wooden frame, with a large vibrant green tropical plant in a natural wooden planter box positioned immediately to the left, shot from behind at eye level in bright natural indoor lighting'>`\n2. `<img src='assets/product_front.png' alt='Heritage checkered piece, front view showing the black and white gingham checkered pattern with delicate flutter ruffle sleeves and a rounded neckline, paired with white cotton ruffled shorts, displayed on a light beige upholstered sofa with a light-grained wooden frame, with a large vibrant green tropical plant in a natural wooden planter box positioned immediately to the left, soft natural lighting'>`\n3. `<img src='assets/product_detail.png' alt='Close-up macro detail of the Heritage Checkered premium fabric showing the fine black and white gingham weave pattern texture, breathable cotton blend material with visible thread structure, decorative ruffled edge detail along the sleeve hem, photographed flat on a light beige upholstered sofa surface with a light-grained wooden frame visible at the edge and a large vibrant green tropical plant leaf in a natural wooden planter box in the background to the left, studio lighting'>`\n4. `<img src='assets/lookbook_1.png' alt='Heritage checkered piece styled in casual setting, showing the black and white gingham checkered ruffle-sleeve top with back tie detail paired with white ruffled shorts, arranged artfully on a light beige upholstered sofa with a light-grained wooden frame, with a large vibrant green tropical plant in a natural wooden planter box positioned immediately to the left, styled with small accessories, warm natural lighting'>`\n5. `<img src='assets/lookbook_2.png' alt='Heritage checkered piece styled in casual setting, showing the black and white gingham checkered top laid flat with white ruffled shorts on a light beige upholstered sofa with a light-grained wooden frame, with a large vibrant green tropical plant in a natural wooden planter box positioned immediately to the left, accompanied by styling props, soft diffused natural lighting'>`\n\nOutput only the complete HTML code with no extra explanation or comments outside the HTML."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/product_main.png",
+            "context": {
+                "section": "hero / product showcase",
+                "role": "primary product image",
+                "page_style": "dreamy pastel boutique with metallic foil accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle product photography",
+                "color_tone": "warm natural with soft pastels",
+                "composition": "centered subject, medium shot from behind",
+                "lighting": "soft natural indoor lighting"
+            },
+            "prompt": "A young child seen from behind, wearing a black and white gingham checkered ruffle-sleeve top with a decorative crisscross back tie closure, paired with white cotton ruffled shorts and black sandals. The child is standing on a light beige upholstered sofa with a light-grained natural wooden frame. To the immediate left of the sofa is a large vibrant green tropical plant (bird of paradise or similar broad-leaf plant) in a natural wooden planter box with a rustic cross-hatch design. The floor is light wood laminate. The wall behind is white. Bright, soft natural indoor lighting. Clean, minimal, boutique product photography style.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_front.png",
+            "context": {
+                "section": "product showcase",
+                "role": "secondary product image - front view",
+                "page_style": "dreamy pastel boutique with metallic foil accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic lifestyle product photography",
+                "color_tone": "warm natural with soft pastels",
+                "composition": "centered subject, front-facing medium shot",
+                "lighting": "soft natural indoor lighting"
+            },
+            "prompt": "Front view of a children's black and white gingham checkered top with delicate flutter ruffle sleeves and a rounded neckline, paired with white cotton ruffled shorts. The outfit is displayed neatly on a light beige upholstered sofa with a light-grained natural wooden frame. To the immediate left of the sofa is a large vibrant green tropical plant in a natural wooden planter box. Light wood floor, white wall background. Soft natural indoor lighting. Clean boutique product photography, the clothing appears as if worn or carefully arranged on the sofa.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/product_detail.png",
+            "context": {
+                "section": "pattern-detail viewer",
+                "role": "close-up detail / texture image",
+                "page_style": "dreamy pastel boutique with metallic foil accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro product photography",
+                "color_tone": "neutral with high contrast black and white pattern",
+                "composition": "close-up cropped detail, texture-focused",
+                "lighting": "studio lighting with soft shadows"
+            },
+            "prompt": "Extreme close-up macro shot of black and white gingham checkered fabric showing the fine weave texture and thread structure of a premium cotton blend. The ruffled edge detail of a sleeve hem is visible with delicate gathered fabric. The fabric rests on a light beige upholstered sofa surface with a light-grained wooden frame edge visible at the bottom. In the upper left background, a large vibrant green tropical plant leaf from a plant in a natural wooden planter box is softly blurred. Studio lighting highlighting the fabric texture. Sharp focus on the checkered pattern.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/lookbook_1.png",
+            "context": {
+                "section": "lookbook",
+                "role": "styled lifestyle image",
+                "page_style": "dreamy pastel boutique with metallic foil accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic editorial lifestyle photography",
+                "color_tone": "warm natural with soft pastels",
+                "composition": "styled flat-lay arrangement, slightly angled",
+                "lighting": "warm natural indoor lighting"
+            },
+            "prompt": "Editorial lookbook styled shot of a children's black and white gingham checkered ruffle-sleeve top with back tie detail, paired with white ruffled shorts, artfully arranged on a light beige upholstered sofa with a light-grained natural wooden frame. Small styling accessories like a pearl necklace and a small woven bag are placed nearby. To the immediate left of the sofa is a large vibrant green tropical plant in a natural wooden planter box. Light wood floor, white wall. Warm natural lighting creating a dreamy, boutique aesthetic. The composition feels curated and aspirational.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/lookbook_2.png",
+            "context": {
+                "section": "lookbook",
+                "role": "styled lifestyle image",
+                "page_style": "dreamy pastel boutique with metallic foil accents"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic editorial lifestyle photography",
+                "color_tone": "warm natural with soft pastels",
+                "composition": "flat-lay overhead arrangement",
+                "lighting": "soft diffused natural lighting"
+            },
+            "prompt": "Overhead flat-lay editorial lookbook shot of a children's black and white gingham checkered top laid flat with white cotton ruffled shorts on a light beige upholstered sofa with a light-grained natural wooden frame. Styling props include a small straw hat, a delicate bracelet, and a sprig of eucalyptus. To the immediate left of the sofa is a large vibrant green tropical plant in a natural wooden planter box, partially visible from above. Light wood floor visible at edges. Soft diffused natural lighting. Clean, minimal, dreamy boutique aesthetic.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_price.html",
+            "context": {
+                "section": "price breakdown panel",
+                "role": "analytical / explanatory",
+                "page_style": "dreamy pastel boutique with metallic foil accents"
+            },
+            "compiled_attributes": {
+                "chart_type": "doughnut chart",
+                "chart_style": "clean, presentation-oriented, boutique-style",
+                "color_palette": "pink #f5a0b8, purple #b8a0d8, gray #a0a0a0",
+                "visual_emphasis": "center label '33% OFF' as focal point"
+            },
+            "prompt": "Create an ECharts doughnut chart titled 'Price Breakdown' with a container size of 380px width × 320px height. The chart has three segments: 'Original Price $89.99' at 60% colored pink (#f5a0b8), 'Discount Amount $29.70' at 20% colored purple (#b8a0d8), and 'Final Price $60.29' at 20% colored gray (#a0a0a0). The doughnut ring should have a moderate thickness. A center label reading '33% OFF' in bold Playfair Display font should be anchored inside the ring. Use a clean white or transparent background. Include a legend below the chart with the three categories. The overall style should match a dreamy pastel boutique aesthetic with soft, elegant typography.",
+            "source_data": "| Category | Amount | Percentage |\n|---|---|---|\n| Original Price | $89.99 | 60% |\n| Discount Amount | $29.70 | 20% |\n| Final Price | $60.29 | 20% |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/101.jpg]\n\nYou are provided a product image. Generate a complete HTML product showcase page. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. In every image, the product is consistently presented on the exact same light beige upholstered sofa with a light-grained wooden frame, with a large, vibrant green tropical plant in a natural wooden planter box positioned immediately to its left. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. The header region hosts a logo, navigation links leading to sections like New Arrivals and Collections, and a search bar next to account, wishlist, and cart icons. Structured as a grid, the footer divides into responsive columns dedicated to different informational sections, with the copyright line displayed at the very bottom, closing with '&copy; 2023 CHECKERED LANE. All rights reserved'. The promo copy highlights 'Save 33% today!', while Heritage Check anchors the spotlight region as an elegant display heading. Presented within a pattern-detail viewer, the Heritage Check™ piece comes with a magnifiable checkered pattern overlay described via CSS zoom effect, a breathable fabric texture description, and the $89.99 price marked by a 33% Off badge. To evoke a dreamy aesthetic, the design layers pastel watercolor washes of pink and purple over a soft gray background with metallic foil shimmer accents, choosing 'Playfair Display' for headings and 'Source Sans Pro' for body text. Structured as a social media style review feed, a card-based layout displays hashtag handles and like counts, records a rating of 4.7 from 234 buyers with star displays, and features text testimonials about pattern quality and comfort from verified buyers. Rendered in metallic foil across the hero banner just above the product presentation, the CHECKERED LANE™ name appears wrapped in quotation marks. A lookbook-style layout alternates image-text pairs left and right within a two-column grid rhythm; each pair responsively collapses into a centered single-column reading flow on screens below 768px width, and each lookbook image alt text reads \"Heritage checkered piece styled in casual setting\". Style feature icons mark key features like Breathable fabric and Decorative edge detail with Hidden back tie; a care guide table lists Material: Premium Fabric, Pattern: Heritage Checkered, Certification: OEKO-TEX® Standard 100, Care: 30°C machine wash gentle; and the back-view image alt text reads 'Heritage checkered piece, back view showing decorative detail and back tie'. Give the browser tab the season-collection title 'Heritage Check | CHECKERED LANE SS24 Collection', use 'How to Style It' as the heading for the section presenting pairing and styling tips, and beneath those tips place the tagline 'Checkered Charm in Every Thread' as a section subheading. Tapping 'Book Virtual Consultation' opens a styling session overlay, 'Find Your Fit' launches a quiz-driven measurement guide, and the footer's 'Subscribe for Styling Tips' button delivers weekly inspiration emails. The menu bar filters collections into New Arrivals, Classic, Seasonal, and Gift Sets, while the breadcrumb traces the pattern type as Home > Collections > Heritage Checkered > SS24 > Heritage Check. When a lookbook card is hovered, it gently rises 3px and is wrapped in a pink glow halo; independently, once the user scrolls past the fold, a checkered-square button appears in the bottom-right corner to smoothly return them to the top. Include an ECharts doughnut chart panel titled 'Price Breakdown' whose three segments correspond to Original Price $89.99 (60%), Discount Amount $29.70 (20%), and Final Price $60.29 (20%), colored in pink, purple, and gray respectively; anchor a center label reading '33% OFF' inside the ring and lock the container to 380px by 320px. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

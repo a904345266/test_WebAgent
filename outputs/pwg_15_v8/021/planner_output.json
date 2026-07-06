@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete HTML product showcase page for the GuardianGrip™ Elite Protective Case. The page must have the following structure and requirements:\n\n**Document Setup:**\n- Browser tab title: 'GuardianGrip™ Elite Protective Case | MIL-STD-810G Certified Protection'\n- Fonts: Futura for headings, Lato for body text\n- Color scheme: Navy blue (#1a2744) and gold (#c9a84c) dominant, with matte tactical navy surfaces, gold trim, and carbon-fiber weave underlay\n- Responsive: 2-column layout on wide displays, single stack below 768px\n\n**Header (Industrial Styling):**\n- Hexagonal accent patterns bracketing a gold-foil GuardianGrip™ logo against navy background\n- Horizontal nav strip with: device-model selector dropdown (iPad Pro, iPad Air, Galaxy Tab, Surface options), stock-availability badge, and cart icon mirroring current item count\n- Protection-tier breadcrumb: Home > Protective Cases > MIL-STD Certified > GuardianGrip Elite\n\n**Hero Section:**\n- Product name 'GuardianGrip™ Elite Protective Case' in bold tactical-style heading\n- Tagline: 'Military-Grade Protection, Civilian Elegance'\n- Source product image (path: source_images/21.jpg, width: 100%, max-width: 600px, height: auto) with alt='GuardianGrip protective case'\n- Price: $49.99 with live stock indicator ticking beside it\n- CTA buttons: 'Add to Cart' and 'Buy Now'\n\n**Protection Showcase Section:**\n- Heading: 'Protection Showcase' with tagline 'Military-Grade Protection, Civilian Elegance' displayed prominently\n- Exploded-layer breakdown rendered in CSS/SVG (NOT as img tags): 5 stacked feature cards showing outer shell, shock absorber, stand hinge, pencil dock, and inner lining\n- Each card has hover effect: soft spotlight glow ignites and callout nudges up 3px\n- Military-grade protection copy wraps the visual\n\n**Image Gallery (4 additional showcase images, each with white circular icon in top-right corner via CSS):**\n1. Image 1 (path: assets/showcase_angle.png, width: 100%, height: auto) - Side angle view of the blue protective case showing the kickstand mechanism\n2. Image 2 (path: assets/showcase_stand.png, width: 100%, height: auto) - Case with stand fully deployed showing viewing angle\n3. Image 3 (path: assets/showcase_pencil_dock.png, width: 100%, height: auto) - Close-up of the Apple Pencil dock feature\n4. Image 4 (path: assets/showcase_texture.png, width: 100%, height: auto) - Close-up of the textured diamond-pattern back surface\n- Each img tag must have exceptionally detailed alt attributes describing product appearance, texture, color, angle, and context\n\n**Drop-Test Timeline (CSS/HTML only, no img tags):**\n- CSS-styled vertical timeline of impact moments: 0:15 – 4ft drop, 0:32 – 6ft drop, 0:48 – staircase\n- MIL-STD-810G drop-test rating meter (CSS/SVG)\n\n**Testimonial Section:**\n- 4.8-star score display\n- Protection badge icons\n- 521-buyer count\n- Jessica L.'s testimonial: 'This case is an absolute lifesaver!'\n- 'GuardianGrip' molded into case spine presented as quoted signature\n\n**Compatibility Matrix Table:**\n- Material: TPU® + PC, Fit: iPad Pro 11in, Weight: 280g, Dimensions: 25×18×1.5cm, Drop rating: MIL-STD-810G\n- 'Check My Device Compatibility' button surfacing device-model selector dropdown\n\n**Promotional Banner:**\n- Bundle-savings calculator: 'Back-to-School Deal - Save 20% When You Bundle Case + Screen Protector'\n- 'Buy Case + Protector Bundle - Save 20%' button\n\n**Regional Stock Distribution Chart:**\n- ECharts stacked bar chart (path: assets/chart_regional_stock.html, width: 100%, height: 340px)\n- Heading: 'Regional Stock Distribution'\n- Four regions: North(45,12), South(38,8), East(52,15), West(41,6) with navy-blue In Stock and gold Pre-Order stacked series\n- Legend along top edge\n\n**Back-to-Top:**\n- Shield-shaped button materializes in lower-right corner after scrolling past drop-test section\n\n**Footer:**\n- Device-model dropdown for fit verification\n- Warranty registration and return policy links\n- Launch-alert newsletter signup with 'Subscribe for Launch Alerts' gated early-access button\n- '&copy; 2023 GuardianGrip. All rights reserved'\n\n**CSS Requirements:**\n- White circular icon consistently placed in top-right corner of all 5 img tags (via CSS ::after or overlay div, NOT as additional img tags)\n- Exactly 5 img tags total on the page\n- Carbon-fiber weave underlay texture\n- Hover effects on feature cards\n- Smooth scroll behavior\n- No img tags used for the exploded breakdown, drop-test timeline, or rating meter - all CSS/SVG"
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/showcase_angle.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "premium tech-accessory, industrial, tactical"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "vibrant blue with navy and gold accents",
+                "composition": "three-quarter angle view, centered product, clean white background",
+                "lighting": "studio lighting with soft shadows"
+            },
+            "prompt": "Photorealistic product photograph of a blue tablet protective case (GuardianGrip Elite) shown from a three-quarter side angle view. The case is a vibrant royal blue with a textured diamond-pattern back surface, reinforced corner bumpers, and a visible kickstand mechanism folded against the back. The case wraps around a white tablet with a black screen. Studio lighting on a clean white reflective background creates soft shadows beneath the product. The image shows the side profile revealing the case thickness and the hinge mechanism of the built-in stand. Professional e-commerce product photography style with sharp focus and high detail.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_stand.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "premium tech-accessory, industrial, tactical"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic product photography",
+                "color_tone": "vibrant blue with navy and gold accents",
+                "composition": "front-facing view with stand deployed, centered product",
+                "lighting": "studio lighting with even illumination"
+            },
+            "prompt": "Photorealistic product photograph of a blue tablet protective case (GuardianGrip Elite) with its built-in kickstand fully deployed, showing the case propped up at a comfortable viewing angle. The vibrant royal blue case has a textured diamond-pattern back, reinforced corners with gold accent trim, and the stand is extended showing the hinge mechanism. The white tablet with black screen is visible within the case. Shot from a slightly elevated front angle on a clean white reflective studio background. Professional e-commerce photography with sharp detail showing the stand's stability and the case's protective features.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_pencil_dock.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "premium tech-accessory, industrial, tactical"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro product photography",
+                "color_tone": "vibrant blue with navy and gold accents",
+                "composition": "close-up cropped detail of pencil dock area",
+                "lighting": "studio lighting with focused illumination"
+            },
+            "prompt": "Photorealistic macro close-up photograph of the Apple Pencil dock feature on a blue tablet protective case (GuardianGrip Elite). The image shows a detailed view of the side of the vibrant royal blue case where a white Apple Pencil is securely docked in a dedicated slot. The case material shows fine texture detail with the diamond-pattern surface visible. Gold accent trim is visible around the dock opening. The pencil is held firmly in place by the case's integrated holder mechanism. Studio lighting on white background, extreme close-up showing material texture and the precision of the dock design. Professional product detail photography.",
+            "size": "1024x1024"
+        },
+        {
+            "save_path": "assets/showcase_texture.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase",
+                "page_style": "premium tech-accessory, industrial, tactical"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic macro product photography",
+                "color_tone": "vibrant blue with navy tones",
+                "composition": "extreme close-up cropped detail of back surface texture",
+                "lighting": "studio lighting with directional light to show texture"
+            },
+            "prompt": "Photorealistic extreme close-up macro photograph of the textured back surface of a blue tablet protective case (GuardianGrip Elite). The image fills the frame with the vibrant royal blue TPU material showing a detailed diamond-crosshatch pattern texture. The texture creates a tactical, grippy surface with subtle shadows in the grooves of the pattern. Directional studio lighting highlights the three-dimensional quality of the texture. The material appears durable and premium with a matte finish. No other objects visible - pure texture detail shot showing the quality and design of the protective case material. Professional product detail photography on clean background.",
+            "size": "1024x1024"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_regional_stock.html",
+            "context": {
+                "section": "regional stock distribution",
+                "role": "analytical",
+                "page_style": "premium tech-accessory, industrial, tactical"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean, dashboard-style, presentation-oriented",
+                "chart_type": "stacked bar chart",
+                "color_palette": "navy blue (#1a2744) for In Stock, gold (#c9a84c) for Pre-Order",
+                "visual_emphasis": "regional comparison of stock vs pre-order quantities"
+            },
+            "prompt": "Create an ECharts stacked bar chart titled 'Regional Stock Distribution'. The chart displays four regions on the x-axis: North, South, East, West. Each bar has two stacked series: 'In Stock' in navy blue (#1a2744) and 'Pre-Order' in gold (#c9a84c). Data values: North (In Stock: 45, Pre-Order: 12), South (In Stock: 38, Pre-Order: 8), East (In Stock: 52, Pre-Order: 15), West (In Stock: 41, Pre-Order: 6). The legend sits along the top edge of the chart. The chart container fills 100% width and is 340px tall. Use clean, modern styling with the navy and gold color palette matching the GuardianGrip brand. Include grid lines, axis labels, and value labels on bars. The overall style should be professional and dashboard-like, fitting a premium tech accessory product page.",
+            "source_data": "| Region | In Stock | Pre-Order |\n|--------|----------|-----------|\n| North  | 45       | 12        |\n| South  | 38       | 8         |\n| East   | 52       | 15        |\n| West   | 41       | 6         |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/21.jpg]\n\nYou are provided a product image. Generate a complete HTML product showcase page. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. Across all images, an identical solid white circular icon is consistently placed in the top-right corner. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. Navy blue and gold dominate the color scheme, with Futura reserved for headings and Lato carrying the body text. Center stage in the layout goes to the GuardianGrip™ Elite Protective Case, presented through an exploded-layer breakdown rendered in CSS/SVG (not as <img> tags): five stacked feature cards call out the outer shell, shock absorber, stand hinge, pencil dock, and inner lining. Military-grade protection copy wraps the visual, priced at $49.99, with a live stock indicator ticking beside it. On wider displays a spec sidebar aligns next to the showcase in two columns; drop below 768px and everything collapses vertically into a single stack of feature cards. Matte tactical navy surfaces, gold trim, and a barely-there carbon-fiber weave underlay together deliver the premium tech-accessory feel. Industrial styling defines the header: hexagonal accent patterns bracket a gold-foil GuardianGrip™ logo against navy, while a horizontal nav strip carries a stock-availability badge and a cart icon that mirrors the current item count. The footer bundles together a device-model dropdown for fit verification, warranty registration and return policy links, a launch-alert newsletter signup, and closes with '&copy; 2023 GuardianGrip. All rights reserved' Drop-test outcomes are laid out as a CSS-styled vertical timeline of impact moments (0:15 – 4ft drop, 0:32 – 6ft drop, 0:48 – staircase), implemented purely with CSS/HTML (no <img> tags). Beside it, a 4.8-star score, protection badge icons, and a 521-buyer count back up Jessica L.'s testimonial: \"This case is an absolute lifesaver!\" Look closely at the case spine and you'll find \"GuardianGrip\" molded directly into the material, presented as a quoted signature. Headline features—including military-grade drop protection and the 360-degree rotating stand with Apple Pencil dock—are summarized in a CSS/SVG drop-test rating meter benchmarked to MIL-STD-810G; a compatibility matrix table captures Material: TPU® + PC, Fit: iPad Pro 11in, Weight: 280g, Dimensions: 25×18×1.5cm, Drop rating: MIL-STD-810G. The alt text of the product <img> tag reads \"GuardianGrip protective case\" . Tucked inside a promotional banner is a bundle-savings calculator announcing \"Back-to-School Deal - Save 20% When You Bundle Case + Screen Protector\"; up in the hero zone, the product name GuardianGrip™ Elite Protective Case appears in bold tactical-style heading type. Set the browser tab to read \"GuardianGrip™ Elite Protective Case | MIL-STD-810G Certified Protection\", and further down the page place a heading labeled \"Protection Showcase\" opening the feature breakdown section. The tagline 'Military-Grade Protection, Civilian Elegance' is displayed prominently within this section heading area. Tapping \"Check My Device Compatibility\" surfaces a device-model selector dropdown; a \"Buy Case + Protector Bundle - Save 20%\" button anchors the combo offer; down in the footer, a gated early-access button reading \"Subscribe for Launch Alerts\" opens up notifications for upcoming case drops. Navigation takes the form of a device-model selector with iPad Pro, iPad Air, Galaxy Tab, and Surface options, sitting above a protection-tier breadcrumb: Home > Protective Cases > MIL-STD Certified > GuardianGrip Elite. When the cursor lands on any showcase layer card, a soft spotlight glow ignites and the callout nudges up 3px; once you scroll past the drop-test section, a shield-shaped back-to-top control materializes in the lower-right corner. Regional inventory is visualized in an ECharts stacked bar chart panel bearing the heading \"Regional Stock Distribution\". Four regions—North, South, East, West—are broken into two stacked series: navy-blue In Stock alongside gold Pre-Order, feeding in North(45,12), South(38,8), East(52,15), West(41,6). A legend sits along the top edge, and the container fills 100% width while standing 340px tall. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}

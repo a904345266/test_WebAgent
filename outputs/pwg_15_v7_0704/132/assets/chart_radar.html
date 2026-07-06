@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Quality Assessment</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: 'Noto Sans', Arial, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    const chart = echarts.init(document.getElementById('chart'), null, { renderer: 'canvas' });
+
+    const option = {
+      backgroundColor: '#FFFFFF',
+      title: {
+        text: 'Product Quality Assessment',
+        left: 'center',
+        top: 18,
+        textStyle: {
+          fontFamily: 'Roboto Slab, serif',
+          fontSize: 18,
+          fontWeight: 700,
+          color: '#2C3E50'
+        }
+      },
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: '#2C3E50',
+        borderColor: '#C9A96E',
+        textStyle: { color: '#FFFFFF', fontFamily: 'Noto Sans' }
+      },
+      radar: {
+        center: ['50%', '55%'],
+        radius: '62%',
+        startAngle: 90,
+        indicator: [
+          { name: 'Comfort\n8.5', max: 10 },
+          { name: 'Durability\n9.0', max: 10 },
+          { name: 'Fit\n8.8', max: 10 },
+          { name: 'Style\n9.5', max: 10 },
+          { name: 'Value\n8.2', max: 10 }
+        ],
+        shape: 'polygon',
+        splitNumber: 5,
+        axisName: {
+          color: '#2C3E50',
+          fontFamily: 'Noto Sans, sans-serif',
+          fontSize: 12,
+          fontWeight: 500,
+          formatter: function(value) {
+            return value;
+          }
+        },
+        splitLine: {
+          lineStyle: { color: 'rgba(44,62,80,0.15)' }
+        },
+        splitArea: {
+          show: true,
+          areaStyle: {
+            color: ['rgba(44,62,80,0.02)', 'rgba(44,62,80,0.05)']
+          }
+        },
+        axisLine: {
+          lineStyle: { color: 'rgba(44,62,80,0.25)' }
+        }
+      },
+      series: [{
+        type: 'radar',
+        symbol: 'circle',
+        symbolSize: 7,
+        data: [{
+          value: [8.5, 9.0, 8.8, 9.5, 8.2],
+          name: 'Rating',
+          lineStyle: {
+            color: '#C9A96E',
+            width: 2
+          },
+          areaStyle: {
+            color: 'rgba(44, 62, 80, 0.30)'
+          },
+          itemStyle: {
+            color: '#C9A96E',
+            borderColor: '#FFFFFF',
+            borderWidth: 1.5
+          },
+          emphasis: {
+            lineStyle: { width: 3 },
+            itemStyle: { color: '#C9A96E' }
+          }
+        }]
+      }]
+    };
+
+    chart.setOption(option);
+    window.addEventListener('resize', () => chart.resize());
+  </script>
+</body>
+</html>

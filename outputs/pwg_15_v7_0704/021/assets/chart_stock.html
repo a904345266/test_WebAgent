@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Regional Stock Distribution</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Futura:wght@700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: 'Lato', Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 340px;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    (function () {
+      const chart = echarts.init(document.getElementById('chart'), null, { renderer: 'canvas' });
+
+      const option = {
+        backgroundColor: '#ffffff',
+        title: {
+          text: 'Regional Stock Distribution',
+          left: 'center',
+          top: 14,
+          textStyle: {
+            fontFamily: 'Futura, "Trebuchet MS", Arial, sans-serif',
+            fontSize: 18,
+            fontWeight: 700,
+            color: '#1a2744'
+          }
+        },
+        legend: {
+          top: 44,
+          left: 'center',
+          itemWidth: 14,
+          itemHeight: 10,
+          itemGap: 22,
+          textStyle: {
+            fontFamily: 'Lato, Arial, sans-serif',
+            fontSize: 12,
+            color: '#1a2744'
+          },
+          data: [
+            { name: 'In Stock', icon: 'roundRect' },
+            { name: 'Pre-Order', icon: 'roundRect' }
+          ]
+        },
+        tooltip: {
+          trigger: 'axis',
+          axisPointer: { type: 'shadow' },
+          backgroundColor: 'rgba(26, 39, 68, 0.95)',
+          borderColor: '#c9a84c',
+          borderWidth: 1,
+          textStyle: {
+            fontFamily: 'Lato, Arial, sans-serif',
+            color: '#ffffff',
+            fontSize: 12
+          },
+          formatter: function (params) {
+            let total = 0;
+            let html = '<div style="font-weight:700;margin-bottom:4px;color:#c9a84c;">' + params[0].name + ' Region</div>';
+            params.forEach(function (p) {
+              total += p.value;
+              html += '<div style="display:flex;justify-content:space-between;gap:18px;">' +
+                '<span>' + p.marker + ' ' + p.seriesName + '</span>' +
+                '<span style="font-weight:700;">' + p.value + '</span></div>';
+            });
+            html += '<div style="border-top:1px solid #c9a84c;margin-top:4px;padding-top:4px;display:flex;justify-content:space-between;">' +
+              '<span>Total</span><span style="font-weight:700;color:#c9a84c;">' + total + '</span></div>';
+            return html;
+          }
+        },
+        grid: {
+          left: 50,
+          right: 30,
+          top: 80,
+          bottom: 40,
+          containLabel: false
+        },
+        xAxis: {
+          type: 'category',
+          data: ['North', 'South', 'East', 'West'],
+          axisLine: { lineStyle: { color: '#d9dde3' } },
+          axisTick: { show: false },
+          axisLabel: {
+            fontFamily: 'Lato, Arial, sans-serif',
+            fontSize: 12,
+            color: '#1a2744',
+            fontWeight: 700
+          }
+        },
+        yAxis: {
+          type: 'value',
+          min: 0,
+          max: 70,
+          interval: 10,
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: {
+            fontFamily: 'Lato, Arial, sans-serif',
+            fontSize: 11,
+            color: '#1a2744'
+          },
+          splitLine: {
+            lineStyle: { color: '#e6e8ec', type: 'dashed' }
+          }
+        },
+        series: [
+          {
+            name: 'In Stock',
+            type: 'bar',
+            stack: 'inventory',
+            barWidth: '42%',
+            itemStyle: {
+              color: '#1a2744',
+              borderRadius: [0, 0, 4, 4]
+            },
+            emphasis: {
+              itemStyle: { color: '#24335a' }
+            },
+            data: [45, 38, 52, 41],
+            animationDelay: function (idx) { return idx * 120; }
+          },
+          {
+            name: 'Pre-Order',
+            type: 'bar',
+            stack: 'inventory',
+            barWidth: '42%',
+            itemStyle: {
+              color: '#c9a84c',
+              borderRadius: [4, 4, 0, 0]
+            },
+            emphasis: {
+              itemStyle: { color: '#d9b95d' }
+            },
+            data: [12, 8, 15, 6],
+            animationDelay: function (idx) { return idx * 120 + 200; }
+          }
+        ],
+        animationEasing: 'elasticOut',
+        animationDuration: 1200
+      };
+
+      chart.setOption(option);
+
+      window.addEventListener('resize', function () {
+        chart.resize();
+      });
+    })();
+  </script>
+</body>
+</html>

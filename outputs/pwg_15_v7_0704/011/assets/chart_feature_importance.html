@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feature Importance</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 350px;
+      height: 300px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    var chart = echarts.init(document.getElementById('chart'));
+
+    var option = {
+      backgroundColor: 'transparent',
+      title: {
+        text: 'Feature Importance',
+        left: 'center',
+        top: 8,
+        textStyle: {
+          fontFamily: 'Montserrat',
+          fontSize: 14,
+          fontWeight: 600,
+          color: '#B0C4DE'
+        }
+      },
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: 'rgba(27, 42, 74, 0.95)',
+        borderColor: '#2C3E5A',
+        borderWidth: 1,
+        textStyle: {
+          fontFamily: 'Montserrat',
+          color: '#B0C4DE',
+          fontSize: 12
+        },
+        formatter: function(params) {
+          return '<b>' + params.name + '</b><br/>' + params.value + '%';
+        }
+      },
+      legend: {
+        bottom: 2,
+        left: 'center',
+        itemWidth: 10,
+        itemHeight: 10,
+        itemGap: 8,
+        textStyle: {
+          fontFamily: 'Montserrat',
+          fontSize: 9,
+          color: '#8FA8C8'
+        },
+        icon: 'roundRect',
+        data: [
+          { name: '4K Video Recording' },
+          { name: 'Studio-Grade Audio' },
+          { name: 'Battery Life' },
+          { name: 'Display Quality' },
+          { name: 'Connectivity' }
+        ]
+      },
+      series: [
+        {
+          type: 'pie',
+          radius: ['0%', '58%'],
+          center: ['50%', '48%'],
+          avoidLabelOverlap: true,
+          startAngle: 140,
+          itemStyle: {
+            borderRadius: 6,
+            borderColor: 'rgba(27, 42, 74, 0.3)',
+            borderWidth: 2,
+            shadowBlur: 15,
+            shadowColor: 'rgba(27, 42, 74, 0.5)',
+            shadowOffsetX: 2,
+            shadowOffsetY: 4
+          },
+          label: {
+            show: true,
+            position: 'inside',
+            formatter: '{d}%',
+            fontFamily: 'Montserrat',
+            fontSize: 10,
+            fontWeight: 600,
+            color: '#ffffff',
+            textShadowBlur: 3,
+            textShadowColor: 'rgba(0,0,0,0.5)'
+          },
+          labelLine: {
+            show: false
+          },
+          emphasis: {
+            itemStyle: {
+              shadowBlur: 25,
+              shadowColor: 'rgba(27, 42, 74, 0.7)',
+              shadowOffsetX: 3,
+              shadowOffsetY: 6
+            },
+            label: {
+              fontSize: 12,
+              fontWeight: 700
+            }
+          },
+          data: [
+            {
+              value: 35,
+              name: '4K Video Recording',
+              itemStyle: {
+                color: {
+                  type: 'linear',
+                  x: 0, y: 0, x2: 1, y2: 1,
+                  colorStops: [
+                    { offset: 0, color: '#1B2A4A' },
+                    { offset: 1, color: '#243556' }
+                  ]
+                }
+              }
+            },
+            {
+              value: 25,
+              name: 'Studio-Grade Audio',
+              itemStyle: {
+                color: {
+                  type: 'linear',
+                  x: 0, y: 0, x2: 1, y2: 1,
+                  colorStops: [
+                    { offset: 0, color: '#2C3E5A' },
+                    { offset: 1, color: '#354B6B' }
+                  ]
+                }
+              }
+            },
+            {
+              value: 20,
+              name: 'Battery Life',
+              itemStyle: {
+                color: {
+                  type: 'linear',
+                  x: 0, y: 0, x2: 1, y2: 1,
+                  colorStops: [
+                    { offset: 0, color: '#B0C4DE' },
+                    { offset: 1, color: '#C0D4EE' }
+                  ]
+                }
+              }
+            },
+            {
+              value: 12,
+              name: 'Display Quality',
+              itemStyle: {
+                color: {
+                  type: 'linear',
+                  x: 0, y: 0, x2: 1, y2: 1,
+                  colorStops: [
+                    { offset: 0, color: '#8FA8C8' },
+                    { offset: 1, color: '#9FB8D8' }
+                  ]
+                }
+              }
+            },
+            {
+              value: 8,
+              name: 'Connectivity',
+              itemStyle: {
+                color: {
+                  type: 'linear',
+                  x: 0, y: 0, x2: 1, y2: 1,
+                  colorStops: [
+                    { offset: 0, color: '#6E8CB0' },
+                    { offset: 1, color: '#7E9CC0' }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      animationDuration: 1000,
+      animationEasing: 'cubicOut',
+      animationType: 'scale'
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener('resize', function() {
+      chart.resize();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "task_id": "105",
+  "best_round": 2,
+  "wif_score": 8.23,
+  "wif_passed": 13,
+  "wif_total": 17,
+  "wif_dual_avg_score": 8.23,
+  "wif_dual_gemini_score": 7.65,
+  "wif_dual_gemini_passed": 13,
+  "wif_dual_claude_score": 8.82,
+  "wif_dual_claude_passed": 15,
+  "failed_count": 4,
+  "failed_instructions": [
+    {
+      "instruction": "A UV-protection demo viewer in the showcase area features a sun position slider that shows how the ELITEGUARD Sun Shield blocks rays at different angles, with a Protection Rating 50+ protection description and the $24.99 price next to an adjustable strap visual.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The instruction specifies that the UV-protection demo viewer should feature the $24.99 price next to an adjustable strap visual, but these elements are placed in a separate hero section instead of within the demo viewer area."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "The ELITEGUARD brand name is embroidered as a quoted text patch on the front panel, the tagline 'Shield Your Adventure' is printed on a woven inner label, and the copyright '&copy; 2023 ELITEGUARD. All rights reserved' appears on the inner sweatband tag.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The HTML includes the brand name, tagline, and copyright text in the footer, but fails to mention or associate them with the specific locations requested in the instruction (front panel, woven inner label, and inner sweatband tag)."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The ELITEGUARD brand patch and tagline appear in the footer, but the instruction specifies these should be on the \"front panel\" (embroidered patch), \"woven inner label\" (tagline), and \"inner sweatband tag\" (copyright). The HTML places all three in the footer without distinguishing them as front panel patch, woven inner label, or sweatband tag contexts."
+      }
+    },
+    {
+      "instruction": "A Protection Rating protection level chart visualizes key features like Protection Rating 50+ sun protection and Quick-dry moisture-wicking fabric with Adjustable strap as a bar graph, a sizing guide table lists Material: 100% Fabric, Protection: 50+, Sizes: Adjustable 54-60cm, Care: Hand wash, and alt text reads \"ELITEGUARD sun shield in sage green shown front view with reinforced brim and adjustable strap, UV blocking demo\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt text of the image does not match the requested text (\"ELITEGUARD sun shield in sage green shown front view with reinforced brim and adjustable strap, UV blocking demo\"). Additionally, the sizing guide table contains extra words not specified in the instruction (e.g., \"100% Performance Fabric\" instead of \"100% Fabric\")."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The sizing table lists \"100% Performance Fabric\" instead of \"100% Fabric\", \"50+ UPF Rating\" instead of \"50+\", and \"Hand wash cold, lay flat to dry\" instead of \"Hand wash\" - deviating from the specified values. Also, alt text doesn't match the specified string \"ELITEGUARD sun shield in sage green shown front view with reinforced brim and adjustable strap, UV blocking demo\"."
+      }
+    },
+    {
+      "instruction": "Hovering over color options triggers a UV ray animation showing rays deflecting off the shield brim in real time, and a wind effect sways the headwear image slightly as the user scrolls, while a compass-shaped scroll-to-top button rotates into position at the bottom-right corner.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The UV ray animation triggered by hovering over the color options only shows a rotating gradient around the color swatch itself, rather than showing rays deflecting off the shield brim in real time as instructed."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

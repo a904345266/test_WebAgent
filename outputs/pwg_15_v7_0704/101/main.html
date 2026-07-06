@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heritage Check | CHECKERED LANE SS24 Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --pink: #f7c6d4;
+    --pink-deep: #e89bb3;
+    --purple: #b8a5d4;
+    --purple-deep: #8a74b0;
+    --gray: #d9d6dd;
+    --gray-deep: #7a7683;
+    --cream: #fdf8f4;
+    --ink: #3a2f44;
+  }
+  body {
+    font-family: 'Source Sans Pro', sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 10% 10%, rgba(247,198,212,0.35), transparent 40%),
+      radial-gradient(circle at 90% 20%, rgba(184,165,212,0.30), transparent 45%),
+      radial-gradient(circle at 50% 80%, rgba(217,214,221,0.35), transparent 50%),
+      linear-gradient(180deg, #fdf8f4 0%, #faf3f0 100%);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--ink); letter-spacing: 0.5px; }
+  a { color: inherit; text-decoration: none; }
+
+  /* HEADER */
+  header.top {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(10px);
+    background: rgba(253,248,244,0.85);
+    border-bottom: 1px solid rgba(232,155,179,0.25);
+    padding: 18px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    font-style: italic;
+    background: linear-gradient(90deg, #c9a87c, #f3d9a4, #a88a5c, #f3d9a4, #c9a87c);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 2px;
+    position: relative;
+    padding: 4px 14px;
+    border: 1px solid rgba(201,168,124,0.4);
+    border-radius: 2px;
+    animation: shimmer 6s linear infinite;
+  }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  nav.main ul { list-style: none; display: flex; gap: 28px; }
+  nav.main a {
+    font-size: 0.95rem; font-weight: 600;
+    position: relative; padding: 4px 0;
+    transition: color 0.3s;
+  }
+  nav.main a::after {
+    content: ''; position: absolute; left: 0; bottom: -2px;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg, var(--pink-deep), var(--purple-deep));
+    transition: width 0.3s;
+  }
+  nav.main a:hover { color: var(--purple-deep); }
+  nav.main a:hover::after { width: 100%; }
+
+  .search-bar {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .search-bar input {
+    border: 1px solid rgba(184,165,212,0.4);
+    background: rgba(255,255,255,0.7);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-family: inherit;
+    width: 200px;
+    outline: none;
+    transition: all 0.3s;
+  }
+  .search-bar input:focus { border-color: var(--purple-deep); width: 240px; box-shadow: 0 0 0 3px rgba(184,165,212,0.2); }
+  .icons { display: flex; gap: 14px; font-size: 1.2rem; }
+  .icons span { cursor: pointer; transition: transform 0.2s, color 0.2s; }
+  .icons span:hover { transform: translateY(-2px); color: var(--pink-deep); }
+
+  /* BREADCRUMB */
+  .breadcrumb {
+    padding: 14px 40px;
+    font-size: 0.85rem;
+    color: var(--gray-deep);
+    background: rgba(255,255,255,0.4);
+  }
+  .breadcrumb a:hover { color: var(--purple-deep); }
+  .breadcrumb span.sep { margin: 0 8px; opacity: 0.6; }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    padding: 60px 40px;
+    align-items: center;
+  }
+  .hero-text h1 {
+    font-size: 4.2rem;
+    line-height: 1.05;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--ink) 0%, var(--purple-deep) 60%, var(--pink-deep) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 20px;
+  }
+  .promo {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 18px rgba(232,155,179,0.4);
+  }
+  .hero-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    font-style: italic;
+    background: linear-gradient(90deg, #c9a87c, #f3d9a4, #a88a5c, #f3d9a4, #c9a87c);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    animation: shimmer 6s linear infinite;
+  }
+  .hangtag {
+    display: inline-block;
+    background: linear-gradient(135deg, #fdf8f4, #f3e8ef);
+    border: 1px solid rgba(232,155,179,0.4);
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: var(--purple-deep);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    position: relative;
+    margin-bottom: 20px;
+  }
+  .hangtag::before {
+    content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid var(--pink-deep);
+    background: white;
+  }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    padding: 12px 26px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep));
+    color: white;
+    box-shadow: 0 6px 20px rgba(184,165,212,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(184,165,212,0.55); }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--purple-deep);
+    color: var(--purple-deep);
+  }
+  .btn-outline:hover { background: var(--purple-deep); color: white; }
+
+  .hero-img {
+    position: relative;
+    text-align: center;
+  }
+  .hero-img img {
+    width: 600px; max-width: 100%;
+    height: 700px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(58,47,68,0.25);
+    border: 8px solid white;
+  }
+  .hero-img::after {
+    content: 'SS24';
+    position: absolute;
+    top: 30px; right: -20px;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--purple-deep);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    transform: rotate(-8deg);
+  }
+
+  /* PATTERN DETAIL */
+  .pattern-section {
+    padding: 80px 40px;
+    background: linear-gradient(180deg, rgba(247,198,212,0.15), rgba(184,165,212,0.15));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+  }
+  .pattern-img-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(58,47,68,0.2);
+    cursor: zoom-in;
+    transition: transform 0.5s;
+  }
+  .pattern-img-wrap:hover { transform: scale(1.02); }
+  .pattern-img-wrap img {
+    width: 500px; max-width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s;
+  }
+  .magnifier {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: rgba(255,255,255,0.9);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--purple-deep);
+    backdrop-filter: blur(6px);
+  }
+  .pattern-info h2 {
+    font-size: 2.6rem;
+    margin-bottom: 16px;
+  }
+  .price-row {
+    display: flex; align-items: center; gap: 16px;
+    margin: 20px 0;
+  }
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--purple-deep);
+  }
+  .price-old {
+    font-size: 1.2rem;
+    color: var(--gray-deep);
+    text-decoration: line-through;
+  }
+  .badge-off {
+    background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep));
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+  }
+  .texture-desc {
+    font-size: 1.05rem;
+    color: var(--gray-deep);
+    margin: 16px 0 24px;
+    line-height: 1.7;
+  }
+
+  /* LOOKBOOK GRID */
+  .lookbook {
+    padding: 80px 40px;
+  }
+  .lookbook h2.section-title {
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, var(--purple-deep), var(--pink-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--gray-deep);
+    margin-bottom: 50px;
+    font-style: italic;
+  }
+  .look-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 70px;
+  }
+  .look-grid.reverse .look-img { order: 2; }
+  .look-grid.reverse .look-text { order: 1; }
+  .look-img {
+    transition: transform 0.5s;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(58,47,68,0.18);
+    position: relative;
+  }
+  .look-img::before {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 10px;
+    box-shadow: 0 0 0 0 rgba(247,198,212,0);
+    transition: box-shadow 0.5s;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .look-img:hover { transform: rotate(2deg); }
+  .look-img:hover::before { box-shadow: 0 0 40px 10px rgba(247,198,212,0.6); }
+  .look-img img {
+    width: 550px; max-width: 100%;
+    height: 650px;
+    object-fit: cover;
+    display: block;
+  }
+  .look-text h3 {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    color: var(--purple-deep);
+  }
+  .look-text p {
+    color: var(--gray-deep);
+    margin-bottom: 14px;
+    font-size: 1.05rem;
+  }
+  .features-list {
+    list-style: none;
+    margin-top: 16px;
+  }
+  .features-list li {
+    padding: 10px 0 10px 30px;
+    position: relative;
+    border-bottom: 1px dashed rgba(184,165,212,0.3);
+  }
+  .features-list li::before {
+    content: '✦';
+    position: absolute; left: 0; top: 10px;
+    color: var(--pink-deep);
+  }
+
+  /* STYLE FEATURES */
+  .style-features {
+    padding: 60px 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .feature-card {
+    text-align: center;
+    padding: 30px 20px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 14px;
+    border: 1px solid rgba(232,155,179,0.2);
+    transition: all 0.3s;
+  }
+  .feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(184,165,212,0.25);
+  }
+  .feature-icon {
+    width: 60px; height: 60px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 1.6rem;
+  }
+  .feature-card h4 { font-size: 1.2rem; margin-bottom: 8px; color: var(--purple-deep); }
+  .feature-card p { font-size: 0.95rem; color: var(--gray-deep); }
+
+  /* CARE TABLE */
+  .care-section {
+    padding: 60px 40px;
+    background: rgba(255,255,255,0.5);
+  }
+  .care-section h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    color: var(--purple-deep);
+  }
+  .care-table {
+    max-width: 700px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(58,47,68,0.1);
+  }
+  .care-table td {
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(217,214,221,0.5);
+    font-size: 1rem;
+  }
+  .care-table tr:last-child td { border-bottom: none; }
+  .care-table td:first-child {
+    font-weight: 700;
+    color: var(--purple-deep);
+    width: 40%;
+    background: linear-gradient(90deg, rgba(247,198,212,0.15), transparent);
+  }
+
+  /* BACK DETAIL */
+  .back-detail {
+    padding: 80px 40px;
+    text-align: center;
+  }
+  .back-detail h2 {
+    font-size: 2.4rem;
+    margin-bottom: 14px;
+    color: var(--purple-deep);
+  }
+  .back-detail p {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    color: var(--gray-deep);
+  }
+  .back-img-wrap {
+    display: inline-block;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(58,47,68,0.2);
+    transition: transform 0.5s;
+  }
+  .back-img-wrap:hover { transform: rotate(-1deg) scale(1.02); }
+  .back-img-wrap img {
+    width: 500px; max-width: 100%;
+    height: 600px;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* HOW TO STYLE */
+  .style-section {
+    padding: 80px 40px;
+    background: linear-gradient(180deg, rgba(184,165,212,0.1), rgba(247,198,212,0.15));
+  }
+  .style-section h2 {
+    text-align: center;
+    font-size: 2.6rem;
+    margin-bottom: 40px;
+    background: linear-gradient(90deg, var(--pink-deep), var(--purple-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .tip-card {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    border-left: 4px solid var(--pink-deep);
+    box-shadow: 0 8px 24px rgba(58,47,68,0.08);
+    transition: transform 0.3s;
+  }
+  .tip-card:hover { transform: translateY(-4px); }
+  .tip-card:nth-child(2) { border-left-color: var(--purple-deep); }
+  .tip-card:nth-child(3) { border-left-color: var(--gray-deep); }
+  .tip-card h4 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: var(--purple-deep);
+  }
+  .tip-card p { color: var(--gray-deep); font-size: 0.95rem; }
+
+  /* CHART */
+  .chart-section {
+    padding: 70px 40px;
+    text-align: center;
+  }
+  .chart-section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    color: var(--purple-deep);
+  }
+  .chart-wrap {
+    display: inline-block;
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 12px 36px rgba(58,47,68,0.12);
+  }
+  #priceChart {
+    width: 380px;
+    height: 320px;
+    display: block;
+  }
+
+  /* REVIEWS */
+  .reviews {
+    padding: 80px 40px;
+    background: rgba(255,255,255,0.5);
+  }
+  .reviews h2 {
+    text-align: center;
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+    color: var(--purple-deep);
+  }
+  .rating-summary {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--gray-deep);
+  }
+  .rating-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--pink-deep);
+    font-weight: 700;
+  }
+  .stars { color: #f3b84a; font-size: 1.3rem; letter-spacing: 2px; margin: 6px 0; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .review-card {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(58,47,68,0.08);
+    border-top: 3px solid var(--pink);
+    transition: transform 0.3s;
+  }
+  .review-card:hover { transform: translateY(-4px); }
+  .review-card:nth-child(2) { border-top-color: var(--purple); }
+  .review-card:nth-child(3) { border-top-color: var(--gray); }
+  .review-card:nth-child(4) { border-top-color: var(--pink-deep); }
+  .review-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+  .reviewer { font-weight: 700; color: var(--purple-deep); }
+  .verified {
+    font-size: 0.75rem;
+    color: var(--pink-deep);
+    background: rgba(247,198,212,0.25);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .review-text { color: var(--gray-deep); font-size: 0.95rem; margin: 10px 0; }
+  .review-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.85rem; color: var(--gray-deep);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(217,214,221,0.6);
+  }
+  .hashtag { color: var(--purple-deep); font-weight: 600; }
+  .likes { cursor: pointer; }
+  .likes:hover { color: var(--pink-deep); }
+
+  /* CTAs */
+  .cta-band {
+    padding: 70px 40px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(247,198,212,0.3), rgba(184,165,212,0.3));
+  }
+  .cta-band h2 {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+    color: var(--purple-deep);
+  }
+  .cta-band p {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    color: var(--gray-deep);
+  }
+  .cta-buttons {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    background: linear-gradient(180deg, #3a2f44, #2a2032);
+    color: #e8e2ec;
+    padding: 60px 40px 30px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 40px;
+  }
+  .footer-col h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: var(--pink);
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 8px; font-size: 0.9rem; opacity: 0.8; }
+  .footer-col a:hover { color: var(--pink); opacity: 1; }
+  .subscribe-btn {
+    margin-top: 12px;
+    background: linear-gradient(90deg, var(--pink-deep), var(--purple-deep));
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: transform 0.2s;
+  }
+  .subscribe-btn:hover { transform: translateY(-2px); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(247,198,212,0.2);
+    text-align: center;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    position: relative;
+  }
+  .inner-label {
+    display: inline-block;
+    padding: 10px 24px;
+    border: 1px dashed rgba(247,198,212,0.4);
+    border-radius: 4px;
+    margin-top: 10px;
+    font-style: italic;
+    letter-spacing: 1px;
+  }
+
+  /* SCROLL TOP */
+  .scroll-top {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    width: 54px; height: 54px;
+    background:
+      linear-gradient(45deg, var(--pink) 25%, transparent 25%) 0 0/27px 27px,
+      linear-gradient(-45deg, var(--pink) 25%, transparent 25%) 0 0/27px 27px,
+      linear-gradient(45deg, transparent 75%, var(--purple) 75%) 0 0/27px 27px,
+      linear-gradient(-45deg, transparent 75%, var(--purple) 75%) 0 0/27px 27px,
+      linear-gradient(45deg, var(--purple) 25%, transparent 25%) 13.5px 13.5px/27px 27px,
+      linear-gradient(-45deg, var(--purple) 25%, transparent 25%) 13.5px 13.5px/27px 27px;
+    background-color: var(--cream);
+    border: 2px solid var(--purple-deep);
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(58,47,68,0.25);
+    z-index: 100;
+    transition: transform 0.3s;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--purple-deep);
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+  .scroll-top:hover { transform: translateY(-4px) scale(1.05); }
+
+  /* OVERLAY */
+  .overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(58,47,68,0.7);
+    z-index: 200;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(6px);
+  }
+  .overlay.active { display: flex; }
+  .overlay-content {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+  }
+  .overlay-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 14px;
+    color: var(--purple-deep);
+  }
+  .overlay-content p { color: var(--gray-deep); margin-bottom: 20px; }
+  .close-overlay {
+    position: absolute; top: 12px; right: 16px;
+    background: none; border: none;
+    font-size: 1.6rem; cursor: pointer;
+    color: var(--gray-deep);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero, .pattern-section, .look-grid, .tips-grid, .reviews-grid, .footer-grid, .style-features {
+      grid-template-columns: 1fr;
+    }
+    .look-grid.reverse .look-img { order: 0; }
+    .look-grid.reverse .look-text { order: 0; }
+    nav.main ul { display: none; }
+    .hero-text h1 { font-size: 2.8rem; }
+    header.top { padding: 14px 20px; flex-wrap: wrap; }
+    .search-bar input { width: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="logo">"CHECKERED LANE"</div>
+  <nav class="main">
+    <ul>
+      <li><a href="#">New Arrivals</a></li>
+      <li><a href="#">Classic</a></li>
+      <li><a href="#">Seasonal</a></li>
+      <li><a href="#">Gift Sets</a></li>
+    </ul>
+  </nav>
+  <div class="search-bar">
+    <input type="text" placeholder="Search heritage pieces...">
+    <div class="icons">
+      <span title="Account">👤</span>
+      <span title="Wishlist">♡</span>
+      <span title="Cart">🛍</span>
+    </div>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <a href="#">Home</a><span class="sep">›</span>
+  <a href="#">Collections</a><span class="sep">›</span>
+  <a href="#">Heritage Checkered</a><span class="sep">›</span>
+  <a href="#">SS24</a><span class="sep">›</span>
+  <span>Heritage Check</span>
+</div>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-brand">"CHECKERED LANE"</div>
+    <div class="hangtag">Checkered Charm in Every Thread</div>
+    <div class="promo">Save 33% today!</div>
+    <h1>Heritage Check</h1>
+    <p style="color: var(--gray-deep); margin-bottom: 24px;">
+      A timeless reinterpretation of the classic checkered motif — woven with premium breathable fabric, finished with delicate decorative edges, and designed to bring quiet elegance to every corner of your home.
+    </p>
+    <div class="hero-cta">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-outline">Explore Collection</button>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="source_images/101.jpg" width="600" height="700"
+         alt="Beige upholstered sofa with light-grained wooden frame, large vibrant green tropical plant in natural wooden planter box to the left, showcasing the Heritage Check piece draped softly across the seat with its checkered pattern catching warm natural light, styled in a dreamy pastel interior setting">
+  </div>
+</section>
+
+<section class="pattern-section">
+  <div class="pattern-img-wrap">
+    <img src="assets/img_pattern_closeup.png" width="500" height="500"
+         alt="Close-up magnified view of the Heritage Check checkered pattern on beige upholstered sofa with light-grained wooden frame, large vibrant green tropical plant in natural wooden planter box to the left, showing intricate woven texture, soft pink and purple check squares, breathable fabric weave detail visible at thread level, warm ambient lighting">
+    <div class="magnifier">🔍 Hover to magnify</div>
+  </div>
+  <div class="pattern-info">
+    <h2>Pattern Detail</h2>
+    <p class="texture-desc">
+      Each square is meticulously woven from premium breathable fabric, creating a tactile surface that feels as refined as it looks. The heritage checkered motif blends soft pink and muted purple tones against a warm cream base — a watercolor-inspired palette that evokes quiet mornings and slow afternoons.
+    </p>
+    <div class="price-row">
+      <span class="price">$59.99</span>
+      <span class="price-old">$89.99</span>
+      <span class="badge-off">33% OFF</span>
+    </div>
+    <p style="color: var(--gray-deep); font-size: 0.9rem;">
+      Displayed on a beige upholstered surface with a lush tropical plant beside — the perfect styled context for appreciating every stitch.
+    </p>
+    <div style="margin-top: 20px; display: flex; gap: 12px;">
+      <button class="btn btn-primary">Buy Now</button>
+      <button class="btn btn-outline">Add to Wishlist</button>
+    </div>
+  </div>
+</section>
+
+<section class="lookbook">
+  <h2 class="section-title">Lookbook</h2>
+  <p class="section-sub">Styled moments from the SS24 collection</p>
+
+  <div class="look-grid">
+    <div class="look-img">
+      <img src="assets/img_front_view.png" width="550" height="650"
+           alt="Front view of the Heritage Check piece displayed on a beige upholstered sofa with light-grained wooden frame, large vibrant green tropical plant in natural wooden planter box to the left, showing the full checkered pattern face-on with decorative edge detail visible along the bottom hem, soft natural window light casting gentle shadows, dreamy pastel background">
+    </div>
+    <div class="look-text">
+      <h3>The Front View</h3>
+      <p>
+        Seen head-on, the Heritage Check reveals its confident symmetry — rows of soft pink and muted purple squares marching across premium breathable fabric. The decorative edge detail traces a gentle path along the hem, adding a whisper of craftsmanship that rewards closer inspection.
+      </p>
+      <p>
+        Styled here on a beige upholstered sofa with a light-grained wooden frame, accompanied by a vibrant green tropical plant in a natural wooden planter box — an arrangement that lets the pattern breathe and the colors sing.
+      </p>
+    </div>
+  </div>
+
+  <div class="look-grid reverse">
+    <div class="look-img">
+      <img src="assets/img_side_detail.png" width="550" height="650"
+           alt="Side angle detail view of the Heritage Check piece on beige upholstered sofa with light-grained wooden frame, large vibrant green tropical plant in natural wooden planter box to the left, revealing the profile silhouette, decorative edge stitching, and fabric drape, warm golden hour lighting highlighting the checkered texture, soft pastel dreamy atmosphere">
+    </div>
+    <div class="look-text">
+      <h3>Side Detail</h3>
+      <p>From the side, the Heritage Check reveals its quiet sophistication — the drape of premium fabric, the precision of the decorative edge, and the subtle depth that only quality weaving can provide.</p>
+      <ul class="features-list">
+        <li>Breathable premium fabric construction</li>
+        <li>Hand-finished decorative edge detail</li>
+        <li>Reinforced corner stitching for lasting form</li>
+        <li>OEKO-TEX Standard 100 certified materials</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="style-features">
+  <div class="feature-card">
+    <div class="feature-icon">✧</div>
+    <h4>Breathable Fabric</h4>
+    <p>Air-circulating weave keeps the piece fresh and comfortable through every season.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">❋</div>
+    <h4>Decorative Edge Detail</h4>
+    <p>Delicate hand-finished trim traces the perimeter with quiet craftsmanship.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">⚘</div>
+    <h4>Hidden Back Tie</h4>
+    <p>A discreet tie at the reverse ensures a secure, tailored fit without visible hardware.</p>
+  </div>
+</section>
+
+<section class="care-section">
+  <h2>Care Guide</h2>
+  <table class="care-table">
+    <tr><td>Material</td><td>Premium Fabric</td></tr>
+    <tr><td>Pattern</td><td>Heritage Checkered</td></tr>
+    <tr><td>Certification</td><td>OEKO-TEX Standard 100</td></tr>
+    <tr><td>Care</td><td>Machine wash gentle</td></tr>
+  </table>
+</section>
+
+<section class="back-detail">
+  <h2>The Back Detail</h2>
+  <p>Turn it over and discover the hidden back tie — a small but essential detail that keeps everything perfectly in place.</p>
+  <div class="back-img-wrap">
+    <img src="assets/img_back_detail.png" width="500" height="600"
+         alt="Heritage checkered checkered piece on light beige upholstered display surface with tropical plant beside, back view showing decorative detail and back tie, revealing the hidden tie mechanism, reverse side fabric texture, and clean finishing on a beige upholstered sofa with light-grained wooden frame, large vibrant green tropical plant in natural wooden planter box to the left">
+  </div>
+</section>
+
+<section class="style-section">
+  <h2>How to Style It</h2>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <h4>Pair with Neutrals</h4>
+      <p>Let the Heritage Check shine against cream, beige, or soft gray backdrops. The pattern carries enough personality to stand alone.</p>
+    </div>
+    <div class="tip-card">
+      <h4>Layer with Texture</h4>
+      <p>Combine with natural wood, rattan, or linen pieces to echo the organic warmth of the checkered motif.</p>
+    </div>
+    <div class="tip-card">
+      <h4>Add Greenery</h4>
+      <p>A vibrant tropical plant in a wooden planter brings the palette to life — the perfect companion for this dreamy piece.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chart-section">
+  <h2>Price Breakdown</h2>
+  <div class="chart-wrap">
+    <div id="priceChart"></div>
+  </div>
+</section>
+
+<section class="reviews">
+  <h2>Loved by Our Community</h2>
+  <div class="rating-summary">
+    <div class="rating-big">4.7</div>
+    <div class="stars">★★★★★</div>
+    <div>Based on 234 verified buyers</div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-head">
+        <span class="reviewer">Amelia R.</span>
+        <span class="verified">✓ Verified</span>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The pattern quality is unreal — every square is crisp and the colors are even more beautiful in person. It's become the centerpiece of my living room."</p>
+      <div class="review-foot">
+        <span class="hashtag">#HeritageCheck</span>
+        <span class="likes">♡ 142</span>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-head">
+        <span class="reviewer">Noah K.</span>
+        <span class="verified">✓ Verified</span>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Incredibly comfortable and the breathable fabric really makes a difference. The hidden back tie is a thoughtful detail I didn't expect."</p>
+      <div class="review-foot">
+        <span class="hashtag">#CheckeredLane</span>
+        <span class="likes">♡ 98</span>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-head">
+        <span class="reviewer">Sophia L.</span>
+        <span class="verified">✓ Verified</span>
+      </div>
+      <div class="stars">★★★★☆</div>
+      <p class="review-text">"Dreamy pastel tones and the decorative edge is such a lovely touch. Pairs beautifully with my neutral sofa and tropical plants."</p>
+      <div class="review-foot">
+        <span class="hashtag">#SS24Style</span>
+        <span class="likes">♡ 76</span>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-head">
+        <span class="reviewer">Ethan M.</span>
+        <span class="verified">✓ Verified</span>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Bought two — one for the sofa, one for the reading nook. The heritage check pattern feels timeless, and the quality justifies every penny."</p>
+      <div class="review-foot">
+        <span class="hashtag">#TimelessCheck</span>
+        <span class="likes">♡ 115</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <h2>Make It Yours</h2>
+  <p>Join the heritage. Bring checkered charm into every thread of your home.</p>
+  <div class="cta-buttons">
+    <button class="btn btn-primary">Add to Cart</button>
+    <button class="btn btn-primary">Buy Now</button>
+    <button class="btn btn-outline" onclick="document.getElementById('consultOverlay').classList.add('active')">Book Virtual Consultation</button>
+    <button class="btn btn-outline" onclick="document.getElementById('fitOverlay').classList.add('active')">Find Your Fit</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Classic Collection</a></li>
+        <li><a href="#">Seasonal</a></li>
+        <li><a href="#">Gift Sets</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>About</h5>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Craftsmanship</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Journal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Stay Inspired</h5>
+      <p style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 10px;">Receive styling tips and early access to new drops.</p>
+      <button class="subscribe-btn">Subscribe for Styling Tips</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="inner-label">&copy; 2023 CHECKERED LANE. All rights reserved.</div>
+  </div>
+</footer>
+
+<button class="scroll-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Scroll to top">↑</button>
+
+<div class="overlay" id="consultOverlay">
+  <div class="overlay-content">
+    <button class="close-overlay" onclick="document.getElementById('consultOverlay').classList.remove('active')">×</button>
+    <h3>Book a Virtual Consultation</h3>
+    <p>Our stylists will help you find the perfect Heritage Check pairing for your space. Choose a time that works for you.</p>
+    <button class="btn btn-primary">Schedule Now</button>
+  </div>
+</div>
+
+<div class="overlay" id="fitOverlay">
+  <div class="overlay-content">
+    <button class="close-overlay" onclick="document.getElementById('fitOverlay').classList.remove('active')">×</button>
+    <h3>Find Your Fit — Measurement Guide</h3>
+    <p>Follow our quick measurement guide to find the perfect Heritage Check size for your sofa. Measure your seat width, depth, and back height for a tailored fit.</p>
+    <button class="btn btn-primary">Start Measurement Guide</button>
+  </div>
+</div>
+
+<script>
+  // Pattern zoom effect on scroll
+  (function() {
+    var patternImg = document.querySelector('.pattern-img-wrap img');
+    var patternSection = document.querySelector('.pattern-section');
+    if (!patternImg || !patternSection) return;
+
+    function updateZoom() {
+      var rect = patternSection.getBoundingClientRect();
+      var windowHeight = window.innerHeight;
+      var sectionTop = rect.top;
+      var sectionHeight = rect.height;
+
+      var scrollProgress = (windowHeight - sectionTop) / (windowHeight + sectionHeight);
+      var clampedProgress = Math.max(0, Math.min(1, scrollProgress));
+
+      var scale = 1 + (clampedProgress * 0.15);
+      patternImg.style.transform = 'scale(' + scale + ')';
+    }
+
+    window.addEventListener('scroll', updateZoom, { passive: true });
+    window.addEventListener('resize', updateZoom);
+    updateZoom();
+  })();
+
+  // ECharts doughnut chart
+  (function() {
+    var chartDom = document.getElementById('priceChart');
+    if (!chartDom || typeof echarts === 'undefined') return;
+    var myChart = echarts.init(chartDom);
+    var option = {
+      tooltip: {
+        trigger: 'item',
+        formatter: function(params) {
+          return params.name + ': ' + params.value + '%';
+        }
+      },
+      legend: {
+        bottom: '0%',
+        left: 'center',
+        textStyle: {
+          fontFamily: 'Source Sans Pro',
+          fontSize: 12,
+          color: '#7a7683'
+        },
+        itemWidth: 12,
+        itemHeight: 12,
+        itemGap: 16
+      },
+      graphic: [
+        {
+          type: 'text',
+          left: 'center',
+          top: '38%',
+          style: {
+            text: '33% OFF',
+            textAlign: 'center',
+            fill: '#8a74b0',
+            fontSize: 20,
+            fontWeight: 'bold',
+            fontFamily: 'Playfair Display'
+          }
+        }
+      ],
+      series: [
+        {
+          name: 'Price Breakdown',
+          type: 'pie',
+          radius: ['42%', '68%'],
+          center: ['50%', '45%'],
+          avoidLabelOverlap: false,
+          label: {
+            show: true,
+            position: 'outside',
+            formatter: '{d}%',
+            fontSize: 11,
+            fontFamily: 'Source Sans Pro',
+            color: '#7a7683'
+          },
+          labelLine: {
+            show: true,
+            length: 10,
+            length2: 8
+          },
+          emphasis: {
+            label: {
+              show: true,
+              fontSize: 13,
+              fontWeight: 'bold'
+            }
+          },
+          data: [
+            {
+              value: 55,
+              name: 'Original $89.99',
+              itemStyle: { color: '#e89bb3' }
+            },
+            {
+              value: 18,
+              name: 'Discount $29.70',
+              itemStyle: { color: '#8a74b0' }
+            },
+            {
+              value: 27,
+              name: 'Final $59.99',
+              itemStyle: { color: '#7a7683' }
+            }
+          ]
+        }
+      ]
+    };
+    myChart.setOption(option);
+    window.addEventListener('resize', function() { myChart.resize(); });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "task_id": "132",
+  "best_round": 2,
+  "wif_score": 8.53,
+  "wif_passed": 14,
+  "wif_total": 17,
+  "wif_dual_avg_score": 8.53,
+  "wif_dual_gemini_score": 8.24,
+  "wif_dual_gemini_passed": 14,
+  "wif_dual_claude_score": 8.82,
+  "wif_dual_claude_passed": 15,
+  "failed_count": 3,
+  "failed_instructions": [
+    {
+      "instruction": "The Checkered Piece brand product name is printed inside the satin lining as quoted text, the tagline 'Tailored for the Modern Professional' appears on an inside breast-pocket tag, and the copyright '&copy; 2023 All rights reserved' is stitched as a woven hem label.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "While the product name and tagline are correctly placed in elements representing the satin lining and breast-pocket tag, the copyright text is placed in the website's footer as a standard page copyright rather than being presented as a woven hem label on the product."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    },
+    {
+      "instruction": "A fit silhouette comparison chart shows slim vs. regular fit outlines highlighting key features like Tailored precision cut and Premium fabric blend blend, next to a material composition pie chart (70% Fabric blend, 30% Composite fiber) with spec details (Buttons: dual-clasp front), and alt text reading \"Checkered piece flat lay showing notch lapel and gold button detail\".",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The alt text \"Checkered piece flat lay showing notch lapel and gold button detail\" is missing from the HTML code; the existing images have different alt texts."
+      },
+      "wif_dual_claude": {
+        "passed": false,
+        "reason": "The alt text on the product image does not match the required \"Checkered piece flat lay showing notch lapel and gold button detail\" - instead it describes a female model wearing the blazer."
+      }
+    },
+    {
+      "instruction": "The browser tab displays the occasion-collection page title \"Checkered Piece | Office-to-Evening Formal Collection\", and the section heading \"Your Tailoring Guide\" opens the measurement and fit customization area.",
+      "wif_dual_gemini": {
+        "passed": false,
+        "reason": "The section heading \"Your Tailoring Guide\" is a static `<h3>` element without any interactive functionality (like an `onclick` event) to open a measurement and fit customization area."
+      },
+      "wif_dual_claude": {
+        "passed": true,
+        "reason": "fully followed"
+      }
+    }
+  ]
+}

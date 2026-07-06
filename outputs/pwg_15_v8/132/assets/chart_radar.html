@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Quality Assessment</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #radar {
+      width: 400px;
+      height: 400px;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart">
+    <div id="radar"></div>
+  </div>
+  <script>
+    const chart = echarts.init(document.getElementById('radar'));
+    const option = {
+      backgroundColor: '#ffffff',
+      title: {
+        text: 'Product Quality Assessment',
+        left: 'center',
+        top: 12,
+        textStyle: {
+          fontFamily: 'Roboto Slab, serif',
+          fontSize: 16,
+          fontWeight: 600,
+          color: '#2C3E50'
+        }
+      },
+      legend: {
+        bottom: 8,
+        left: 'center',
+        itemWidth: 14,
+        itemHeight: 14,
+        itemGap: 8,
+        textStyle: {
+          fontFamily: 'Noto Sans, sans-serif',
+          fontSize: 12,
+          color: '#2C3E50'
+        },
+        data: [{
+          name: 'Checkered Piece',
+          itemStyle: { color: '#2C3E50' }
+        }]
+      },
+      radar: {
+        center: ['50%', '54%'],
+        radius: '62%',
+        indicator: [
+          { name: 'Comfort', max: 10 },
+          { name: 'Durability', max: 10 },
+          { name: 'Fit', max: 10 },
+          { name: 'Style', max: 10 },
+          { name: 'Value', max: 10 }
+        ],
+        shape: 'polygon',
+        splitNumber: 5,
+        axisName: {
+          color: '#2C3E50',
+          fontFamily: 'Noto Sans, sans-serif',
+          fontSize: 12,
+          fontWeight: 500,
+          formatter: function(value) {
+            return value === 'Style' ? '{emphasis|Style}' : value;
+          },
+          rich: {
+            emphasis: {
+              color: '#C9A96E',
+              fontWeight: 700,
+              fontSize: 13,
+              fontFamily: 'Noto Sans, sans-serif'
+            }
+          }
+        },
+        splitLine: {
+          lineStyle: {
+            color: '#C9A96E',
+            width: 1,
+            opacity: 0.55
+          }
+        },
+        splitArea: {
+          show: true,
+          areaStyle: {
+            color: ['#ffffff', 'rgba(201,169,110,0.04)']
+          }
+        },
+        axisLine: {
+          lineStyle: {
+            color: '#C9A96E',
+            width: 1,
+            opacity: 0.7
+          }
+        }
+      },
+      series: [{
+        name: 'Checkered Piece',
+        type: 'radar',
+        symbol: 'circle',
+        symbolSize: 7,
+        lineStyle: {
+          color: '#C9A96E',
+          width: 2
+        },
+        itemStyle: {
+          color: '#C9A96E',
+          borderColor: '#C9A96E',
+          borderWidth: 1
+        },
+        areaStyle: {
+          color: 'rgba(44, 62, 80, 0.30)'
+        },
+        emphasis: {
+          lineStyle: { width: 2 },
+          areaStyle: { color: 'rgba(44, 62, 80, 0.40)' }
+        },
+        data: [{
+          value: [8.5, 9.0, 8.8, 9.5, 8.2],
+          name: 'Checkered Piece'
+        }]
+      }]
+    };
+    chart.setOption(option);
+    window.addEventListener('resize', () => chart.resize());
+  </script>
+</body>
+</html>

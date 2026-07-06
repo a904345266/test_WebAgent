@@ -1,0 +1,93 @@
+{
+    "code_generation": [
+        {
+            "prompt": "Generate a complete single-file HTML page for 'LHHOMME Classic Comfort Essential' product showcase. The page MUST contain exactly five <img> tags total: one referencing 'source_images/10.jpg' (the source product image showing a white crew-neck t-shirt on a male model with silver chain necklace, blue jeans, against a dark wooden room divider, antique table with lamp, and brown upholstered chair) and four additional product images at 'assets/essential_midnight_black.png' (width: 100%, height: 600px), 'assets/essential_sky_blue.png' (width: 100%, height: 600px), 'assets/essential_golden_mustard.png' (width: 100%, height: 600px), and 'assets/essential_crimson_red.png' (width: 100%, height: 600px). No other <img> tags permitted. Every <img> tag MUST have an exceptionally detailed alt attribute describing product appearance, texture, color, angle, and context.\n\nPage structure:\n1. SEO title: 'LHHOMME Classic Comfort Essential | Premium Fabric Essential Piece in 4 Colors'\n2. Header with box-shadow, flex layout containing LHHOMME logo, navigation (Home, Men with mega-menu dropdown showing color-filtered Essential categories, Women, About), and search bar. Breadcrumb: Home > Men > Essential Pieces > LHHOMME Classic Comfort Essential.\n3. Marquee banner scrolling 'LHHOMME Classic Comfort Essential' headline.\n4. Hero section: Asymmetric 60/40 grid. Left 60% column is sticky image gallery showing the 360-degree spin viewer with four color tabs (Midnight Black, Sky Blue, Golden Mustard, Crimson Red). Hovering swatches triggers cross-fade on main image. Right 40% column has scrolling details: product title 'LHHOMME Classic Comfort Comfort Essential' in Roboto Slab, price '$29.99', breathable fabric description panel, size picker, color selector section titled 'Which Color Matches Your Vibe?' with four swatches, color-matched 'Add to Cart' button that shifts hue on click, heart-shaped wishlist icon beside it. Below 768px collapses to single stacked column.\n5. Streetwear color blocking: warm gray and golden yellow zones with crimson accent strips.\n6. Six icon tiles for features: Premium fabric blend, Seamless comfort, Breathable design, Easy care, Versatile styling, Sustainable sourcing.\n7. Care guide matrix table: Material: Premium Fabric, Weight: 180gsm, Variants: 4 color options.\n8. ECharts bar chart container (path: assets/chart_color_sales.html, width: 100%, height: 320px) titled 'Color Variant Sales This Month'.\n9. Live countdown timer: '48 Hours Left - Summer Collection Sale 20% Off'.\n10. Review carousel auto-rotating every 5 seconds with pagination dots, 4.8 aggregate rating badge, 5-star clusters, testimonial 'Softest essential I own' from Marcus T.\n11. Footer: brand links, newsletter capture bar with 'Join LHHOMME Club for 10% Off' subscribe button, sustainability commitment section describing eco-friendly fabric sourcing and ethical manufacturing.\n12. Floating scroll-to-top button appearing after 300px scroll.\n13. Typography: Roboto Slab for headings, Noto Sans for body. Color palette: gray, white, yellow, red.\n14. Brand details: 'LHHOMME' embroidered as quoted logo on chest, tagline 'Classic Comfort, Modern Style' on woven neck tag, copyright '© 2023 LHHOMME Collection' on care label.\n15. Lazy-loading fade-in effect on gallery thumbnails. Include structured breadcrumb schema markup for SEO."
+        }
+    ],
+    "image_generation": [
+        {
+            "save_path": "assets/essential_midnight_black.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "urban fashion, streetwear aesthetic with warm gray and golden yellow zones"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "dark, moody with warm ambient tones",
+                "composition": "centered full-body shot, medium framing",
+                "lighting": "soft natural warm lighting with lamp glow"
+            },
+            "prompt": "Photorealistic image of a male model wearing a midnight black crew-neck t-shirt with rolled-up short sleeves, standing in a relaxed pose with hands behind back. The model wears a silver chain necklace with a small black pendant and blue jeans. The t-shirt has 'LHHOMME' subtly embroidered as a quoted logo on the chest area. Background features a dark wooden ornate room divider/screen, an antique-style wooden side table with a vintage brass lamp with pleated gold shade, and a brown tufted upholstered chair. A coffee cup and beverage can sit on the table. The fabric shows premium texture with natural drape. Warm ambient lighting creates a cozy vintage atmosphere. Same exact setting and model pose as the reference white t-shirt image, but with the t-shirt in deep midnight black color.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/essential_sky_blue.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "urban fashion, streetwear aesthetic with warm gray and golden yellow zones"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "cool blue tones against warm background",
+                "composition": "centered full-body shot, medium framing",
+                "lighting": "soft natural warm lighting with lamp glow"
+            },
+            "prompt": "Photorealistic image of a male model wearing a sky blue crew-neck t-shirt with rolled-up short sleeves, standing in a relaxed pose with hands behind back. The model wears a silver chain necklace with a small black pendant and blue jeans. The t-shirt has 'LHHOMME' subtly embroidered as a quoted logo on the chest area. Background features a dark wooden ornate room divider/screen, an antique-style wooden side table with a vintage brass lamp with pleated gold shade, and a brown tufted upholstered chair. A coffee cup and beverage can sit on the table. The fabric shows premium breathable texture with natural drape. Warm ambient lighting creates a cozy vintage atmosphere. Same exact setting and model pose as the reference white t-shirt image, but with the t-shirt in soft sky blue color.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/essential_golden_mustard.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "urban fashion, streetwear aesthetic with warm gray and golden yellow zones"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "warm golden yellow tones harmonizing with background",
+                "composition": "centered full-body shot, medium framing",
+                "lighting": "soft natural warm lighting with lamp glow"
+            },
+            "prompt": "Photorealistic image of a male model wearing a golden mustard yellow crew-neck t-shirt with rolled-up short sleeves, standing in a relaxed pose with hands behind back. The model wears a silver chain necklace with a small black pendant and blue jeans. The t-shirt has 'LHHOMME' subtly embroidered as a quoted logo on the chest area. Background features a dark wooden ornate room divider/screen, an antique-style wooden side table with a vintage brass lamp with pleated gold shade, and a brown tufted upholstered chair. A coffee cup and beverage can sit on the table. The fabric shows premium texture with natural drape. Warm ambient lighting creates a cozy vintage atmosphere. Same exact setting and model pose as the reference white t-shirt image, but with the t-shirt in rich golden mustard color.",
+            "size": "1024x1536"
+        },
+        {
+            "save_path": "assets/essential_crimson_red.png",
+            "context": {
+                "section": "product gallery",
+                "role": "product showcase image",
+                "page_style": "urban fashion, streetwear aesthetic with warm gray and golden yellow zones"
+            },
+            "compiled_attributes": {
+                "visual_style": "photorealistic",
+                "color_tone": "bold crimson red against warm neutral background",
+                "composition": "centered full-body shot, medium framing",
+                "lighting": "soft natural warm lighting with lamp glow"
+            },
+            "prompt": "Photorealistic image of a male model wearing a crimson red crew-neck t-shirt with rolled-up short sleeves, standing in a relaxed pose with hands behind back. The model wears a silver chain necklace with a small black pendant and blue jeans. The t-shirt has 'LHHOMME' subtly embroidered as a quoted logo on the chest area. Background features a dark wooden ornate room divider/screen, an antique-style wooden side table with a vintage brass lamp with pleated gold shade, and a brown tufted upholstered chair. A coffee cup and beverage can sit on the table. The fabric shows premium texture with natural drape. Warm ambient lighting creates a cozy vintage atmosphere. Same exact setting and model pose as the reference white t-shirt image, but with the t-shirt in vibrant crimson red color.",
+            "size": "1024x1536"
+        }
+    ],
+    "video_generation": [],
+    "data_visualization": [
+        {
+            "save_path": "assets/chart_color_sales.html",
+            "context": {
+                "section": "product analytics section",
+                "role": "analytical - showing color variant popularity",
+                "page_style": "urban fashion, streetwear aesthetic with gray white yellow red palette"
+            },
+            "compiled_attributes": {
+                "chart_style": "clean, presentation-oriented with urban fashion aesthetic",
+                "chart_type": "bar chart",
+                "color_palette": "Midnight Black (#1a1a2e), Sky Blue (#87CEEB), Golden Mustard (#DAA520), Crimson Red (#DC143C) with gray background",
+                "visual_emphasis": "bar heights showing sales volume differences, with Midnight Black as the highest performer"
+            },
+            "prompt": "Create an ECharts bar chart titled 'Color Variant Sales This Month' with the following specifications: Chart type is a vertical bar chart. X-axis categories: 'Midnight Black', 'Sky Blue', 'Golden Mustard', 'Crimson Red'. Y-axis shows units sold from 0 to 400. Data values: Midnight Black = 320, Sky Blue = 275, Golden Mustard = 180, Crimson Red = 245. Each bar color must match its variant name: Midnight Black bar in deep dark navy (#1a1a2e), Sky Blue bar in light sky blue (#87CEEB), Golden Mustard bar in golden yellow (#DAA520), Crimson Red bar in crimson red (#DC143C). Chart container must be exactly 100% width and 320px height. Use Roboto Slab font for the title and Noto Sans for axis labels. Background should be light gray (#f5f5f5). Include value labels on top of each bar. Add a subtle grid. The chart should have rounded bar corners and a slight shadow effect for depth. Title should be centered at top in bold dark text.",
+            "source_data": "| Color Variant | Units Sold |\n|---|---|\n| Midnight Black | 320 |\n| Sky Blue | 275 |\n| Golden Mustard | 180 |\n| Crimson Red | 245 |"
+        }
+    ],
+    "user_prompt": "[Source product image: source_images/10.jpg]\n\nYou are provided a product image. Generate a complete, single-file HTML page that showcases the product. The page MUST contain exactly five <img> tags in total: one for the source product image and four for additional product showcase images. For every image in the series, the exact same photo-realistic model is featured, and each image shares an identical background featuring a dark wooden room divider, an antique-style table with a lamp, and a brown upholstered chair. No other <img> tags are permitted on the page. Use the provided image as the page's source product image. Every <img> tag MUST include an exceptionally clear, detailed, and descriptive `alt` attribute. The `alt` text must comprehensively describe the image content, including the product's appearance, texture, color, angle, and any relevant context or surrounding elements. You may include elements such as a product title and price, a detailed product description, features, selectors (color/size), CTAs (Add to cart / Buy now), a review section, or any other sections you find useful to make an effective product page. The webpage uses a primary color palette of gray white yellow and red with 'Roboto Slab' for headings and 'Noto Sans' for body text. The product image gallery highlights four color options of the Essential piece, including Midnight Black, Sky Blue, Golden Mustard, and Crimson Red, displayed with descriptive text. The header has a shadow effect and uses a flex layout to arrange the logo, navigation, and search bar. \"LHHOMME Classic Comfort Essential\" is prominently displayed in the main product showcase. A 360-degree spin viewer occupies the hero showcase, letting users rotate the LHHOMME Classic Comfort Essential through four color tabs (Midnight Black, Sky Blue, Golden Mustard, Crimson Red), with a breathable fabric description panel and a $29.99 price tag anchored at the bottom. Streetwear color blocking splits the page into warm gray and golden yellow zones with crimson accent strips, using Roboto Slab for display headings and Noto Sans for body copy to create an urban fashion aesthetic. The footer area contains brand links, a newsletter capture bar, and a sustainability commitment section describing LHHOMME's eco-friendly fabric sourcing and ethical manufacturing practices in text. An auto-rotating review carousel cycles through buyer testimonials every 5 seconds with pagination dots, displaying a 4.8 aggregate rating badge and 5-star clusters alongside quotes like \"Softest essential I own\" from Marcus T. The LHHOMME brand name is embroidered as a quoted logo on the chest area, the tagline 'Classic Comfort, Modern Style' appears on a woven neck tag, and the copyright '&copy; 2023 LHHOMME Collection' is printed on the care label inside. An asymmetric 60/40 grid split gives the sticky image gallery the larger left column while the right column holds scrolling details, collapsing to a single stacked column below 768px for responsive mobile viewing. Six icon tiles highlight key features like Premium fabric blend and Seamless comfort, below which a care guide matrix table specifies Material: Premium Fabric, Weight: 180gsm, variants: 4 color options, and each gallery image carries alt text such as \"Front view of LHHOMME essential in Midnight Black on model standing pose\". A live countdown timer ticks down to the limited-edition drop deadline with the promotional text \"48 Hours Left - Summer Collection Sale 20% Off\", while the product name LHHOMME Classic Comfort Essential scrolls as a marquee headline across the showcase banner. The browser tab carries the SEO-optimized page title \"LHHOMME Classic Comfort Essential | Premium Fabric Essential Piece in 4 Colors\", and the section heading \"Which Color Matches Your Vibe?\" introduces the interactive color selector. Below the size picker, a color-matched \"Add to Cart\" button shifts hue to match the selected swatch on click, while a heart-shaped wishlist icon sits beside it, and a \"Join LHHOMME Club for 10% Off\" subscribe button appears in the footer banner. A mega-menu drops down from the \"Men\" tab revealing color-filtered Essential piece categories, and structured breadcrumb schema marks the trail as Home > Men > Essential Pieces > LHHOMME Classic Comfort Essential for search engines. Hovering over color swatches triggers a smooth cross-fade transition on the main product image, and a lazy-loading fade-in effect brings gallery thumbnails into view as the user scrolls, with a floating scroll-to-top button appearing after 300px. The page includes an ECharts bar chart titled \"Color Variant Sales This Month\" showing units sold for four Essential piece colors: Midnight Black (320), Sky Blue (275), Golden Mustard (180), and Crimson Red (245), with bar colors matching each variant name and the chart container set to exactly 100% width and 320px height. Output only the complete HTML code (no extra explanation or comments outside the HTML)."
+}
